@@ -1,329 +1,119 @@
 {
-  "generated_at": "2026-11-29T16:56:17.564347+00:00",
+  "generated_at": "2026-11-30T09:08:04.665213+00:00",
   "slate_type": "next",
   "games": [
     {
-      "game_id": "0022600312",
-      "away_team": "WAS",
-      "home_team": "CHA",
+      "game_id": "0022600319",
+      "away_team": "IND",
+      "home_team": "CLE",
       "lineup_status": "previous_confirmed_lineup",
       "lineup_sources": {
         "away": "previous_confirmed_lineup",
-        "away_previous_game_id": "401910046",
+        "away_previous_game_id": "401910048",
         "home": "previous_confirmed_lineup",
-        "home_previous_game_id": "401910047"
+        "home_previous_game_id": "401910054"
       },
       "projected_starters": [
         {
-          "player_id": 1643407,
-          "player_name": "AJ Dybantsa",
-          "team": "WAS",
+          "player_id": 1627783,
+          "player_name": "Pascal Siakam",
+          "team": "IND",
           "side": "away",
           "minutes": 30.0,
-          "fg_pct": 0.455
-        },
-        {
-          "player_id": 1642273,
-          "player_name": "Kyshawn George",
-          "team": "WAS",
-          "side": "away",
-          "minutes": 30.5,
-          "fg_pct": 0.5
-        },
-        {
-          "player_id": 1642259,
-          "player_name": "Alex Sarr",
-          "team": "WAS",
-          "side": "away",
-          "minutes": 27.5,
-          "fg_pct": 0.455
-        },
-        {
-          "player_id": 1629027,
-          "player_name": "Trae Young",
-          "team": "WAS",
-          "side": "away",
-          "minutes": 38.0,
-          "fg_pct": 0.483
-        },
-        {
-          "player_id": 1641731,
-          "player_name": "Bilal Coulibaly",
-          "team": "WAS",
-          "side": "away",
-          "minutes": 25.5,
-          "fg_pct": 0.143
-        },
-        {
-          "player_id": 1641706,
-          "player_name": "Brandon Miller",
-          "team": "CHA",
-          "side": "home",
-          "minutes": 36.5,
-          "fg_pct": 0.423
-        },
-        {
-          "player_id": 1629675,
-          "player_name": "Naz Reid",
-          "team": "CHA",
-          "side": "home",
-          "minutes": 30.0,
-          "fg_pct": 0.333
-        },
-        {
-          "player_id": 1641750,
-          "player_name": "Ryan Kalkbrenner",
-          "team": "CHA",
-          "side": "home",
-          "minutes": 14.0,
-          "fg_pct": 0.8
-        },
-        {
-          "player_id": 1629632,
-          "player_name": "Coby White",
-          "team": "CHA",
-          "side": "home",
-          "minutes": 31.0,
-          "fg_pct": 0.375
-        },
-        {
-          "player_id": 1642883,
-          "player_name": "Sion James",
-          "team": "CHA",
-          "side": "home",
-          "minutes": 29.0,
-          "fg_pct": 0.286
-        }
-      ],
-      "source": "ESPN NBA play-by-play",
-      "history_games": 100,
-      "players": [
-        {
-          "player_id": 1629632,
-          "player_name": "Coby White",
-          "team": "CHA",
-          "probability": 17.52,
-          "first_shot_rate": 33.33,
-          "first_basket_rate": 33.33,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1643407,
-          "player_name": "AJ Dybantsa",
-          "team": "WAS",
-          "probability": 16.86,
-          "first_shot_rate": 14.29,
-          "first_basket_rate": 28.57,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1641750,
-          "player_name": "Ryan Kalkbrenner",
-          "team": "CHA",
-          "probability": 10.03,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 1,
-          "estimate_source": "statistical_fallback",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1641731,
-          "player_name": "Bilal Coulibaly",
-          "team": "WAS",
-          "probability": 7.54,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 1,
-          "estimate_source": "statistical_fallback",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1641706,
-          "player_name": "Brandon Miller",
-          "team": "CHA",
-          "probability": 7.0,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629027,
-          "player_name": "Trae Young",
-          "team": "WAS",
-          "probability": 6.91,
-          "first_shot_rate": 28.57,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1642273,
-          "player_name": "Kyshawn George",
-          "team": "WAS",
-          "probability": 6.56,
-          "first_shot_rate": 28.57,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1642883,
-          "player_name": "Sion James",
-          "team": "CHA",
-          "probability": 6.21,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 5,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1642259,
-          "player_name": "Alex Sarr",
-          "team": "WAS",
-          "probability": 6.15,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629675,
-          "player_name": "Naz Reid",
-          "team": "CHA",
-          "probability": 6.15,
-          "first_shot_rate": 16.67,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        }
-      ],
-      "status": "estimated",
-      "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
-    },
-    {
-      "game_id": "0022600313",
-      "away_team": "DEN",
-      "home_team": "DET",
-      "lineup_status": "previous_confirmed_lineup",
-      "lineup_sources": {
-        "away": "previous_confirmed_lineup",
-        "away_previous_game_id": "401909334",
-        "home": "previous_confirmed_lineup",
-        "home_previous_game_id": "401909327"
-      },
-      "projected_starters": [
-        {
-          "player_id": 203932,
-          "player_name": "Aaron Gordon",
-          "team": "DEN",
-          "side": "away",
-          "minutes": 0.0,
-          "fg_pct": 0.0
-        },
-        {
-          "player_id": 1629661,
-          "player_name": "Cameron Johnson",
-          "team": "DEN",
-          "side": "away",
-          "minutes": 0.0,
-          "fg_pct": 0.0
-        },
-        {
-          "player_id": 203999,
-          "player_name": "Nikola Jokić",
-          "team": "DEN",
-          "side": "away",
-          "minutes": 33.0,
-          "fg_pct": 0.474
-        },
-        {
-          "player_id": 1627750,
-          "player_name": "Jamal Murray",
-          "team": "DEN",
-          "side": "away",
-          "minutes": 38.0,
-          "fg_pct": 0.429
-        },
-        {
-          "player_id": 1631128,
-          "player_name": "Christian Braun",
-          "team": "DEN",
-          "side": "away",
-          "minutes": 26.0,
-          "fg_pct": 0.333
-        },
-        {
-          "player_id": 1628381,
-          "player_name": "John Collins",
-          "team": "DET",
-          "side": "home",
-          "minutes": 27.0,
           "fg_pct": 0.471
         },
         {
-          "player_id": 1629750,
-          "player_name": "Javonte Green",
-          "team": "DET",
-          "side": "home",
-          "minutes": 16.5,
-          "fg_pct": 0.5
+          "player_id": 1627826,
+          "player_name": "Ivica Zubac",
+          "team": "IND",
+          "side": "away",
+          "minutes": 27.0,
+          "fg_pct": 0.727
         },
         {
-          "player_id": 1628989,
-          "player_name": "Kevin Huerter",
-          "team": "DET",
-          "side": "home",
-          "minutes": 24.0,
-          "fg_pct": 0.583
+          "player_id": 1626162,
+          "player_name": "Kelly Oubre Jr.",
+          "team": "IND",
+          "side": "away",
+          "minutes": 23.0,
+          "fg_pct": 0.6
         },
         {
-          "player_id": 1641709,
-          "player_name": "Ausar Thompson",
-          "team": "DET",
-          "side": "home",
-          "minutes": 22.0,
-          "fg_pct": 0.625
+          "player_id": 1629614,
+          "player_name": "Andrew Nembhard",
+          "team": "IND",
+          "side": "away",
+          "minutes": 26.0,
+          "fg_pct": 0.3
         },
         {
-          "player_id": 1642450,
-          "player_name": "Daniss Jenkins",
-          "team": "DET",
+          "player_id": 1630174,
+          "player_name": "Aaron Nesmith",
+          "team": "IND",
+          "side": "away",
+          "minutes": 29.0,
+          "fg_pct": 0.167
+        },
+        {
+          "player_id": 1628386,
+          "player_name": "Jarrett Allen",
+          "team": "CLE",
           "side": "home",
-          "minutes": 17.5,
-          "fg_pct": 0.125
+          "minutes": 31.0,
+          "fg_pct": 0.429
+        },
+        {
+          "player_id": 201935,
+          "player_name": "James Harden",
+          "team": "CLE",
+          "side": "home",
+          "minutes": 40.0,
+          "fg_pct": 0.577
+        },
+        {
+          "player_id": 1628378,
+          "player_name": "Donovan Mitchell",
+          "team": "CLE",
+          "side": "home",
+          "minutes": 29.0,
+          "fg_pct": 0.471
+        },
+        {
+          "player_id": 1631212,
+          "player_name": "Peyton Watson",
+          "team": "CLE",
+          "side": "home",
+          "minutes": 29.0,
+          "fg_pct": 0.667
+        },
+        {
+          "player_id": 1642281,
+          "player_name": "Jaylon Tyson",
+          "team": "CLE",
+          "side": "home",
+          "minutes": 28.3,
+          "fg_pct": 0.773
         }
       ],
       "source": "ESPN NBA play-by-play",
       "history_games": 100,
       "players": [
         {
-          "player_id": 1629661,
-          "player_name": "Cameron Johnson",
-          "team": "DEN",
-          "probability": 13.4,
-          "first_shot_rate": 42.86,
+          "player_id": 1627826,
+          "player_name": "Ivica Zubac",
+          "team": "IND",
+          "probability": 16.8,
+          "first_shot_rate": 28.57,
           "first_basket_rate": 28.57,
           "starts_sample": 7,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1628989,
-          "player_name": "Kevin Huerter",
-          "team": "DET",
-          "probability": 12.31,
+          "player_id": 1628378,
+          "player_name": "Donovan Mitchell",
+          "team": "CLE",
+          "probability": 11.59,
           "first_shot_rate": 16.67,
           "first_basket_rate": 16.67,
           "starts_sample": 6,
@@ -331,10 +121,10 @@
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1628381,
-          "player_name": "John Collins",
-          "team": "DET",
-          "probability": 12.08,
+          "player_id": 1628386,
+          "player_name": "Jarrett Allen",
+          "team": "CLE",
+          "probability": 11.56,
           "first_shot_rate": 16.67,
           "first_basket_rate": 16.67,
           "starts_sample": 6,
@@ -342,10 +132,21 @@
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 203999,
-          "player_name": "Nikola Jokić",
-          "team": "DEN",
-          "probability": 11.9,
+          "player_id": 1642281,
+          "player_name": "Jaylon Tyson",
+          "team": "CLE",
+          "probability": 11.28,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 1,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1626162,
+          "player_name": "Kelly Oubre Jr.",
+          "team": "IND",
+          "probability": 11.02,
           "first_shot_rate": 14.29,
           "first_basket_rate": 14.29,
           "starts_sample": 7,
@@ -353,231 +154,10 @@
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1629750,
-          "player_name": "Javonte Green",
-          "team": "DET",
-          "probability": 8.71,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 2,
-          "estimate_source": "statistical_fallback",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1641709,
-          "player_name": "Ausar Thompson",
-          "team": "DET",
-          "probability": 6.75,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1627750,
-          "player_name": "Jamal Murray",
-          "team": "DEN",
-          "probability": 6.66,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1631128,
-          "player_name": "Christian Braun",
-          "team": "DEN",
-          "probability": 5.55,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1642450,
-          "player_name": "Daniss Jenkins",
-          "team": "DET",
-          "probability": 4.46,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 203932,
-          "player_name": "Aaron Gordon",
-          "team": "DEN",
-          "probability": 2.87,
-          "first_shot_rate": 28.57,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        }
-      ],
-      "status": "estimated",
-      "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
-    },
-    {
-      "game_id": "0022600314",
-      "away_team": "OKC",
-      "home_team": "BKN",
-      "lineup_status": "previous_confirmed_lineup",
-      "lineup_sources": {
-        "away": "previous_confirmed_lineup",
-        "away_previous_game_id": "401910049",
-        "home": "previous_confirmed_lineup",
-        "home_previous_game_id": "401910047"
-      },
-      "projected_starters": [
-        {
-          "player_id": 1628392,
-          "player_name": "Isaiah Hartenstein",
-          "team": "OKC",
-          "side": "away",
-          "minutes": 24.0,
-          "fg_pct": 0.667
-        },
-        {
-          "player_id": 1628983,
-          "player_name": "Shai Gilgeous-Alexander",
-          "team": "OKC",
-          "side": "away",
-          "minutes": 26.0,
-          "fg_pct": 0.889
-        },
-        {
-          "player_id": null,
-          "player_name": "Micah Peavy",
-          "team": "OKC",
-          "side": "away",
-          "minutes": 0,
-          "fg_pct": 0
-        },
-        {
-          "player_id": 1642349,
-          "player_name": "Ajay Mitchell",
-          "team": "OKC",
-          "side": "away",
-          "minutes": 23.0,
-          "fg_pct": 0.556
-        },
-        {
-          "player_id": 1642892,
-          "player_name": "Bennett Stirtz",
-          "team": "OKC",
-          "side": "away",
-          "minutes": 0.0,
-          "fg_pct": 0.0
-        },
-        {
-          "player_id": 203944,
-          "player_name": "Julius Randle",
-          "team": "BKN",
-          "side": "home",
-          "minutes": 31.2,
-          "fg_pct": 0.35
-        },
-        {
-          "player_id": 1629008,
-          "player_name": "Michael Porter Jr.",
-          "team": "BKN",
-          "side": "home",
-          "minutes": 38.0,
-          "fg_pct": 0.375
-        },
-        {
-          "player_id": 1642874,
-          "player_name": "Danny Wolf",
-          "team": "BKN",
-          "side": "home",
-          "minutes": 23.0,
-          "fg_pct": 0.353
-        },
-        {
-          "player_id": 1630549,
-          "player_name": "Day'Ron Sharpe",
-          "team": "BKN",
-          "side": "home",
-          "minutes": 27.0,
-          "fg_pct": 0.75
-        },
-        {
-          "player_id": 1643414,
-          "player_name": "Mikel Brown Jr.",
-          "team": "BKN",
-          "side": "home",
-          "minutes": 0.0,
-          "fg_pct": 0.0
-        }
-      ],
-      "source": "ESPN NBA play-by-play",
-      "history_games": 100,
-      "players": [
-        {
-          "player_id": 1628983,
-          "player_name": "Shai Gilgeous-Alexander",
-          "team": "OKC",
-          "probability": 19.33,
-          "first_shot_rate": 33.33,
-          "first_basket_rate": 33.33,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1630549,
-          "player_name": "Day'Ron Sharpe",
-          "team": "BKN",
-          "probability": 12.58,
-          "first_shot_rate": 28.57,
-          "first_basket_rate": 14.29,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1642349,
-          "player_name": "Ajay Mitchell",
-          "team": "OKC",
-          "probability": 11.47,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 14.29,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1628392,
-          "player_name": "Isaiah Hartenstein",
-          "team": "OKC",
-          "probability": 6.72,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629008,
-          "player_name": "Michael Porter Jr.",
-          "team": "BKN",
-          "probability": 6.42,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1642874,
-          "player_name": "Danny Wolf",
-          "team": "BKN",
-          "probability": 6.06,
+          "player_id": 1631212,
+          "player_name": "Peyton Watson",
+          "team": "CLE",
+          "probability": 7.56,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 5,
@@ -585,10 +165,21 @@
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 203944,
-          "player_name": "Julius Randle",
-          "team": "BKN",
-          "probability": 5.98,
+          "player_id": 201935,
+          "player_name": "James Harden",
+          "team": "CLE",
+          "probability": 7.33,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1627783,
+          "player_name": "Pascal Siakam",
+          "team": "IND",
+          "probability": 6.06,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 7,
@@ -596,35 +187,24 @@
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1642892,
-          "player_name": "Bennett Stirtz",
-          "team": "OKC",
-          "probability": 4.55,
-          "first_shot_rate": 50.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 2,
-          "estimate_source": "statistical_fallback",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": null,
-          "player_name": "Micah Peavy",
-          "team": "OKC",
-          "probability": 3.41,
+          "player_id": 1629614,
+          "player_name": "Andrew Nembhard",
+          "team": "IND",
+          "probability": 5.73,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 4,
+          "starts_sample": 5,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1643414,
-          "player_name": "Mikel Brown Jr.",
-          "team": "BKN",
-          "probability": 3.41,
+          "player_id": 1630174,
+          "player_name": "Aaron Nesmith",
+          "team": "IND",
+          "probability": 5.06,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 4,
+          "starts_sample": 6,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         }
@@ -633,327 +213,128 @@
       "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
     },
     {
-      "game_id": "0022600315",
-      "away_team": "LAL",
-      "home_team": "HOU",
+      "game_id": "0022600320",
+      "away_team": "MEM",
+      "home_team": "PHI",
       "lineup_status": "previous_confirmed_lineup",
       "lineup_sources": {
         "away": "previous_confirmed_lineup",
-        "away_previous_game_id": "401909333",
+        "away_previous_game_id": "401910051",
         "home": "previous_confirmed_lineup",
         "home_previous_game_id": "401910050"
       },
       "projected_starters": [
         {
-          "player_id": 1631222,
-          "player_name": "Jake LaRavia",
-          "team": "LAL",
-          "side": "away",
-          "minutes": 15.0,
-          "fg_pct": 0.382
-        },
-        {
-          "player_id": 1631117,
-          "player_name": "Walker Kessler",
-          "team": "LAL",
+          "player_id": 1631200,
+          "player_name": "Kris Murray",
+          "team": "MEM",
           "side": "away",
           "minutes": 0.0,
           "fg_pct": 0.0
         },
         {
-          "player_id": 1629680,
-          "player_name": "Matisse Thybulle",
-          "team": "LAL",
+          "player_id": 1642907,
+          "player_name": "Cedric Coward",
+          "team": "MEM",
           "side": "away",
-          "minutes": 12.0,
-          "fg_pct": 0.5
+          "minutes": 30.5,
+          "fg_pct": 0.583
         },
         {
-          "player_id": 1629029,
-          "player_name": "Luka Dončić",
-          "team": "LAL",
+          "player_id": 1642377,
+          "player_name": "Jaylen Wells",
+          "team": "MEM",
           "side": "away",
-          "minutes": 37.3,
-          "fg_pct": 0.507
-        },
-        {
-          "player_id": 1630559,
-          "player_name": "Austin Reaves",
-          "team": "LAL",
-          "side": "away",
-          "minutes": 31.8,
-          "fg_pct": 0.385
-        },
-        {
-          "player_id": 201142,
-          "player_name": "Kevin Durant",
-          "team": "HOU",
-          "side": "home",
-          "minutes": 37.2,
-          "fg_pct": 0.566
-        },
-        {
-          "player_id": 1631095,
-          "player_name": "Jabari Smith Jr.",
-          "team": "HOU",
-          "side": "home",
-          "minutes": 40.7,
-          "fg_pct": 0.437
-        },
-        {
-          "player_id": 1630578,
-          "player_name": "Alperen Sengun",
-          "team": "HOU",
-          "side": "home",
-          "minutes": 37.5,
-          "fg_pct": 0.504
-        },
-        {
-          "player_id": 1627832,
-          "player_name": "Fred VanVleet",
-          "team": "HOU",
-          "side": "home",
-          "minutes": 0.0,
-          "fg_pct": 0.0
-        },
-        {
-          "player_id": 1641708,
-          "player_name": "Amen Thompson",
-          "team": "HOU",
-          "side": "home",
-          "minutes": 42.2,
-          "fg_pct": 0.533
-        }
-      ],
-      "source": "ESPN NBA play-by-play",
-      "history_games": 100,
-      "players": [
-        {
-          "player_id": 1629029,
-          "player_name": "Luka Dončić",
-          "team": "LAL",
-          "probability": 22.21,
-          "first_shot_rate": 50.0,
-          "first_basket_rate": 50.0,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1641708,
-          "player_name": "Amen Thompson",
-          "team": "HOU",
-          "probability": 17.2,
-          "first_shot_rate": 33.33,
-          "first_basket_rate": 33.33,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 201142,
-          "player_name": "Kevin Durant",
-          "team": "HOU",
-          "probability": 11.57,
-          "first_shot_rate": 28.57,
-          "first_basket_rate": 14.29,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629680,
-          "player_name": "Matisse Thybulle",
-          "team": "LAL",
-          "probability": 10.15,
-          "first_shot_rate": 16.67,
-          "first_basket_rate": 16.67,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1630559,
-          "player_name": "Austin Reaves",
-          "team": "LAL",
-          "probability": 9.01,
-          "first_shot_rate": 100.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 1,
-          "estimate_source": "statistical_fallback",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1630578,
-          "player_name": "Alperen Sengun",
-          "team": "HOU",
-          "probability": 6.46,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1631095,
-          "player_name": "Jabari Smith Jr.",
-          "team": "HOU",
-          "probability": 6.18,
-          "first_shot_rate": 14.29,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1631222,
-          "player_name": "Jake LaRavia",
-          "team": "LAL",
-          "probability": 5.45,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 4,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1631117,
-          "player_name": "Walker Kessler",
-          "team": "LAL",
-          "probability": 2.96,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 5,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1627832,
-          "player_name": "Fred VanVleet",
-          "team": "HOU",
-          "probability": 2.8,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        }
-      ],
-      "status": "estimated",
-      "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
-    },
-    {
-      "game_id": "0022600316",
-      "away_team": "BOS",
-      "home_team": "DAL",
-      "lineup_status": "previous_confirmed_lineup",
-      "lineup_sources": {
-        "away": "previous_confirmed_lineup",
-        "away_previous_game_id": "401909330",
-        "home": "previous_confirmed_lineup",
-        "home_previous_game_id": "401909332"
-      },
-      "projected_starters": [
-        {
-          "player_id": 202331,
-          "player_name": "Paul George",
-          "team": "BOS",
-          "side": "away",
-          "minutes": 25.0,
-          "fg_pct": 0.273
-        },
-        {
-          "player_id": 1628369,
-          "player_name": "Jayson Tatum",
-          "team": "BOS",
-          "side": "away",
-          "minutes": 30.0,
-          "fg_pct": 0.611
-        },
-        {
-          "player_id": 1629674,
-          "player_name": "Neemias Queta",
-          "team": "BOS",
-          "side": "away",
-          "minutes": 15.0,
-          "fg_pct": 1.0
-        },
-        {
-          "player_id": 1628401,
-          "player_name": "Derrick White",
-          "team": "BOS",
-          "side": "away",
-          "minutes": 23.0,
-          "fg_pct": 0.545
-        },
-        {
-          "player_id": 1642864,
-          "player_name": "Hugo González",
-          "team": "BOS",
-          "side": "away",
-          "minutes": 18.0,
-          "fg_pct": 0.5
-        },
-        {
-          "player_id": 1628997,
-          "player_name": "Caleb Martin",
-          "team": "DAL",
-          "side": "home",
-          "minutes": 34.0,
-          "fg_pct": 0.5
-        },
-        {
-          "player_id": 1629655,
-          "player_name": "Daniel Gafford",
-          "team": "DAL",
-          "side": "home",
-          "minutes": 19.0,
-          "fg_pct": 0.5
-        },
-        {
-          "player_id": 1629023,
-          "player_name": "P.J. Washington",
-          "team": "DAL",
-          "side": "home",
-          "minutes": 25.0,
-          "fg_pct": 0.273
-        },
-        {
-          "player_id": 1642843,
-          "player_name": "Cooper Flagg",
-          "team": "DAL",
-          "side": "home",
           "minutes": 27.0,
+          "fg_pct": 0.435
+        },
+        {
+          "player_id": null,
+          "player_name": "Lawson Lovering",
+          "team": "MEM",
+          "side": "away",
+          "minutes": 0,
+          "fg_pct": 0
+        },
+        {
+          "player_id": 1629660,
+          "player_name": "Ty Jerome",
+          "team": "MEM",
+          "side": "away",
+          "minutes": 25.0,
+          "fg_pct": 0.5
+        },
+        {
+          "player_id": 1631133,
+          "player_name": "Jabari Walker",
+          "team": "PHI",
+          "side": "home",
+          "minutes": 9.0,
           "fg_pct": 0.333
         },
         {
-          "player_id": 1642258,
-          "player_name": "Zaccharie Risacher",
-          "team": "DAL",
+          "player_id": 1641737,
+          "player_name": "Adem Bona",
+          "team": "PHI",
           "side": "home",
-          "minutes": 27.0,
-          "fg_pct": 0.889
+          "minutes": 21.0,
+          "fg_pct": 0.667
+        },
+        {
+          "player_id": 203484,
+          "player_name": "Kentavious Caldwell-Pope",
+          "team": "PHI",
+          "side": "home",
+          "minutes": 0.0,
+          "fg_pct": 0.0
+        },
+        {
+          "player_id": 1630178,
+          "player_name": "Tyrese Maxey",
+          "team": "PHI",
+          "side": "home",
+          "minutes": 43.0,
+          "fg_pct": 0.619
+        },
+        {
+          "player_id": 1642845,
+          "player_name": "VJ Edgecombe",
+          "team": "PHI",
+          "side": "home",
+          "minutes": 38.0,
+          "fg_pct": 0.472
         }
       ],
       "source": "ESPN NBA play-by-play",
       "history_games": 100,
       "players": [
         {
-          "player_id": 202331,
-          "player_name": "Paul George",
-          "team": "BOS",
-          "probability": 15.4,
-          "first_shot_rate": 50.0,
-          "first_basket_rate": 33.33,
-          "starts_sample": 6,
+          "player_id": 1630178,
+          "player_name": "Tyrese Maxey",
+          "team": "PHI",
+          "probability": 22.42,
+          "first_shot_rate": 57.14,
+          "first_basket_rate": 42.86,
+          "starts_sample": 7,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1642864,
-          "player_name": "Hugo González",
-          "team": "BOS",
-          "probability": 12.74,
+          "player_id": 1642377,
+          "player_name": "Jaylen Wells",
+          "team": "MEM",
+          "probability": 19.94,
+          "first_shot_rate": 37.5,
+          "first_basket_rate": 37.5,
+          "starts_sample": 8,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 203484,
+          "player_name": "Kentavious Caldwell-Pope",
+          "team": "PHI",
+          "probability": 9.91,
           "first_shot_rate": 0.0,
           "first_basket_rate": 33.33,
           "starts_sample": 3,
@@ -961,88 +342,77 @@
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1628369,
-          "player_name": "Jayson Tatum",
-          "team": "BOS",
-          "probability": 11.97,
-          "first_shot_rate": 16.67,
-          "first_basket_rate": 16.67,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629655,
-          "player_name": "Daniel Gafford",
-          "team": "DAL",
-          "probability": 10.13,
+          "player_id": 1641737,
+          "player_name": "Adem Bona",
+          "team": "PHI",
+          "probability": 9.85,
           "first_shot_rate": 0.0,
-          "first_basket_rate": 14.29,
-          "starts_sample": 7,
+          "first_basket_rate": 0.0,
+          "starts_sample": 1,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1629660,
+          "player_name": "Ty Jerome",
+          "team": "MEM",
+          "probability": 6.61,
+          "first_shot_rate": 20.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 5,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1642843,
-          "player_name": "Cooper Flagg",
-          "team": "DAL",
-          "probability": 10.06,
-          "first_shot_rate": 28.57,
-          "first_basket_rate": 14.29,
-          "starts_sample": 7,
+          "player_id": 1642907,
+          "player_name": "Cedric Coward",
+          "team": "MEM",
+          "probability": 6.32,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 8,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1642258,
-          "player_name": "Zaccharie Risacher",
-          "team": "DAL",
-          "probability": 8.65,
-          "first_shot_rate": 50.0,
+          "player_id": 1642845,
+          "player_name": "VJ Edgecombe",
+          "team": "PHI",
+          "probability": 6.27,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 8,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1631133,
+          "player_name": "Jabari Walker",
+          "team": "PHI",
+          "probability": 5.02,
+          "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 4,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1629674,
-          "player_name": "Neemias Queta",
-          "team": "BOS",
-          "probability": 6.95,
+          "player_id": null,
+          "player_name": "Lawson Lovering",
+          "team": "MEM",
+          "probability": 4.38,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
+          "starts_sample": 1,
+          "estimate_source": "statistical_fallback",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1628997,
-          "player_name": "Caleb Martin",
-          "team": "DAL",
-          "probability": 6.32,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1628401,
-          "player_name": "Derrick White",
-          "team": "BOS",
-          "probability": 6.02,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629023,
-          "player_name": "P.J. Washington",
-          "team": "DAL",
-          "probability": 5.76,
-          "first_shot_rate": 0.0,
+          "player_id": 1631200,
+          "player_name": "Kris Murray",
+          "team": "MEM",
+          "probability": 3.28,
+          "first_shot_rate": 25.0,
           "first_basket_rate": 0.0,
           "starts_sample": 4,
           "estimate_source": "historical_blend",
@@ -1053,205 +423,205 @@
       "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
     },
     {
-      "game_id": "0022600317",
-      "away_team": "SAS",
-      "home_team": "MIL",
+      "game_id": "0022600321",
+      "away_team": "ATL",
+      "home_team": "MIA",
       "lineup_status": "previous_confirmed_lineup",
       "lineup_sources": {
         "away": "previous_confirmed_lineup",
-        "away_previous_game_id": "401909333",
+        "away_previous_game_id": "401910056",
         "home": "previous_confirmed_lineup",
-        "home_previous_game_id": "401910049"
+        "home_previous_game_id": "401910054"
       },
       "projected_starters": [
         {
-          "player_id": 1630577,
-          "player_name": "Julian Champagnie",
-          "team": "SAS",
+          "player_id": 1630168,
+          "player_name": "Onyeka Okongwu",
+          "team": "ATL",
           "side": "away",
-          "minutes": 23.5,
+          "minutes": 31.0,
           "fg_pct": 0.5
         },
         {
-          "player_id": 1641705,
-          "player_name": "Victor Wembanyama",
-          "team": "SAS",
+          "player_id": 1630552,
+          "player_name": "Jalen Johnson",
+          "team": "ATL",
           "side": "away",
-          "minutes": 26.5,
-          "fg_pct": 0.424
+          "minutes": 36.0,
+          "fg_pct": 0.333
         },
         {
-          "player_id": 1628368,
-          "player_name": "De'Aaron Fox",
-          "team": "SAS",
+          "player_id": 1629638,
+          "player_name": "Nickeil Alexander-Walker",
+          "team": "ATL",
           "side": "away",
-          "minutes": 22.0,
-          "fg_pct": 0.632
+          "minutes": 32.0,
+          "fg_pct": 0.444
         },
         {
-          "player_id": 1630170,
-          "player_name": "Devin Vassell",
-          "team": "SAS",
+          "player_id": 1630700,
+          "player_name": "Dyson Daniels",
+          "team": "ATL",
           "side": "away",
-          "minutes": 24.0,
-          "fg_pct": 0.545
+          "minutes": 28.0,
+          "fg_pct": 0.429
         },
         {
-          "player_id": 1642264,
-          "player_name": "Stephon Castle",
-          "team": "SAS",
+          "player_id": 1643412,
+          "player_name": "Kingston Flemings",
+          "team": "ATL",
           "side": "away",
-          "minutes": 27.5,
-          "fg_pct": 0.682
+          "minutes": 28.0,
+          "fg_pct": 0.75
         },
         {
-          "player_id": 1643417,
-          "player_name": "Nate Ament",
-          "team": "MIL",
+          "player_id": null,
+          "player_name": "Bobby Portis",
+          "team": "MIA",
           "side": "home",
-          "minutes": 0.0,
-          "fg_pct": 0.0
+          "minutes": 0,
+          "fg_pct": 0
         },
         {
-          "player_id": 1626167,
-          "player_name": "Myles Turner",
-          "team": "MIL",
+          "player_id": 1628389,
+          "player_name": "Bam Adebayo",
+          "team": "MIA",
           "side": "home",
-          "minutes": 25.5,
-          "fg_pct": 0.368
+          "minutes": 33.0,
+          "fg_pct": 0.5
         },
         {
-          "player_id": 1629018,
-          "player_name": "Gary Trent Jr.",
-          "team": "MIL",
+          "player_id": 202691,
+          "player_name": "Klay Thompson",
+          "team": "MIA",
           "side": "home",
-          "minutes": 20.0,
-          "fg_pct": 0.562
+          "minutes": 17.0,
+          "fg_pct": 0.25
         },
         {
-          "player_id": 1631157,
-          "player_name": "Ryan Rollins",
-          "team": "MIL",
+          "player_id": 1630558,
+          "player_name": "Davion Mitchell",
+          "team": "MIA",
           "side": "home",
-          "minutes": 25.5,
-          "fg_pct": 0.304
+          "minutes": 34.0,
+          "fg_pct": 0.417
         },
         {
-          "player_id": 1643415,
-          "player_name": "Brayden Burries",
-          "team": "MIL",
+          "player_id": 1641796,
+          "player_name": "Pelle Larsson",
+          "team": "MIA",
           "side": "home",
-          "minutes": 0.0,
-          "fg_pct": 0.0
+          "minutes": 31.0,
+          "fg_pct": 0.5
         }
       ],
       "source": "ESPN NBA play-by-play",
       "history_games": 100,
       "players": [
         {
-          "player_id": 1630577,
-          "player_name": "Julian Champagnie",
-          "team": "SAS",
-          "probability": 11.92,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 16.67,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1631157,
-          "player_name": "Ryan Rollins",
-          "team": "MIL",
-          "probability": 11.92,
+          "player_id": 1630552,
+          "player_name": "Jalen Johnson",
+          "team": "ATL",
+          "probability": 17.18,
           "first_shot_rate": 40.0,
-          "first_basket_rate": 20.0,
+          "first_basket_rate": 40.0,
           "starts_sample": 5,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1641705,
-          "player_name": "Victor Wembanyama",
-          "team": "SAS",
-          "probability": 11.84,
-          "first_shot_rate": 16.67,
-          "first_basket_rate": 16.67,
+          "player_id": 1628389,
+          "player_name": "Bam Adebayo",
+          "team": "MIA",
+          "probability": 16.73,
+          "first_shot_rate": 50.0,
+          "first_basket_rate": 33.33,
           "starts_sample": 6,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1630170,
-          "player_name": "Devin Vassell",
-          "team": "SAS",
-          "probability": 11.51,
-          "first_shot_rate": 71.43,
-          "first_basket_rate": 14.29,
-          "starts_sample": 7,
+          "player_id": 202691,
+          "player_name": "Klay Thompson",
+          "team": "MIA",
+          "probability": 14.69,
+          "first_shot_rate": 16.67,
+          "first_basket_rate": 33.33,
+          "starts_sample": 6,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1643415,
-          "player_name": "Brayden Burries",
-          "team": "MIL",
-          "probability": 9.66,
-          "first_shot_rate": 25.0,
-          "first_basket_rate": 25.0,
-          "starts_sample": 4,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629018,
-          "player_name": "Gary Trent Jr.",
-          "team": "MIL",
-          "probability": 9.49,
+          "player_id": 1643412,
+          "player_name": "Kingston Flemings",
+          "team": "ATL",
+          "probability": 8.6,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 1,
-          "estimate_source": "statistical_fallback",
+          "starts_sample": 3,
+          "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1628368,
-          "player_name": "De'Aaron Fox",
-          "team": "SAS",
-          "probability": 7.63,
+          "player_id": 1630168,
+          "player_name": "Onyeka Okongwu",
+          "team": "ATL",
+          "probability": 6.77,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 4,
+          "starts_sample": 5,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1642264,
-          "player_name": "Stephon Castle",
-          "team": "SAS",
-          "probability": 7.08,
+          "player_id": 1641796,
+          "player_name": "Pelle Larsson",
+          "team": "MIA",
+          "probability": 6.77,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 7,
+          "starts_sample": 5,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1626167,
-          "player_name": "Myles Turner",
-          "team": "MIL",
-          "probability": 5.66,
-          "first_shot_rate": 14.29,
+          "player_id": 1629638,
+          "player_name": "Nickeil Alexander-Walker",
+          "team": "ATL",
+          "probability": 6.6,
+          "first_shot_rate": 40.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 7,
+          "starts_sample": 5,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1643417,
-          "player_name": "Nate Ament",
-          "team": "MIL",
-          "probability": 4.55,
+          "player_id": 1630558,
+          "player_name": "Davion Mitchell",
+          "team": "MIA",
+          "probability": 6.26,
+          "first_shot_rate": 16.67,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630700,
+          "player_name": "Dyson Daniels",
+          "team": "ATL",
+          "probability": 6.23,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": null,
+          "player_name": "Bobby Portis",
+          "team": "MIA",
+          "probability": 4.17,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 2,
@@ -1263,128 +633,106 @@
       "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
     },
     {
-      "game_id": "0022600318",
-      "away_team": "NOP",
-      "home_team": "SAC",
+      "game_id": "0022600322",
+      "away_team": "NYK",
+      "home_team": "CHI",
       "lineup_status": "previous_confirmed_lineup",
       "lineup_sources": {
         "away": "previous_confirmed_lineup",
-        "away_previous_game_id": "401909335",
+        "away_previous_game_id": "401910056",
         "home": "previous_confirmed_lineup",
-        "home_previous_game_id": "401909324"
+        "home_previous_game_id": "401910048"
       },
       "projected_starters": [
         {
-          "player_id": 1630529,
-          "player_name": "Herbert Jones",
-          "team": "NOP",
+          "player_id": 1628384,
+          "player_name": "OG Anunoby",
+          "team": "NYK",
           "side": "away",
-          "minutes": 32.0,
-          "fg_pct": 0.583
+          "minutes": 27.5,
+          "fg_pct": 0.385
         },
         {
-          "player_id": 1629627,
-          "player_name": "Zion Williamson",
-          "team": "NOP",
+          "player_id": 1626157,
+          "player_name": "Karl-Anthony Towns",
+          "team": "NYK",
           "side": "away",
-          "minutes": 31.0,
-          "fg_pct": 0.833
+          "minutes": 26.5,
+          "fg_pct": 0.632
         },
         {
-          "player_id": 1630530,
-          "player_name": "Trey Murphy III",
-          "team": "NOP",
+          "player_id": 1628969,
+          "player_name": "Mikal Bridges",
+          "team": "NYK",
           "side": "away",
-          "minutes": 32.0,
+          "minutes": 17.5,
+          "fg_pct": 0.444
+        },
+        {
+          "player_id": 1629013,
+          "player_name": "Landry Shamet",
+          "team": "NYK",
+          "side": "away",
+          "minutes": 28.5,
+          "fg_pct": 0.471
+        },
+        {
+          "player_id": 1628973,
+          "player_name": "Jalen Brunson",
+          "team": "NYK",
+          "side": "away",
+          "minutes": 31.5,
+          "fg_pct": 0.548
+        },
+        {
+          "player_id": 1630188,
+          "player_name": "Jalen Smith",
+          "team": "CHI",
+          "side": "home",
+          "minutes": 18.5,
+          "fg_pct": 0.533
+        },
+        {
+          "player_id": 1630171,
+          "player_name": "Isaac Okoro",
+          "team": "CHI",
+          "side": "home",
+          "minutes": 16.5,
+          "fg_pct": 0.4
+        },
+        {
+          "player_id": 1641824,
+          "player_name": "Matas Buzelis",
+          "team": "CHI",
+          "side": "home",
+          "minutes": 29.5,
+          "fg_pct": 0.417
+        },
+        {
+          "player_id": 1627741,
+          "player_name": "Buddy Hield",
+          "team": "CHI",
+          "side": "home",
+          "minutes": 8.5,
           "fg_pct": 0.5
         },
         {
-          "player_id": 1642274,
-          "player_name": "Yves Missi",
-          "team": "NOP",
-          "side": "away",
-          "minutes": 19.3,
-          "fg_pct": 0.727
-        },
-        {
-          "player_id": 1642847,
-          "player_name": "Jeremiah Fears",
-          "team": "NOP",
-          "side": "away",
-          "minutes": 29.0,
-          "fg_pct": 0.562
-        },
-        {
-          "player_id": 1627734,
-          "player_name": "Domantas Sabonis",
-          "team": "SAC",
-          "side": "home",
-          "minutes": 40.0,
-          "fg_pct": 0.571
-        },
-        {
-          "player_id": 1629631,
-          "player_name": "De'Andre Hunter",
-          "team": "SAC",
-          "side": "home",
-          "minutes": 37.0,
-          "fg_pct": 0.538
-        },
-        {
-          "player_id": 1631099,
-          "player_name": "Keegan Murray",
-          "team": "SAC",
-          "side": "home",
-          "minutes": 0.0,
-          "fg_pct": 0.0
-        },
-        {
-          "player_id": 1643567,
-          "player_name": "Emanuel Sharp",
-          "team": "SAC",
+          "player_id": 1630200,
+          "player_name": "Tre Jones",
+          "team": "CHI",
           "side": "home",
           "minutes": 18.0,
-          "fg_pct": 0.0
-        },
-        {
-          "player_id": 1643411,
-          "player_name": "Darius Acuff Jr.",
-          "team": "SAC",
-          "side": "home",
-          "minutes": 41.0,
-          "fg_pct": 0.5
+          "fg_pct": 0.562
         }
       ],
       "source": "ESPN NBA play-by-play",
       "history_games": 100,
       "players": [
         {
-          "player_id": 1642847,
-          "player_name": "Jeremiah Fears",
-          "team": "NOP",
-          "probability": 16.42,
-          "first_shot_rate": 42.86,
-          "first_basket_rate": 28.57,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629627,
-          "player_name": "Zion Williamson",
-          "team": "NOP",
-          "probability": 13.36,
-          "first_shot_rate": 16.67,
-          "first_basket_rate": 16.67,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629631,
-          "player_name": "De'Andre Hunter",
-          "team": "SAC",
-          "probability": 13.22,
+          "player_id": 1629013,
+          "player_name": "Landry Shamet",
+          "team": "NYK",
+          "probability": 12.84,
           "first_shot_rate": 20.0,
           "first_basket_rate": 20.0,
           "starts_sample": 5,
@@ -1392,65 +740,54 @@
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1630529,
-          "player_name": "Herbert Jones",
-          "team": "NOP",
-          "probability": 11.71,
-          "first_shot_rate": 0.0,
+          "player_id": 1628973,
+          "player_name": "Jalen Brunson",
+          "team": "NYK",
+          "probability": 12.04,
+          "first_shot_rate": 28.57,
           "first_basket_rate": 14.29,
           "starts_sample": 7,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1630530,
-          "player_name": "Trey Murphy III",
-          "team": "NOP",
-          "probability": 10.07,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 2,
-          "estimate_source": "statistical_fallback",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1627734,
-          "player_name": "Domantas Sabonis",
-          "team": "SAC",
-          "probability": 7.34,
-          "first_shot_rate": 16.67,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
+          "player_id": 1627741,
+          "player_name": "Buddy Hield",
+          "team": "CHI",
+          "probability": 11.99,
+          "first_shot_rate": 50.0,
+          "first_basket_rate": 25.0,
+          "starts_sample": 4,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1643411,
-          "player_name": "Darius Acuff Jr.",
-          "team": "SAC",
-          "probability": 7.02,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1642274,
-          "player_name": "Yves Missi",
-          "team": "NOP",
-          "probability": 6.24,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
+          "player_id": 1641824,
+          "player_name": "Matas Buzelis",
+          "team": "CHI",
+          "probability": 11.34,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 14.29,
           "starts_sample": 7,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1643567,
-          "player_name": "Emanuel Sharp",
-          "team": "SAC",
-          "probability": 5.73,
+          "player_id": 1628969,
+          "player_name": "Mikal Bridges",
+          "team": "NYK",
+          "probability": 10.57,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630200,
+          "player_name": "Tre Jones",
+          "team": "CHI",
+          "probability": 9.19,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 1,
@@ -1458,13 +795,886 @@
           "lineup_status": "previous_confirmed_lineup"
         },
         {
-          "player_id": 1631099,
-          "player_name": "Keegan Murray",
-          "team": "SAC",
-          "probability": 2.89,
+          "player_id": 1628384,
+          "player_name": "OG Anunoby",
+          "team": "NYK",
+          "probability": 7.39,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 3,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1626157,
+          "player_name": "Karl-Anthony Towns",
+          "team": "NYK",
+          "probability": 7.13,
+          "first_shot_rate": 33.33,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630188,
+          "player_name": "Jalen Smith",
+          "team": "CHI",
+          "probability": 6.41,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630171,
+          "player_name": "Isaac Okoro",
+          "team": "CHI",
+          "probability": 5.11,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        }
+      ],
+      "status": "estimated",
+      "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
+    },
+    {
+      "game_id": "0022600323",
+      "away_team": "TOR",
+      "home_team": "HOU",
+      "lineup_status": "previous_confirmed_lineup",
+      "lineup_sources": {
+        "away": "previous_confirmed_lineup",
+        "away_previous_game_id": "401910057",
+        "home": "previous_confirmed_lineup",
+        "home_previous_game_id": "401910050"
+      },
+      "projected_starters": [
+        {
+          "player_id": 1630567,
+          "player_name": "Scottie Barnes",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 34.5,
+          "fg_pct": 0.559
+        },
+        {
+          "player_id": 1643512,
+          "player_name": "Allen Graves",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 0.0,
+          "fg_pct": 0.0
+        },
+        {
+          "player_id": 1627751,
+          "player_name": "Jakob Poeltl",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 0.0,
+          "fg_pct": 0.0
+        },
+        {
+          "player_id": 1630193,
+          "player_name": "Immanuel Quickley",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 32.0,
+          "fg_pct": 0.4
+        },
+        {
+          "player_id": 1642266,
+          "player_name": "Ja'Kobe Walter",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 18.5,
+          "fg_pct": 0.286
+        },
+        {
+          "player_id": 201142,
+          "player_name": "Kevin Durant",
+          "team": "HOU",
+          "side": "home",
+          "minutes": 35.0,
+          "fg_pct": 0.657
+        },
+        {
+          "player_id": 1631095,
+          "player_name": "Jabari Smith Jr.",
+          "team": "HOU",
+          "side": "home",
+          "minutes": 36.5,
+          "fg_pct": 0.533
+        },
+        {
+          "player_id": 1630578,
+          "player_name": "Alperen Sengun",
+          "team": "HOU",
+          "side": "home",
+          "minutes": 32.5,
+          "fg_pct": 0.522
+        },
+        {
+          "player_id": 1627832,
+          "player_name": "Fred VanVleet",
+          "team": "HOU",
+          "side": "home",
+          "minutes": 0.0,
+          "fg_pct": 0.0
+        },
+        {
+          "player_id": 1641708,
+          "player_name": "Amen Thompson",
+          "team": "HOU",
+          "side": "home",
+          "minutes": 39.5,
+          "fg_pct": 0.565
+        }
+      ],
+      "source": "ESPN NBA play-by-play",
+      "history_games": 100,
+      "players": [
+        {
+          "player_id": 1630567,
+          "player_name": "Scottie Barnes",
+          "team": "TOR",
+          "probability": 19.73,
+          "first_shot_rate": 80.0,
+          "first_basket_rate": 40.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1641708,
+          "player_name": "Amen Thompson",
+          "team": "HOU",
+          "probability": 14.01,
+          "first_shot_rate": 40.0,
+          "first_basket_rate": 20.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 201142,
+          "player_name": "Kevin Durant",
+          "team": "HOU",
+          "probability": 13.58,
+          "first_shot_rate": 16.67,
+          "first_basket_rate": 16.67,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1627751,
+          "player_name": "Jakob Poeltl",
+          "team": "TOR",
+          "probability": 9.09,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 20.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1631095,
+          "player_name": "Jabari Smith Jr.",
+          "team": "HOU",
+          "probability": 7.53,
+          "first_shot_rate": 16.67,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630578,
+          "player_name": "Alperen Sengun",
+          "team": "HOU",
+          "probability": 7.19,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630193,
+          "player_name": "Immanuel Quickley",
+          "team": "TOR",
+          "probability": 6.59,
+          "first_shot_rate": 33.33,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1642266,
+          "player_name": "Ja'Kobe Walter",
+          "team": "TOR",
+          "probability": 5.14,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1643512,
+          "player_name": "Allen Graves",
+          "team": "TOR",
+          "probability": 3.41,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 4,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1627832,
+          "player_name": "Fred VanVleet",
+          "team": "HOU",
+          "probability": 3.03,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        }
+      ],
+      "status": "estimated",
+      "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
+    },
+    {
+      "game_id": "0022600324",
+      "away_team": "LAC",
+      "home_team": "PHX",
+      "lineup_status": "previous_confirmed_lineup",
+      "lineup_sources": {
+        "away": "previous_confirmed_lineup",
+        "away_previous_game_id": "401910059",
+        "home": "previous_confirmed_lineup",
+        "home_previous_game_id": "401910053"
+      },
+      "projected_starters": [
+        {
+          "player_id": 1627742,
+          "player_name": "Brandon Ingram",
+          "team": "LAC",
+          "side": "away",
+          "minutes": 33.0,
+          "fg_pct": 0.533
+        },
+        {
+          "player_id": 1627884,
+          "player_name": "Derrick Jones Jr.",
+          "team": "LAC",
+          "side": "away",
+          "minutes": 24.0,
+          "fg_pct": 0.5
+        },
+        {
+          "player_id": 1629060,
+          "player_name": "Rui Hachimura",
+          "team": "LAC",
+          "side": "away",
+          "minutes": 23.0,
+          "fg_pct": 0.4
+        },
+        {
+          "player_id": 201572,
+          "player_name": "Brook Lopez",
+          "team": "LAC",
+          "side": "away",
+          "minutes": 19.0,
+          "fg_pct": 0.429
+        },
+        {
+          "player_id": 1629636,
+          "player_name": "Darius Garland",
+          "team": "LAC",
+          "side": "away",
+          "minutes": 25.0,
+          "fg_pct": 0.417
+        },
+        {
+          "player_id": 1628415,
+          "player_name": "Dillon Brooks",
+          "team": "PHX",
+          "side": "home",
+          "minutes": 22.0,
+          "fg_pct": 0.333
+        },
+        {
+          "player_id": 1628970,
+          "player_name": "Miles Bridges",
+          "team": "PHX",
+          "side": "home",
+          "minutes": 18.0,
+          "fg_pct": 0.375
+        },
+        {
+          "player_id": 1642345,
+          "player_name": "Oso Ighodaro",
+          "team": "PHX",
+          "side": "home",
+          "minutes": 20.0,
+          "fg_pct": 0.375
+        },
+        {
+          "player_id": 1626164,
+          "player_name": "Devin Booker",
+          "team": "PHX",
+          "side": "home",
+          "minutes": 29.0,
+          "fg_pct": 0.429
+        },
+        {
+          "player_id": 1630224,
+          "player_name": "Jalen Green",
+          "team": "PHX",
+          "side": "home",
+          "minutes": 21.0,
+          "fg_pct": 0.714
+        }
+      ],
+      "source": "ESPN NBA play-by-play",
+      "history_games": 100,
+      "players": [
+        {
+          "player_id": 1630224,
+          "player_name": "Jalen Green",
+          "team": "PHX",
+          "probability": 11.91,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1626164,
+          "player_name": "Devin Booker",
+          "team": "PHX",
+          "probability": 11.42,
+          "first_shot_rate": 28.57,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1629636,
+          "player_name": "Darius Garland",
+          "team": "LAC",
+          "probability": 11.08,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 201572,
+          "player_name": "Brook Lopez",
+          "team": "LAC",
+          "probability": 10.69,
+          "first_shot_rate": 42.86,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1628415,
+          "player_name": "Dillon Brooks",
+          "team": "PHX",
+          "probability": 10.54,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1628970,
+          "player_name": "Miles Bridges",
+          "team": "PHX",
+          "probability": 10.42,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1627742,
+          "player_name": "Brandon Ingram",
+          "team": "LAC",
+          "probability": 8.19,
+          "first_shot_rate": 25.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 4,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1627884,
+          "player_name": "Derrick Jones Jr.",
+          "team": "LAC",
+          "probability": 6.07,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1629060,
+          "player_name": "Rui Hachimura",
+          "team": "LAC",
+          "probability": 5.61,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1642345,
+          "player_name": "Oso Ighodaro",
+          "team": "PHX",
+          "probability": 5.3,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        }
+      ],
+      "status": "estimated",
+      "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
+    },
+    {
+      "game_id": "0022600325",
+      "away_team": "MIN",
+      "home_team": "POR",
+      "lineup_status": "previous_confirmed_lineup",
+      "lineup_sources": {
+        "away": "previous_confirmed_lineup",
+        "away_previous_game_id": "401910060",
+        "home": "previous_confirmed_lineup",
+        "home_previous_game_id": "401910058"
+      },
+      "projected_starters": [
+        {
+          "player_id": 1630183,
+          "player_name": "Jaden McDaniels",
+          "team": "MIN",
+          "side": "away",
+          "minutes": 34.0,
+          "fg_pct": 0.556
+        },
+        {
+          "player_id": 1630228,
+          "player_name": "Jonathan Kuminga",
+          "team": "MIN",
+          "side": "away",
+          "minutes": 29.0,
+          "fg_pct": 0.417
+        },
+        {
+          "player_id": 203497,
+          "player_name": "Rudy Gobert",
+          "team": "MIN",
+          "side": "away",
+          "minutes": 27.0,
+          "fg_pct": 0.385
+        },
+        {
+          "player_id": 1630245,
+          "player_name": "Ayo Dosunmu",
+          "team": "MIN",
+          "side": "away",
+          "minutes": 34.5,
+          "fg_pct": 0.467
+        },
+        {
+          "player_id": 1630545,
+          "player_name": "Terrence Shannon Jr",
+          "team": "MIN",
+          "side": "away",
+          "minutes": 29.5,
+          "fg_pct": 0.611
+        },
+        {
+          "player_id": 1641739,
+          "player_name": "Toumani Camara",
+          "team": "POR",
+          "side": "home",
+          "minutes": 29.5,
+          "fg_pct": 0.192
+        },
+        {
+          "player_id": 1630166,
+          "player_name": "Deni Avdija",
+          "team": "POR",
+          "side": "home",
+          "minutes": 30.0,
+          "fg_pct": 0.579
+        },
+        {
+          "player_id": 1642270,
+          "player_name": "Donovan Clingan",
+          "team": "POR",
+          "side": "home",
+          "minutes": 27.0,
+          "fg_pct": 0.579
+        },
+        {
+          "player_id": 1629630,
+          "player_name": "Ja Morant",
+          "team": "POR",
+          "side": "home",
+          "minutes": 0.0,
+          "fg_pct": 0.0
+        },
+        {
+          "player_id": 1631321,
+          "player_name": "Sidy Cissoko",
+          "team": "POR",
+          "side": "home",
+          "minutes": 30.0,
+          "fg_pct": 0.444
+        }
+      ],
+      "source": "ESPN NBA play-by-play",
+      "history_games": 100,
+      "players": [
+        {
+          "player_id": 1630183,
+          "player_name": "Jaden McDaniels",
+          "team": "MIN",
+          "probability": 15.67,
+          "first_shot_rate": 37.5,
+          "first_basket_rate": 25.0,
+          "starts_sample": 8,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630245,
+          "player_name": "Ayo Dosunmu",
+          "team": "MIN",
+          "probability": 15.36,
+          "first_shot_rate": 25.0,
+          "first_basket_rate": 25.0,
+          "starts_sample": 8,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 203497,
+          "player_name": "Rudy Gobert",
+          "team": "MIN",
+          "probability": 14.56,
+          "first_shot_rate": 25.0,
+          "first_basket_rate": 25.0,
+          "starts_sample": 8,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630166,
+          "player_name": "Deni Avdija",
+          "team": "POR",
+          "probability": 11.99,
+          "first_shot_rate": 16.67,
+          "first_basket_rate": 16.67,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630545,
+          "player_name": "Terrence Shannon Jr",
+          "team": "MIN",
+          "probability": 10.32,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 2,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1642270,
+          "player_name": "Donovan Clingan",
+          "team": "POR",
+          "probability": 5.89,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 8,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630228,
+          "player_name": "Jonathan Kuminga",
+          "team": "MIN",
+          "probability": 5.72,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1631321,
+          "player_name": "Sidy Cissoko",
+          "team": "POR",
+          "probability": 5.6,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 8,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1641739,
+          "player_name": "Toumani Camara",
+          "team": "POR",
+          "probability": 4.63,
+          "first_shot_rate": 25.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 8,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1629630,
+          "player_name": "Ja Morant",
+          "team": "POR",
+          "probability": 4.26,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 1,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "previous_confirmed_lineup"
+        }
+      ],
+      "status": "estimated",
+      "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
+    },
+    {
+      "game_id": "0022600326",
+      "away_team": "UTA",
+      "home_team": "GSW",
+      "lineup_status": "previous_confirmed_lineup",
+      "lineup_sources": {
+        "away": "previous_confirmed_lineup",
+        "away_previous_game_id": "401910053",
+        "home": "previous_confirmed_lineup",
+        "home_previous_game_id": "401910059"
+      },
+      "projected_starters": [
+        {
+          "player_id": 203994,
+          "player_name": "Jusuf Nurkić",
+          "team": "UTA",
+          "side": "away",
+          "minutes": 23.5,
+          "fg_pct": 0.615
+        },
+        {
+          "player_id": 1630182,
+          "player_name": "Josh Green",
+          "team": "UTA",
+          "side": "away",
+          "minutes": 16.0,
+          "fg_pct": 0.4
+        },
+        {
+          "player_id": 1641718,
+          "player_name": "Keyonte George",
+          "team": "UTA",
+          "side": "away",
+          "minutes": 32.8,
+          "fg_pct": 0.446
+        },
+        {
+          "player_id": 1642846,
+          "player_name": "Ace Bailey",
+          "team": "UTA",
+          "side": "away",
+          "minutes": 31.5,
+          "fg_pct": 0.533
+        },
+        {
+          "player_id": 1643408,
+          "player_name": "Darryn Peterson",
+          "team": "UTA",
+          "side": "away",
+          "minutes": 0.0,
+          "fg_pct": 0.0
+        },
+        {
+          "player_id": 203110,
+          "player_name": "Draymond Green",
+          "team": "GSW",
+          "side": "home",
+          "minutes": 22.3,
+          "fg_pct": 0.294
+        },
+        {
+          "player_id": 1642865,
+          "player_name": "Yaxel Lendeborg",
+          "team": "GSW",
+          "side": "home",
+          "minutes": 0.0,
+          "fg_pct": 0.0
+        },
+        {
+          "player_id": 1629646,
+          "player_name": "Charles Bassey",
+          "team": "GSW",
+          "side": "home",
+          "minutes": 0.0,
+          "fg_pct": 0.0
+        },
+        {
+          "player_id": 1629001,
+          "player_name": "De'Anthony Melton",
+          "team": "GSW",
+          "side": "home",
+          "minutes": 22.7,
+          "fg_pct": 0.429
+        },
+        {
+          "player_id": 1641764,
+          "player_name": "Brandin Podziemski",
+          "team": "GSW",
+          "side": "home",
+          "minutes": 26.2,
+          "fg_pct": 0.37
+        }
+      ],
+      "source": "ESPN NBA play-by-play",
+      "history_games": 100,
+      "players": [
+        {
+          "player_id": 1641718,
+          "player_name": "Keyonte George",
+          "team": "UTA",
+          "probability": 11.77,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 203110,
+          "player_name": "Draymond Green",
+          "team": "GSW",
+          "probability": 10.99,
+          "first_shot_rate": 16.67,
+          "first_basket_rate": 16.67,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1641764,
+          "player_name": "Brandin Podziemski",
+          "team": "GSW",
+          "probability": 10.98,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630182,
+          "player_name": "Josh Green",
+          "team": "UTA",
+          "probability": 10.37,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 203994,
+          "player_name": "Jusuf Nurkić",
+          "team": "UTA",
+          "probability": 10.26,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 2,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1629646,
+          "player_name": "Charles Bassey",
+          "team": "GSW",
+          "probability": 8.59,
+          "first_shot_rate": 16.67,
+          "first_basket_rate": 16.67,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1643408,
+          "player_name": "Darryn Peterson",
+          "team": "UTA",
+          "probability": 8.14,
+          "first_shot_rate": 28.57,
+          "first_basket_rate": 14.29,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1642846,
+          "player_name": "Ace Bailey",
+          "team": "UTA",
+          "probability": 6.78,
+          "first_shot_rate": 14.29,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1629001,
+          "player_name": "De'Anthony Melton",
+          "team": "GSW",
+          "probability": 6.37,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1642865,
+          "player_name": "Yaxel Lendeborg",
+          "team": "GSW",
+          "probability": 2.87,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         }

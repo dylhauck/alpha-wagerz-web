@@ -1,131 +1,131 @@
 {
   "games": [
     {
-      "game_id": "2026_12_CAR_TB",
-      "away_team": "CAR",
-      "home_team": "TB",
+      "game_id": "2026_13_KC_LA",
+      "away_team": "KC",
+      "home_team": "LAR",
       "away": {
-        "offense_team": "CAR",
-        "defense_team": "TB",
-        "rating": -6.2,
-        "rating_label": "Difficult",
+        "offense_team": "KC",
+        "defense_team": "LAR",
+        "rating": 1.4,
+        "rating_label": "Neutral",
         "overall": {
-          "epa_edge": -11.8,
-          "success_edge": -4.5,
-          "yards_per_play_edge": -0.3,
-          "explosive_edge": -4.6,
-          "third_down_edge": -11.1,
-          "red_zone_edge": -0.8,
-          "turnover_edge": 12.0
+          "epa_edge": 2.0,
+          "success_edge": 2.3,
+          "yards_per_play_edge": 5.7,
+          "explosive_edge": 2.0,
+          "third_down_edge": -17.7,
+          "red_zone_edge": -1.7,
+          "turnover_edge": 12.1
         },
         "passing": {
-          "rating": -14.1,
-          "rating_label": "Difficult",
-          "epa_edge": -23.2,
-          "success_edge": -5.8,
-          "explosive_edge": -3.7
+          "rating": -0.1,
+          "rating_label": "Neutral",
+          "epa_edge": 0.8,
+          "success_edge": -0.3,
+          "explosive_edge": -2.0
         },
         "rushing": {
-          "rating": 2.8,
-          "rating_label": "Neutral",
-          "epa_edge": 7.5,
-          "success_edge": -1.4,
-          "explosive_edge": -2.6
+          "rating": 5.2,
+          "rating_label": "Favorable",
+          "epa_edge": 4.0,
+          "success_edge": 5.9,
+          "explosive_edge": 7.1
         },
         "raw": {
           "offense": {
-            "epa_per_play": 0.034,
-            "yards_per_play": 5.45,
-            "success_rate": 43.3,
-            "explosive_rate": 9.8
+            "epa_per_play": 0.127,
+            "yards_per_play": 6.33,
+            "success_rate": 49.2,
+            "explosive_rate": 11.1
           },
           "defense_allowed": {
-            "epa_per_play": -0.081,
-            "yards_per_play": 5.33,
-            "success_rate": 43.3,
-            "explosive_rate": 7.5
+            "epa_per_play": -0.101,
+            "yards_per_play": 4.94,
+            "success_rate": 39.9,
+            "explosive_rate": 8.0
           }
         }
       },
       "home": {
-        "offense_team": "TB",
-        "defense_team": "CAR",
-        "rating": -8.4,
-        "rating_label": "Difficult",
+        "offense_team": "LAR",
+        "defense_team": "KC",
+        "rating": -2.1,
+        "rating_label": "Neutral",
         "overall": {
-          "epa_edge": -12.5,
-          "success_edge": -9.2,
-          "yards_per_play_edge": -6.9,
-          "explosive_edge": -3.9,
-          "third_down_edge": 10.3,
-          "red_zone_edge": -1.9,
-          "turnover_edge": -0.0
+          "epa_edge": -4.4,
+          "success_edge": 6.3,
+          "yards_per_play_edge": -3.5,
+          "explosive_edge": -8.0,
+          "third_down_edge": 6.5,
+          "red_zone_edge": -6.2,
+          "turnover_edge": -2.8
         },
         "passing": {
-          "rating": -24.9,
-          "rating_label": "Poor",
-          "epa_edge": -30.5,
-          "success_edge": -18.5,
-          "explosive_edge": -20.1
+          "rating": -7.1,
+          "rating_label": "Difficult",
+          "epa_edge": -11.6,
+          "success_edge": 1.5,
+          "explosive_edge": -8.7
         },
         "rushing": {
-          "rating": 6.9,
+          "rating": 5.5,
           "rating_label": "Favorable",
-          "epa_edge": 6.8,
-          "success_edge": 2.2,
-          "explosive_edge": 14.2
+          "epa_edge": 6.0,
+          "success_edge": 11.2,
+          "explosive_edge": -4.1
         },
         "raw": {
           "offense": {
-            "epa_per_play": -0.066,
-            "yards_per_play": 4.9,
-            "success_rate": 41.6,
-            "explosive_rate": 9.4
+            "epa_per_play": 0.075,
+            "yards_per_play": 5.75,
+            "success_rate": 49.9,
+            "explosive_rate": 8.8
           },
           "defense_allowed": {
-            "epa_per_play": 0.015,
-            "yards_per_play": 5.33,
-            "success_rate": 43.1,
-            "explosive_rate": 8.1
+            "epa_per_play": -0.085,
+            "yards_per_play": 4.75,
+            "success_rate": 40.8,
+            "explosive_rate": 7.8
           }
         }
       },
-      "matchup_differential": 2.2,
-      "matchup_advantage": "EVEN"
+      "matchup_differential": 3.5,
+      "matchup_advantage": "KC"
     }
   ],
   "league_baselines": {
     "offense": {
-      "yards_per_play": 5.4034375,
-      "epa_per_play": 0.009125,
-      "success_rate": 44.18125,
-      "explosive_rate": 9.253125,
-      "pass_epa": 0.01909375,
-      "pass_success": 44.3875,
-      "pass_explosive": 8.390625,
-      "rush_epa": -0.008906250000000001,
-      "rush_success": 43.675,
-      "rush_explosive": 10.3125,
-      "third_down_rate": 39.78125,
-      "red_zone_td_rate": 19.66875,
-      "turnovers_per_game": 1.1971875,
-      "sacks_per_game": 2.41125
+      "yards_per_play": 5.400625,
+      "epa_per_play": 0.007968750000000002,
+      "success_rate": 44.096875,
+      "explosive_rate": 9.321875,
+      "pass_epa": 0.01703125,
+      "pass_success": 44.278125,
+      "pass_explosive": 8.45,
+      "rush_epa": -0.008937500000000001,
+      "rush_success": 43.659375,
+      "rush_explosive": 10.371875,
+      "third_down_rate": 39.45625,
+      "red_zone_td_rate": 19.6,
+      "turnovers_per_game": 1.1953125,
+      "sacks_per_game": 2.4290625
     },
     "defense": {
-      "yards_per_play": 5.4028125,
-      "epa_per_play": 0.0093125,
-      "success_rate": 44.21875,
-      "explosive_rate": 9.209375,
-      "pass_epa": 0.02346875,
-      "pass_success": 44.5375,
-      "pass_explosive": 8.3625,
-      "rush_epa": -0.00615625,
-      "rush_success": 43.840625,
-      "rush_explosive": 10.340625,
-      "third_down_rate": 39.65,
-      "red_zone_td_rate": 19.565625,
-      "turnovers_per_game": 1.1978125,
-      "sacks_per_game": 2.3978125
+      "yards_per_play": 5.3950000000000005,
+      "epa_per_play": 0.00665625,
+      "success_rate": 44.090625,
+      "explosive_rate": 9.275,
+      "pass_epa": 0.01928125,
+      "pass_success": 44.359375,
+      "pass_explosive": 8.428125,
+      "rush_epa": -0.007375,
+      "rush_success": 43.7625,
+      "rush_explosive": 10.39375,
+      "third_down_rate": 39.284375,
+      "red_zone_td_rate": 19.43125,
+      "turnovers_per_game": 1.2,
+      "sacks_per_game": 2.421875
     }
   }
 }
