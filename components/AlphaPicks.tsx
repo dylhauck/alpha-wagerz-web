@@ -629,6 +629,8 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
   const expandedParlayCategory = categoryTab === "player_prop" || categoryTab === "combos";
   const smallSlateTeamParlay = mainTab === "parlay" && slateGameCount > 0 && slateGameCount <= 4 &&
     (categoryTab === "moneyline" || categoryTab === "spread" || categoryTab === "total");
+  const nbaTeamLotto = sport === "nba" && mainTab === "lotto" &&
+    (categoryTab === "spread" || categoryTab === "total");
   const searchSignature = sport + "|" + mainTab + "|" + categoryTab + "|" + slateGameCount;
   useEffect(() => {
     setComputedTickets({ signature: "", tickets: [] });
@@ -637,14 +639,14 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       const tickets = makeParlays(
         eligibleLegs, mainTab === "lotto" ? 10000 : smallSlateTeamParlay ? -100000 : 500,
         categoryTab === "combos", smallSlateTeamParlay ? Math.min(3, slateGameCount) : 3, 20,
-        !smallSlateTeamParlay && !expandedParlayCategory && sport !== "nhl",
-        smallSlateTeamParlay || expandedParlayCategory,
+        !smallSlateTeamParlay && !expandedParlayCategory && !nbaTeamLotto && sport !== "nhl",
+        smallSlateTeamParlay || expandedParlayCategory || nbaTeamLotto,
         expandedParlayCategory ? 9 : 6
       );
       setComputedTickets({ signature: searchSignature, tickets });
     }, 0);
     return () => window.clearTimeout(handle);
-  }, [eligibleLegs, mainTab, categoryTab, sport, searchSignature, smallSlateTeamParlay, slateGameCount, expandedParlayCategory]);
+  }, [eligibleLegs, mainTab, categoryTab, sport, searchSignature, smallSlateTeamParlay, slateGameCount, expandedParlayCategory, nbaTeamLotto]);
   const parlays = mainTab === "parlay" && computedTickets.signature === searchSignature
     ? computedTickets.tickets : [];
   const lottos = mainTab === "lotto" && computedTickets.signature === searchSignature
