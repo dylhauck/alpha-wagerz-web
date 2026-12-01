@@ -280,7 +280,7 @@ function formatGameCardTime(game?: NFLGame) {
       const period = hour >= 12 ? "PM" : "AM";
       const displayHour = hour % 12 || 12;
 
-      return `${displayHour}:${String(minute).padStart(2, "0")} ${period}`;
+      return `${displayHour}:${String(minute).padStart(2, "0")} ${period} CT`;
     }
   }
 
@@ -299,7 +299,8 @@ function formatGameCardTime(game?: NFLGame) {
   return date.toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "2-digit",
-  });
+    timeZone: "America/Chicago",
+  }) + " CT";
 }
 
 function NFLLogoGlow({
