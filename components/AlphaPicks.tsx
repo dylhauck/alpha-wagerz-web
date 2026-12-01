@@ -300,7 +300,7 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
 
 function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, maxLegs = 20, requirePositiveEdge = true, rankByConfidence = false, ticketLimit = 6): Ticket[] {
   const MIN_LEGS = minLegs;
-  const MAX_LEGS = Math.min(maxLegs, minOdds >= 10000 ? 12 : 8);
+  const MAX_LEGS = Math.min(maxLegs, 20);
   // Keep one outcome per matchup, and consider as many as 20 distinct games.
   // Beam search avoids the exponential cost of enumerating all combinations.
   // Rank all independently modeled selections by their relative confidence.
@@ -349,7 +349,7 @@ function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, m
   const candidates = mixed
     ? (["moneyline", "spread", "total", "player_prop"] as MarketType[])
         .flatMap(type => rankedCandidates.filter(leg => leg.marketType === type).slice(0, ticketLimit === 9 ? 24 : 12))
-    : rankedCandidates.slice(0, ticketLimit === 9 ? 72 : 36);
+    : rankedCandidates.slice(0, minOdds >= 10000 ? 80 : ticketLimit === 9 ? 72 : 36);
   if (candidates.length < MIN_LEGS) return [];
   // The model's raw probability is not a calibration guarantee. Prevent
   // a single direction from monopolizing the candidate beam when both
