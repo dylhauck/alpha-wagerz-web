@@ -3,7 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import PlayersPagination from "@/components/PlayersPagination";
 import {Check,ChevronDown,Search,Trophy} from "lucide-react";
 
-type Fighter = { id:string; name:string; weight_class?:string; rating:number; wins:number; losses:number; other:number; last_fight?:string; stats?:Record<string,number|null>; physical?: {height_in?:number|null;reach_in?:number|null;dob?:string|null;stance?:string|null} };
+type Fighter = { id:string; name:string; gender?:RankingGender|null; weight_class?:string; rating:number; wins:number; losses:number; other:number; last_fight?:string; stats?:Record<string,number|null>; physical?: {height_in?:number|null;reach_in?:number|null;dob?:string|null;stance?:string|null} };
 type FilterOption = { value: string; label: string };
 function FighterFilter({ label, value, options, onChange }: { label: string; value: string; options: FilterOption[]; onChange: (value: string) => void }) {
   const [open, setOpen] = useState(false);
@@ -93,6 +93,19 @@ function rankingGender(raw?: string): RankingGender | null {
   const d = rankingDivision(raw);
   return divisionOrder.includes(d) && !["Pound-for-Pound","Strawweight","Catch Weight","Open Weight"].includes(d) ? "men" : null;
 }
+function historicalGender(fighter: Fighter): RankingGender | null {
+  // New feeds classify across the full career rather than just the last bout.
+  return fighter.gender === undefined ? rankingGender(fighter.weight_class) : fighter.gender;
+}
+const filterInactive = "border-white/10 bg-slate-950/40 text-slate-400 hover:border-cyan-300/35 hover:text-cyan-100";
+function filterPill(selected:boolean, category:"source"|"gender"|"division") {
+  const colors = {source:"border-pink-400/60 bg-pink-500/20 text-pink-100",gender:"border-cyan-300/60 bg-cyan-300/15 text-cyan-100",division:"border-purple-400/60 bg-purple-500/20 text-purple-100"};
+  return "rounded-xl border px-4 py-2.5 text-xs font-black uppercase tracking-wide transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/50 " + (selected ? colors[category] : filterInactive);
+}
+function GenderButtons({gender,onGender}:{gender:RankingGender;onGender:(gender:RankingGender)=>void}) {
+  const genders: {value:RankingGender;label:string}[] = [{value:"men",label:"Men's"},{value:"women",label:"Women's"}];
+  return <div role="group" aria-label="Gender" className="flex flex-wrap justify-center gap-2">{genders.map(g=><button type="button" key={g.value} aria-pressed={gender===g.value} onClick={()=>onGender(g.value)} className={filterPill(gender===g.value,"gender")}>{g.label}</button>)}</div>;
+}
 function orderedDivisions(values: string[]) {
   return [...new Set(values)].sort((a,b) => {
     const ai = divisionOrder.indexOf(a), bi = divisionOrder.indexOf(b);
@@ -103,16 +116,14 @@ function RankingFilters({gender, division, divisions, onGender, onDivision}: {
   gender: RankingGender; division: string; divisions: string[];
   onGender: (gender: RankingGender) => void; onDivision: (division: string) => void;
 }) {
-  const genders: {value:RankingGender; label:string}[] = [{value:"men",label:"Men's"},{value:"women",label:"Women's"}];
-  const pill = (selected:boolean) => "rounded-xl border px-4 py-2.5 text-xs font-black uppercase tracking-wider transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/50 " + (selected ? "border-cyan-300/60 bg-cyan-300/15 text-cyan-100 shadow-[0_0_16px_rgba(34,211,238,0.12)]" : "border-white/10 bg-slate-950/60 text-slate-400 hover:border-cyan-300/40 hover:text-white");
   return <section className="glass rounded-3xl p-4 sm:p-5">
     <div className="flex flex-col items-center gap-3">
       <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Gender</div>
-      <div role="group" aria-label="Ranking gender" className="flex flex-wrap justify-center gap-2">{genders.map(g=><button type="button" key={g.value} aria-pressed={gender===g.value} onClick={()=>onGender(g.value)} className={pill(gender===g.value)}>{g.label}</button>)}</div>
+      <GenderButtons gender={gender} onGender={onGender}/>
     </div>
     <div className="mt-4 flex flex-col items-center gap-3 border-t border-white/10 pt-4">
       <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Division</div>
-      <div role="group" aria-label="Ranking division" className="flex flex-wrap justify-center gap-2">{["",...divisions].map(d=><button type="button" key={d||"all"} aria-pressed={division===d} onClick={()=>onDivision(d)} className={pill(division===d)}>{d||"All Divisions"}</button>)}</div>
+      <div role="group" aria-label="Ranking division" className="flex flex-wrap justify-center gap-2">{["",...divisions].map(d=><button type="button" key={d||"all"} aria-pressed={division===d} onClick={()=>onDivision(d)} className={filterPill(division===d,"division")}>{d||"All Divisions"}</button>)}</div>
     </div>
   </section>
 }
@@ -140,15 +151,16 @@ export default function UFCFighters({ rankings=false }: { rankings?:boolean }) {
     return ()=>{active=false};
   },[rankings]);
   useEffect(()=>{if(!rankings)return;let active=true;fetch("/data/ufc/official_rankings.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("missing");return r.json()}).then(d=>{if(active&&Array.isArray(d.rankings)){setOfficial(d.rankings);setOfficialDate(d.updated_at??"")}}).catch(()=>{});return()=>{active=false}},[rankings]);
-  const divisions=useMemo(()=>Array.from(new Set(rows.map(r=>cleanDivision(r.weight_class)))).sort(),[rows]);
-  const rankingDivisions=useMemo(()=>orderedDivisions((officialMode?official.map(r=>r.division):rows.map(r=>r.weight_class)).filter(d=>rankingGender(d)===gender).map(rankingDivision)),[officialMode,official,rows,gender]);
+  const divisions=useMemo(()=>Array.from(new Set(rows.filter(r=>historicalGender(r)===gender).map(r=>cleanDivision(r.weight_class)))).sort(),[rows,gender]);
+  const rankingDivisions=useMemo(()=>orderedDivisions(officialMode?official.filter(r=>rankingGender(r.division)===gender).map(r=>rankingDivision(r.division)):rows.filter(r=>historicalGender(r)===gender).map(r=>rankingDivision(r.weight_class))),[officialMode,official,rows,gender]);
   const visibleOfficial=useMemo(()=>official.filter(r=>rankingGender(r.division)===gender&&(!rankingClass||rankingDivision(r.division)===rankingClass)),[official,gender,rankingClass]);
   const officialGroups=useMemo(()=>orderedDivisions(visibleOfficial.map(r=>rankingDivision(r.division))),[visibleOfficial]);
-  const filtered=useMemo(()=>rows.filter(r=>(!rankings||(rankingGender(r.weight_class)===gender&&(!rankingClass||rankingDivision(r.weight_class)===rankingClass)))&&(!division||cleanDivision(r.weight_class)===division)&&r.name.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>{const x=value(a,sort),y=value(b,sort);if(x==null)return y==null?0:1;if(y==null)return -1;const cmp=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y));return desc?-cmp:cmp}),[rows,query,division,sort,desc,rankings,gender,rankingClass]);
+  const filtered=useMemo(()=>rows.filter(r=>historicalGender(r)===gender&&(!rankings||!rankingClass||rankingDivision(r.weight_class)===rankingClass)&&(!division||cleanDivision(r.weight_class)===division)&&r.name.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>{const x=value(a,sort),y=value(b,sort);if(x==null)return y==null?0:1;if(y==null)return -1;const cmp=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y));return desc?-cmp:cmp}),[rows,query,division,sort,desc,rankings,gender,rankingClass]);
   const stat=(v:number|null|undefined)=>typeof v==="number"&&Number.isFinite(v)?v.toFixed(1):"—";
   return <main className="space-y-5 pb-16 text-white">
     <section className="glass rounded-3xl p-6 text-center"><h1 className="text-3xl font-black neon-text sm:text-5xl">UFC {rankings?"Rankings":"Fighters"}</h1><div className="mt-3 flex items-center justify-center gap-2 text-sm font-bold text-slate-400"><Trophy size={16} className="text-cyan-300"/>{rankings?"Official UFC rankings and Alpha Ratings":"Historical fight records and net statistics per 15 minutes"}</div></section>
-    {rankings&&<div className="flex flex-wrap justify-center gap-2">{[true,false].map(mode=><button key={String(mode)} onClick={()=>{setOfficialMode(mode);setGender("men");setRankingClass("");setDivision("")}} className={"rounded-xl border px-4 py-2 text-xs font-black uppercase "+(officialMode===mode?"border-cyan-400 text-cyan-300":"border-white/10 text-slate-400")}>{mode?"Official UFC":"Alpha Ratings"}</button>)}</div>}
+    {rankings&&<div className="flex flex-wrap justify-center gap-2">{[true,false].map(mode=><button key={String(mode)} onClick={()=>{setOfficialMode(mode);setGender("men");setRankingClass("");setDivision("")}} aria-pressed={officialMode===mode} className={filterPill(officialMode===mode,"source")}>{mode?"Official UFC":"Alpha Ratings"}</button>)}</div>}
+    {!rankings&&<section className="glass rounded-3xl p-4 sm:p-5"><GenderButtons gender={gender} onGender={g=>{setGender(g);setDivision("");setRankingClass("")}}/></section>}
     {rankings&&<RankingFilters gender={gender} division={rankingClass} divisions={rankingDivisions} onGender={g=>{setGender(g);setRankingClass("");setDivision("")}} onDivision={setRankingClass}/>}
     {rankings&&officialMode?<section className="glass space-y-4 rounded-3xl p-4 sm:p-6"><p className="text-cyan-300">Official UFC rankings {officialDate?"· Updated "+officialDate.slice(0,10):""}</p>{visibleOfficial.length?<div className={"grid gap-4 "+(rankingClass?"mx-auto w-full max-w-2xl":"lg:grid-cols-2 xl:grid-cols-3")}>{officialGroups.map(d=><article key={d} className="rounded-2xl border border-white/10 bg-[#0b1325]/70 p-4"><h2 className="mb-3 text-lg font-bold text-pink-400">{d}</h2>{visibleOfficial.filter(r=>rankingDivision(r.division)===d&&(d!=="Pound-for-Pound"||r.rank!==0)).sort((a,b)=>a.rank-b.rank).map(r=><div key={r.rank+":"+r.name} className="flex gap-4 border-t border-white/10 py-2 text-sm"><span className="w-16 text-cyan-300">{r.rank===0?"Champion":r.rank}</span><span>{r.name}</span></div>)}</article>)}</div>:<p className="text-slate-400">{official.length?"No official rankings for this selection.":"Official rankings feed unavailable."}</p>}</section>:<><section className="glass relative z-20 !overflow-visible rounded-3xl p-6"><div className={"mx-auto grid w-full max-w-4xl grid-cols-1 items-center gap-3 sm:grid-cols-2 "+(rankings?"lg:grid-cols-[minmax(0,1fr)_220px]":"lg:grid-cols-[minmax(0,1fr)_220px_220px]")}>
       <div className={"relative min-w-0 "+(rankings?"":"sm:col-span-2 lg:col-span-1")}><Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"/><input aria-label="Search fighters" placeholder="Search fighters" value={query} onChange={e=>setQuery(e.target.value)} className="h-11 w-full rounded-xl border border-white/10 bg-slate-950/60 py-2 pl-11 pr-4 text-sm font-bold text-white outline-none transition focus:border-cyan-300/50"/></div>
