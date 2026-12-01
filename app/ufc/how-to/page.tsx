@@ -11,6 +11,5 @@ export default function Page() {
   return <main className="space-y-5 pb-16 text-white">
     <section className="glass rounded-3xl px-6 py-8 text-center"><div className="text-xs font-black uppercase tracking-[0.3em] text-cyan-200/70">Alpha Wagerz UFC</div><h1 className="mt-2 text-3xl font-black neon-text sm:text-5xl">How To Use Alpha Wagerz</h1><p className="mt-3 text-sm font-bold text-slate-400">Understand the UFC analytics platform</p></section>
     <div className="grid gap-4 md:grid-cols-2">{sections.map(([title,body])=><section key={title} className="glass rounded-3xl p-6"><h2 className="text-xl font-bold text-cyan-300">{title}</h2><p className="mt-3 leading-relaxed text-slate-300">{body}</p></section>)}</div>
-    <p className="text-center font-bold text-pink-400">FollowTheAlpha🐺</p>
   </main>;
 }
