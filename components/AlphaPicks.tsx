@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 
 type Sport = "mlb" | "nfl" | "nba" | "nhl" | "wnba" | "mls" | "ufc";
-type MarketType = "moneyline" | "spread" | "total" | "player_prop";
-type PickTab = "moneyline" | "spread" | "total" | "player_prop" | "combos" | "first_basket" | "anytime_goal" | "first_goal" | "home_run" | "anytime_td" | "first_td";
+type MarketType = "moneyline" | "spread" | "total" | "player_prop" | "ko" | "submission" | "decision" | "distance" | "round";
+type PickTab = MarketType | "combos" | "first_basket" | "anytime_goal" | "first_goal" | "home_run" | "anytime_td" | "first_td";
 type MainTab = "parlay" | "straight" | "lotto";
 type Leg = { id: string; game: string; pick: string; odds: number; probability: number; source: string; marketType: MarketType };
 type Ticket = { legs: Leg[]; odds: number; probability: number };
@@ -90,10 +90,10 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
       if (game.status !== "scheduled" || !Array.isArray(market.quotes)) continue;
       const best = new Map<string, any>();
       for (const q of market.quotes) {
-        if (q.type !== "moneyline" || typeof q.pick !== "string" || num(q.odds) === null || Math.abs(q.odds) < 100) continue;
+        if (!["moneyline","spread","total","ko","submission","decision","distance","round"].includes(q.type) || typeof q.pick !== "string" || num(q.odds) === null || Math.abs(q.odds) < 100) continue;
         if (!best.has(q.pick) || q.odds > best.get(q.pick).odds) best.set(q.pick, q);
       }
-      for (const q of best.values()) add(game, q.pick, q.odds, q.probability, String(q.bookmaker) + " + UFC holdout-tested win model");
+      for (const q of best.values()) add(game, q.pick, q.odds, q.probability, String(q.bookmaker) + " + " + (q.model_status ?? "UFC holdout-tested model"), q.type as MarketType);
     } else if (sport === "nba") {
       const model = game.model ?? {};
       const full = market.full_game ?? {};
@@ -355,7 +355,7 @@ function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, m
   // Mixed tickets must retain every available market family before beam
   // pruning. Otherwise 36 player props can crowd out all team markets.
   const candidates = mixed
-    ? (["moneyline", "spread", "total", "player_prop"] as MarketType[])
+    ? ((distinctGames ? ["moneyline","spread","total","ko","submission","decision","distance","round"] : ["moneyline","spread","total","player_prop"]) as MarketType[])
         .flatMap(type => rankedCandidates.filter(leg => leg.marketType === type).slice(0, ticketLimit === 9 ? 24 : 12))
     : rankedCandidates.slice(0, minOdds >= 10000 ? 80 : ticketLimit === 9 ? 72 : 36);
   if (candidates.length < MIN_LEGS) return [];
@@ -618,7 +618,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     if (categoryTab === "combos") {
       // Represent available market families without inserting negative-edge
       // bets or opposing outcomes merely to fill six cards.
-      const families: MarketType[] = ["moneyline", "spread", "total", "player_prop"];
+      const families: MarketType[] = sport === "ufc" ? ["moneyline","spread","total","ko","submission","decision","distance","round"] : ["moneyline","spread","total","player_prop"];
       for (const family of families) {
         const best = ranked.find(leg => leg.marketType === family);
         if (best) choose([best]);
@@ -695,15 +695,15 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     : makeParlays(basketLegs, mainTab === "lotto" ? 10000 : 500, false, 2, 4),
     [basketLegs, mainTab, categoryTab]);
   const section = mainTab === "parlay"
-    ? { title: "Most Confident Parlays", subtitle: (expandedParlayCategory ? "Nine" : "Six") + " highest-confidence qualifying tickets per market", tickets: parlays, category: "parlay" as const, threshold: smallSlateTeamParlay ? "No minimum odds · " + Math.min(3, slateGameCount) + "–20 legs" : "+500 minimum · 3–20 legs" }
+    ? { title: "Most Confident Parlays", subtitle: (expandedParlayCategory && sport !== "ufc" ? "Nine" : "Six") + " highest-confidence qualifying tickets per market", tickets: parlays, category: "parlay" as const, threshold: smallSlateTeamParlay ? "No minimum odds · " + Math.min(3, slateGameCount) + "–20 legs" : "+500 minimum · 3–20 legs" }
     : mainTab === "straight"
-    ? { title: "Most Confident Straight Bets", subtitle: (expandedParlayCategory ? "Nine" : "Six") + " highest-confidence qualifying straight bets per market", tickets: straights, category: "straight" as const, threshold: "-150 or better · 1 leg" }
-    : { title: "Lotto Parlays", subtitle: (expandedParlayCategory ? "Nine" : "Six") + " highest-confidence qualifying long shots per market", tickets: lottos, category: "lotto" as const, threshold: "+10,000 minimum · 3–20 legs" };
+    ? { title: "Most Confident Straight Bets", subtitle: (expandedParlayCategory && sport !== "ufc" ? "Nine" : "Six") + " highest-confidence qualifying straight bets per market", tickets: straights, category: "straight" as const, threshold: "-150 or better · 1 leg" }
+    : { title: "Lotto Parlays", subtitle: (expandedParlayCategory && sport !== "ufc" ? "Nine" : "Six") + " highest-confidence qualifying long shots per market", tickets: lottos, category: "lotto" as const, threshold: "+10,000 minimum · 3–20 legs" };
   const pickTabs: { id: PickTab; label: string }[] = [
     { id: "moneyline", label: "Moneylines" },
     { id: "spread", label: "Spreads" },
-    { id: "total", label: "Over / Unders" },
-    { id: "player_prop", label: "Player Props" },
+    { id: "total", label: sport === "ufc" ? "Total Rounds" : "Over / Unders" },
+    ...(sport === "ufc" ? ([{id:"ko",label:"KO/TKO"},{id:"submission",label:"Submission"},{id:"decision",label:"Decision"},{id:"distance",label:"Fight Distance"},{id:"round",label:"Round Betting"}] as {id:PickTab;label:string}[]) : [{id:"player_prop" as const,label:"Player Props"}]),
     { id: "combos", label: "Combos" },
 
     ...(sport === "mlb" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
