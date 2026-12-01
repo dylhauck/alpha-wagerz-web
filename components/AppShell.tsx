@@ -574,7 +574,8 @@ export function AppShell({
           {(activeSport === "MLB" ||
             activeSport === "NBA" ||
             activeSport === "NFL" ||
-            activeSport === "NHL") && (
+            activeSport === "NHL" ||
+            activeSport === "UFC") && (
             <Link
               href={nextSlateBase}
               onClick={() => {
