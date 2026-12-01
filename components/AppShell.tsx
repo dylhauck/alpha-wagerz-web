@@ -214,6 +214,7 @@ const ufcNavItems: NavItem[] = [
   { label: "Rankings", path: "/rankings", icon: Trophy },
   { label: "Projections", path: "/projections", icon: LineChart },
   { label: "Alpha Picks", path: "/alpha-picks", icon: Target },
+  { label: "How To", path: "/how-to", icon: BookOpen },
 ];
 
 const placeholderNavItems: NavItem[] = [
@@ -499,6 +500,7 @@ export function AppShell({
             const Icon = item.icon;
 
             const href =
+              activeSport === "UFC" && ["/fighters", "/rankings", "/how-to"].includes(item.path) ? `/ufc${item.path}` :
               item.path === ""
                 ? slateBasePath || "/"
                 : `${slateBasePath}${item.path}`;
