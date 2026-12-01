@@ -929,7 +929,7 @@ function formatGameCardTime(game: NFLGame) {
 
         minute,
 
-      ).padStart(2, "0")} ${period}`;
+      ).padStart(2, "0")} ${period} CT`;
 
     }
 
@@ -974,10 +974,11 @@ function formatGameCardTime(game: NFLGame) {
       hour: "numeric",
 
       minute: "2-digit",
+    timeZone: "America/Chicago",
 
     },
 
-  );
+  ) + " CT";
 
 }
 
