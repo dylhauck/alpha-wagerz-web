@@ -1,6 +1,6 @@
 
 const sections = [
-  ["Slate Summary","Current Slate shows the first upcoming UFC event; Next Slate shows the following event. Select a fight in the ticker to switch to its projection and history."],
+  ["Slate Summary","Current Slate shows the first upcoming UFC event; Next Slate shows the following event. Select a fight in the ticker to view its method-of-victory probabilities and fighter comparison."],
   ["Fighters and Rankings","Search by name or filter by division. Records and recent net performance statistics reflect the historical fights collected by Alpha Wagerz. Alpha ratings are not official UFC rankings."],
   ["Projections","Win probabilities are generated from historical opponent-adjusted ratings and recent performance only when the model passes its holdout check. Method estimates are conditional on a winner and may be uncalibrated."],
   ["Markets and Margin Edge","Moneylines describe the winner. Total rounds describe fight duration. Method markets distinguish KO/TKO, submission and decision. A market without a verified quote or supported model probability is unavailable. A probability edge is the model probability minus the quoted break-even probability."],
