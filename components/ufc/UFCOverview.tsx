@@ -1,14 +1,87 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import {MostConfidentBet} from "@/components/projections/MostConfidentBet";
-type Fighter={name:string;rating?:number|null;initial_rating?:number;career_rating?:number|null;career_stats?:{bouts:number;wins:number;losses:number;ko_wins:number;submission_wins:number;decision_wins:number;finish_rate?:number|null;win_rate?:number|null;win_streak:number;average_minutes?:number|null;duration_samples:number;last_fight:string};career_history_source?:string;wins?:number|null;losses?:number|null;other?:number|null;career_record?:{wins:number;losses:number;draws:number;no_contests?:number};career_record_source?:string;stats?:Record<string,number|null>;physical?:{height_in?:number|null;reach_in?:number|null;stance?:string|null}};
+type Scope="career"|"ufc";
+type Summary={bouts?:number;wins?:number;losses?:number;draws?:number;no_contests?:number;other?:number;ko_wins?:number;submission_wins?:number;decision_wins?:number;finish_rate?:number|null;win_rate?:number|null;win_streak?:number;average_minutes?:number|null;last_fight?:string|null};
+type RecordData={wins:number;losses:number;draws:number;no_contests?:number;other?:number};
+type HistoricalBout={date:string;result:string;method?:string;round?:string;time?:string};
+type Forecast={win_probability_a?:number|null;win_probability_b?:number|null;method_probabilities?:Record<string,number>};
+type Fighter={name:string;rating?:number|null;career_rating?:number|null;career_stats?:Summary;ufc_stats?:Summary;wins?:number|null;losses?:number|null;other?:number|null;career_record?:RecordData;stats?:Record<string,number|null>;history?:HistoricalBout[];last_fight?:string|null;physical?:{height_in?:number|null;reach_in?:number|null;stance?:string|null}};
 type Quote={type:string;pick?:string;odds?:number;probability?:number|null;model_status?:string};
-type Fight={id:string;fighter_a:string;fighter_b:string;weight_class?:string;status?:string;win_probability_a?:number|null;win_probability_b?:number|null;win_model_status?:string;win_model_cohort?:string;method_probabilities?:Record<string,number>;method_model_status?:string;comparison?:(Fighter|null)[];markets?:Quote[];scheduled_rounds?:number;session_start_time?:string;session_time_source?:string;scheduled_time?:string;card_order?:number;card_order_source?:string};
+type Fight={analysis_scopes?:Partial<Record<Scope,Forecast>>;id:string;fighter_a:string;fighter_b:string;weight_class?:string;status?:string;win_probability_a?:number|null;win_probability_b?:number|null;win_model_status?:string;win_model_cohort?:string;method_probabilities?:Record<string,number>;method_model_status?:string;comparison?:(Fighter|null)[];markets?:Quote[];scheduled_rounds?:number;session_start_time?:string;session_time_source?:string;scheduled_time?:string;card_order?:number;card_order_source?:string};
 type Event={id:string;name?:string;date:string;fights?:Fight[]};
-const fighterRecord=(f?:Fighter|null)=>{const r=f?.career_record;return r? r.wins+"-"+r.losses+"-"+r.draws+(r.no_contests?" ("+r.no_contests+" NC)":"")+" · Career":"Career record pending verification"};
-const netStat=(f:Fighter|null|undefined,key:string)=>f?.stats?.[key]??"Not measured in UFC data";
-const rating=(f?:Fighter|null)=>f?.rating??(f?.career_rating!=null?f.career_rating.toFixed(1)+" (career estimate)":"Insufficient rating history");
-const careerPercent=(v?:number|null)=>v==null?null:(v*100).toFixed(1)+"%";
+const methodsList=[["KO/TKO","ko_wins"],["Submission","submission_wins"],["Decision","decision_wins"]] as const;
+function scopedRecord(f:Fighter|null|undefined,scope:Scope):RecordData|null{
+ if(scope==="career")return f?.career_record??null;
+ const u=f?.ufc_stats;
+ if(u?.wins!=null&&u.losses!=null)return {wins:u.wins,losses:u.losses,draws:u.draws??0,no_contests:u.no_contests,other:u.other};
+ if(f?.wins==null||f.losses==null||f.other==null)return null;
+ return {wins:f.wins,losses:f.losses,draws:0,other:f.other};
+}
+function fighterRecord(f:Fighter|null|undefined,scope:Scope){
+ const r=scopedRecord(f,scope);
+ if(!r)return scope==="career"?"Career record pending verification":"UFC record pending verification";
+ const suffix=(r.no_contests?" ("+r.no_contests+" NC)":"")+(r.other?" ("+r.other+" unclassified)":"");
+ return r.wins+"-"+r.losses+"-"+r.draws+suffix+(scope==="career"?" · Career":" · UFC");
+}
+function summaryFor(f:Fighter|null|undefined,scope:Scope):Summary{
+ if(scope==="career")return f?.career_stats??{};
+ if(f?.ufc_stats)return f.ufc_stats;
+ // Older feeds expose only the last ten bouts. Derive totals only when
+ // that list demonstrably contains the entire tracked record.
+ const r=scopedRecord(f,"ufc");
+ if(!r)return {};
+ const n=r.wins+r.losses+(r.other??0);
+ const h=f?.history??[];
+ const out:Summary={bouts:n,wins:r.wins,losses:r.losses,last_fight:f?.last_fight,win_rate:n>0&&!r.other?r.wins/n:null};
+ if(h.length!==n)return out;
+ const counts={ko_wins:0,submission_wins:0,decision_wins:0};
+ for(const bout of h.filter(x=>x.result==="W")){
+  const m=(bout.method??"").toLowerCase();
+  if(m.includes("ko"))counts.ko_wins++;
+  else if(m.includes("sub"))counts.submission_wins++;
+  else if(m.includes("dec"))counts.decision_wins++;
+ }
+ let streak=0;for(const bout of [...h].reverse()){if(bout.result!=="W")break;streak++}
+ const duration=h.map(x=>{const parts=x.time?.split(":").map(Number)??[];const round=Number(x.round);return parts.length===2&&parts.every(Number.isFinite)&&Number.isFinite(round)&&round>0?(round-1)*5+parts[0]+parts[1]/60:null}).filter((x):x is number=>x!==null);
+ return {...out,...counts,win_streak:streak,finish_rate:r.wins&&Object.values(counts).reduce((a,b)=>a+b,0)===r.wins?(counts.ko_wins+counts.submission_wins)/r.wins:null,average_minutes:duration.length?duration.reduce((a,b)=>a+b,0)/duration.length:null};
+}
+function scopeForecast(f:Fight|undefined,scope:Scope):Forecast|undefined{
+ if(!f)return undefined;
+ if(f.analysis_scopes)return f.analysis_scopes[scope];
+ // Backward-compatible: never label a mixed/unknown legacy graph career.
+ if(scope==="ufc"&&f.win_model_cohort&&!f.win_model_cohort.startsWith("career_")&&!f.method_model_status?.startsWith("Professional"))return f;
+ return undefined;
+}
+const percent=(v?:number|null)=>typeof v==="number"&&Number.isFinite(v)?(v*100).toFixed(1)+"%":null;
+function methodHistory(f:Fighter|null|undefined,scope:Scope):[string,number][]{
+ const wins=scopedRecord(f,scope)?.wins;
+ const stats=summaryFor(f,scope);
+ if(!wins||!methodsList.every(([,key])=>typeof stats[key]==="number"))return [];
+ return methodsList.map(([label,key])=>[label,stats[key]!/wins]);
+}
+function comparisonRows(a:Fighter|null|undefined,b:Fighter|null|undefined,scope:Scope):React.ReactNode[][]{
+ const sa=summaryFor(a,scope),sb=summaryFor(b,scope);
+ const ra=scopedRecord(a,scope),rb=scopedRecord(b,scope);
+ const prefix=scope==="career"?"Career":"UFC";
+ const winRate=(r:RecordData|null,s:Summary)=>s.win_rate??(r&&!r.other&&r.wins+r.losses+r.draws>0?r.wins/(r.wins+r.losses+r.draws):null);
+ const rate=(f:Fighter|null|undefined)=>scope==="career"?(f?.career_rating==null?null:f.career_rating.toFixed(1)+" (est.)"):f?.rating;
+ const rows:[string,React.ReactNode,React.ReactNode][]=[
+  [scope==="career"?"Career Rating":"Alpha Rating",rate(a),rate(b)],
+  [prefix+" Record",fighterRecord(a,scope),fighterRecord(b,scope)],
+  [prefix+" Bouts",sa.bouts??(ra?ra.wins+ra.losses+ra.draws+(ra.no_contests??0)+(ra.other??0):null),sb.bouts??(rb?rb.wins+rb.losses+rb.draws+(rb.no_contests??0)+(rb.other??0):null)],
+  [prefix+" Wins",ra?.wins,rb?.wins],[prefix+" Losses",ra?.losses,rb?.losses],
+  [prefix+" Win %",percent(winRate(ra,sa)),percent(winRate(rb,sb))],
+  ["KO/TKO Wins",sa.ko_wins,sb.ko_wins],["Submission Wins",sa.submission_wins,sb.submission_wins],["Decision Wins",sa.decision_wins,sb.decision_wins],
+  ["Finish % of Wins",percent(sa.finish_rate),percent(sb.finish_rate)],
+  ["Current Win Streak",sa.win_streak,sb.win_streak],["Avg. Fight Duration (min)",sa.average_minutes,sb.average_minutes],
+  ["Last "+(scope==="career"?"Professional":"UFC")+" Fight",sa.last_fight,sb.last_fight],
+  ["Height (in)",a?.physical?.height_in,b?.physical?.height_in],["Reach (in)",a?.physical?.reach_in,b?.physical?.reach_in],["Stance",a?.physical?.stance,b?.physical?.stance]
+ ];
+ if(scope==="ufc")for(const k of ["strikes","takedowns","knockdowns","submission_attempts"])rows.push(["Net "+k.replace(/_/g," ")+" / 15 min",a?.stats?.[k],b?.stats?.[k]]);
+ const fmt=(x:React.ReactNode)=>x==null?"Not reported":typeof x==="number"?Number(x.toFixed(1)):x;
+ return rows.map(([k,x,y])=>[fmt(x),k,fmt(y)]);
+}
 const pct=(p:number|null|undefined)=>typeof p==="number"&&Number.isFinite(p)?(p*100).toFixed(1)+"%":"—";
 const odds=(n:number|undefined)=>typeof n==="number"&&Number.isFinite(n)?(n>0?"+":"")+n:"—";
 const implied=(n:number|undefined)=>typeof n==="number"&&Math.abs(n)>=100?(n>0?100/(n+100):Math.abs(n)/(Math.abs(n)+100)):null;
@@ -63,14 +136,21 @@ function MarketCard({name,quotes}:{name:string;quotes:Quote[]}){
   return <article className={box}><h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-cyan-200">{name}</h3>{rows.length?<div className="grid gap-3 sm:grid-cols-2">{rows.map(q=><div key={q.pick} className="rounded-xl border border-white/10 bg-slate-950/40 p-3"><p className="font-black text-white">{q.pick} <span className="text-pink-200">{odds(q.odds)}</span></p><div className="mt-3 grid grid-cols-3 gap-2">{[["Market Prob.",pct(implied(q.odds))],["Alpha Prob.",pct(q.probability)],["Margin Edge",edge(q)===null?"—":(edge(q)!*100).toFixed(1)+" pp"]].map(([k,v])=><div key={k} className="rounded-lg border border-white/10 bg-black/20 p-2"><p className={label}>{k}</p><p className="mt-1 text-sm font-black">{v}</p></div>)}</div>{q.model_status&&<p className="mt-2 text-[11px] text-slate-400">{q.model_status}</p>}</div>)}</div>:<p className="py-4 text-center text-sm text-slate-400">Market unavailable</p>}<div className="mt-3 rounded-xl border border-pink-300/25 bg-pink-300/10 px-4 py-3 text-center"><p className={label+" text-pink-200/75"}>Alpha Pick</p><p className="mt-1 font-black text-pink-200">{pick?pick.pick+" "+odds(pick.odds):"No qualifying selection"}</p></div></article>
 }
 export default function UFCOverview({view="current",next=false}:{view?:"current"|"next"|"projections";next?:boolean}){
- const [events,setEvents]=useState<Event[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState(false);const [selected,setSelected]=useState("");const [tab,setTab]=useState<"methods"|"comparison">("methods");const [market,setMarket]=useState("all");
+ const [events,setEvents]=useState<Event[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState(false);const [selected,setSelected]=useState("");const [tab,setTab]=useState<"methods"|"comparison">("methods");const [market,setMarket]=useState("all");const [scope,setScope]=useState<Scope>("ufc");
  const future=next||view==="next";const projection=view==="projections";
  useEffect(()=>{let alive=true;fetch("/data/ufc/events.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("missing");return r.json()}).then(d=>{if(!Array.isArray(d.events))throw Error("invalid");if(alive)setEvents(d.events)}).catch(()=>{if(alive)setError(true)}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[]);
  const upcoming=useMemo(()=>{const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return events.filter(e=>e.date?.slice(0,10)>=today).sort((a,b)=>a.date.localeCompare(b.date))},[events]);
  const event=upcoming[future?1:0];const {fights,estimates}=useMemo(()=>fightSchedule(event),[event]);const active=fights.find(f=>f.id===selected)??fights[0];
  const a=active?.comparison?.[0],b=active?.comparison?.[1];
- const methods=Object.entries(active?.method_probabilities??{}).filter(([,p])=>Number.isFinite(p)&&p>=0&&p<=1);
- const methodRange={min:Math.min(...methods.map(([,p])=>p)),max:Math.max(...methods.map(([,p])=>p))};
+ const forecast=projection?active:scopeForecast(active,scope);
+ const predictedMethods=Object.entries(forecast?.method_probabilities??{}).filter(([,p])=>Number.isFinite(p)&&p>=0&&p<=1);
+ const predicted=predictedMethods.length===6;
+ const graphRows=[a,b].map((f,i)=>{
+  const name=i?active?.fighter_b:active?.fighter_a;
+  return predicted?predictedMethods.filter(([m])=>m.startsWith(name+" by ")).map(([m,p]):[string,number]=>[m.slice((name?.length??0)+4),p]):methodHistory(f,scope);
+ });
+ const values=graphRows.flat().map(([,p])=>p);
+ const methodRange={min:Math.min(...values),max:Math.max(...values)};
  const heat=(p:number)=>{const t=methodRange.max>methodRange.min?(p-methodRange.min)/(methodRange.max-methodRange.min):.5;return "hsl("+(t*135)+" 65% 35%)"};
  const quotes=(active?.markets??[]).filter(q=>q.pick&&typeof q.odds==="number"&&Math.abs(q.odds)>=100);
  return <main className="space-y-5 pb-16 text-white">
@@ -79,9 +159,14 @@ export default function UFCOverview({view="current",next=false}:{view?:"current"
   <div className="mb-4"><div className="table-scroll mt-2 pb-2"><div className="flex min-w-max gap-2">{fights.map(f=><button key={f.id} type="button" aria-pressed={active?.id===f.id} onClick={()=>{setSelected(f.id);setTab("methods");setMarket("all")}} className={"flex w-[164px] shrink-0 flex-col items-center justify-center rounded-xl border px-3 py-2 text-center transition sm:w-[176px] "+(active?.id===f.id?"border-cyan-300/70 bg-cyan-300/15 shadow-[0_0_20px_rgba(35,216,255,0.25)]":"border-white/10 bg-slate-950/80 hover:border-pink-300/40")}><div className="w-full break-words text-xs font-black leading-tight text-cyan-100">{f.fighter_a}</div><div className="my-0.5 text-[9px] font-black uppercase leading-none text-slate-500">VS</div><div className="w-full break-words text-xs font-black leading-tight text-pink-100">{f.fighter_b}</div><div className="mt-1.5 text-xs font-bold text-slate-400">{fightTime(f,estimates)}</div></button>)}</div></div></div>
   <div className="rounded-3xl border border-cyan-300/15 bg-white/[0.035] p-3 text-center sm:p-4"><div className="text-xs font-black uppercase tracking-[0.3em] text-cyan-200/70">UFC {projection?"Projections":"Slate Summary"}</div><h1 className="mx-auto mt-1 break-words pb-1 text-2xl font-black leading-tight neon-text sm:text-3xl lg:text-4xl">{active?active.fighter_a+" vs "+active.fighter_b:event?.name??"UFC "+(projection?"Projections":"Slate Summary")}</h1>
   {event&&<div className="mt-1.5 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-bold text-slate-400"><span>{event.name}</span><span>{dateLabel(event.date)}</span>{active&&<><span>{fightTime(active,estimates)}</span><span>{active.weight_class??"Division TBD"}{active.scheduled_rounds?" · "+active.scheduled_rounds+" rounds":""}</span></>}</div>}
-  {active?<div className="mt-3 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">{([["a",active.fighter_a,a,active.win_probability_a],["b",active.fighter_b,b,active.win_probability_b]] as const).map(([side,name,f,p],i)=><div key={side} className="contents">{i===1&&<div className="hidden rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-2 text-base font-black md:block">VS</div>}<div className={"min-w-0 rounded-2xl border px-3 py-3 sm:px-4 "+(side==="a"?"border-cyan-300/20 bg-cyan-300/5 text-cyan-200":"border-pink-300/20 bg-pink-300/5 text-pink-200")}><div className="break-words text-base font-black leading-tight sm:text-lg">{name}</div><div className="mt-1 text-xs font-bold text-slate-400">{fighterRecord(f)}</div><div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1"><span className="text-xl font-black tabular-nums">{pct(p)}</span><span className={label}>Win Probability</span></div></div></div>)}</div>:<p className="py-7 text-sm font-bold text-slate-400">{loading?"Loading UFC data…":error?"UFC feed has not been published yet.": "No confirmed fights on this slate."}</p>}
+  {!projection&&<div role="group" aria-label="Statistics scope" className="mt-3 flex flex-wrap justify-center gap-2">{([["career","Career Stats"],["ufc","UFC Stats"]] as const).map(([id,title])=><button key={id} type="button" aria-pressed={scope===id} onClick={()=>setScope(id)} className={button(scope===id)}>{title}</button>)}</div>}
+  {active?<div className="mt-3 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">{([["a",active.fighter_a,a,forecast?.win_probability_a],["b",active.fighter_b,b,forecast?.win_probability_b]] as const).map(([side,name,f,p],i)=><div key={side} className="contents">{i===1&&<div className="hidden rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-2 text-base font-black md:block">VS</div>}<div className={"min-w-0 rounded-2xl border px-3 py-3 sm:px-4 "+(side==="a"?"border-cyan-300/20 bg-cyan-300/5 text-cyan-200":"border-pink-300/20 bg-pink-300/5 text-pink-200")}><div className="break-words text-base font-black leading-tight sm:text-lg">{name}</div><div className="mt-1 text-xs font-bold text-slate-400">{fighterRecord(f,projection?"career":scope)}</div><div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1"><span className="text-xl font-black tabular-nums">{p==null?"N/A":pct(p)}</span><span className={label}>Win Probability</span></div></div></div>)}</div>:<p className="py-7 text-sm font-bold text-slate-400">{loading?"Loading UFC data…":error?"UFC feed has not been published yet.": "No confirmed fights on this slate."}</p>}
   </div></section>
- {projection?<><div className="flex flex-wrap justify-center gap-2">{[["all","All Markets"],...markets].map(([id,name])=><button key={id} onClick={()=>setMarket(id)} className={button(market===id)}>{name}</button>)}</div><Panel><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-black">Fight Projections</h2><MostConfidentBet candidates={quotes.map(q=>({label:q.pick!,probability:q.probability}))}/></div><div className="grid gap-3 xl:grid-cols-2">{markets.filter(([id])=>market==="all"||market===id).map(([id,name])=><MarketCard key={id} name={name} quotes={quotes.filter(q=>q.type===id)}/>)}</div></Panel></>:<Panel><div className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-200/70">Fight Analysis</div><h2 className="mt-1 text-lg font-black">{tab==="methods"?"Method of Victory":"Fighter Comparison"}</h2><div className="my-4 flex flex-wrap justify-center gap-2">{([["methods","Method of Victory Graph"],["comparison","Fighter Comparison"]] as const).map(([id,title])=><button key={id} onClick={()=>setTab(id)} className={button(tab===id)}>{title}</button>)}</div>
- {tab==="methods"?<div className="grid gap-3 lg:grid-cols-2">{[active?.fighter_a,active?.fighter_b].filter(Boolean).map((name,i)=><article key={name} className={box}><h3 className={"mb-3 text-lg font-black "+(i?"text-pink-200":"text-cyan-200")}>{name}</h3>{methods.filter(([m])=>m.startsWith(name+" by ")).map(([m,p])=><div key={m} className="mb-4"><div className="mb-1 flex justify-between text-sm font-bold"><span>{m.slice(name!.length+4)}</span><span className="rounded-lg px-2" style={{backgroundColor:heat(p)}}>{pct(p)}</span></div><div className="h-3 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full" style={{width:(p*100)+"%",backgroundColor:heat(p)}}/></div></div>)}{!methods.some(([m])=>m.startsWith(name+" by "))&&<p className="text-sm text-slate-400">Method probabilities unavailable.</p>}</article>)}{!active&&<p className="py-6 text-center text-slate-400 lg:col-span-2">No fight selected.</p>}</div>:<Table heads={[active?.fighter_a??"Fighter A","Metric",active?.fighter_b??"Fighter B"]} rows={active?[["Alpha Rating",rating(a),rating(b)],["Career Record",fighterRecord(a),fighterRecord(b)],["Career Wins",a?.career_record?.wins,b?.career_record?.wins],["Career Losses",a?.career_record?.losses,b?.career_record?.losses],["Career Win %",careerPercent(a?.career_stats?.win_rate),careerPercent(b?.career_stats?.win_rate)],["KO/TKO Wins",a?.career_stats?.ko_wins,b?.career_stats?.ko_wins],["Submission Wins",a?.career_stats?.submission_wins,b?.career_stats?.submission_wins],["Decision Wins",a?.career_stats?.decision_wins,b?.career_stats?.decision_wins],["Finish % of Wins",careerPercent(a?.career_stats?.finish_rate),careerPercent(b?.career_stats?.finish_rate)],["Current Win Streak",a?.career_stats?.win_streak,b?.career_stats?.win_streak],["Avg. Fight Duration (min)",a?.career_stats?.average_minutes,b?.career_stats?.average_minutes],["Last Professional Fight",a?.career_stats?.last_fight,b?.career_stats?.last_fight],["Height (in)",a?.physical?.height_in,b?.physical?.height_in],["Reach (in)",a?.physical?.reach_in,b?.physical?.reach_in],["Stance",a?.physical?.stance,b?.physical?.stance],...["strikes","takedowns","knockdowns","submission_attempts"].map(k=>["UFC Net "+k.replace(/_/g," ")+" / 15 min",netStat(a,k),netStat(b,k)])].map(([k,x,y])=>[x==null?"Not reported":typeof x==="number"?Number(x.toFixed(1)):x,k,y==null?"Not reported":typeof y==="number"?Number(y.toFixed(1)):y]):[]}/>}</Panel>}
+ {projection?<><div className="flex flex-wrap justify-center gap-2">{[["all","All Markets"],...markets].map(([id,name])=><button key={id} onClick={()=>setMarket(id)} className={button(market===id)}>{name}</button>)}</div><Panel><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-black">Fight Projections</h2><MostConfidentBet candidates={quotes.map(q=>({label:q.pick!,probability:q.probability}))}/></div><div className="grid gap-3 xl:grid-cols-2">{markets.filter(([id])=>market==="all"||market===id).map(([id,name])=><MarketCard key={id} name={name} quotes={quotes.filter(q=>q.type===id)}/>)}</div></Panel></>:<Panel><div className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-200/70">Fight Analysis</div><h2 className="mt-1 text-lg font-black">{tab==="methods"?"Method of Victory":"Fighter Comparison"}</h2><div className="my-4 flex flex-wrap justify-center gap-2">{([["methods","Method of Victory Graph"],["comparison","Fighter Comparison"]] as const).map(([id,title])=><button key={id} type="button" aria-pressed={tab===id} onClick={()=>setTab(id)} className={button(tab===id)}>{title}</button>)}</div>
+ {tab==="methods"?<div className="grid gap-3 lg:grid-cols-2">
+ {active&&<p className="text-center text-xs font-semibold text-slate-400 lg:col-span-2">{predicted?"Projected victory probabilities":(scope==="career"?"Career":"UFC")+" wins by method (% of wins)"}</p>}
+ {[active?.fighter_a,active?.fighter_b].map((name,i)=>name&&<article key={name} className={box}><h3 className={"mb-3 text-lg font-black "+(i?"text-pink-200":"text-cyan-200")}>{name}</h3>{graphRows[i].map(([m,p])=><div key={m} className="mb-4"><div className="mb-1 flex justify-between text-sm font-bold"><span>{m}</span><span className="rounded-lg px-2" style={{backgroundColor:heat(p)}}>{pct(p)}</span></div><div className="h-3 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full" style={{width:(p*100)+"%",backgroundColor:heat(p)}}/></div></div>)}{!graphRows[i].length&&<p className="text-sm text-slate-400">{scopedRecord(i?b:a,scope)?.wins===0?"No recorded wins in this category.":"Method data not available."}</p>}</article>)}
+ {!active&&<p className="py-6 text-center text-slate-400 lg:col-span-2">No fight selected.</p>}</div>:<Table heads={[active?.fighter_a??"Fighter A","Metric",active?.fighter_b??"Fighter B"]} rows={active?comparisonRows(a,b,scope):[]}/>}
+ </Panel>}
  </main>
 }
