@@ -270,7 +270,7 @@ function formatGameCardTime(game: NBAGame) {
 
       return `${displayHour}:${String(
         minute,
-      ).padStart(2, "0")} ${period}`;
+      ).padStart(2, "0")} ${period} CT`;
     }
   }
 
@@ -291,7 +291,8 @@ function formatGameCardTime(game: NBAGame) {
   return date.toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "2-digit",
-  });
+    timeZone: "America/Chicago",
+  }) + " CT";
 }
 
 function TeamMatchupCard({
