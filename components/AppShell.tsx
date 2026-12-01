@@ -208,6 +208,14 @@ const nhlNavItems: NavItem[] = [
   { label: "How To", path: "/how-to", icon: BookOpen },
 ];
 
+const ufcNavItems: NavItem[] = [
+  { label: "Slate Summary", path: "", icon: Home },
+  { label: "Fighters", path: "/fighters", icon: Users },
+  { label: "Rankings", path: "/rankings", icon: Trophy },
+  { label: "Projections", path: "/projections", icon: LineChart },
+  { label: "Alpha Picks", path: "/alpha-picks", icon: Target },
+];
+
 const placeholderNavItems: NavItem[] = [
   { label: "Alpha Picks", path: "/alpha-picks", icon: Trophy },
   {
@@ -265,6 +273,8 @@ export function AppShell({
           ? nbaNavItems
         : activeSport === "NHL"
           ? nhlNavItems
+        : activeSport === "UFC"
+          ? ufcNavItems
         : placeholderNavItems;
 
   function handleSportChange(
@@ -312,7 +322,8 @@ export function AppShell({
     isMLBTomorrowSection ||
     isNFLNextSection ||
     isNBANextSection ||
-    isNHLNextSection;
+    isNHLNextSection ||
+    (activeSport === "UFC" && (pathname === "/ufc/next" || pathname.startsWith("/ufc/next/")));
 
   /*
    * Base route for whichever slate
@@ -333,6 +344,8 @@ export function AppShell({
             : "/nba"
           : activeSport === "NHL"
             ? isNHLNextSection ? "/nhl/next" : "/nhl"
+          : activeSport === "UFC"
+            ? pathname.startsWith("/ufc/next") ? "/ufc/next" : "/ufc"
           : selectedSport.path;
 
   /*
@@ -359,7 +372,7 @@ export function AppShell({
           ? "/nba/next"
           : activeSport === "NHL"
             ? "/nhl/next"
-          : "";
+          : activeSport === "UFC" ? "/ufc/next" : "";
 
   const isCurrentSlateSection =
     !isNextSection &&
