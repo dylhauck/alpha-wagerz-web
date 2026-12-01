@@ -57,7 +57,7 @@ const percent=(v?:number|null)=>typeof v==="number"&&Number.isFinite(v)?(v*100).
 function methodHistory(f:Fighter|null|undefined,scope:Scope):[string,number][]{
  const wins=scopedRecord(f,scope)?.wins;
  const stats=summaryFor(f,scope);
- if(!wins||!methodsList.every(([,key])=>typeof stats[key]==="number"))return [];
+ if(!wins||!methodsList.every(([,key])=>typeof stats[key]==="number"&&Number.isFinite(stats[key])&&stats[key]!>=0&&stats[key]!<=wins))return [];
  return methodsList.map(([label,key])=>[label,stats[key]!/wins]);
 }
 function comparisonRows(a:Fighter|null|undefined,b:Fighter|null|undefined,scope:Scope):React.ReactNode[][]{
@@ -128,7 +128,33 @@ const box="rounded-2xl border border-white/10 bg-white/[0.035] p-4";
 const label="text-[10px] font-black uppercase tracking-widest text-slate-500";
 const markets=[["moneyline","Moneyline"],["spread","Spread"],["total","Total Rounds"],["ko","KO/TKO"],["submission","Submission"],["decision","Decision"],["distance","Fight Distance"],["round","Round Betting"]] as const;
 function Panel({children}:{children:React.ReactNode}){return <section className="glass rounded-3xl p-4 sm:p-6">{children}</section>}
-function Table({heads,rows}:{heads:string[];rows:React.ReactNode[][]}){return <div className="overflow-x-auto"><table className="w-full min-w-[460px] border-separate border-spacing-y-2 text-sm"><thead><tr>{heads.map(h=><th key={h} className="px-3 py-3 text-left text-[11px] font-black uppercase tracking-wider text-slate-400">{h}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i} className="bg-white/[0.045]">{row.map((v,j)=><td key={j} className="px-3 py-3 font-semibold text-slate-200">{v}</td>)}</tr>)}</tbody></table>{!rows.length&&<p className="py-6 text-center text-sm text-slate-400">No verified data available.</p>}</div>}
+function Table({heads,rows}:{heads:string[];rows:React.ReactNode[][]}){
+ const sections:Record<string,string>={"Career Rating":"Record & Performance","Alpha Rating":"Record & Performance","KO/TKO Wins":"Methods of Victory","Current Win Streak":"Recent Form","Height (in)":"Tale of the Tape","Net strikes / 15 min":"Technical Statistics"};
+ const display=(value:React.ReactNode,side:"a"|"b")=>{
+  const missing=value==="Not reported"||value==null;
+  return <span className={"break-words tabular-nums "+(missing?"text-xs font-medium text-slate-500":side==="a"?"font-bold text-cyan-100":"font-bold text-pink-100")}>{value}</span>;
+ };
+ return <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/25">
+  <div className="overflow-x-auto"><table className="w-full table-fixed border-collapse text-center text-xs sm:text-sm">
+   <colgroup><col className="w-[34%]"/><col className="w-[32%]"/><col className="w-[34%]"/></colgroup>
+   <thead><tr className="border-b border-white/10 bg-slate-950/45">
+    <th scope="col" className="break-words border-t-2 border-cyan-400/70 bg-cyan-400/[0.06] px-2 py-4 text-sm font-black text-cyan-200 sm:px-4 sm:text-base">{heads[0]}</th>
+    <th scope="col" className="px-1 py-4 text-[10px] font-black uppercase tracking-widest text-slate-400">{heads[1]}</th>
+    <th scope="col" className="break-words border-t-2 border-pink-400/70 bg-pink-400/[0.06] px-2 py-4 text-sm font-black text-pink-200 sm:px-4 sm:text-base">{heads[2]}</th>
+   </tr></thead>
+   <tbody>{rows.flatMap(([a,metric,b],i)=>{
+    const section=sections[String(metric)];
+    const row=<tr key={"row-"+i} className={"border-b border-white/[0.045] transition-colors hover:bg-white/[0.045] "+(i%2?"bg-white/[0.015]":"")}>
+     <td className="px-2 py-3 sm:px-4">{display(a,"a")}</td>
+     <th scope="row" className="border-x border-white/[0.035] bg-slate-950/20 px-1.5 py-3 font-semibold text-slate-300 sm:px-3">{metric}</th>
+     <td className="px-2 py-3 sm:px-4">{display(b,"b")}</td>
+    </tr>;
+    return section?[<tr key={"section-"+i} className="border-y border-white/[0.06] bg-slate-900/80"><th colSpan={3} className="px-3 py-2.5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">{section}</th></tr>,row]:[row];
+   })}</tbody>
+  </table></div>
+  {!rows.length&&<p className="py-6 text-center text-sm text-slate-400">No verified data available.</p>}
+ </div>;
+}
 function MarketCard({name,quotes}:{name:string;quotes:Quote[]}){
   const best=new Map<string,Quote>();for(const q of quotes){if(!q.pick||typeof q.odds!=="number"||Math.abs(q.odds)<100)continue;const old=best.get(q.pick);if(!old||q.odds>(old.odds??-Infinity))best.set(q.pick,q)}
   const rows=[...best.values()].sort((a,b)=>(b.probability??-1)-(a.probability??-1));
@@ -142,16 +168,13 @@ export default function UFCOverview({view="current",next=false}:{view?:"current"
  const upcoming=useMemo(()=>{const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return events.filter(e=>e.date?.slice(0,10)>=today).sort((a,b)=>a.date.localeCompare(b.date))},[events]);
  const event=upcoming[future?1:0];const {fights,estimates}=useMemo(()=>fightSchedule(event),[event]);const active=fights.find(f=>f.id===selected)??fights[0];
  const a=active?.comparison?.[0],b=active?.comparison?.[1];
- const forecast=projection?active:scopeForecast(active,scope);
+ const forecast=projection?active:scope==="ufc"?scopeForecast(active,"ufc"):undefined;
  const predictedMethods=Object.entries(forecast?.method_probabilities??{}).filter(([,p])=>Number.isFinite(p)&&p>=0&&p<=1);
- const predicted=predictedMethods.length===6;
+ const predicted=scope==="ufc"&&predictedMethods.length===6;
  const graphRows=[a,b].map((f,i)=>{
   const name=i?active?.fighter_b:active?.fighter_a;
   return predicted?predictedMethods.filter(([m])=>m.startsWith(name+" by ")).map(([m,p]):[string,number]=>[m.slice((name?.length??0)+4),p]):methodHistory(f,scope);
  });
- const values=graphRows.flat().map(([,p])=>p);
- const methodRange={min:Math.min(...values),max:Math.max(...values)};
- const heat=(p:number)=>{const t=methodRange.max>methodRange.min?(p-methodRange.min)/(methodRange.max-methodRange.min):.5;return "hsl("+(t*135)+" 65% 35%)"};
  const quotes=(active?.markets??[]).filter(q=>q.pick&&typeof q.odds==="number"&&Math.abs(q.odds)>=100);
  return <main className="space-y-5 pb-16 text-white">
  <div className="flex justify-center"><div className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-5 py-2 text-center text-xs font-black uppercase tracking-[0.2em] text-cyan-200">{loading?"Loading UFC Slate…":event?fights.length+" UFC Fights Loaded For "+dateLabel(event.date):"UFC "+(projection?"Projections":"Slate Summary")}</div></div>
@@ -160,13 +183,22 @@ export default function UFCOverview({view="current",next=false}:{view?:"current"
   <div className="rounded-3xl border border-cyan-300/15 bg-white/[0.035] p-3 text-center sm:p-4"><div className="text-xs font-black uppercase tracking-[0.3em] text-cyan-200/70">UFC {projection?"Projections":"Slate Summary"}</div><h1 className="mx-auto mt-1 break-words pb-1 text-2xl font-black leading-tight neon-text sm:text-3xl lg:text-4xl">{active?active.fighter_a+" vs "+active.fighter_b:event?.name??"UFC "+(projection?"Projections":"Slate Summary")}</h1>
   {event&&<div className="mt-1.5 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-bold text-slate-400"><span>{event.name}</span><span>{dateLabel(event.date)}</span>{active&&<><span>{fightTime(active,estimates)}</span><span>{active.weight_class??"Division TBD"}{active.scheduled_rounds?" · "+active.scheduled_rounds+" rounds":""}</span></>}</div>}
   {!projection&&<div role="group" aria-label="Statistics scope" className="mt-3 flex flex-wrap justify-center gap-2">{([["career","Career Stats"],["ufc","UFC Stats"]] as const).map(([id,title])=><button key={id} type="button" aria-pressed={scope===id} onClick={()=>setScope(id)} className={button(scope===id)}>{title}</button>)}</div>}
-  {active?<div className="mt-3 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">{([["a",active.fighter_a,a,forecast?.win_probability_a],["b",active.fighter_b,b,forecast?.win_probability_b]] as const).map(([side,name,f,p],i)=><div key={side} className="contents">{i===1&&<div className="hidden rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-2 text-base font-black md:block">VS</div>}<div className={"min-w-0 rounded-2xl border px-3 py-3 sm:px-4 "+(side==="a"?"border-cyan-300/20 bg-cyan-300/5 text-cyan-200":"border-pink-300/20 bg-pink-300/5 text-pink-200")}><div className="break-words text-base font-black leading-tight sm:text-lg">{name}</div><div className="mt-1 text-xs font-bold text-slate-400">{fighterRecord(f,projection?"career":scope)}</div><div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1"><span className="text-xl font-black tabular-nums">{p==null?"N/A":pct(p)}</span><span className={label}>Win Probability</span></div></div></div>)}</div>:<p className="py-7 text-sm font-bold text-slate-400">{loading?"Loading UFC data…":error?"UFC feed has not been published yet.": "No confirmed fights on this slate."}</p>}
+  {active?<div className="mt-3 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">{([["a",active.fighter_a,a,forecast?.win_probability_a],["b",active.fighter_b,b,forecast?.win_probability_b]] as const).map(([side,name,f,p],i)=><div key={side} className="contents">{i===1&&<div className="hidden rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-2 text-base font-black md:block">VS</div>}<div className={"min-w-0 rounded-2xl border px-3 py-3 sm:px-4 "+(side==="a"?"border-cyan-300/20 bg-cyan-300/5 text-cyan-200":"border-pink-300/20 bg-pink-300/5 text-pink-200")}><div className="break-words text-base font-black leading-tight sm:text-lg">{name}</div><div className="mt-1 text-xs font-bold text-slate-400">{fighterRecord(f,projection?"career":scope)}</div>{(projection||scope==="ufc")&&<div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1"><span className="text-xl font-black tabular-nums">{p==null?"N/A":pct(p)}</span><span className={label}>Win Probability</span></div>}</div></div>)}</div>:<p className="py-7 text-sm font-bold text-slate-400">{loading?"Loading UFC data…":error?"UFC feed has not been published yet.": "No confirmed fights on this slate."}</p>}
   </div></section>
  {projection?<><div className="flex flex-wrap justify-center gap-2">{[["all","All Markets"],...markets].map(([id,name])=><button key={id} onClick={()=>setMarket(id)} className={button(market===id)}>{name}</button>)}</div><Panel><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-black">Fight Projections</h2><MostConfidentBet candidates={quotes.map(q=>({label:q.pick!,probability:q.probability}))}/></div><div className="grid gap-3 xl:grid-cols-2">{markets.filter(([id])=>market==="all"||market===id).map(([id,name])=><MarketCard key={id} name={name} quotes={quotes.filter(q=>q.type===id)}/>)}</div></Panel></>:<Panel><div className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-200/70">Fight Analysis</div><h2 className="mt-1 text-lg font-black">{tab==="methods"?"Method of Victory":"Fighter Comparison"}</h2><div className="my-4 flex flex-wrap justify-center gap-2">{([["methods","Method of Victory Graph"],["comparison","Fighter Comparison"]] as const).map(([id,title])=><button key={id} type="button" aria-pressed={tab===id} onClick={()=>setTab(id)} className={button(tab===id)}>{title}</button>)}</div>
- {tab==="methods"?<div className="grid gap-3 lg:grid-cols-2">
- {active&&<p className="text-center text-xs font-semibold text-slate-400 lg:col-span-2">{predicted?"Projected victory probabilities":(scope==="career"?"Career":"UFC")+" wins by method (% of wins)"}</p>}
- {[active?.fighter_a,active?.fighter_b].map((name,i)=>name&&<article key={name} className={box}><h3 className={"mb-3 text-lg font-black "+(i?"text-pink-200":"text-cyan-200")}>{name}</h3>{graphRows[i].map(([m,p])=><div key={m} className="mb-4"><div className="mb-1 flex justify-between text-sm font-bold"><span>{m}</span><span className="rounded-lg px-2" style={{backgroundColor:heat(p)}}>{pct(p)}</span></div><div className="h-3 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full" style={{width:(p*100)+"%",backgroundColor:heat(p)}}/></div></div>)}{!graphRows[i].length&&<p className="text-sm text-slate-400">{scopedRecord(i?b:a,scope)?.wins===0?"No recorded wins in this category.":"Method data not available."}</p>}</article>)}
- {!active&&<p className="py-6 text-center text-slate-400 lg:col-span-2">No fight selected.</p>}</div>:<Table heads={[active?.fighter_a??"Fighter A","Metric",active?.fighter_b??"Fighter B"]} rows={active?comparisonRows(a,b,scope):[]}/>}
+ {tab==="methods"?<div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/25">
+ {active?<><div className="border-b border-white/10 bg-slate-950/40 px-3 py-3 text-center text-xs font-semibold text-slate-400">{predicted?"Projected victory probabilities":(scope==="career"?"Career":"UFC")+" wins by method (% of wins)"}</div>
+ <div className="grid grid-cols-[minmax(0,1fr)_minmax(76px,0.65fr)_minmax(0,1fr)] items-center gap-2 border-b border-white/10 px-3 py-4 text-center sm:gap-4 sm:px-5">
+  <h3 className="break-words text-sm font-black text-cyan-200 sm:text-base">{active.fighter_a}</h3><span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Method</span><h3 className="break-words text-sm font-black text-pink-200 sm:text-base">{active.fighter_b}</h3>
+ </div>
+ <div className="divide-y divide-white/[0.06] px-3 sm:px-5">{methodsList.map(([method])=>{
+  const left=graphRows[0].find(([m])=>m===method)?.[1],right=graphRows[1].find(([m])=>m===method)?.[1];
+  return <div key={method} className="grid grid-cols-[minmax(0,1fr)_minmax(76px,0.65fr)_minmax(0,1fr)] items-center gap-2 py-4 sm:gap-4 sm:py-5">
+   <div className="min-w-0"><div className="mb-2 text-right text-sm font-black tabular-nums text-cyan-200 sm:text-base">{left==null?"N/A":pct(left)}</div><div className="flex h-2.5 justify-end overflow-hidden rounded-full bg-slate-800/80 sm:h-3"><div className="h-full rounded-full bg-gradient-to-l from-cyan-300 to-blue-600 transition-all duration-300" style={{width:(left==null?0:Math.max(0,Math.min(1,left))*100)+"%"}}/></div></div>
+   <div className="text-center text-xs font-black text-slate-200 sm:text-sm">{method}</div>
+   <div className="min-w-0"><div className="mb-2 text-left text-sm font-black tabular-nums text-pink-200 sm:text-base">{right==null?"N/A":pct(right)}</div><div className="h-2.5 overflow-hidden rounded-full bg-slate-800/80 sm:h-3"><div className="h-full rounded-full bg-gradient-to-r from-pink-300 to-fuchsia-600 transition-all duration-300" style={{width:(right==null?0:Math.max(0,Math.min(1,right))*100)+"%"}}/></div></div>
+  </div>;
+ })}</div></>:<p className="py-6 text-center text-slate-400">No fight selected.</p>}</div>:<Table heads={[active?.fighter_a??"Fighter A","Metric",active?.fighter_b??"Fighter B"]} rows={active?comparisonRows(a,b,scope):[]}/>}
  </Panel>}
  </main>
 }
