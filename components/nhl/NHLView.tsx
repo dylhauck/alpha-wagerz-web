@@ -18,7 +18,8 @@ type Goalie = { player_id: string; name: string; team: string; games: number; sa
 type Team = { team: string; games: number; wins: number; goals_for_per_game: number; goals_against_per_game: number };
 type Player = { player_id: string; name: string; team: string; position: string; games: number; goals: number; assists: number; points: number; shots: number; goals_per_game: number; shots_per_game: number };
 type Projection = { game_id: number; away: string; home: string; away_goals: number | null; home_goals: number | null; sample_games: number; probabilities?: { away_win_probability: number; home_win_probability: number; away_puck_line_plus_1_5_probability: number; home_puck_line_minus_1_5_probability: number; calibrated: boolean; method: string } | null };
-type History = { game_id: number; players: Array<{ player_id: string; player: string; team: string; opponent: string; position: string; games: number; goals: number; assists: number; points: number; shots: number; goals_per_game: number; shots_per_game: number }> };
+type HistorySeason = "current" | "last" | "three";
+type History = { game_id: number; players: Array<{ player_id: string; player: string; team: string; opponent: string; position: string; games: number; goals: number; assists: number; points: number; shots: number; goals_per_game: number; shots_per_game: number }>; seasons?: Record<HistorySeason, History["players"]> };
 type Mode = "summary" | "players" | "teams" | "projections" | "injuries" | "how-to";
 const files = ["slate", "anytime_goals", "matchup_history", "players", "teams", "projections", "period_projections", "injuries", "live_team_markets"] as const;
 type Data = Record<(typeof files)[number], any>;
@@ -44,6 +45,8 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
   const [data,setData]=useState<Partial<Data>>({});
   const [selected,setSelected]=useState<number|null>(null);
   const [tab,setTab]=useState<"goals"|"history">("goals");
+  const [historySeason,setHistorySeason]=useState<HistorySeason>("three");
+  const [historyPosition,setHistoryPosition]=useState("ALL");
   const [goalPosition,setGoalPosition]=useState("ALL");
   const [projectionPeriod,setProjectionPeriod]=useState("Full Game");
   const [loading,setLoading]=useState(true);
@@ -73,9 +76,10 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
   const teams=(data.teams?.teams||[]) as Team[];
   const projections=(data.projections?.games||[]) as Projection[];
   const goals=(data.anytime_goals?.games||[]).find((g:{game_id:number})=>g.game_id===active?.game_id)?.players as GoalPlayer[]|undefined;
-  const history=(data.matchup_history?.games||[]).find((g:History)=>g.game_id===active?.game_id)?.players as History["players"]|undefined;
+  const historyGame=(data.matchup_history?.games||[]).find((g:History)=>g.game_id===active?.game_id) as History|undefined;
+  const history=historyGame?.seasons?.[historySeason] ?? (historySeason==="three"?historyGame?.players:undefined) ?? [];
   const playerPositions=useMemo(()=>new Map(players.map(p=>[String(p.player_id),p.position?.toUpperCase()||""])),[players]);
-  const goalPositionOf=(p:GoalPlayer)=>{
+  const goalPositionOf=(p:{player_id:string;position?:string})=>{
     const raw=String(p.position||playerPositions.get(String(p.player_id))||"").trim().toUpperCase();
     if(raw==="L"||raw==="LEFT WING"||raw==="LEFT WINGER")return "LW";
     if(raw==="R"||raw==="RIGHT WING"||raw==="RIGHT WINGER")return "RW";
@@ -140,7 +144,7 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
       {active&&<section className="glass overflow-hidden rounded-3xl">
         <div className="px-5 py-4">
           <div className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-200/70">{tab==="goals"?"Anytime Goal Probability":"Matchup History"}</div>
-          <h2 className="mt-1 text-lg font-black text-white">{active.away} Players vs {active.home}</h2>
+          <h2 className="mt-1 text-lg font-black text-white">{tab==="history"?"Player Matchup History":`${active.away} Players vs ${active.home}`}</h2>
           <div className="mt-3 flex justify-center"><div className="flex rounded-xl border border-white/10 bg-slate-950/70 p-1">
         {[["goals","Anytime Goal Graph"],["history","Matchup History"]].map(([key,label])=><button key={key} onClick={()=>setTab(key as "goals"|"history")}
           className={`rounded-lg px-5 py-2.5 text-xs font-black uppercase tracking-wider ${tab===key?"border border-cyan-300/50 bg-cyan-300/15 text-cyan-100":"text-slate-500"}`}>{label}</button>)}
@@ -175,7 +179,26 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
                 ])}/>
               </section>;
             })}
-          </div></>:<><p className="mb-4 text-xs text-slate-400">Verified individual player statistics in completed games against today’s opponent. GP is the number of available head-to-head boxscores.</p><Table heads={["Player","Team","Opponent","Pos","GP","Goals","Assists","Points","Shots","Goals/G","Shots/G"]} rows={(history||[]).map(p=>[p.player,p.team,p.opponent,p.position,p.games,p.goals,p.assists,p.points,p.shots,p.goals_per_game.toFixed(2),p.shots_per_game.toFixed(2)])}/></>}
+          </div></>:<div className="grid gap-3">
+          {([["Away Players",active.away,active.home,active.away_logo],["Home Players",active.home,active.away,active.home_logo]] as const).map(([side,team,opponent,logo])=>{
+            const rows=history.filter(p=>p.team===team&&(historyPosition==="ALL"||goalPositionOf(p)===historyPosition));
+            const buttonClass=(selected:boolean)=>`rounded-xl border px-3 py-2 text-xs font-black uppercase tracking-wider transition ${selected?"border-cyan-300/60 bg-cyan-300/20 text-cyan-100":"border-white/10 bg-slate-950/60 text-slate-400 hover:border-white/30 hover:text-white"}`;
+            return <section key={team} className="overflow-hidden rounded-2xl border border-cyan-300/20 bg-slate-950/30">
+              <div className="border-b border-white/10 bg-white/[0.035] px-4 py-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <img src={logo||`https://assets.nhle.com/logos/nhl/svg/${team}_light.svg`} alt="" className="h-11 w-11 object-contain"/>
+                    <div><div className="text-xs font-black uppercase tracking-[0.18em] text-cyan-200">{side}</div><h3 className="text-lg font-black text-white">{team} Players vs {opponent}</h3></div>
+                  </div>
+                  <div className="flex flex-wrap gap-2">{([["current","Current Season"],["last","Last Season"],["three","Last 3 Seasons"]] as const).map(([key,label])=><button key={key} type="button" aria-pressed={historySeason===key} onClick={()=>setHistorySeason(key)} className={buttonClass(historySeason===key)}>{label}</button>)}</div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">{["ALL","C","LW","RW","D"].map(position=><button key={position} type="button" aria-pressed={historyPosition===position} onClick={()=>setHistoryPosition(position)} className={buttonClass(historyPosition===position)}>{position}</button>)}</div>
+              </div>
+              <Table heads={["Player","Pos","GP","Goals","Assists","Points","Shots","Goals/G","Shots/G"]} rows={rows.map(p=>[p.player,goalPositionOf(p),p.games,p.goals,p.assists,p.points,p.shots,p.goals_per_game.toFixed(2),p.shots_per_game.toFixed(2)])}/>
+            </section>;
+          })}
+        </div>}
+
         </div>
       </section>}
     </>:mode==="players"?<><Panel><Title>NHL Skater Statistics</Title><p className="mb-3 text-xs text-slate-400">Completed games in the current historical sample. GP is observed appearances, not full-season totals.</p><Table heads={["Player","Team","Pos","GP","Goals","Assists","Points","Shots","Goals/G","Shots/G"]} rows={players.map(p=>[p.name,p.team,p.position,p.games,p.goals,p.assists,p.points,p.shots,p.goals_per_game.toFixed(2),p.shots_per_game.toFixed(2)])}/></Panel><Panel><Title>NHL Goaltenders</Title><p className="mb-3 text-xs text-amber-200/80">Historical appearances only; these are not confirmed starters for the upcoming slate.</p><Table heads={["Goalie","Team","GP","Saves","Shots Against","Goals Against","Save %","GA/Appearance"]} rows={goalies.map(g=>[g.name,g.team,g.games,g.saves,g.shots_against,g.goals_against,g.save_percentage==null?"—":(g.save_percentage*100).toFixed(1)+"%",g.goals_against_per_appearance.toFixed(2)])}/></Panel></>
