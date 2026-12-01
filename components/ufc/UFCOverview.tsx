@@ -5,8 +5,8 @@ type Fighter={name:string;rating?:number|null;initial_rating?:number;wins?:numbe
 type Quote={type:string;pick?:string;odds?:number;probability?:number|null;model_status?:string};
 type Fight={id:string;fighter_a:string;fighter_b:string;weight_class?:string;status?:string;win_probability_a?:number|null;win_probability_b?:number|null;win_model_status?:string;win_model_cohort?:string;method_probabilities?:Record<string,number>;method_model_status?:string;comparison?:(Fighter|null)[];markets?:Quote[];scheduled_rounds?:number;session_start_time?:string;session_time_source?:string;scheduled_time?:string};
 type Event={id:string;name?:string;date:string;fights?:Fight[]};
-const fighterRecord=(f?:Fighter|null)=>{const r=f?.career_record;return r? r.wins+"-"+r.losses+"-"+r.draws+(r.no_contests?" ("+r.no_contests+" NC)":"")+" · Career":f?.wins!=null?f.wins+"-"+f.losses+"-"+(f.other??0)+" · Tracked bouts":"Career record not reported"};
-const netStat=(f:Fighter|null|undefined,key:string)=>f?.stats?.[key]??(f?.wins==null?"No tracked bouts":"Not reported");
+const fighterRecord=(f?:Fighter|null)=>{const r=f?.career_record;return r? r.wins+"-"+r.losses+"-"+r.draws+(r.no_contests?" ("+r.no_contests+" NC)":"")+" · Career":"Career record pending verification"};
+const netStat=(f:Fighter|null|undefined,key:string)=>f?.stats?.[key]??"No measured bouts";
 const pct=(p:number|null|undefined)=>typeof p==="number"&&Number.isFinite(p)?(p*100).toFixed(1)+"%":"—";
 const odds=(n:number|undefined)=>typeof n==="number"&&Number.isFinite(n)?(n>0?"+":"")+n:"—";
 const implied=(n:number|undefined)=>typeof n==="number"&&Math.abs(n)>=100?(n>0?100/(n+100):Math.abs(n)/(Math.abs(n)+100)):null;
