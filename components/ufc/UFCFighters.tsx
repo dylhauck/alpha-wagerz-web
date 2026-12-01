@@ -130,7 +130,6 @@ function RankingFilters({gender, division, divisions, onGender, onDivision}: {
 type Official = {division:string;rank:number;name:string;url:string};
 export default function UFCFighters({ rankings=false }: { rankings?:boolean }) {
   const [official,setOfficial]=useState<Official[]>([]);
-  const [officialDate,setOfficialDate]=useState("");
   const [officialMode,setOfficialMode]=useState(true);
   const [gender,setGender]=useState<RankingGender>("men");
   const [rankingClass,setRankingClass]=useState("");
@@ -150,7 +149,7 @@ export default function UFCFighters({ rankings=false }: { rankings?:boolean }) {
       .catch(()=>{if(active)setStatus("UFC fighter data unavailable.")});
     return ()=>{active=false};
   },[rankings]);
-  useEffect(()=>{if(!rankings)return;let active=true;fetch("/data/ufc/official_rankings.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("missing");return r.json()}).then(d=>{if(active&&Array.isArray(d.rankings)){setOfficial(d.rankings);setOfficialDate(d.updated_at??"")}}).catch(()=>{});return()=>{active=false}},[rankings]);
+  useEffect(()=>{if(!rankings)return;let active=true;fetch("/data/ufc/official_rankings.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("missing");return r.json()}).then(d=>{if(active&&Array.isArray(d.rankings)){setOfficial(d.rankings)}}).catch(()=>{});return()=>{active=false}},[rankings]);
   const divisions=useMemo(()=>Array.from(new Set(rows.filter(r=>historicalGender(r)===gender).map(r=>cleanDivision(r.weight_class)))).sort(),[rows,gender]);
   const rankingDivisions=useMemo(()=>orderedDivisions(officialMode?official.filter(r=>rankingGender(r.division)===gender).map(r=>rankingDivision(r.division)):rows.filter(r=>historicalGender(r)===gender).map(r=>rankingDivision(r.weight_class))),[officialMode,official,rows,gender]);
   const visibleOfficial=useMemo(()=>official.filter(r=>rankingGender(r.division)===gender&&(!rankingClass||rankingDivision(r.division)===rankingClass)),[official,gender,rankingClass]);
@@ -162,7 +161,24 @@ export default function UFCFighters({ rankings=false }: { rankings?:boolean }) {
     {rankings&&<div className="flex flex-wrap justify-center gap-2">{[true,false].map(mode=><button key={String(mode)} onClick={()=>{setOfficialMode(mode);setGender("men");setRankingClass("");setDivision("")}} aria-pressed={officialMode===mode} className={filterPill(officialMode===mode,"source")}>{mode?"Official UFC":"Alpha Ratings"}</button>)}</div>}
     {!rankings&&<section className="glass rounded-3xl p-4 sm:p-5"><GenderButtons gender={gender} onGender={g=>{setGender(g);setDivision("");setRankingClass("")}}/></section>}
     {rankings&&<RankingFilters gender={gender} division={rankingClass} divisions={rankingDivisions} onGender={g=>{setGender(g);setRankingClass("");setDivision("")}} onDivision={setRankingClass}/>}
-    {rankings&&officialMode?<section className="glass space-y-4 rounded-3xl p-4 sm:p-6"><p className="text-cyan-300">Official UFC rankings {officialDate?"· Updated "+officialDate.slice(0,10):""}</p>{visibleOfficial.length?<div className={"grid gap-4 "+(rankingClass?"mx-auto w-full max-w-2xl":"lg:grid-cols-2 xl:grid-cols-3")}>{officialGroups.map(d=><article key={d} className="rounded-2xl border border-white/10 bg-[#0b1325]/70 p-4"><h2 className="mb-3 text-lg font-bold text-pink-400">{d}</h2>{visibleOfficial.filter(r=>rankingDivision(r.division)===d&&(d!=="Pound-for-Pound"||r.rank!==0)).sort((a,b)=>a.rank-b.rank).map(r=><div key={r.rank+":"+r.name} className="flex gap-4 border-t border-white/10 py-2 text-sm"><span className="w-16 text-cyan-300">{r.rank===0?"Champion":r.rank}</span><span>{r.name}</span></div>)}</article>)}</div>:<p className="text-slate-400">{official.length?"No official rankings for this selection.":"Official rankings feed unavailable."}</p>}</section>:<><section className="glass relative z-20 !overflow-visible rounded-3xl p-6"><div className={"mx-auto grid w-full max-w-4xl grid-cols-1 items-center gap-3 sm:grid-cols-2 "+(rankings?"lg:grid-cols-[minmax(0,1fr)_220px]":"lg:grid-cols-[minmax(0,1fr)_220px_220px]")}>
+    {rankings&&officialMode?<section className="glass rounded-3xl p-3 sm:p-5">
+      {visibleOfficial.length?<div className={"grid w-full gap-4 "+(rankingClass?"grid-cols-1":"lg:grid-cols-2 xl:grid-cols-3")}>
+        {officialGroups.map(d=><article key={d} className="min-w-0 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b1325]/70">
+          <h2 className="border-b border-white/10 bg-slate-950/40 px-5 py-4 text-xl font-black text-pink-400 sm:px-6">{d}</h2>
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="border-b border-white/10 bg-[#091120]">
+              <tr><th scope="col" className="w-24 px-4 py-3 text-center text-[11px] font-black uppercase tracking-wider text-slate-400 sm:w-32">Rank</th><th scope="col" className="px-4 py-3 text-[11px] font-black uppercase tracking-wider text-slate-400 sm:px-6">Fighter</th></tr>
+            </thead>
+            <tbody>{visibleOfficial.filter(r=>rankingDivision(r.division)===d&&(d!=="Pound-for-Pound"||r.rank!==0)).sort((a,b)=>a.rank-b.rank).map(r=>
+              <tr key={r.rank+":"+r.name} className={"border-b border-white/[0.07] transition last:border-b-0 hover:bg-cyan-300/[0.05] "+(r.rank===0?"bg-pink-500/[0.08]":"even:bg-white/[0.025]")}>
+                <td className="px-3 py-3 text-center font-black tabular-nums text-cyan-300">{r.rank===0?<span className="rounded-lg border border-pink-400/30 bg-pink-500/15 px-2 py-1 text-[10px] uppercase tracking-wide text-pink-200">Champion</span>:r.rank}</td>
+                <td className="break-words px-4 py-3 font-bold text-white sm:px-6">{r.name}</td>
+              </tr>
+            )}</tbody>
+          </table>
+        </article>)}
+      </div>:<p className="py-6 text-center text-slate-400">{official.length?"No official rankings for this selection.":"Official rankings feed unavailable."}</p>}
+    </section>:<><section className="glass relative z-20 !overflow-visible rounded-3xl p-6"><div className={"mx-auto grid w-full max-w-4xl grid-cols-1 items-center gap-3 sm:grid-cols-2 "+(rankings?"lg:grid-cols-[minmax(0,1fr)_220px]":"lg:grid-cols-[minmax(0,1fr)_220px_220px]")}>
       <div className={"relative min-w-0 "+(rankings?"":"sm:col-span-2 lg:col-span-1")}><Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"/><input aria-label="Search fighters" placeholder="Search fighters" value={query} onChange={e=>setQuery(e.target.value)} className="h-11 w-full rounded-xl border border-white/10 bg-slate-950/60 py-2 pl-11 pr-4 text-sm font-bold text-white outline-none transition focus:border-cyan-300/50"/></div>
       {!rankings&&<FighterFilter label="Weight class" value={division} onChange={setDivision} options={[{value:"",label:"All Divisions"},...divisions.map(d=>({value:d,label:d}))]}/>}
       <FighterFilter label="Sort fighters" value={sort} options={columns.map(([key,title])=>({value:key,label:title}))} onChange={next=>{const k=next as SortKey;setSort(k);setDesc(!["name","weight_class","stance"].includes(k))}}/>
