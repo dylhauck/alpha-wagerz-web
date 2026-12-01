@@ -13,5 +13,5 @@ export default function UFCLayout({children}:{children:React.ReactNode}) {
     const day=events[next?1:0]?.date;
     if(active&&day){const parsed=new Date(day.slice(0,10)+"T12:00:00Z");if(!Number.isNaN(parsed.valueOf()))setDate(new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(parsed));}
   }).catch(()=>{});return()=>{active=false}},[next]);
-  return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{date||"UFC · "+(next?"Future Slate":"Next Slate")}</div></div>{children}</AppShell>
+  return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{date||"Event date unavailable"}</div></div>{children}</AppShell>
 }
