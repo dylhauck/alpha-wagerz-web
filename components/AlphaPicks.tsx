@@ -86,7 +86,15 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
     const away = String(game.away_team ?? game.away ?? market.away_team ?? "");
     const home = String(game.home_team ?? game.home ?? market.home_team ?? "");
     if (!away || !home) continue;
-    if (sport === "nba") {
+    if (sport === "ufc") {
+      if (game.status !== "scheduled" || !Array.isArray(market.quotes)) continue;
+      const best = new Map<string, any>();
+      for (const q of market.quotes) {
+        if (q.type !== "moneyline" || typeof q.pick !== "string" || num(q.odds) === null || Math.abs(q.odds) < 100) continue;
+        if (!best.has(q.pick) || q.odds > best.get(q.pick).odds) best.set(q.pick, q);
+      }
+      for (const q of best.values()) add(game, q.pick, q.odds, q.probability, String(q.bookmaker) + " + UFC holdout-tested win model");
+    } else if (sport === "nba") {
       const model = game.model ?? {};
       const full = market.full_game ?? {};
       const ml = full.moneyline;
@@ -298,7 +306,7 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
   return out.sort((a, b) => b.probability - a.probability);
 }
 
-function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, maxLegs = 20, requirePositiveEdge = true, rankByConfidence = false, ticketLimit = 6): Ticket[] {
+function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, maxLegs = 20, requirePositiveEdge = true, rankByConfidence = false, ticketLimit = 6, distinctGames = false): Ticket[] {
   const MIN_LEGS = minLegs;
   const MAX_LEGS = Math.min(maxLegs, 20);
   // Keep one outcome per matchup, and consider as many as 20 distinct games.
@@ -372,6 +380,7 @@ function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, m
       for (const state of beams[count]) {
         // One selection per player, and no opposing game-market outcomes.
         if (state.legs.some(existing => existing.id === leg.id ||
+          (distinctGames && existing.game === leg.game) ||
           (leg.marketType === "player_prop" && existing.marketType === "player_prop" &&
             existing.game === leg.game && playerName(existing) === playerName(leg)) ||
           (leg.marketType !== "player_prop" && existing.game === leg.game &&
@@ -584,7 +593,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     // probability; a high win chance alone is not a favorable wager.
     const expandedCategory = categoryTab === "player_prop" || categoryTab === "combos";
     const ranked = eligibleLegs
-      .filter(leg => leg.odds >= -150 && (expandedCategory || sport === "nhl" || leg.probability > probabilityFromOdds(leg.odds)))
+      .filter(leg => leg.odds >= -150 && ((expandedCategory && sport !== "ufc") || sport === "nhl" || leg.probability > probabilityFromOdds(leg.odds)))
       .sort((a, b) => expandedCategory ? b.probability - a.probability :
         (b.probability - probabilityFromOdds(b.odds)) - (a.probability - probabilityFromOdds(a.odds)) ||
         b.probability - a.probability);
@@ -599,7 +608,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     };
     const choose = (options: Leg[]) => {
       for (const leg of options) {
-        if (selected.length >= (expandedCategory ? 9 : 6)) break;
+        if (selected.length >= (expandedCategory && sport !== "ufc" ? 9 : 6)) break;
         if (selected.some(existing => conflicts(existing, leg))) continue;
         if (expandedCategory && leg.marketType === "player_prop" &&
           selected.some(existing => existing.marketType === "player_prop" && playerName(existing) === playerName(leg))) continue;
@@ -627,7 +636,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     signature: string; tickets: Ticket[];
   }>({ signature: "", tickets: [] });
   const expandedParlayCategory = categoryTab === "player_prop" || categoryTab === "combos";
-  const smallSlateTeamParlay = mainTab === "parlay" && slateGameCount > 0 && slateGameCount <= 4 &&
+  const smallSlateTeamParlay = sport !== "ufc" && mainTab === "parlay" && slateGameCount > 0 && slateGameCount <= 4 &&
     (categoryTab === "moneyline" || categoryTab === "spread" || categoryTab === "total");
   const nbaTeamLotto = sport === "nba" && mainTab === "lotto" &&
     (categoryTab === "spread" || categoryTab === "total");
@@ -639,9 +648,10 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       const tickets = makeParlays(
         eligibleLegs, mainTab === "lotto" ? 10000 : smallSlateTeamParlay ? -100000 : 500,
         categoryTab === "combos", smallSlateTeamParlay ? Math.min(3, slateGameCount) : 3, 20,
-        !smallSlateTeamParlay && !expandedParlayCategory && !nbaTeamLotto && sport !== "nhl",
+        sport === "ufc" || (!smallSlateTeamParlay && !expandedParlayCategory && !nbaTeamLotto && sport !== "nhl"),
         smallSlateTeamParlay || expandedParlayCategory || nbaTeamLotto,
-        expandedParlayCategory ? 9 : 6
+        sport === "ufc" ? 6 : expandedParlayCategory ? 9 : 6,
+        sport === "ufc"
       );
       setComputedTickets({ signature: searchSignature, tickets });
     }, 0);
