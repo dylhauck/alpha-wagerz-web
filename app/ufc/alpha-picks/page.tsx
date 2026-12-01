@@ -1,2 +1,3 @@
 import AlphaPicks from "@/components/AlphaPicks";
-export default function Page() { return <AlphaPicks sport="ufc" />; }
+import { AppShell } from "@/components/AppShell";
+export default function Page() { return <AppShell><AlphaPicks sport="ufc" /></AppShell>; }
