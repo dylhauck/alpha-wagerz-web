@@ -2,28 +2,28 @@
   "samples": 3966,
   "validated": true,
   "test_samples": 794,
-  "brier": 0.2276144849234467,
+  "brier": 0.22761449221496424,
   "model": "Chronological regularized logistic / Elo, holdout tested",
   "cohorts": {
     "established": {
       "samples": 3966,
       "validated": true,
       "test_samples": 794,
-      "brier": 0.2276144849234467,
+      "brier": 0.22761449221496424,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "limited": {
       "samples": 2630,
       "validated": true,
       "test_samples": 526,
-      "brier": 0.23555766523782382,
+      "brier": 0.23555766492897093,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "newcomer": {
       "samples": 1690,
       "validated": true,
       "test_samples": 338,
-      "brier": 0.23741591285469069,
+      "brier": 0.23741591285469063,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "debut": {
@@ -43,7 +43,7 @@
     "samples": 8673,
     "validated": true,
     "test_samples": 4337,
-    "log_loss": 0.9675568077168069,
+    "log_loss": 0.9675568077168135,
     "baseline_log_loss": 1.0140946156383055
   },
   "finish_model": {
@@ -51,7 +51,14 @@
     "validated": true,
     "test_samples": 1494,
     "log_loss": 1.9930658103646957,
-    "baseline_log_loss": 2.0412444413315862
+    "baseline_log_loss": 2.0412444413315862,
+    "sparse_cohort": {
+      "samples": 5543,
+      "validated": true,
+      "test_samples": 2772,
+      "log_loss": 1.9330777266947772,
+      "baseline_log_loss": 1.9551351851213339
+    }
   },
   "history_events": 798,
   "source_events": 798,
@@ -233,7 +240,7 @@
       "Gabriel Bonfim"
     ],
     "cached_profiles": 3,
-    "attempted_profiles": 116,
+    "attempted_profiles": 113,
     "cohorts": {
       "newcomer": {
         "samples": 0,
@@ -248,6 +255,19 @@
       "samples": 0,
       "validated": false
     }
+  },
+  "market_coverage": {
+    "provider_events": 64,
+    "requested_bookmakers": [
+      "FanDuel",
+      "DraftKings"
+    ],
+    "matched_fights": 0,
+    "snapshots": 0,
+    "quoted_fights": 0,
+    "quotes": 0,
+    "observed_markets": [],
+    "status": "no_quotes"
   },
   "slates": [
     {
