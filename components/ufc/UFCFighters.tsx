@@ -154,6 +154,7 @@ export default function UFCFighters({ rankings=false }: { rankings?:boolean }) {
   const rankingDivisions=useMemo(()=>orderedDivisions(officialMode?official.filter(r=>rankingGender(r.division)===gender).map(r=>rankingDivision(r.division)):rows.filter(r=>historicalGender(r)===gender).map(r=>rankingDivision(r.weight_class))),[officialMode,official,rows,gender]);
   const visibleOfficial=useMemo(()=>official.filter(r=>rankingGender(r.division)===gender&&(!rankingClass||rankingDivision(r.division)===rankingClass)&&(rankingDivision(r.division)!=="Pound-for-Pound"||r.rank!==0)&&r.name.toLowerCase().includes(query.trim().toLowerCase())),[official,gender,rankingClass,query]);
   const officialGroups=useMemo(()=>orderedDivisions(visibleOfficial.map(r=>rankingDivision(r.division))),[visibleOfficial]);
+  const officialFighterCount=useMemo(()=>new Set(visibleOfficial.map(r=>r.url?.match(/\/athlete\/([^/?#]+)/i)?.[1]?.toLowerCase()||r.name.trim().toLowerCase())).size,[visibleOfficial]);
   const filtered=useMemo(()=>rows.filter(r=>historicalGender(r)===gender&&(!rankings||!rankingClass||rankingDivision(r.weight_class)===rankingClass)&&(!division||cleanDivision(r.weight_class)===division)&&r.name.toLowerCase().includes(query.trim().toLowerCase())).sort((a,b)=>{const x=value(a,sort),y=value(b,sort);if(x==null)return y==null?0:1;if(y==null)return -1;const cmp=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y));return desc?-cmp:cmp}),[rows,query,division,sort,desc,rankings,gender,rankingClass]);
   const stat=(v:number|null|undefined)=>typeof v==="number"&&Number.isFinite(v)?v.toFixed(1):"—";
   return <main className="space-y-5 pb-16 text-white">
@@ -163,7 +164,7 @@ export default function UFCFighters({ rankings=false }: { rankings?:boolean }) {
     {rankings&&<RankingFilters gender={gender} division={rankingClass} divisions={rankingDivisions} onGender={g=>{setGender(g);setRankingClass("");setDivision("")}} onDivision={setRankingClass}/>}
     {rankings&&<section className="glass rounded-3xl p-6">
       <div className="relative mx-auto w-full max-w-md"><Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"/><input aria-label="Search fighters" placeholder="Search fighters" value={query} onChange={e=>setQuery(e.target.value)} className="h-11 w-full rounded-xl border border-white/10 bg-slate-950/60 py-2 pl-11 pr-4 text-sm font-bold text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50"/></div>
-      {!officialMode&&<div className="mt-4 flex justify-center"><div className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-cyan-200">{filtered.length.toLocaleString()} Fighters</div></div>}
+      <div className="mt-4 flex justify-center"><div className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-cyan-200">{(officialMode?officialFighterCount:filtered.length).toLocaleString()} Fighters</div></div>
     </section>}
     {rankings&&officialMode?<section className="glass rounded-3xl p-3 sm:p-5">
       {visibleOfficial.length?<div className={"grid w-full gap-4 "+(rankingClass||officialGroups.length===1?"grid-cols-1":"lg:grid-cols-2 xl:grid-cols-3")}>
