@@ -184,7 +184,7 @@ function startTime(g: SlateGame) {
         hour: "numeric",
         minute: "2-digit",
         timeZone: "America/Chicago",
-      });
+      }) + " CT";
 }
 
 // ============================================================
