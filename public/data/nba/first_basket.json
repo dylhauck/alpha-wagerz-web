@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T19:05:24.475844+00:00",
+  "generated_at": "2026-12-01T19:56:03.739936+00:00",
   "slate_type": "current",
   "games": [
     {
@@ -850,8 +850,7 @@
       "lineup_sources": {
         "away": "previous_confirmed_lineup",
         "away_previous_game_id": "401910057",
-        "home": "previous_confirmed_lineup",
-        "home_previous_game_id": "401910064"
+        "home": "projected_by_minutes"
       },
       "projected_starters": [
         {
@@ -895,12 +894,12 @@
           "fg_pct": 0.286
         },
         {
-          "player_id": 201142,
-          "player_name": "Kevin Durant",
+          "player_id": 1641708,
+          "player_name": "Amen Thompson",
           "team": "HOU",
           "side": "home",
-          "minutes": 35.0,
-          "fg_pct": 0.657
+          "minutes": 39.5,
+          "fg_pct": 0.565
         },
         {
           "player_id": 1631095,
@@ -911,6 +910,14 @@
           "fg_pct": 0.533
         },
         {
+          "player_id": 201142,
+          "player_name": "Kevin Durant",
+          "team": "HOU",
+          "side": "home",
+          "minutes": 35.0,
+          "fg_pct": 0.657
+        },
+        {
           "player_id": 1630578,
           "player_name": "Alperen Sengun",
           "team": "HOU",
@@ -919,20 +926,12 @@
           "fg_pct": 0.522
         },
         {
-          "player_id": 1627832,
-          "player_name": "Fred VanVleet",
+          "player_id": 1631131,
+          "player_name": "Oscar Tshiebwe",
           "team": "HOU",
           "side": "home",
-          "minutes": 0.0,
-          "fg_pct": 0.0
-        },
-        {
-          "player_id": 1641708,
-          "player_name": "Amen Thompson",
-          "team": "HOU",
-          "side": "home",
-          "minutes": 39.5,
-          "fg_pct": 0.565
+          "minutes": 28.0,
+          "fg_pct": 0.75
         }
       ],
       "source": "ESPN NBA play-by-play",
@@ -942,7 +941,7 @@
           "player_id": 1630567,
           "player_name": "Scottie Barnes",
           "team": "TOR",
-          "probability": 19.73,
+          "probability": 19.08,
           "first_shot_rate": 80.0,
           "first_basket_rate": 40.0,
           "starts_sample": 5,
@@ -953,29 +952,40 @@
           "player_id": 201142,
           "player_name": "Kevin Durant",
           "team": "HOU",
-          "probability": 13.58,
+          "probability": 13.13,
           "first_shot_rate": 0.0,
           "first_basket_rate": 16.67,
           "starts_sample": 6,
           "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
+          "lineup_status": "projected_by_minutes"
         },
         {
           "player_id": 1641708,
           "player_name": "Amen Thompson",
           "team": "HOU",
-          "probability": 13.24,
+          "probability": 12.8,
           "first_shot_rate": 50.0,
           "first_basket_rate": 16.67,
           "starts_sample": 6,
           "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
+          "lineup_status": "projected_by_minutes"
+        },
+        {
+          "player_id": 1631131,
+          "player_name": "Oscar Tshiebwe",
+          "team": "HOU",
+          "probability": 11.33,
+          "first_shot_rate": null,
+          "first_basket_rate": null,
+          "starts_sample": 0,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "projected_by_minutes"
         },
         {
           "player_id": 1627751,
           "player_name": "Jakob Poeltl",
           "team": "TOR",
-          "probability": 9.09,
+          "probability": 8.79,
           "first_shot_rate": 0.0,
           "first_basket_rate": 20.0,
           "starts_sample": 5,
@@ -986,29 +996,29 @@
           "player_id": 1631095,
           "player_name": "Jabari Smith Jr.",
           "team": "HOU",
-          "probability": 7.53,
+          "probability": 7.28,
           "first_shot_rate": 16.67,
           "first_basket_rate": 0.0,
           "starts_sample": 6,
           "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
+          "lineup_status": "projected_by_minutes"
         },
         {
           "player_id": 1630578,
           "player_name": "Alperen Sengun",
           "team": "HOU",
-          "probability": 7.19,
+          "probability": 6.95,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 6,
           "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
+          "lineup_status": "projected_by_minutes"
         },
         {
           "player_id": 1630193,
           "player_name": "Immanuel Quickley",
           "team": "TOR",
-          "probability": 6.59,
+          "probability": 6.38,
           "first_shot_rate": 33.33,
           "first_basket_rate": 0.0,
           "starts_sample": 6,
@@ -1019,7 +1029,7 @@
           "player_id": 1642266,
           "player_name": "Ja'Kobe Walter",
           "team": "TOR",
-          "probability": 5.14,
+          "probability": 4.97,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 6,
@@ -1030,21 +1040,10 @@
           "player_id": 1643512,
           "player_name": "Allen Graves",
           "team": "TOR",
-          "probability": 3.41,
+          "probability": 3.3,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 4,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1627832,
-          "player_name": "Fred VanVleet",
-          "team": "HOU",
-          "probability": 3.03,
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
           "estimate_source": "historical_blend",
           "lineup_status": "previous_confirmed_lineup"
         }
