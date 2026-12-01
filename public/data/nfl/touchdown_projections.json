@@ -1,163 +1,53 @@
 {
   "players": [
     {
-      "player_id": "00-0039150",
-      "player": "Bryce Young",
-      "team": "CAR",
-      "opponent": "TB",
+      "player_id": "00-0036945",
+      "player": "Justin Fields",
+      "team": "KC",
+      "opponent": "LAR",
       "position": "QB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 9.5,
-      "touchdown_lambda": 0.0993,
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 18.3,
+      "touchdown_lambda": 0.2018,
       "scoring": {
-        "rushing_td_probability": 9.5,
+        "rushing_td_probability": 18.3,
         "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0993,
+        "rushing_lambda": 0.2018,
         "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.889
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.982
       },
       "matchup": {
-        "overall_factor": 0.918,
-        "rushing_factor": 1.022,
-        "passing_factor": 0.917
-      },
-      "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.1,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.16,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.127,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 0.833,
-        "projected_rushing_tds": 0.09,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 95.7
-      },
-      "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.1,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.16,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.09,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0038102",
-      "player": "Kenny Pickett",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "QB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 7.0,
-      "touchdown_lambda": 0.0728,
-      "scoring": {
-        "rushing_td_probability": 7.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0728,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.938
-      },
-      "matchup": {
-        "overall_factor": 0.958,
-        "rushing_factor": 1.011,
-        "passing_factor": 0.919
+        "overall_factor": 1.004,
+        "rushing_factor": 1.008,
+        "passing_factor": 0.999
       },
       "inputs": {
         "current_games": 3,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.13,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.095,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 0.77,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 4.3
-      },
-      "actual_data": {
-        "current_games": 3,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.13,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0036555",
-      "player": "Chuba Hubbard",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "RB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 62.6,
-      "touchdown_lambda": 0.9829,
-      "scoring": {
-        "rushing_td_probability": 55.4,
-        "receiving_td_probability": 16.1,
-        "rushing_lambda": 0.8076,
-        "receiving_lambda": 0.1752
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.936
-      },
-      "matchup": {
-        "overall_factor": 0.987,
-        "rushing_factor": 0.996,
-        "passing_factor": 0.955
-      },
-      "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.9,
-        "current_receiving_td_rate": 0.2,
         "career_rushing_td_rate": 0.37,
-        "career_receiving_td_rate": 0.08,
-        "regressed_rushing_td_rate": 0.664,
-        "regressed_receiving_td_rate": 0.147,
-        "usage_factor": 1.173,
-        "projected_rushing_tds": 0.85,
-        "projected_receiving_tds": 0.18,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.269,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 0.75,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 31.6
+        "usage_percentage": 0.9
       },
       "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.9,
-        "current_receiving_tds_per_game": 0.2,
+        "current_games": 3,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
         "career_rushing_tds_per_game": 0.37,
-        "career_receiving_tds_per_game": 0.08,
-        "projected_rushing_tds": 0.85,
-        "projected_receiving_tds": 0.18,
-        "projected_team_points": 21.1,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.1,
         "injury_status": ""
       },
       "model": {
@@ -166,108 +56,163 @@
       }
     },
     {
-      "player_id": "00-0036265",
-      "player": "AJ Dillon",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "RB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 13.5,
-      "touchdown_lambda": 0.1445,
+      "player_id": "00-0033873",
+      "player": "Patrick Mahomes",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "QB",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 9.2,
+      "touchdown_lambda": 0.0969,
       "scoring": {
-        "rushing_td_probability": 12.1,
-        "receiving_td_probability": 1.6,
-        "rushing_lambda": 0.1284,
-        "receiving_lambda": 0.0161
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.938
-      },
-      "matchup": {
-        "overall_factor": 0.991,
-        "rushing_factor": 0.995,
-        "passing_factor": 0.933
-      },
-      "inputs": {
-        "current_games": 4,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.24,
-        "career_receiving_td_rate": 0.03,
-        "regressed_rushing_td_rate": 0.16,
-        "regressed_receiving_td_rate": 0.02,
-        "usage_factor": 0.803,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 6.7
-      },
-      "actual_data": {
-        "current_games": 4,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.24,
-        "career_receiving_tds_per_game": 0.03,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040394",
-      "player": "Anthony Tyus III",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "RB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 12.7,
-      "touchdown_lambda": 0.136,
-      "scoring": {
-        "rushing_td_probability": 12.7,
+        "rushing_td_probability": 9.2,
         "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.136,
+        "rushing_lambda": 0.0969,
         "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.929
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.98
       },
       "matchup": {
-        "overall_factor": 1.003,
-        "rushing_factor": 1.003,
-        "passing_factor": 0.946
+        "overall_factor": 1.007,
+        "rushing_factor": 1.014,
+        "passing_factor": 1.007
       },
       "inputs": {
-        "current_games": 7,
-        "current_rushing_td_rate": 0.14,
+        "current_games": 11,
+        "current_rushing_td_rate": 0.09,
         "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.14,
+        "career_rushing_td_rate": 0.15,
         "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.14,
+        "regressed_rushing_td_rate": 0.115,
         "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 0.881,
+        "projected_rushing_tds": 0.09,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 99.1
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.09,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.15,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.09,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0038134",
+      "player": "Kenneth Walker III",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "RB",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 69.4,
+      "touchdown_lambda": 1.1839,
+      "scoring": {
+        "rushing_td_probability": 55.2,
+        "receiving_td_probability": 31.6,
+        "rushing_lambda": 0.8036,
+        "receiving_lambda": 0.3803
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.993
+      },
+      "matchup": {
+        "overall_factor": 1.007,
+        "rushing_factor": 1.006,
+        "passing_factor": 1.009
+      },
+      "inputs": {
+        "current_games": 8,
+        "current_rushing_td_rate": 0.88,
+        "current_receiving_td_rate": 0.5,
+        "career_rushing_td_rate": 0.55,
+        "career_receiving_td_rate": 0.09,
+        "regressed_rushing_td_rate": 0.715,
+        "regressed_receiving_td_rate": 0.295,
+        "usage_factor": 1.129,
+        "projected_rushing_tds": 0.88,
+        "projected_receiving_tds": 0.49,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 33.0
+      },
+      "actual_data": {
+        "current_games": 8,
+        "current_rushing_tds_per_game": 0.88,
+        "current_receiving_tds_per_game": 0.5,
+        "career_rushing_tds_per_game": 0.55,
+        "career_receiving_tds_per_game": 0.09,
+        "projected_rushing_tds": 0.88,
+        "projected_receiving_tds": 0.49,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0041013",
+      "player": "Emmett Johnson",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "RB",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 41.5,
+      "touchdown_lambda": 0.536,
+      "scoring": {
+        "rushing_td_probability": 23.7,
+        "receiving_td_probability": 23.4,
+        "rushing_lambda": 0.27,
+        "receiving_lambda": 0.266
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.981
+      },
+      "matchup": {
+        "overall_factor": 1.007,
+        "rushing_factor": 1.007,
+        "passing_factor": 1.007
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.27,
+        "current_receiving_td_rate": 0.27,
+        "career_rushing_td_rate": 0.27,
+        "career_receiving_td_rate": 0.27,
+        "regressed_rushing_td_rate": 0.27,
+        "regressed_receiving_td_rate": 0.27,
         "usage_factor": 1.0,
-        "projected_rushing_tds": 0.13,
-        "projected_receiving_tds": 0.0,
+        "projected_rushing_tds": 0.27,
+        "projected_receiving_tds": 0.26,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 0.6
+        "usage_percentage": 14.6
       },
       "actual_data": {
-        "current_games": 7,
-        "current_rushing_tds_per_game": 0.14,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.14,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.13,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.27,
+        "current_receiving_tds_per_game": 0.27,
+        "career_rushing_tds_per_game": 0.27,
+        "career_receiving_tds_per_game": 0.27,
+        "projected_rushing_tds": 0.27,
+        "projected_receiving_tds": 0.26,
+        "projected_team_points": 22.1,
         "injury_status": ""
       },
       "model": {
@@ -276,53 +221,53 @@
       }
     },
     {
-      "player_id": "00-0039344",
-      "player": "Jonathon Brooks",
-      "team": "CAR",
-      "opponent": "TB",
+      "player_id": "00-0040078",
+      "player": "Brashard Smith",
+      "team": "KC",
+      "opponent": "LAR",
       "position": "RB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 3.0,
+      "touchdown_lambda": 0.03,
       "scoring": {
         "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
+        "receiving_td_probability": 3.0,
         "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
+        "receiving_lambda": 0.03
       },
       "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.938
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.982
       },
       "matchup": {
-        "overall_factor": 0.973,
-        "rushing_factor": 0.993,
-        "passing_factor": 0.958
+        "overall_factor": 1.0,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.0
       },
       "inputs": {
         "current_games": 2,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.0,
         "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
+        "career_receiving_td_rate": 0.05,
         "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.087,
+        "regressed_receiving_td_rate": 0.04,
+        "usage_factor": 0.75,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 8.4
+        "usage_percentage": 0.7
       },
       "actual_data": {
         "current_games": 2,
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.0,
         "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.05,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
+        "projected_team_points": 22.1,
         "injury_status": ""
       },
       "model": {
@@ -331,12 +276,12 @@
       }
     },
     {
-      "player_id": "00-0040644",
-      "player": "Trevor Etienne",
-      "team": "CAR",
-      "opponent": "TB",
+      "player_id": "00-0038489",
+      "player": "Ben VanSumeren",
+      "team": "KC",
+      "opponent": "LAR",
       "position": "RB",
-      "game_id": "2026_12_CAR_TB",
+      "game_id": "2026_13_KC_LA",
       "touchdown_probability": 0.0,
       "touchdown_lambda": 0.0,
       "scoring": {
@@ -346,236 +291,16 @@
         "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.938
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.982
       },
       "matchup": {
-        "overall_factor": 0.985,
+        "overall_factor": 1.004,
         "rushing_factor": 1.0,
-        "passing_factor": 0.964
+        "passing_factor": 0.999
       },
       "inputs": {
-        "current_games": 6,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.3,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 5.6
-      },
-      "actual_data": {
-        "current_games": 6,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0031610",
-      "player": "Darren Waller",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "TE",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 28.4,
-      "touchdown_lambda": 0.3334,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 28.4,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.3334
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.875
-      },
-      "matchup": {
-        "overall_factor": 0.918,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.918
-      },
-      "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.4,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.31,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.36,
-        "usage_factor": 0.895,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.35,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 5.9
-      },
-      "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.4,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.31,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.35,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0037005",
-      "player": "Tommy Tremble",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "TE",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 24.1,
-      "touchdown_lambda": 0.2762,
-      "scoring": {
-        "rushing_td_probability": 0.3,
-        "receiving_td_probability": 23.9,
-        "rushing_lambda": 0.003,
-        "receiving_lambda": 0.2732
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.9
-      },
-      "matchup": {
-        "overall_factor": 0.918,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.918
-      },
-      "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.3,
-        "career_rushing_td_rate": 0.01,
-        "career_receiving_td_rate": 0.17,
-        "regressed_rushing_td_rate": 0.004,
-        "regressed_receiving_td_rate": 0.242,
-        "usage_factor": 1.136,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.27,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 5.0
-      },
-      "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.3,
-        "career_rushing_tds_per_game": 0.01,
-        "career_receiving_tds_per_game": 0.17,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.27,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040187",
-      "player": "Mitchell Evans",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "TE",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 9.8,
-      "touchdown_lambda": 0.103,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 9.8,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.103
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.9
-      },
-      "matchup": {
-        "overall_factor": 0.911,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.916
-      },
-      "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.1,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.12,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.109,
-        "usage_factor": 1.025,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.09,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 2.7
-      },
-      "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.1,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.12,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.09,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0036825",
-      "player": "Feleipe Franks",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "TE",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.938
-      },
-      "matchup": {
-        "overall_factor": 0.983,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.946
-      },
-      "inputs": {
-        "current_games": 7,
+        "current_games": 2,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.0,
         "career_rushing_td_rate": 0.0,
@@ -590,14 +315,14 @@
         "usage_percentage": 0.0
       },
       "actual_data": {
-        "current_games": 7,
+        "current_games": 2,
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.0,
         "career_rushing_tds_per_game": 0.0,
         "career_receiving_tds_per_game": 0.0,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
+        "projected_team_points": 22.1,
         "injury_status": ""
       },
       "model": {
@@ -606,287 +331,12 @@
       }
     },
     {
-      "player_id": "00-0040124",
-      "player": "Tetairoa McMillan",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 32.5,
-      "touchdown_lambda": 0.3932,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 32.5,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.3932
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.875
-      },
-      "matchup": {
-        "overall_factor": 0.917,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.917
-      },
-      "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.4,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.41,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.404,
-        "usage_factor": 1.043,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.35,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 12.0
-      },
-      "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.4,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.41,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.35,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039491",
-      "player": "Jalen Coker",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 27.4,
-      "touchdown_lambda": 0.3201,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 27.4,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.3201
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.879
-      },
-      "matchup": {
-        "overall_factor": 0.916,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.916
-      },
-      "inputs": {
-        "current_games": 9,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.33,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.26,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.297,
-        "usage_factor": 1.145,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.29,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 9.3
-      },
-      "actual_data": {
-        "current_games": 9,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.33,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.26,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.29,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039342",
-      "player": "Xavier Legette",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 14.0,
-      "touchdown_lambda": 0.1511,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 14.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.1511
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.938
-      },
-      "matchup": {
-        "overall_factor": 0.916,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.916
-      },
-      "inputs": {
-        "current_games": 2,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.22,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.176,
-        "usage_factor": 0.859,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 4.1
-      },
-      "actual_data": {
-        "current_games": 2,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.22,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0037614",
-      "player": "John Metchie III",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 9.4,
-      "touchdown_lambda": 0.0985,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 9.4,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0985
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.909
-      },
-      "matchup": {
-        "overall_factor": 0.915,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.915
-      },
-      "inputs": {
-        "current_games": 9,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.11,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.09,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.101,
-        "usage_factor": 0.97,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.1,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 4.0
-      },
-      "actual_data": {
-        "current_games": 9,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.11,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.09,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.1,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0033589",
-      "player": "David Moore",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 9.0,
-      "touchdown_lambda": 0.0943,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 9.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0943
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.938
-      },
-      "matchup": {
-        "overall_factor": 0.911,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.911
-      },
-      "inputs": {
-        "current_games": 6,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.22,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.126,
-        "usage_factor": 0.75,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.9
-      },
-      "actual_data": {
-        "current_games": 6,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.22,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0038840",
-      "player": "Brycen Tremayne",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
+      "player_id": "00-0040959",
+      "player": "Jaydn Ott",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "RB",
+      "game_id": "2026_13_KC_LA",
       "touchdown_probability": 0.0,
       "touchdown_lambda": 0.0,
       "scoring": {
@@ -896,71 +346,16 @@
         "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.938
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.982
       },
       "matchup": {
-        "overall_factor": 0.917,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.917
+        "overall_factor": 1.006,
+        "rushing_factor": 1.006,
+        "passing_factor": 0.999
       },
       "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.032,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 1.9
-      },
-      "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040265",
-      "player": "Ja'Seem Reed",
-      "team": "CAR",
-      "opponent": "TB",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 21.1,
-        "scoring_factor": 0.938
-      },
-      "matchup": {
-        "overall_factor": 0.983,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.946
-      },
-      "inputs": {
-        "current_games": 1,
+        "current_games": 4,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.0,
         "career_rushing_td_rate": 0.0,
@@ -968,6 +363,666 @@
         "regressed_rushing_td_rate": 0.0,
         "regressed_receiving_td_rate": 0.0,
         "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 2.7
+      },
+      "actual_data": {
+        "current_games": 4,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040547",
+      "player": "Nate Carter",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "RB",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.982
+      },
+      "matchup": {
+        "overall_factor": 1.0,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.999
+      },
+      "inputs": {
+        "current_games": 3,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 0.796,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 1.4
+      },
+      "actual_data": {
+        "current_games": 3,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0030506",
+      "player": "Travis Kelce",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "TE",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 32.2,
+      "touchdown_lambda": 0.3883,
+      "scoring": {
+        "rushing_td_probability": 3.2,
+        "receiving_td_probability": 29.9,
+        "rushing_lambda": 0.0328,
+        "receiving_lambda": 0.3555
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.778
+      },
+      "matchup": {
+        "overall_factor": 1.005,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.006
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.09,
+        "current_receiving_td_rate": 0.36,
+        "career_rushing_td_rate": 0.02,
+        "career_receiving_td_rate": 0.45,
+        "regressed_rushing_td_rate": 0.061,
+        "regressed_receiving_td_rate": 0.398,
+        "usage_factor": 0.903,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.35,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 8.1
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.09,
+        "current_receiving_tds_per_game": 0.36,
+        "career_rushing_tds_per_game": 0.02,
+        "career_receiving_tds_per_game": 0.45,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.35,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0036637",
+      "player": "Noah Gray",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "TE",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 9.6,
+      "touchdown_lambda": 0.1006,
+      "scoring": {
+        "rushing_td_probability": 0.3,
+        "receiving_td_probability": 9.3,
+        "rushing_lambda": 0.0025,
+        "receiving_lambda": 0.098
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 1.006,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.006
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.09,
+        "career_rushing_td_rate": 0.01,
+        "career_receiving_td_rate": 0.12,
+        "regressed_rushing_td_rate": 0.004,
+        "regressed_receiving_td_rate": 0.103,
+        "usage_factor": 1.007,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.09,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 3.6
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.09,
+        "career_rushing_tds_per_game": 0.01,
+        "career_receiving_tds_per_game": 0.12,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.09,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040081",
+      "player": "Jake Briningstool",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "TE",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.982
+      },
+      "matchup": {
+        "overall_factor": 1.011,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.011
+      },
+      "inputs": {
+        "current_games": 8,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 1.2
+      },
+      "actual_data": {
+        "current_games": 8,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0038104",
+      "player": "Tyquan Thornton",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 31.7,
+      "touchdown_lambda": 0.381,
+      "scoring": {
+        "rushing_td_probability": 0.8,
+        "receiving_td_probability": 31.1,
+        "rushing_lambda": 0.0084,
+        "receiving_lambda": 0.3726
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.98
+      },
+      "matchup": {
+        "overall_factor": 1.006,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.006
+      },
+      "inputs": {
+        "current_games": 4,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.5,
+        "career_rushing_td_rate": 0.02,
+        "career_receiving_td_rate": 0.17,
+        "regressed_rushing_td_rate": 0.013,
+        "regressed_receiving_td_rate": 0.28,
+        "usage_factor": 1.051,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.49,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 5.2
+      },
+      "actual_data": {
+        "current_games": 4,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.5,
+        "career_rushing_tds_per_game": 0.02,
+        "career_receiving_tds_per_game": 0.17,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.49,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0039067",
+      "player": "Rashee Rice",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 26.2,
+      "touchdown_lambda": 0.3033,
+      "scoring": {
+        "rushing_td_probability": 0.8,
+        "receiving_td_probability": 25.5,
+        "rushing_lambda": 0.0085,
+        "receiving_lambda": 0.2948
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 1.006,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.006
+      },
+      "inputs": {
+        "current_games": 8,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.25,
+        "career_rushing_td_rate": 0.03,
+        "career_receiving_td_rate": 0.44,
+        "regressed_rushing_td_rate": 0.015,
+        "regressed_receiving_td_rate": 0.345,
+        "usage_factor": 0.941,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.25,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 8.5
+      },
+      "actual_data": {
+        "current_games": 8,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.25,
+        "career_rushing_tds_per_game": 0.03,
+        "career_receiving_tds_per_game": 0.44,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.25,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0038997",
+      "player": "Josh Downs",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 23.3,
+      "touchdown_lambda": 0.2648,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 23.3,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.2648
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.97
+      },
+      "matchup": {
+        "overall_factor": 1.008,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.008
+      },
+      "inputs": {
+        "current_games": 3,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.33,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.22,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.25,
+        "usage_factor": 0.912,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.32,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 6.4
+      },
+      "actual_data": {
+        "current_games": 3,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.33,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.22,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.32,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0039894",
+      "player": "Xavier Worthy",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 18.1,
+      "touchdown_lambda": 0.1992,
+      "scoring": {
+        "rushing_td_probability": 1.6,
+        "receiving_td_probability": 16.7,
+        "rushing_lambda": 0.0166,
+        "receiving_lambda": 0.1826
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 1.006,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.006
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.18,
+        "career_rushing_td_rate": 0.07,
+        "career_receiving_td_rate": 0.22,
+        "regressed_rushing_td_rate": 0.029,
+        "regressed_receiving_td_rate": 0.197,
+        "usage_factor": 0.937,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.18,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 7.1
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.18,
+        "career_rushing_tds_per_game": 0.07,
+        "career_receiving_tds_per_game": 0.22,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.18,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040298",
+      "player": "Andrew Armstrong",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 13.1,
+      "touchdown_lambda": 0.14,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 13.1,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.14
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 1.008,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.008
+      },
+      "inputs": {
+        "current_games": 7,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.14,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.14,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.14,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.14,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 1.2
+      },
+      "actual_data": {
+        "current_games": 7,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.14,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.14,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.14,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040890",
+      "player": "Cyrus Allen",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 10.4,
+      "touchdown_lambda": 0.11,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 10.4,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.11
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 1.006,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.006
+      },
+      "inputs": {
+        "current_games": 9,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.11,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.11,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.11,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.11,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 2.9
+      },
+      "actual_data": {
+        "current_games": 9,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.11,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.11,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.11,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040646",
+      "player": "Jalen Royals",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 8.4,
+      "touchdown_lambda": 0.0874,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 8.4,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0874
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 1.003,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.003
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.09,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.08,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.086,
+        "usage_factor": 0.998,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.09,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 2.1
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.09,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.08,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.09,
+        "projected_team_points": 22.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0034386",
+      "player": "Justin Watson",
+      "team": "KC",
+      "opponent": "LAR",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 8.3,
+      "touchdown_lambda": 0.0862,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 8.3,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0862
+      },
+      "environment": {
+        "projected_team_points": 22.1,
+        "scoring_factor": 0.982
+      },
+      "matchup": {
+        "overall_factor": 1.0,
+        "rushing_factor": 1.0,
+        "passing_factor": 1.0
+      },
+      "inputs": {
+        "current_games": 1,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.12,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.107,
+        "usage_factor": 0.808,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
@@ -979,10 +1034,10 @@
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.0,
         "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.12,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.1,
+        "projected_team_points": 22.1,
         "injury_status": ""
       },
       "model": {
@@ -991,53 +1046,658 @@
       }
     },
     {
-      "player_id": "00-0034855",
-      "player": "Baker Mayfield",
-      "team": "TB",
-      "opponent": "CAR",
+      "player_id": "00-0026498",
+      "player": "Matthew Stafford",
+      "team": "LAR",
+      "opponent": "KC",
       "position": "QB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 11.9,
-      "touchdown_lambda": 0.1262,
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.8,
+      "touchdown_lambda": 0.0081,
       "scoring": {
-        "rushing_td_probability": 11.9,
+        "rushing_td_probability": 0.8,
         "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.1262,
+        "rushing_lambda": 0.0081,
         "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.887
+        "projected_team_points": 22.9,
+        "scoring_factor": 0.988
       },
       "matchup": {
-        "overall_factor": 0.874,
-        "rushing_factor": 1.026,
-        "passing_factor": 0.858
+        "overall_factor": 0.964,
+        "rushing_factor": 1.032,
+        "passing_factor": 0.963
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.02,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.008,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 0.967,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 92.2
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.02,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0039107",
+      "player": "Stetson Bennett",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "QB",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.018
+      },
+      "matchup": {
+        "overall_factor": 0.986,
+        "rushing_factor": 1.022,
+        "passing_factor": 0.962
+      },
+      "inputs": {
+        "current_games": 1,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 7.8
+      },
+      "actual_data": {
+        "current_games": 1,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0037840",
+      "player": "Kyren Williams",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "RB",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 53.4,
+      "touchdown_lambda": 0.7635,
+      "scoring": {
+        "rushing_td_probability": 48.4,
+        "receiving_td_probability": 9.8,
+        "rushing_lambda": 0.6607,
+        "receiving_lambda": 0.1028
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.041
+      },
+      "matchup": {
+        "overall_factor": 1.012,
+        "rushing_factor": 1.034,
+        "passing_factor": 0.962
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.64,
+        "current_receiving_td_rate": 0.09,
+        "career_rushing_td_rate": 0.67,
+        "career_receiving_td_rate": 0.14,
+        "regressed_rushing_td_rate": 0.653,
+        "regressed_receiving_td_rate": 0.111,
+        "usage_factor": 1.003,
+        "projected_rushing_tds": 0.67,
+        "projected_receiving_tds": 0.09,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 22.8
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.64,
+        "current_receiving_tds_per_game": 0.09,
+        "career_rushing_tds_per_game": 0.67,
+        "career_receiving_tds_per_game": 0.14,
+        "projected_rushing_tds": 0.67,
+        "projected_receiving_tds": 0.09,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0039738",
+      "player": "Blake Corum",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "RB",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 46.6,
+      "touchdown_lambda": 0.6266,
+      "scoring": {
+        "rushing_td_probability": 42.1,
+        "receiving_td_probability": 7.7,
+        "rushing_lambda": 0.5464,
+        "receiving_lambda": 0.0802
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.031
+      },
+      "matchup": {
+        "overall_factor": 1.023,
+        "rushing_factor": 1.034,
+        "passing_factor": 0.965
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.55,
+        "current_receiving_td_rate": 0.09,
+        "career_rushing_td_rate": 0.28,
+        "career_receiving_td_rate": 0.02,
+        "regressed_rushing_td_rate": 0.436,
+        "regressed_receiving_td_rate": 0.061,
+        "usage_factor": 1.216,
+        "projected_rushing_tds": 0.57,
+        "projected_receiving_tds": 0.09,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 17.6
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.55,
+        "current_receiving_tds_per_game": 0.09,
+        "career_rushing_tds_per_game": 0.28,
+        "career_receiving_tds_per_game": 0.02,
+        "projected_rushing_tds": 0.57,
+        "projected_receiving_tds": 0.09,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0041415",
+      "player": "Dean Connors",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "RB",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.018
+      },
+      "matchup": {
+        "overall_factor": 0.993,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.971
+      },
+      "inputs": {
+        "current_games": 3,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 0.0
+      },
+      "actual_data": {
+        "current_games": 3,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0037557",
+      "player": "Ronnie Rivers",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "RB",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.018
+      },
+      "matchup": {
+        "overall_factor": 1.029,
+        "rushing_factor": 1.032,
+        "passing_factor": 0.96
+      },
+      "inputs": {
+        "current_games": 4,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.105,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 6.4
+      },
+      "actual_data": {
+        "current_games": 4,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040737",
+      "player": "Terrance Ferguson",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "TE",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 29.0,
+      "touchdown_lambda": 0.3426,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 29.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.3426
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 0.962,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.962
+      },
+      "inputs": {
+        "current_games": 3,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.33,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.29,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.301,
+        "usage_factor": 1.167,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.33,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 4.8
+      },
+      "actual_data": {
+        "current_games": 3,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.33,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.29,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.33,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0039074",
+      "player": "Davis Allen",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "TE",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 23.5,
+      "touchdown_lambda": 0.2685,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 23.5,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.2685
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 0.96,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.96
+      },
+      "inputs": {
+        "current_games": 10,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.3,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.18,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.247,
+        "usage_factor": 1.004,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.3,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 2.3
+      },
+      "actual_data": {
+        "current_games": 10,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.3,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.18,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.3,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0033110",
+      "player": "Tyler Higbee",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "TE",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 18.5,
+      "touchdown_lambda": 0.204,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 18.5,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.204
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 0.962,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.962
+      },
+      "inputs": {
+        "current_games": 10,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.2,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.21,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.204,
+        "usage_factor": 1.011,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.2,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 5.6
+      },
+      "actual_data": {
+        "current_games": 10,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.2,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.21,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.2,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0036244",
+      "player": "Colby Parkinson",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "TE",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 12.6,
+      "touchdown_lambda": 0.1343,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 12.6,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.1343
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 0.964,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.964
+      },
+      "inputs": {
+        "current_games": 9,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.11,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.19,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.148,
+        "usage_factor": 1.02,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.11,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 3.6
+      },
+      "actual_data": {
+        "current_games": 9,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.11,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.19,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.11,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0031381",
+      "player": "Davante Adams",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 48.8,
+      "touchdown_lambda": 0.6688,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 48.8,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.6688
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 0.985
+      },
+      "matchup": {
+        "overall_factor": 0.964,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.964
+      },
+      "inputs": {
+        "current_games": 6,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.67,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.75,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.716,
+        "usage_factor": 0.943,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.66,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 9.8
+      },
+      "actual_data": {
+        "current_games": 6,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.67,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.75,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.66,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0039075",
+      "player": "Puka Nacua",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 46.4,
+      "touchdown_lambda": 0.6229,
+      "scoring": {
+        "rushing_td_probability": 6.2,
+        "receiving_td_probability": 42.8,
+        "rushing_lambda": 0.0643,
+        "receiving_lambda": 0.5585
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 0.789
+      },
+      "matchup": {
+        "overall_factor": 0.911,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.963
       },
       "inputs": {
         "current_games": 7,
         "current_rushing_td_rate": 0.14,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.09,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.113,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.033,
-        "projected_rushing_tds": 0.14,
-        "projected_receiving_tds": 0.0,
+        "current_receiving_td_rate": 0.57,
+        "career_rushing_td_rate": 0.06,
+        "career_receiving_td_rate": 0.45,
+        "regressed_rushing_td_rate": 0.097,
+        "regressed_receiving_td_rate": 0.506,
+        "usage_factor": 1.102,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.56,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 39.1
+        "usage_percentage": 15.9
       },
       "actual_data": {
         "current_games": 7,
         "current_rushing_tds_per_game": 0.14,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.09,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.14,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
+        "current_receiving_tds_per_game": 0.57,
+        "career_rushing_tds_per_game": 0.06,
+        "career_receiving_tds_per_game": 0.45,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.56,
+        "projected_team_points": 22.9,
         "injury_status": ""
       },
       "model": {
@@ -1046,163 +1706,53 @@
       }
     },
     {
-      "player_id": "00-0033662",
-      "player": "Cooper Rush",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "QB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
+      "player_id": "00-0038359",
+      "player": "Xavier Smith",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 13.1,
+      "touchdown_lambda": 0.1405,
       "scoring": {
         "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
+        "receiving_td_probability": 13.1,
         "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
+        "receiving_lambda": 0.1405
       },
       "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.88
-      },
-      "matchup": {
-        "overall_factor": 0.872,
-        "rushing_factor": 1.03,
-        "passing_factor": 0.859
-      },
-      "inputs": {
-        "current_games": 2,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 0.863,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 30.4
-      },
-      "actual_data": {
-        "current_games": 2,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0041251",
-      "player": "Jalon Daniels",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "QB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.883
-      },
-      "matchup": {
-        "overall_factor": 0.892,
-        "rushing_factor": 1.028,
-        "passing_factor": 0.858
-      },
-      "inputs": {
-        "current_games": 5,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 30.5
-      },
-      "actual_data": {
-        "current_games": 5,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039361",
-      "player": "Bucky Irving",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "RB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 56.8,
-      "touchdown_lambda": 0.8395,
-      "scoring": {
-        "rushing_td_probability": 52.1,
-        "receiving_td_probability": 9.7,
-        "rushing_lambda": 0.737,
-        "receiving_lambda": 0.1025
-      },
-      "environment": {
-        "projected_team_points": 22.1,
+        "projected_team_points": 22.9,
         "scoring_factor": 1.0
       },
       "matchup": {
-        "overall_factor": 1.023,
-        "rushing_factor": 1.044,
-        "passing_factor": 0.891
+        "overall_factor": 0.773,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.966
       },
       "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.8,
-        "current_receiving_td_rate": 0.1,
-        "career_rushing_td_rate": 0.46,
-        "career_receiving_td_rate": 0.11,
-        "regressed_rushing_td_rate": 0.649,
-        "regressed_receiving_td_rate": 0.104,
-        "usage_factor": 1.061,
-        "projected_rushing_tds": 0.81,
-        "projected_receiving_tds": 0.09,
+        "current_games": 5,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.2,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.03,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.095,
+        "usage_factor": 1.058,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.2,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 38.5
+        "usage_percentage": 1.0
       },
       "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.8,
-        "current_receiving_tds_per_game": 0.1,
-        "career_rushing_tds_per_game": 0.46,
-        "career_receiving_tds_per_game": 0.11,
-        "projected_rushing_tds": 0.81,
-        "projected_receiving_tds": 0.09,
-        "projected_team_points": 22.1,
+        "current_games": 5,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.2,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.03,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.2,
+        "projected_team_points": 22.9,
         "injury_status": ""
       },
       "model": {
@@ -1211,645 +1761,40 @@
       }
     },
     {
-      "player_id": "00-0038951",
-      "player": "Sean Tucker",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "RB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 29.0,
-      "touchdown_lambda": 0.3421,
+      "player_id": "00-0040590",
+      "player": "Konata Mumpfield",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 9.8,
+      "touchdown_lambda": 0.1034,
       "scoring": {
-        "rushing_td_probability": 27.8,
-        "receiving_td_probability": 1.6,
-        "rushing_lambda": 0.3259,
-        "receiving_lambda": 0.0163
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 9.8,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.1034
       },
       "environment": {
-        "projected_team_points": 22.1,
+        "projected_team_points": 22.9,
         "scoring_factor": 1.0
       },
       "matchup": {
-        "overall_factor": 1.044,
-        "rushing_factor": 1.044,
-        "passing_factor": 0.903
-      },
-      "inputs": {
-        "current_games": 5,
-        "current_rushing_td_rate": 0.4,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.26,
-        "career_receiving_td_rate": 0.05,
-        "regressed_rushing_td_rate": 0.314,
-        "regressed_receiving_td_rate": 0.031,
-        "usage_factor": 0.881,
-        "projected_rushing_tds": 0.4,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 5.3
-      },
-      "actual_data": {
-        "current_games": 5,
-        "current_rushing_tds_per_game": 0.4,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.26,
-        "career_receiving_tds_per_game": 0.05,
-        "projected_rushing_tds": 0.4,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0036919",
-      "player": "Kenny Gainwell",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "RB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 12.9,
-      "touchdown_lambda": 0.1379,
-      "scoring": {
-        "rushing_td_probability": 5.0,
-        "receiving_td_probability": 8.3,
-        "rushing_lambda": 0.0517,
-        "receiving_lambda": 0.0862
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.9
-      },
-      "matchup": {
-        "overall_factor": 0.992,
-        "rushing_factor": 1.044,
-        "passing_factor": 0.89
-      },
-      "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.1,
-        "career_rushing_td_rate": 0.18,
-        "career_receiving_td_rate": 0.05,
-        "regressed_rushing_td_rate": 0.08,
-        "regressed_receiving_td_rate": 0.078,
-        "usage_factor": 1.076,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.09,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 16.5
-      },
-      "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.1,
-        "career_rushing_tds_per_game": 0.18,
-        "career_receiving_tds_per_game": 0.05,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.09,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040429",
-      "player": "Josh Williams",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "RB",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.982
-      },
-      "matchup": {
-        "overall_factor": 0.976,
+        "overall_factor": 0.965,
         "rushing_factor": 1.0,
-        "passing_factor": 0.903
-      },
-      "inputs": {
-        "current_games": 1,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.0
-      },
-      "actual_data": {
-        "current_games": 1,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0038129",
-      "player": "Cade Otton",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "TE",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 6.7,
-      "touchdown_lambda": 0.0693,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 6.7,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0693
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.982
-      },
-      "matchup": {
-        "overall_factor": 0.859,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.859
-      },
-      "inputs": {
-        "current_games": 9,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.15,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.071,
-        "usage_factor": 0.982,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 7.5
-      },
-      "actual_data": {
-        "current_games": 9,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.15,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039050",
-      "player": "Payne Durham",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "TE",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 4.3,
-      "touchdown_lambda": 0.0436,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 4.3,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0436
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.982
-      },
-      "matchup": {
-        "overall_factor": 0.88,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.88
-      },
-      "inputs": {
-        "current_games": 4,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.08,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.053,
-        "usage_factor": 0.818,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.9
-      },
-      "actual_data": {
-        "current_games": 4,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.08,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0037311",
-      "player": "Ko Kieft",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "TE",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 3.4,
-      "touchdown_lambda": 0.0343,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 3.4,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0343
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.982
-      },
-      "matchup": {
-        "overall_factor": 0.976,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.903
-      },
-      "inputs": {
-        "current_games": 6,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.06,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.034,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.0
-      },
-      "actual_data": {
-        "current_games": 6,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.06,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0041094",
-      "player": "Bauer Sharp",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "TE",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.982
-      },
-      "matchup": {
-        "overall_factor": 0.84,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.84
-      },
-      "inputs": {
-        "current_games": 8,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.4
-      },
-      "actual_data": {
-        "current_games": 8,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0041048",
-      "player": "Ted Hurst III",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 26.9,
-      "touchdown_lambda": 0.314,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 26.9,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.314
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.879
-      },
-      "matchup": {
-        "overall_factor": 0.86,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.86
-      },
-      "inputs": {
-        "current_games": 9,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.33,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.33,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.33,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.29,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 6.0
-      },
-      "actual_data": {
-        "current_games": 9,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.33,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.33,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.29,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040129",
-      "player": "Emeka Egbuka",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 26.5,
-      "touchdown_lambda": 0.3081,
-      "scoring": {
-        "rushing_td_probability": 4.7,
-        "receiving_td_probability": 22.9,
-        "rushing_lambda": 0.0482,
-        "receiving_lambda": 0.2599
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.7
-      },
-      "matchup": {
-        "overall_factor": 0.826,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.859
-      },
-      "inputs": {
-        "current_games": 8,
-        "current_rushing_td_rate": 0.12,
-        "current_receiving_td_rate": 0.25,
-        "career_rushing_td_rate": 0.04,
-        "career_receiving_td_rate": 0.32,
-        "regressed_rushing_td_rate": 0.08,
-        "regressed_receiving_td_rate": 0.285,
-        "usage_factor": 1.005,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.22,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 12.3
-      },
-      "actual_data": {
-        "current_games": 8,
-        "current_rushing_tds_per_game": 0.12,
-        "current_receiving_tds_per_game": 0.25,
-        "career_rushing_tds_per_game": 0.04,
-        "career_receiving_tds_per_game": 0.32,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.22,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039855",
-      "player": "Jalen McMillan",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 25.4,
-      "touchdown_lambda": 0.2933,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 25.4,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.2933
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.982
-      },
-      "matchup": {
-        "overall_factor": 0.976,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.903
-      },
-      "inputs": {
-        "current_games": 1,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.44,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.391,
-        "usage_factor": 0.75,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 1.8
-      },
-      "actual_data": {
-        "current_games": 1,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.44,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0033921",
-      "player": "Chris Godwin Jr.",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 12.3,
-      "touchdown_lambda": 0.1314,
-      "scoring": {
-        "rushing_td_probability": 0.8,
-        "receiving_td_probability": 11.6,
-        "rushing_lambda": 0.0077,
-        "receiving_lambda": 0.1237
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.982
-      },
-      "matchup": {
-        "overall_factor": 0.775,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.86
-      },
-      "inputs": {
-        "current_games": 10,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.02,
-        "career_receiving_td_rate": 0.32,
-        "regressed_rushing_td_rate": 0.009,
-        "regressed_receiving_td_rate": 0.142,
-        "usage_factor": 0.87,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 6.8
-      },
-      "actual_data": {
-        "current_games": 10,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.02,
-        "career_receiving_tds_per_game": 0.32,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040237",
-      "player": "Tez Johnson",
-      "team": "TB",
-      "opponent": "CAR",
-      "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 12.0,
-      "touchdown_lambda": 0.128,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 12.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.128
-      },
-      "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.9
-      },
-      "matchup": {
-        "overall_factor": 0.801,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.86
+        "passing_factor": 0.965
       },
       "inputs": {
         "current_games": 10,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.1,
         "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.24,
+        "career_receiving_td_rate": 0.1,
         "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.162,
-        "usage_factor": 0.945,
+        "regressed_receiving_td_rate": 0.1,
+        "usage_factor": 1.057,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.09,
+        "projected_receiving_tds": 0.1,
         "availability_factor": 1.0,
         "injury_status": "",
         "usage_percentage": 3.9
@@ -1859,10 +1804,10 @@
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.1,
         "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.24,
+        "career_receiving_tds_per_game": 0.1,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.09,
-        "projected_team_points": 22.1,
+        "projected_receiving_tds": 0.1,
+        "projected_team_points": 22.9,
         "injury_status": ""
       },
       "model": {
@@ -1871,37 +1816,92 @@
       }
     },
     {
-      "player_id": "00-0035359",
-      "player": "David Sills",
-      "team": "TB",
-      "opponent": "CAR",
+      "player_id": "00-0036849",
+      "player": "Tutu Atwell",
+      "team": "LAR",
+      "opponent": "KC",
       "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 6.2,
-      "touchdown_lambda": 0.064,
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 5.0,
+      "touchdown_lambda": 0.0517,
       "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 6.2,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.064
+        "rushing_td_probability": 1.0,
+        "receiving_td_probability": 4.0,
+        "rushing_lambda": 0.0103,
+        "receiving_lambda": 0.0413
       },
       "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.982
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.018
       },
       "matchup": {
-        "overall_factor": 0.976,
+        "overall_factor": 0.964,
         "rushing_factor": 1.0,
-        "passing_factor": 0.903
+        "passing_factor": 0.964
       },
       "inputs": {
-        "current_games": 2,
+        "current_games": 6,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.02,
+        "career_receiving_td_rate": 0.08,
+        "regressed_rushing_td_rate": 0.011,
+        "regressed_receiving_td_rate": 0.046,
+        "usage_factor": 0.904,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 3.0
+      },
+      "actual_data": {
+        "current_games": 6,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.02,
+        "career_receiving_tds_per_game": 0.08,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0035602",
+      "player": "Alex Bachman",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.018
+      },
+      "matchup": {
+        "overall_factor": 0.993,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.971
+      },
+      "inputs": {
+        "current_games": 5,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.0,
         "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.08,
+        "career_receiving_td_rate": 0.0,
         "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.064,
+        "regressed_receiving_td_rate": 0.0,
         "usage_factor": 1.0,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
@@ -1910,14 +1910,14 @@
         "usage_percentage": 0.0
       },
       "actual_data": {
-        "current_games": 2,
+        "current_games": 5,
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.0,
         "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.08,
+        "career_receiving_tds_per_game": 0.0,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
+        "projected_team_points": 22.9,
         "injury_status": ""
       },
       "model": {
@@ -1926,53 +1926,163 @@
       }
     },
     {
-      "player_id": "00-0039589",
-      "player": "Kameron Johnson",
-      "team": "TB",
-      "opponent": "CAR",
+      "player_id": "00-0040597",
+      "player": "Brennan Presley",
+      "team": "LAR",
+      "opponent": "KC",
       "position": "WR",
-      "game_id": "2026_12_CAR_TB",
-      "touchdown_probability": 1.1,
-      "touchdown_lambda": 0.0115,
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
       "scoring": {
         "rushing_td_probability": 0.0,
-        "receiving_td_probability": 1.1,
+        "receiving_td_probability": 0.0,
         "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0115
+        "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 22.1,
-        "scoring_factor": 0.982
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.018
       },
       "matchup": {
-        "overall_factor": 0.909,
+        "overall_factor": 0.993,
         "rushing_factor": 1.0,
-        "passing_factor": 0.909
+        "passing_factor": 0.971
       },
       "inputs": {
-        "current_games": 9,
+        "current_games": 1,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.0,
         "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.03,
+        "career_receiving_td_rate": 0.0,
         "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.014,
-        "usage_factor": 0.817,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.0,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 0.4
+        "usage_percentage": 0.0
       },
       "actual_data": {
-        "current_games": 9,
+        "current_games": 1,
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.0,
         "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.03,
+        "career_receiving_tds_per_game": 0.0,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 22.1,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0041399",
+      "player": "CJ Daniels",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.018
+      },
+      "matchup": {
+        "overall_factor": 0.964,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.964
+      },
+      "inputs": {
+        "current_games": 1,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 2.4
+      },
+      "actual_data": {
+        "current_games": 1,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.9,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0039751",
+      "player": "Jordan Whittington",
+      "team": "LAR",
+      "opponent": "KC",
+      "position": "WR",
+      "game_id": "2026_13_KC_LA",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.9,
+        "scoring_factor": 1.018
+      },
+      "matchup": {
+        "overall_factor": 0.95,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.95
+      },
+      "inputs": {
+        "current_games": 6,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 0.782,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 0.8
+      },
+      "actual_data": {
+        "current_games": 6,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.9,
         "injury_status": ""
       },
       "model": {
@@ -1982,11 +2092,11 @@
     }
   ],
   "counts": {
-    "total": 36,
-    "QB": 5,
-    "RB": 9,
-    "WR": 14,
-    "TE": 8
+    "total": 38,
+    "QB": 4,
+    "RB": 10,
+    "WR": 17,
+    "TE": 7
   },
   "diagnostics": {
     "missing_player_metrics": 0
