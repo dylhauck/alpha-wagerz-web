@@ -92,6 +92,12 @@ const ncaaSports = [
 ] as const;
 const ncaaNavItems: NavItem[] = [
   { label: "Slate Summary", path: "", icon: Home },
+  { label: "Players", path: "/players", icon: Users },
+  { label: "Teams", path: "/teams", icon: Shield },
+  { label: "Projections", path: "/projections", icon: LineChart },
+  { label: "Alpha Picks", path: "/alpha-picks", icon: Trophy },
+  { label: "Injury Report", path: "/injuries", icon: BarChart3 },
+  { label: "How To", path: "/how-to", icon: BookOpen },
 ];
 
 const mlbNavItems: NavItem[] = [
@@ -284,7 +290,7 @@ export function AppShell({
     ) ?? sports[0];
 
   const navItems =
-    activeNcaaSport ? ncaaNavItems :
+    activeNcaaSport ? (activeNcaaSport.label === "NCAA Baseball" ? [{label:"Slate Summary",path:"",icon:Home}] : ncaaNavItems.map(item => ({...item,label:item.label==="Players"?activeNcaaSport.label+" Players":item.label==="Teams"?activeNcaaSport.label+" Teams":item.label})).flatMap(item => activeNcaaSport.label === "NCAA Football" && item.path === "/projections" ? [{label:"Weather Report",path:"/weather",icon:CloudSun},item] : [item])) :
     activeSport === "MLB"
       ? mlbNavItems
       : activeSport === "NFL"
@@ -344,7 +350,10 @@ export function AppShell({
     activeSport === "NHL" &&
     (pathname === "/nhl/next" || pathname.startsWith("/nhl/next/"));
 
+  const isCollegeActive=Boolean(activeNcaaSport && activeNcaaSport.label!=="NCAA Baseball");
+  const isCollegeNext=isCollegeActive && pathname.startsWith(selectedSport.path+"/next");
   const isNextSection =
+    isCollegeNext ||
     isMLBTomorrowSection ||
     isNFLNextSection ||
     isNBANextSection ||
@@ -357,6 +366,7 @@ export function AppShell({
    * we're currently viewing.
    */
   const slateBasePath =
+    isCollegeActive ? selectedSport.path+(isCollegeNext?"/next":"") :
     activeSport === "MLB"
       ? isMLBTomorrowSection
         ? "/tomorrow"
@@ -393,6 +403,7 @@ export function AppShell({
         : selectedSport.path;
 
   const nextSlateBase =
+    isCollegeActive ? selectedSport.path+"/next" :
     activeSport === "MLB"
       ? "/tomorrow"
       : activeSport === "NFL"
@@ -622,7 +633,7 @@ export function AppShell({
           })}
         </nav>
 
-        {!activeNcaaSport && <div
+        {(!activeNcaaSport || isCollegeActive) && <div
           className={
             mobile
               ? "mt-5 space-y-2 pb-5"
@@ -653,7 +664,7 @@ export function AppShell({
             {currentSlateLabel}
           </Link>
 
-          {(activeSport === "MLB" ||
+          {(isCollegeActive || activeSport === "MLB" ||
             activeSport === "NBA" ||
             activeSport === "WNBA" ||
             activeSport === "NFL" ||

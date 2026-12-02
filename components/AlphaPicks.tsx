@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import GamblyButton from "@/components/GamblyButton";
 
-type Sport = "mlb" | "nfl" | "nba" | "nhl" | "wnba" | "mls" | "ufc";
+type Sport = "mlb" | "nfl" | "nba" | "nhl" | "wnba" | "mls" | "ufc" | "ncaa/basketball" | "ncaa/football";
+const isCollege=(sport:Sport)=>sport==="ncaa/basketball"||sport==="ncaa/football";
+const displaySport=(sport:Sport)=>sport==="ncaa/basketball"?"NCAA Basketball":sport==="ncaa/football"?"NCAA Football":sport.toUpperCase();
 type MarketType = "moneyline" | "spread" | "total" | "player_prop" | "ko" | "submission" | "decision" | "distance" | "round";
 const isBasketball = (sport:Sport) => sport === "nba" || sport === "wnba";
 type PickTab = MarketType | "combos" | "first_basket" | "anytime_goal" | "first_goal" | "home_run" | "anytime_td" | "first_td";
@@ -84,7 +86,7 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
     out.push({ id: key(game) + ":" + pick, game: matchup(game), date: gameDate(game), pick, odds: price, probability: p, source, marketType });
   };
   for (const game of projections) {
-    const market = markets.find(m => sport === "ufc" ? Boolean(key(game)) && key(m) === key(game) : same(m, game));
+    const market = markets.find(m => (sport === "ufc" || isCollege(sport)) ? Boolean(key(game)) && key(m) === key(game) : same(m, game));
     if (!market) continue;
     const away = String(game.away_team ?? game.away ?? market.away_team ?? "");
     const home = String(game.home_team ?? game.home ?? market.home_team ?? "");
@@ -99,20 +101,20 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
         if (!best.has(q.pick) || q.odds > best.get(q.pick).odds) best.set(q.pick, q);
       }
       for (const q of best.values()) add(game, q.pick, q.odds, q.probability, String(q.bookmaker) + " + " + (q.model_status ?? "UFC holdout-tested model"), q.type as MarketType);
-    } else if (isBasketball(sport)) {
+    } else if (isBasketball(sport) || isCollege(sport)) {
       const model = game.model ?? {};
       const full = market.full_game ?? {};
       const ml = full.moneyline;
-      add(game, away + " ML", ml?.away, model.away_win_probability, sport.toUpperCase()+" model + live sportsbook");
-      add(game, home + " ML", ml?.home, model.home_win_probability, sport.toUpperCase()+" model + live sportsbook");
+      add(game, away + " ML", ml?.away, model.away_win_probability, displaySport(sport)+" model + live sportsbook");
+      add(game, home + " ML", ml?.home, model.home_win_probability, displaySport(sport)+" model + live sportsbook");
       const spread = full.spread ?? {};
       const homeMargin = num(model.home_margin) ?? (num(model.home_score) !== null && num(model.away_score) !== null ? model.home_score - model.away_score : null);
-      add(game, home + " " + fmtSpread(spread.home_line) + " spread", spread.home_odds, modeledCover(homeMargin, spread.home_line, model.margin_sd), sport.toUpperCase()+" model margin distribution", "spread");
-      add(game, away + " " + fmtSpread(spread.away_line) + " spread", spread.away_odds, modeledCover(homeMargin === null ? null : -homeMargin, spread.away_line, model.margin_sd), sport.toUpperCase()+" model margin distribution", "spread");
+      add(game, home + " " + fmtSpread(spread.home_line) + " spread", spread.home_odds, modeledCover(homeMargin, spread.home_line, model.margin_sd), displaySport(sport)+" model margin distribution", "spread");
+      add(game, away + " " + fmtSpread(spread.away_line) + " spread", spread.away_odds, modeledCover(homeMargin === null ? null : -homeMargin, spread.away_line, model.margin_sd), displaySport(sport)+" model margin distribution", "spread");
       const total = full.total ?? {};
       const over = modeledOver(model.projected_total, total.line, model.total_sd);
-      add(game, "Over " + total.line, total.over_odds, over, sport.toUpperCase()+" model total distribution", "total");
-      add(game, "Under " + total.line, total.under_odds, over === null ? null : 1 - over, sport.toUpperCase()+" model total distribution", "total");
+      add(game, "Over " + total.line, total.over_odds, over, displaySport(sport)+" model total distribution", "total");
+      add(game, "Under " + total.line, total.under_odds, over === null ? null : 1 - over, displaySport(sport)+" model total distribution", "total");
       // NBA game projections provide means but no standard deviations.
       // Use an explicit approximate game-level variance, never sportsbook-implied odds.
       if (sport === "nba" && num(model.margin_sd) === null && homeMargin !== null) {
@@ -228,7 +230,7 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
       // Near-certainty from an approximate variance is a warning sign,
       // not evidence of a 99–100% hit rate. Suppress these estimates.
       if (over < 0.05 || over > 0.95) continue;
-      add(game, prop.player_name + " Over " + line + " " + metric.toUpperCase(), prop.over_odds, over, sport.toUpperCase()+" model player distribution + sportsbook", "player_prop");
+      add(game, prop.player_name + " Over " + line + " " + metric.toUpperCase(), prop.over_odds, over, displaySport(sport)+" model player distribution + sportsbook", "player_prop");
       add(game, prop.player_name + " Under " + line + " " + metric.toUpperCase(), prop.under_odds, 1 - over, sport.toUpperCase()+" player model distribution + sportsbook", "player_prop");
     }
   }
@@ -558,6 +560,8 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       wnba: ["/data/wnba/betting_projections.json", "/data/wnba/live_team_markets.json"],
       mls: ["/data/mls/game_projections.json", "/data/mls/market.json"],
       ufc: ["/data/ufc/game_projections.json", "/data/ufc/market.json"],
+      "ncaa/basketball": ["/data/ncaa/basketball/betting_projections.json","/data/ncaa/basketball/live_team_markets.json"],
+      "ncaa/football": ["/data/ncaa/football/betting_projections.json","/data/ncaa/football/live_team_markets.json"],
     };
     setLoading(true);
     Promise.all([...paths[sport], ...(isBasketball(sport) ? [`/data/${sport}/player_prop_markets.json`, `/data/${sport}/first_basket.json`, `/data/${sport}/first_basket_markets.json`] : sport === "nfl" ? ["/data/nfl/player_props.json", "/data/nfl/player_projections.json"] : sport === "nhl" ? ["/data/nhl/player_prop_markets.json", "/data/nhl/anytime_goals.json"] : []), ...(sport === "ufc" ? [] : ["/data/" + sport + "/injuries.json"])].map(async path => {
@@ -720,15 +724,15 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     { id: "total", label: sport === "ufc" ? "Total Rounds" : "Over / Unders" },
     ...(sport === "ufc" ? ([{id:"ko",label:"KO/TKO"},{id:"submission",label:"Submission"},{id:"decision",label:"Decision"},{id:"distance",label:"Fight Distance"},{id:"round",label:"Round Betting"}] as {id:PickTab;label:string}[]) : [{id:"player_prop" as const,label:"Player Props"}]),
     { id: "combos", label: "Combos" },
-    ...(sport === "wnba" ? [{id:"first_basket" as const,label:"First Basket"}] : []),
+    ...(sport === "wnba" || sport === "ncaa/basketball" ? [{id:"first_basket" as const,label:"First Basket"}] : []),
 
     ...(sport === "mlb" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
-    ...(sport === "nfl" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }, { id: "first_td" as const, label: "First TD Scorers" }] : []),
+    ...(sport === "nfl" || sport === "ncaa/football" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }, { id: "first_td" as const, label: "First TD Scorers" }] : []),
   ];
   return <main className="mx-auto max-w-7xl space-y-9 px-3 pb-20 sm:px-5">
     <header className="pt-1 text-center">
       <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
-        <span className="bg-gradient-to-r from-cyan-400 via-sky-200 to-fuchsia-400 bg-clip-text text-transparent">{sport.toUpperCase()}</span>{" "}
+        <span className="bg-gradient-to-r from-cyan-400 via-sky-200 to-fuchsia-400 bg-clip-text text-transparent">{displaySport(sport)}</span>{" "}
         <span className="bg-gradient-to-r from-white via-pink-100 to-pink-400 bg-clip-text text-transparent">Alpha Picks</span>
       </h1>
       <p className="mt-3 text-sm font-semibold text-slate-400">🏆 {next ? "Next Slate" : "Current Slate"} · Model-Ranked Selections</p>
