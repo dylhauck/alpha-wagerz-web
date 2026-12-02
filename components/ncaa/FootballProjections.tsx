@@ -1124,13 +1124,13 @@ export default function CollegeFootballProjectionsPage() {
           </div>
           <div className="shrink-0">
         <MostConfidentBet candidates={[
-          { label: `${away} ML`, probability: shownAwayWin },
-          { label: `${home} ML`, probability: shownHomeWin },
-          { label: `${home} ${homeSpread != null && homeSpread > 0 ? "+" : ""}${homeSpread} spread`, probability: isPeriod ? null : normalOutcomeProbability(shownMargin, homeSpread == null ? null : -homeSpread, selectedProjection?.margin_sd) },
-          { label: `${away} ${awaySpread != null && awaySpread > 0 ? "+" : ""}${awaySpread} spread`, probability: isPeriod ? null : normalOutcomeProbability(shownMargin == null ? null : -shownMargin, awaySpread == null ? null : -awaySpread, selectedProjection?.margin_sd) },
-          { label: `Over ${totalLine}`, probability: normalOutcomeProbability(shownTotal, shownTotalLine, selectedProjection?.total_sd) },
-          { label: `Under ${totalLine}`, probability: normalOutcomeProbability(shownTotalLine, shownTotal, selectedProjection?.total_sd) },
-        ]} note="Highest modeled win probability among available outcomes. Sportsbook odds and value are not selection factors." />
+          { label: `${away} ML`, probability: shownAwayMoneyline!=null&&!isPeriod ? shownAwayWin : null },
+          { label: `${home} ML`, probability: shownHomeMoneyline!=null&&!isPeriod ? shownHomeWin : null },
+          { label: `${home} ${homeSpread != null && homeSpread > 0 ? "+" : ""}${homeSpread} spread`, probability: isPeriod || homeSpreadPrice==null ? null : normalOutcomeProbability(shownMargin, homeSpread == null ? null : -homeSpread, selectedProjection?.margin_sd) },
+          { label: `${away} ${awaySpread != null && awaySpread > 0 ? "+" : ""}${awaySpread} spread`, probability: isPeriod || awaySpreadPrice==null ? null : normalOutcomeProbability(shownMargin == null ? null : -shownMargin, awaySpread == null ? null : -awaySpread, selectedProjection?.margin_sd) },
+          { label: `Over ${totalLine}`, probability: isPeriod ? null : normalOutcomeProbability(shownTotal, shownTotalLine, selectedProjection?.total_sd) },
+          { label: `Under ${totalLine}`, probability: isPeriod ? null : normalOutcomeProbability(shownTotalLine, shownTotal, selectedProjection?.total_sd) },
+        ]} note="Highest available full-game modeled probability; period settlement and calibration require further validation." />
           </div>
 
         </div>

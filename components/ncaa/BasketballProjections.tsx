@@ -913,8 +913,8 @@ export default function CollegeBasketballProjectionsPage() {
             </div>
 
             <MostConfidentBet candidates={[
-              { label: `${abbr(selected, "away")} ML`, probability: model?.away_win_probability },
-              { label: `${abbr(selected, "home")} ML`, probability: model?.home_win_probability },
+              { label: `${abbr(selected, "away")} ML`, probability: period==="Full Game"&&market?.moneyline?.away!=null ? model?.away_win_probability : null },
+              { label: `${abbr(selected, "home")} ML`, probability: period==="Full Game"&&market?.moneyline?.home!=null ? model?.home_win_probability : null },
               { label: `${abbr(selected, "home")} ${market?.spread?.home_line && market.spread.home_line > 0 ? "+" : ""}${market?.spread?.home_line} spread`, probability: normalOutcomeProbability(model?.home_margin, market?.spread?.home_line == null ? null : -market.spread.home_line, model?.margin_sd) },
               { label: `${abbr(selected, "away")} ${market?.spread?.away_line && market.spread.away_line > 0 ? "+" : ""}${market?.spread?.away_line} spread`, probability: normalOutcomeProbability(model?.home_margin == null ? null : -model.home_margin, market?.spread?.away_line == null ? null : -market.spread.away_line, model?.margin_sd) },
               { label: `Over ${market?.total?.line}`, probability: normalOutcomeProbability(model?.projected_total, market?.total?.line, model?.total_sd) },

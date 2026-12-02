@@ -42,7 +42,7 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
   const stat=(k:string)=>(r:Row)=>r[scope]?.per_game?.[k];
   if(view==="injuries")return [{key:"player",label:"Player",read:r=>r.player_name},{key:"team",label:"Team",read:r=>r.team},{key:"position",label:"Pos",read:r=>r.position},{key:"status",label:"Status",read:r=>r.status},{key:"detail",label:"Details",read:r=>r.detail}];
   const common:Column[]=[{key:"name",label:view==="teams"?"Team":"Player",read:r=>view==="teams"?r.team_name:r.player_name},
-   ...(view==="players"?[{key:"team",label:"Team",read:(r:Row)=>r.team},{key:"position",label:"Pos",read:(r:Row)=>r.position}]:[]),
+   ...(view==="players"?[{key:"team",label:"Last Recorded Team",read:(r:Row)=>r.team},{key:"position",label:"Pos",read:(r:Row)=>r.position}]:[]),
    {key:"games",label:"Games",read:r=>r[scope]?.games}];
   if(view==="teams")return [...common,{key:"wins",label:"W",read:r=>r[scope]?.record?.wins},{key:"losses",label:"L",read:r=>r[scope]?.record?.losses},{key:"winpct",label:"Win %",read:r=>r[scope]?.record?.win_pct==null?null:100*r[scope]!.record!.win_pct!},{key:"pf",label:"Points/G",read:stat("pts")},{key:"pa",label:"Allowed/G",read:stat("pts_allowed")},{key:"diff",label:"Margin/G",read:stat("point_diff")}];
   const fields=sport==="basketball"?[["min","MIN/G"],["pts","PTS/G"],["reb","REB/G"],["ast","AST/G"],["stl","STL/G"],["blk","BLK/G"],["tov","TOV/G"],["fg3m","3PM/G"]]:[["pass_yards","Pass Yds/G"],["pass_tds","Pass TD/G"],["rush_yards","Rush Yds/G"],["rush_tds","Rush TD/G"],["receptions","Rec/G"],["receiving_yards","Rec Yds/G"],["receiving_tds","Rec TD/G"]];
@@ -59,11 +59,11 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
  const [page,setPage]=useState(0);const pageSize=100;const maxPage=Math.max(0,Math.ceil(filtered.length/pageSize)-1);const activePage=Math.min(page,maxPage);
  return <main className="space-y-5 pb-16">
   <h1 className={heading}>{name} {view==="injuries"?"Injury Report":view==="teams"?"Teams":"Players"}</h1>
-  <p className="text-center text-sm font-semibold text-slate-400">Verified college data · {view==="teams"?"Historical team scoring":view==="players"?"Historical player statistics":"Reported player availability"}</p>
+  <p className="text-center text-sm font-semibold text-slate-400">Verified college data · {view==="teams"?"Historical team scoring":view==="players"?"Historical box scores · last recorded team · averages over recorded metrics":"Reported player availability"}</p>
   <section className="glass rounded-3xl p-4">
    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
     <input aria-label="Search table" value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder="Search..." className="rounded-xl border border-white/10 bg-slate-950 px-4 py-2 text-sm text-white"/>
-    {view!=="injuries"&&<div className="flex flex-wrap gap-2">{(["current_season","last_season",...(view==="players"?["career"]:[])] as ("current_season"|"last_season"|"career")[]).map(x=><button key={x} onClick={()=>{setScope(x);setPage(0)}} className={"rounded-xl border px-3 py-2 text-xs font-bold "+(scope===x?"border-cyan-300/60 bg-cyan-300/15 text-cyan-100":"border-white/10 text-slate-400")}>{x==="current_season"?"Current Season":x==="last_season"?"Last Season":"Career"}</button>)}</div>}
+    {view!=="injuries"&&<div className="flex flex-wrap gap-2">{(["current_season","last_season",...(view==="players"?["career"]:[])] as ("current_season"|"last_season"|"career")[]).map(x=><button key={x} onClick={()=>{setScope(x);setPage(0)}} className={"rounded-xl border px-3 py-2 text-xs font-bold "+(scope===x?"border-cyan-300/60 bg-cyan-300/15 text-cyan-100":"border-white/10 text-slate-400")}>{x==="current_season"?"Current Season":x==="last_season"?"Last Season":"Available History"}</button>)}</div>}
     <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{filtered.length} {view} loaded</span>
    </div>
    {status==="loading"?<p className="p-6 text-center text-slate-400">Loading college data…</p>:status==="unavailable"?<p className="p-6 text-center text-slate-400">Verified {view} data has not been published.</p>:!filtered.length?<p className="p-6 text-center text-slate-400">No matching records reported.</p>:<>

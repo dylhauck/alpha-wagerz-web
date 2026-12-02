@@ -535,7 +535,7 @@ function PickCard({ ticket: t, index, category, sport }: { ticket: Ticket; index
       </div>
       <span className={"rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider " + accent}>{category === "lotto" ? "High Risk" : category === "straight" ? "Straight" : "Parlay"}</span>
     </div>
-    <GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />
+    {!isCollege(sport)&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
   </article>;
 }
 
@@ -655,7 +655,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     signature: string; tickets: Ticket[];
   }>({ signature: "", tickets: [] });
   const expandedParlayCategory = categoryTab === "player_prop" || categoryTab === "combos";
-  const smallSlateTeamParlay = sport !== "ufc" && mainTab === "parlay" && slateGameCount > 0 && slateGameCount <= 4 &&
+  const smallSlateTeamParlay = !isCollege(sport) && sport !== "ufc" && mainTab === "parlay" && slateGameCount > 0 && slateGameCount <= 4 &&
     (categoryTab === "moneyline" || categoryTab === "spread" || categoryTab === "total");
   const nbaTeamLotto = isBasketball(sport) && mainTab === "lotto" &&
     (categoryTab === "spread" || categoryTab === "total");
