@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import { Trophy } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import AlphaPicks from "@/components/AlphaPicks";
 import BasketballSlate from "@/components/ncaa/BasketballSlate";
@@ -15,13 +16,15 @@ type Block={season?:string;games?:number;record?:{wins:number;losses:number;win_
 type Row={team?:string;team_name?:string;player_name?:string;position?:string;status?:string;detail?:string;current_season?:Block;last_season?:Block;career?:Block};
 type Team={abbr:string;name:string;logo?:string};
 type Column={key:string;label:string;read:(r:Row)=>string|number|null|undefined};
-const heading="text-center text-4xl font-black tracking-tight text-pink-300 sm:text-5xl";
+const heading="text-3xl font-black neon-text sm:text-5xl";
+const seasonLabel=(sport:Sport,year:string)=>/^\d{4}$/.test(year)?(sport==="basketball"?`${Number(year)-1}–${year.slice(-2)} Season`:`${year} Season`):"";
 const cell="whitespace-nowrap px-3 py-3 text-center text-sm font-bold";
 const fmt=(v:unknown)=>typeof v==="number"&&Number.isFinite(v)?Number(v.toFixed(2)).toString():v==null?"—":String(v);
 
 function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
  const [rows,setRows]=useState<Row[]>([]),[teams,setTeams]=useState<Team[]>([]);
  const [status,setStatus]=useState("loading"),[search,setSearch]=useState("");
+ const [seasons,setSeasons]=useState({current:"",last:""});
  const [scope,setScope]=useState<"current_season"|"last_season"|"career">("current_season");
  const [sort,setSort]=useState({key:"games",desc:true});
  const root="/data/ncaa/"+sport;
@@ -35,6 +38,7 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
    const list=view==="teams"?data.teams:view==="players"?data.players:data.injuries;
    if(!Array.isArray(list))throw Error("invalid");
    setTeams(Array.isArray(t)?t:[]);setRows(list);setStatus(data.status==="unavailable"?"unavailable":"ok");
+   setSeasons({current:String(data.current_season??""),last:String(data.last_season??"")});
   }).catch(()=>{if(alive)setStatus("unavailable")});
   return()=>{alive=false};
  },[root,view,next]);
@@ -57,25 +61,38 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
   });
  },[columns,rows,search,sort]);
  const [page,setPage]=useState(0);const pageSize=100;const maxPage=Math.max(0,Math.ceil(filtered.length/pageSize)-1);const activePage=Math.min(page,maxPage);
+ const isInjuries=view==="injuries";
+ const selectedSeason=scope==="career"?"Available History":seasonLabel(sport,scope==="last_season"?seasons.last:seasons.current)||(scope==="last_season"?"Last Season":"Current Season");
  return <main className="space-y-5 pb-16">
-  <h1 className={heading}>{name} {view==="injuries"?"Injury Report":view==="teams"?"Teams":"Players"}</h1>
-  <p className="text-center text-sm font-semibold text-slate-400">Verified college data · {view==="teams"?"Historical team scoring":view==="players"?"Historical box scores · last recorded team · averages over recorded metrics":"Reported player availability"}</p>
-  <section className="glass rounded-3xl p-4">
+  {isInjuries&&<div className="flex flex-col items-center justify-center gap-3 text-center">
+   <h1 className="text-3xl font-black neon-text">{name} Injury Report</h1>
+   <div className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-5 py-2 text-center text-xs font-black uppercase tracking-[0.2em] text-cyan-200">{status==="loading"?"Loading Injury Data":status==="unavailable"?"Injury Data Unavailable":`${rows.length} ${name} Injuries Loaded`}</div>
+  </div>}
+  <section className="glass overflow-hidden rounded-3xl">
+   {!isInjuries&&<div className="border-b border-white/10 px-6 py-7">
+    <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
+     <h1 className={heading}>{name} {view==="teams"?"Teams":"Players"}</h1>
+     <div className="mt-3 flex items-center justify-center gap-2 text-sm font-bold text-slate-400"><Trophy size={16} className="text-cyan-300"/><span>{selectedSeason} Per-Game Averages</span></div>
+     <div className="mt-6 flex flex-wrap justify-center gap-2">{(["current_season","last_season",...(view==="players"?["career"]:[])] as ("current_season"|"last_season"|"career")[]).map(x=><button key={x} type="button" aria-pressed={scope===x} onClick={()=>{setScope(x);setPage(0)}} className={"rounded-xl border px-4 py-2 text-xs font-black uppercase tracking-wide transition "+(scope===x?"border-pink-300/60 bg-pink-500/15 text-pink-100":"border-white/10 bg-slate-950/40 text-slate-400 hover:border-cyan-300/35 hover:text-cyan-100")}>{x==="current_season"?"Current Season":x==="last_season"?"Last Season":"Available History"}</button>)}</div>
+     {view==="players"&&<p className="mt-3 text-xs font-semibold text-slate-400">Historical box scores · last recorded team · averages over recorded metrics</p>}
+    </div>
+   </div>}
+   <div className="p-4">
    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
     <input aria-label="Search table" value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder="Search..." className="rounded-xl border border-white/10 bg-slate-950 px-4 py-2 text-sm text-white"/>
-    {view!=="injuries"&&<div className="flex flex-wrap gap-2">{(["current_season","last_season",...(view==="players"?["career"]:[])] as ("current_season"|"last_season"|"career")[]).map(x=><button key={x} onClick={()=>{setScope(x);setPage(0)}} className={"rounded-xl border px-3 py-2 text-xs font-bold "+(scope===x?"border-cyan-300/60 bg-cyan-300/15 text-cyan-100":"border-white/10 text-slate-400")}>{x==="current_season"?"Current Season":x==="last_season"?"Last Season":"Available History"}</button>)}</div>}
     <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{filtered.length} {view} loaded</span>
    </div>
    {status==="loading"?<p className="p-6 text-center text-slate-400">Loading college data…</p>:status==="unavailable"?<p className="p-6 text-center text-slate-400">Verified {view} data has not been published.</p>:!filtered.length?<p className="p-6 text-center text-slate-400">No matching records reported.</p>:<>
     <div className="table-scroll"><table className="w-full text-white"><thead><tr className="border-b border-cyan-300/20">{columns.map(c=><th key={c.key} className={cell}><button onClick={()=>{setSort(s=>({key:c.key,desc:s.key===c.key?!s.desc:true}));setPage(0)}} className="text-cyan-200">{c.label}{sort.key===c.key?(sort.desc?" ↓":" ↑"):""}</button></th>)}</tr></thead><tbody>{filtered.slice(activePage*pageSize,(activePage+1)*pageSize).map((r,i)=><tr key={i} className="border-b border-white/5 hover:bg-white/5">{columns.map((c,j)=><td key={c.key} className={cell+(j===0?" text-left":"")}>{j===0&&view==="teams"?<span className="flex items-center gap-3">{teams.find(t=>t.abbr===r.team)?.logo&&<img alt="" src={teams.find(t=>t.abbr===r.team)!.logo} className="h-8 w-8 object-contain"/>}{fmt(c.read(r))}</span>:fmt(c.read(r))}</td>)}</tr>)}</tbody></table></div>
     {maxPage>0&&<div className="mt-4 flex items-center justify-center gap-4 text-sm text-slate-300"><button disabled={!activePage} onClick={()=>setPage(activePage-1)}>Previous</button><span>{activePage+1} / {maxPage+1}</span><button disabled={activePage>=maxPage} onClick={()=>setPage(activePage+1)}>Next</button></div>}
    </>}
+   </div>
   </section>
  </main>;
 }
 function CollegeInfo({sport,view}:{sport:Sport;view:string}){
  const name=sport==="basketball"?"NCAA Basketball":"NCAA Football";
- return <section className="glass rounded-3xl p-6 text-white"><h1 className={heading}>{name} {view==="weather"?"Weather Report":"How To"}</h1>
+ return <section className="glass rounded-3xl p-6 text-white"><div className="flex justify-center text-center"><h1 className={heading}>{name} {view==="weather"?"Weather Report":"How To"}</h1></div>
  {view==="weather"?<p className="mt-6 text-center text-slate-400">Verified college stadium weather is not yet published.</p>:<div className="mx-auto mt-6 max-w-3xl space-y-4 text-slate-300"><p><strong className="text-cyan-200">Slate Summary:</strong> Browse scheduled games and choose a matchup.</p><p><strong className="text-cyan-200">Projections:</strong> Full game and {sport==="basketball"?"first and second half":"quarter and half"} estimates come from observed college scoring history, not NBA or NFL data. Market odds are separate from Alpha probabilities. Missing odds or insufficient history remain unavailable.</p><p><strong className="text-cyan-200">Alpha Picks:</strong> Only verified sportsbook prices paired with modeled probabilities qualify. College scoring estimates are preliminary and not calibrated. Player-specific markets require additional validated player models.</p></div>}
  </section>;
 }

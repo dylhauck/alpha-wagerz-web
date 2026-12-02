@@ -290,7 +290,7 @@ export function AppShell({
     ) ?? sports[0];
 
   const navItems =
-    activeNcaaSport ? (activeNcaaSport.label === "NCAA Baseball" ? [{label:"Slate Summary",path:"",icon:Home}] : ncaaNavItems.map(item => ({...item,label:item.label==="Players"?activeNcaaSport.label+" Players":item.label==="Teams"?activeNcaaSport.label+" Teams":item.label})).flatMap(item => activeNcaaSport.label === "NCAA Football" && item.path === "/projections" ? [{label:"Weather Report",path:"/weather",icon:CloudSun},item] : [item])) :
+    activeNcaaSport ? (activeNcaaSport.label === "NCAA Baseball" ? [{label:"Slate Summary",path:"",icon:Home}] : ncaaNavItems.flatMap(item => activeNcaaSport.label === "NCAA Football" && item.path === "/projections" ? [{label:"Weather Report",path:"/weather",icon:CloudSun},item] : [item])) :
     activeSport === "MLB"
       ? mlbNavItems
       : activeSport === "NFL"
