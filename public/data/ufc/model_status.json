@@ -587,23 +587,86 @@
       }
     ],
     "matched_fights": 44,
-    "single_event_probe": {
-      "event_id": "77364218",
-      "response_keys": [
-        "away",
-        "awayId",
-        "bookmakers",
-        "date",
-        "home",
-        "homeId",
-        "id",
-        "league",
-        "sport",
-        "status",
-        "urls"
-      ],
-      "bookmaker_data": false
-    },
+    "single_event_probes": [
+      {
+        "event_id": "77364218",
+        "mode": "explicit",
+        "response_keys": [
+          "away",
+          "awayId",
+          "bookmakers",
+          "date",
+          "home",
+          "homeId",
+          "id",
+          "league",
+          "sport",
+          "status",
+          "urls"
+        ],
+        "bookmaker_data": false
+      },
+      {
+        "event_id": "77364218",
+        "mode": "account_default",
+        "response_keys": [
+          "error_type"
+        ],
+        "bookmaker_data": false
+      },
+      {
+        "event_id": "77119744",
+        "mode": "explicit",
+        "response_keys": [
+          "away",
+          "awayId",
+          "bookmakers",
+          "date",
+          "home",
+          "homeId",
+          "id",
+          "league",
+          "sport",
+          "status",
+          "urls"
+        ],
+        "bookmaker_data": false
+      },
+      {
+        "event_id": "77119744",
+        "mode": "account_default",
+        "response_keys": [
+          "error_type"
+        ],
+        "bookmaker_data": false
+      },
+      {
+        "event_id": "75445096",
+        "mode": "explicit",
+        "response_keys": [
+          "away",
+          "awayId",
+          "bookmakers",
+          "date",
+          "home",
+          "homeId",
+          "id",
+          "league",
+          "sport",
+          "status",
+          "urls"
+        ],
+        "bookmaker_data": false
+      },
+      {
+        "event_id": "75445096",
+        "mode": "account_default",
+        "response_keys": [
+          "error_type"
+        ],
+        "bookmaker_data": false
+      }
+    ],
     "snapshots": 44,
     "snapshots_with_bookmakers": 0,
     "quoted_fights": 0,
@@ -611,17 +674,22 @@
     "observed_markets": [],
     "status": "no_quotes",
     "espn_fallback": {
-      "requested": 0,
-      "quoted_fights": 0,
+      "requested": 24,
+      "explicitly_oriented": 0,
+      "quoted_fights": 12,
       "errors": {}
     },
     "espn_card_fallback": {
+      "requested_fights": 24,
       "quoted_fights": 0,
-      "errors": {}
+      "errors": {
+        "600062700": "HTTPError",
+        "600061401": "HTTPError"
+      }
     },
-    "combined_quoted_fights": 0,
-    "combined_quotes": 0,
-    "combined_status": "no_quotes"
+    "combined_quoted_fights": 12,
+    "combined_quotes": 24,
+    "combined_status": "ok"
   },
   "slates": [
     {

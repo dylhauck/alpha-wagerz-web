@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:41:57.645967+00:00",
+  "generated_at": "2026-12-02T17:11:46.277113+00:00",
   "source": "Open-Meteo",
   "games": [
     {
@@ -11,8 +11,27 @@
       "longitude": -84.4008,
       "roof": "retractable",
       "kickoff": "2026-12-06T13:00",
-      "available": false,
-      "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      "available": true,
+      "weather": {
+        "forecast_time": "2026-12-06T13:00",
+        "temperature_f": 69.8,
+        "feels_like_f": 73.3,
+        "humidity_pct": 88.0,
+        "precip_probability_pct": 37.0,
+        "precipitation_in": 0.012,
+        "wind_mph": 5.9,
+        "wind_gust_mph": 20.4,
+        "weather_code": 51,
+        "conditions": "Light Drizzle"
+      },
+      "context": {
+        "severity_score": 0.45,
+        "passing_factor": 0.992,
+        "rushing_factor": 1.002,
+        "scoring_factor": 0.994,
+        "kicking_factor": 0.991,
+        "classification": "MINOR"
+      }
     },
     {
       "game_id": "2026_13_JAX_CHI",
@@ -23,8 +42,27 @@
       "longitude": -87.6167,
       "roof": "outdoor",
       "kickoff": "2026-12-06T13:00",
-      "available": false,
-      "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      "available": true,
+      "weather": {
+        "forecast_time": "2026-12-06T13:00",
+        "temperature_f": 48.5,
+        "feels_like_f": 42.8,
+        "humidity_pct": 97.0,
+        "precip_probability_pct": 91.0,
+        "precipitation_in": 0.122,
+        "wind_mph": 12.0,
+        "wind_gust_mph": 26.6,
+        "weather_code": 63,
+        "conditions": "Rain"
+      },
+      "context": {
+        "severity_score": 5.0,
+        "passing_factor": 0.91,
+        "rushing_factor": 1.025,
+        "scoring_factor": 0.935,
+        "kicking_factor": 0.9,
+        "classification": "SIGNIFICANT"
+      }
     },
     {
       "game_id": "2026_13_CIN_CLE",
@@ -35,8 +73,27 @@
       "longitude": -81.6995,
       "roof": "outdoor",
       "kickoff": "2026-12-06T13:00",
-      "available": false,
-      "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      "available": true,
+      "weather": {
+        "forecast_time": "2026-12-06T13:00",
+        "temperature_f": 56.5,
+        "feels_like_f": 54.1,
+        "humidity_pct": 78.0,
+        "precip_probability_pct": 11.0,
+        "precipitation_in": 0.0,
+        "wind_mph": 5.5,
+        "wind_gust_mph": 9.8,
+        "weather_code": 3,
+        "conditions": "Overcast"
+      },
+      "context": {
+        "severity_score": 0.0,
+        "passing_factor": 1.0,
+        "rushing_factor": 1.0,
+        "scoring_factor": 1.0,
+        "kicking_factor": 1.0,
+        "classification": "NEUTRAL"
+      }
     },
     {
       "game_id": "2026_13_GB_NO",
@@ -69,8 +126,27 @@
       "longitude": -74.0745,
       "roof": "outdoor",
       "kickoff": "2026-12-06T13:00",
-      "available": false,
-      "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      "available": true,
+      "weather": {
+        "forecast_time": "2026-12-06T13:00",
+        "temperature_f": 54.6,
+        "feels_like_f": 49.7,
+        "humidity_pct": 58.0,
+        "precip_probability_pct": 3.0,
+        "precipitation_in": 0.0,
+        "wind_mph": 5.9,
+        "wind_gust_mph": 7.8,
+        "weather_code": 3,
+        "conditions": "Overcast"
+      },
+      "context": {
+        "severity_score": 0.0,
+        "passing_factor": 1.0,
+        "rushing_factor": 1.0,
+        "scoring_factor": 1.0,
+        "kicking_factor": 1.0,
+        "classification": "NEUTRAL"
+      }
     },
     {
       "game_id": "2026_13_LAC_TB",
@@ -81,8 +157,27 @@
       "longitude": -82.5033,
       "roof": "outdoor",
       "kickoff": "2026-12-06T13:00",
-      "available": false,
-      "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      "available": true,
+      "weather": {
+        "forecast_time": "2026-12-06T13:00",
+        "temperature_f": 85.2,
+        "feels_like_f": 88.5,
+        "humidity_pct": 56.0,
+        "precip_probability_pct": 0.0,
+        "precipitation_in": 0.0,
+        "wind_mph": 10.0,
+        "wind_gust_mph": 13.2,
+        "weather_code": 0,
+        "conditions": "Clear"
+      },
+      "context": {
+        "severity_score": 1.0,
+        "passing_factor": 0.982,
+        "rushing_factor": 1.005,
+        "scoring_factor": 0.987,
+        "kicking_factor": 0.98,
+        "classification": "MINOR"
+      }
     },
     {
       "game_id": "2026_13_WAS_TEN",
