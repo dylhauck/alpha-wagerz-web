@@ -5,7 +5,7 @@
       "away_team": "DET",
       "home_team": "ATL",
       "away_projection": {
-        "projected_points": 24.2,
+        "projected_points": 24.3,
         "components": {
           "base_scoring": 22.5,
           "efficiency_adjustment": 1.0,
@@ -15,8 +15,8 @@
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
           "post_injury_projection": 24.32,
-          "weather_scoring_factor": 0.994,
-          "weather_adjustment_points": -0.15
+          "weather_scoring_factor": 1.0,
+          "weather_adjustment_points": 0.0
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -25,27 +25,16 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "retractable",
           "stadium": "Mercedes-Benz Stadium",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 69.8,
-            "feels_like_f": 73.3,
-            "humidity_pct": 88.0,
-            "precip_probability_pct": 37.0,
-            "precipitation_in": 0.012,
-            "wind_mph": 5.9,
-            "wind_gust_mph": 20.4,
-            "weather_code": 51,
-            "conditions": "Light Drizzle"
-          },
-          "classification": "MINOR",
-          "severity_score": 0.45,
-          "scoring_factor": 0.994,
-          "passing_factor": 0.992,
-          "rushing_factor": 1.002,
-          "kicking_factor": 0.991
+          "weather": {},
+          "classification": "NEUTRAL",
+          "severity_score": 0.0,
+          "scoring_factor": 1.0,
+          "passing_factor": 1.0,
+          "rushing_factor": 1.0,
+          "kicking_factor": 1.0
         },
         "matchup_rating": 19.2,
         "matchup_label": "Strong",
@@ -59,7 +48,7 @@
         }
       },
       "home_projection": {
-        "projected_points": 23.0,
+        "projected_points": 23.1,
         "components": {
           "base_scoring": 22.5,
           "efficiency_adjustment": -0.05,
@@ -69,8 +58,8 @@
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
           "post_injury_projection": 23.1,
-          "weather_scoring_factor": 0.994,
-          "weather_adjustment_points": -0.14
+          "weather_scoring_factor": 1.0,
+          "weather_adjustment_points": 0.0
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -79,27 +68,16 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "retractable",
           "stadium": "Mercedes-Benz Stadium",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 69.8,
-            "feels_like_f": 73.3,
-            "humidity_pct": 88.0,
-            "precip_probability_pct": 37.0,
-            "precipitation_in": 0.012,
-            "wind_mph": 5.9,
-            "wind_gust_mph": 20.4,
-            "weather_code": 51,
-            "conditions": "Light Drizzle"
-          },
-          "classification": "MINOR",
-          "severity_score": 0.45,
-          "scoring_factor": 0.994,
-          "passing_factor": 0.992,
-          "rushing_factor": 1.002,
-          "kicking_factor": 0.991
+          "weather": {},
+          "classification": "NEUTRAL",
+          "severity_score": 0.0,
+          "scoring_factor": 1.0,
+          "passing_factor": 1.0,
+          "rushing_factor": 1.0,
+          "kicking_factor": 1.0
         },
         "matchup_rating": -0.7,
         "matchup_label": "Neutral",
@@ -113,10 +91,10 @@
         }
       },
       "projected_score": {
-        "away": 24.2,
-        "home": 23.0
+        "away": 24.3,
+        "home": 23.1
       },
-      "projected_total": 47.2,
+      "projected_total": 47.4,
       "expected_margin": -1.2,
       "projected_winner": "DET",
       "win_probability": {
@@ -187,27 +165,8 @@
         "longitude": -84.4008,
         "roof": "retractable",
         "kickoff": "2026-12-06T13:00",
-        "available": true,
-        "weather": {
-          "forecast_time": "2026-12-06T13:00",
-          "temperature_f": 69.8,
-          "feels_like_f": 73.3,
-          "humidity_pct": 88.0,
-          "precip_probability_pct": 37.0,
-          "precipitation_in": 0.012,
-          "wind_mph": 5.9,
-          "wind_gust_mph": 20.4,
-          "weather_code": 51,
-          "conditions": "Light Drizzle"
-        },
-        "context": {
-          "severity_score": 0.45,
-          "passing_factor": 0.992,
-          "rushing_factor": 1.002,
-          "scoring_factor": 0.994,
-          "kicking_factor": 0.991,
-          "classification": "MINOR"
-        }
+        "available": false,
+        "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
       },
       "model": {
         "uses_sportsbook_lines": false,
@@ -219,7 +178,7 @@
       "away_team": "JAX",
       "home_team": "CHI",
       "away_projection": {
-        "projected_points": 21.6,
+        "projected_points": 23.1,
         "components": {
           "base_scoring": 22.5,
           "efficiency_adjustment": 0.63,
@@ -229,8 +188,8 @@
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
           "post_injury_projection": 23.08,
-          "weather_scoring_factor": 0.935,
-          "weather_adjustment_points": -1.5
+          "weather_scoring_factor": 1.0,
+          "weather_adjustment_points": 0.0
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -239,27 +198,16 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "outdoor",
           "stadium": "Soldier Field",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 48.5,
-            "feels_like_f": 42.8,
-            "humidity_pct": 97.0,
-            "precip_probability_pct": 91.0,
-            "precipitation_in": 0.122,
-            "wind_mph": 12.0,
-            "wind_gust_mph": 26.6,
-            "weather_code": 63,
-            "conditions": "Rain"
-          },
-          "classification": "SIGNIFICANT",
-          "severity_score": 5.0,
-          "scoring_factor": 0.935,
-          "passing_factor": 0.91,
-          "rushing_factor": 1.025,
-          "kicking_factor": 0.9
+          "weather": {},
+          "classification": "NEUTRAL",
+          "severity_score": 0.0,
+          "scoring_factor": 1.0,
+          "passing_factor": 1.0,
+          "rushing_factor": 1.0,
+          "kicking_factor": 1.0
         },
         "matchup_rating": 8.0,
         "matchup_label": "Favorable",
@@ -273,7 +221,7 @@
         }
       },
       "home_projection": {
-        "projected_points": 21.2,
+        "projected_points": 22.6,
         "components": {
           "base_scoring": 22.5,
           "efficiency_adjustment": -0.16,
@@ -283,8 +231,8 @@
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
           "post_injury_projection": 22.65,
-          "weather_scoring_factor": 0.935,
-          "weather_adjustment_points": -1.47
+          "weather_scoring_factor": 1.0,
+          "weather_adjustment_points": 0.0
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -293,27 +241,16 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "outdoor",
           "stadium": "Soldier Field",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 48.5,
-            "feels_like_f": 42.8,
-            "humidity_pct": 97.0,
-            "precip_probability_pct": 91.0,
-            "precipitation_in": 0.122,
-            "wind_mph": 12.0,
-            "wind_gust_mph": 26.6,
-            "weather_code": 63,
-            "conditions": "Rain"
-          },
-          "classification": "SIGNIFICANT",
-          "severity_score": 5.0,
-          "scoring_factor": 0.935,
-          "passing_factor": 0.91,
-          "rushing_factor": 1.025,
-          "kicking_factor": 0.9
+          "weather": {},
+          "classification": "NEUTRAL",
+          "severity_score": 0.0,
+          "scoring_factor": 1.0,
+          "passing_factor": 1.0,
+          "rushing_factor": 1.0,
+          "kicking_factor": 1.0
         },
         "matchup_rating": -5.4,
         "matchup_label": "Difficult",
@@ -327,15 +264,15 @@
         }
       },
       "projected_score": {
-        "away": 21.6,
-        "home": 21.2
+        "away": 23.1,
+        "home": 22.6
       },
-      "projected_total": 42.8,
-      "expected_margin": -0.4,
+      "projected_total": 45.7,
+      "expected_margin": -0.5,
       "projected_winner": "JAX",
       "win_probability": {
-        "away": 51.5,
-        "home": 48.5
+        "away": 51.9,
+        "home": 48.1
       },
       "projection_confidence": 52.3,
       "injury_context": {
@@ -401,27 +338,8 @@
         "longitude": -87.6167,
         "roof": "outdoor",
         "kickoff": "2026-12-06T13:00",
-        "available": true,
-        "weather": {
-          "forecast_time": "2026-12-06T13:00",
-          "temperature_f": 48.5,
-          "feels_like_f": 42.8,
-          "humidity_pct": 97.0,
-          "precip_probability_pct": 91.0,
-          "precipitation_in": 0.122,
-          "wind_mph": 12.0,
-          "wind_gust_mph": 26.6,
-          "weather_code": 63,
-          "conditions": "Rain"
-        },
-        "context": {
-          "severity_score": 5.0,
-          "passing_factor": 0.91,
-          "rushing_factor": 1.025,
-          "scoring_factor": 0.935,
-          "kicking_factor": 0.9,
-          "classification": "SIGNIFICANT"
-        }
+        "available": false,
+        "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
       },
       "model": {
         "uses_sportsbook_lines": false,
@@ -453,21 +371,10 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "outdoor",
           "stadium": "Huntington Bank Field",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 56.5,
-            "feels_like_f": 54.1,
-            "humidity_pct": 78.0,
-            "precip_probability_pct": 11.0,
-            "precipitation_in": 0.0,
-            "wind_mph": 5.5,
-            "wind_gust_mph": 9.8,
-            "weather_code": 3,
-            "conditions": "Overcast"
-          },
+          "weather": {},
           "classification": "NEUTRAL",
           "severity_score": 0.0,
           "scoring_factor": 1.0,
@@ -507,21 +414,10 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "outdoor",
           "stadium": "Huntington Bank Field",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 56.5,
-            "feels_like_f": 54.1,
-            "humidity_pct": 78.0,
-            "precip_probability_pct": 11.0,
-            "precipitation_in": 0.0,
-            "wind_mph": 5.5,
-            "wind_gust_mph": 9.8,
-            "weather_code": 3,
-            "conditions": "Overcast"
-          },
+          "weather": {},
           "classification": "NEUTRAL",
           "severity_score": 0.0,
           "scoring_factor": 1.0,
@@ -615,27 +511,8 @@
         "longitude": -81.6995,
         "roof": "outdoor",
         "kickoff": "2026-12-06T13:00",
-        "available": true,
-        "weather": {
-          "forecast_time": "2026-12-06T13:00",
-          "temperature_f": 56.5,
-          "feels_like_f": 54.1,
-          "humidity_pct": 78.0,
-          "precip_probability_pct": 11.0,
-          "precipitation_in": 0.0,
-          "wind_mph": 5.5,
-          "wind_gust_mph": 9.8,
-          "weather_code": 3,
-          "conditions": "Overcast"
-        },
-        "context": {
-          "severity_score": 0.0,
-          "passing_factor": 1.0,
-          "rushing_factor": 1.0,
-          "scoring_factor": 1.0,
-          "kicking_factor": 1.0,
-          "classification": "NEUTRAL"
-        }
+        "available": false,
+        "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
       },
       "model": {
         "uses_sportsbook_lines": false,
@@ -854,21 +731,10 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "outdoor",
           "stadium": "MetLife Stadium",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 54.6,
-            "feels_like_f": 49.7,
-            "humidity_pct": 58.0,
-            "precip_probability_pct": 3.0,
-            "precipitation_in": 0.0,
-            "wind_mph": 5.9,
-            "wind_gust_mph": 7.8,
-            "weather_code": 3,
-            "conditions": "Overcast"
-          },
+          "weather": {},
           "classification": "NEUTRAL",
           "severity_score": 0.0,
           "scoring_factor": 1.0,
@@ -908,21 +774,10 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "outdoor",
           "stadium": "MetLife Stadium",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 54.6,
-            "feels_like_f": 49.7,
-            "humidity_pct": 58.0,
-            "precip_probability_pct": 3.0,
-            "precipitation_in": 0.0,
-            "wind_mph": 5.9,
-            "wind_gust_mph": 7.8,
-            "weather_code": 3,
-            "conditions": "Overcast"
-          },
+          "weather": {},
           "classification": "NEUTRAL",
           "severity_score": 0.0,
           "scoring_factor": 1.0,
@@ -1016,27 +871,8 @@
         "longitude": -74.0745,
         "roof": "outdoor",
         "kickoff": "2026-12-06T13:00",
-        "available": true,
-        "weather": {
-          "forecast_time": "2026-12-06T13:00",
-          "temperature_f": 54.6,
-          "feels_like_f": 49.7,
-          "humidity_pct": 58.0,
-          "precip_probability_pct": 3.0,
-          "precipitation_in": 0.0,
-          "wind_mph": 5.9,
-          "wind_gust_mph": 7.8,
-          "weather_code": 3,
-          "conditions": "Overcast"
-        },
-        "context": {
-          "severity_score": 0.0,
-          "passing_factor": 1.0,
-          "rushing_factor": 1.0,
-          "scoring_factor": 1.0,
-          "kicking_factor": 1.0,
-          "classification": "NEUTRAL"
-        }
+        "available": false,
+        "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
       },
       "model": {
         "uses_sportsbook_lines": false,
@@ -1048,7 +884,7 @@
       "away_team": "LAC",
       "home_team": "TB",
       "away_projection": {
-        "projected_points": 18.9,
+        "projected_points": 19.2,
         "components": {
           "base_scoring": 22.5,
           "efficiency_adjustment": -0.85,
@@ -1058,8 +894,8 @@
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
           "post_injury_projection": 19.19,
-          "weather_scoring_factor": 0.987,
-          "weather_adjustment_points": -0.25
+          "weather_scoring_factor": 1.0,
+          "weather_adjustment_points": 0.0
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -1068,27 +904,16 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "outdoor",
           "stadium": "Raymond James Stadium",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 85.2,
-            "feels_like_f": 88.5,
-            "humidity_pct": 56.0,
-            "precip_probability_pct": 0.0,
-            "precipitation_in": 0.0,
-            "wind_mph": 10.0,
-            "wind_gust_mph": 13.2,
-            "weather_code": 0,
-            "conditions": "Clear"
-          },
-          "classification": "MINOR",
-          "severity_score": 1.0,
-          "scoring_factor": 0.987,
-          "passing_factor": 0.982,
-          "rushing_factor": 1.005,
-          "kicking_factor": 0.98
+          "weather": {},
+          "classification": "NEUTRAL",
+          "severity_score": 0.0,
+          "scoring_factor": 1.0,
+          "passing_factor": 1.0,
+          "rushing_factor": 1.0,
+          "kicking_factor": 1.0
         },
         "matchup_rating": -20.4,
         "matchup_label": "Poor",
@@ -1102,7 +927,7 @@
         }
       },
       "home_projection": {
-        "projected_points": 22.7,
+        "projected_points": 23.0,
         "components": {
           "base_scoring": 22.5,
           "efficiency_adjustment": -0.03,
@@ -1112,8 +937,8 @@
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
           "post_injury_projection": 23.04,
-          "weather_scoring_factor": 0.987,
-          "weather_adjustment_points": -0.3
+          "weather_scoring_factor": 1.0,
+          "weather_adjustment_points": 0.0
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -1122,27 +947,16 @@
           "key_absences": []
         },
         "weather_context": {
-          "available": true,
+          "available": false,
           "roof": "outdoor",
           "stadium": "Raymond James Stadium",
-          "weather": {
-            "forecast_time": "2026-12-06T13:00",
-            "temperature_f": 85.2,
-            "feels_like_f": 88.5,
-            "humidity_pct": 56.0,
-            "precip_probability_pct": 0.0,
-            "precipitation_in": 0.0,
-            "wind_mph": 10.0,
-            "wind_gust_mph": 13.2,
-            "weather_code": 0,
-            "conditions": "Clear"
-          },
-          "classification": "MINOR",
-          "severity_score": 1.0,
-          "scoring_factor": 0.987,
-          "passing_factor": 0.982,
-          "rushing_factor": 1.005,
-          "kicking_factor": 0.98
+          "weather": {},
+          "classification": "NEUTRAL",
+          "severity_score": 0.0,
+          "scoring_factor": 1.0,
+          "passing_factor": 1.0,
+          "rushing_factor": 1.0,
+          "kicking_factor": 1.0
         },
         "matchup_rating": -1.6,
         "matchup_label": "Neutral",
@@ -1156,10 +970,10 @@
         }
       },
       "projected_score": {
-        "away": 18.9,
-        "home": 22.7
+        "away": 19.2,
+        "home": 23.0
       },
-      "projected_total": 41.6,
+      "projected_total": 42.2,
       "expected_margin": 3.8,
       "projected_winner": "TB",
       "win_probability": {
@@ -1230,27 +1044,8 @@
         "longitude": -82.5033,
         "roof": "outdoor",
         "kickoff": "2026-12-06T13:00",
-        "available": true,
-        "weather": {
-          "forecast_time": "2026-12-06T13:00",
-          "temperature_f": 85.2,
-          "feels_like_f": 88.5,
-          "humidity_pct": 56.0,
-          "precip_probability_pct": 0.0,
-          "precipitation_in": 0.0,
-          "wind_mph": 10.0,
-          "wind_gust_mph": 13.2,
-          "weather_code": 0,
-          "conditions": "Clear"
-        },
-        "context": {
-          "severity_score": 1.0,
-          "passing_factor": 0.982,
-          "rushing_factor": 1.005,
-          "scoring_factor": 0.987,
-          "kicking_factor": 0.98,
-          "classification": "MINOR"
-        }
+        "available": false,
+        "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
       },
       "model": {
         "uses_sportsbook_lines": false,
