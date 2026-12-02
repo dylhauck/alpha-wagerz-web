@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:44:19.801415+00:00",
+  "generated_at": "2026-12-02T16:25:15.549467+00:00",
   "slate_type": "current",
   "games": [
     {
@@ -1462,6 +1462,425 @@
           "player_name": "Micah Peavy",
           "team": "OKC",
           "probability": 3.21,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        }
+      ],
+      "status": "estimated",
+      "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
+    },
+    {
+      "game_id": "0022600336",
+      "away_team": "IND",
+      "home_team": "ATL",
+      "lineup_status": "previous_confirmed_lineup",
+      "lineup_sources": {
+        "away": "previous_confirmed_lineup",
+        "away_previous_game_id": "401910048",
+        "home": "previous_confirmed_lineup",
+        "home_previous_game_id": "401910070"
+      },
+      "projected_starters": [
+        {
+          "player_id": 1627783,
+          "player_name": "Pascal Siakam",
+          "team": "IND",
+          "side": "away",
+          "minutes": 22.0,
+          "fg_pct": 0.429
+        },
+        {
+          "player_id": 1627826,
+          "player_name": "Ivica Zubac",
+          "team": "IND",
+          "side": "away",
+          "minutes": 21.0,
+          "fg_pct": 0.667
+        },
+        {
+          "player_id": 1626162,
+          "player_name": "Kelly Oubre Jr.",
+          "team": "IND",
+          "side": "away",
+          "minutes": 20.0,
+          "fg_pct": 0.625
+        },
+        {
+          "player_id": 1629614,
+          "player_name": "Andrew Nembhard",
+          "team": "IND",
+          "side": "away",
+          "minutes": 22.0,
+          "fg_pct": 0.6
+        },
+        {
+          "player_id": 1630174,
+          "player_name": "Aaron Nesmith",
+          "team": "IND",
+          "side": "away",
+          "minutes": 20.0,
+          "fg_pct": 0.333
+        },
+        {
+          "player_id": 1630168,
+          "player_name": "Onyeka Okongwu",
+          "team": "ATL",
+          "side": "home",
+          "minutes": 28.0,
+          "fg_pct": 0.476
+        },
+        {
+          "player_id": 1630552,
+          "player_name": "Jalen Johnson",
+          "team": "ATL",
+          "side": "home",
+          "minutes": 25.0,
+          "fg_pct": 0.667
+        },
+        {
+          "player_id": 1629638,
+          "player_name": "Nickeil Alexander-Walker",
+          "team": "ATL",
+          "side": "home",
+          "minutes": 31.0,
+          "fg_pct": 0.48
+        },
+        {
+          "player_id": 1630700,
+          "player_name": "Dyson Daniels",
+          "team": "ATL",
+          "side": "home",
+          "minutes": 27.5,
+          "fg_pct": 0.333
+        },
+        {
+          "player_id": 1643412,
+          "player_name": "Kingston Flemings",
+          "team": "ATL",
+          "side": "home",
+          "minutes": 18.0,
+          "fg_pct": 0.571
+        }
+      ],
+      "source": "ESPN NBA play-by-play",
+      "history_games": 100,
+      "players": [
+        {
+          "player_id": 1630552,
+          "player_name": "Jalen Johnson",
+          "team": "ATL",
+          "probability": 18.3,
+          "first_shot_rate": 50.0,
+          "first_basket_rate": 33.33,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1627826,
+          "player_name": "Ivica Zubac",
+          "team": "IND",
+          "probability": 17.0,
+          "first_shot_rate": 28.57,
+          "first_basket_rate": 28.57,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1626162,
+          "player_name": "Kelly Oubre Jr.",
+          "team": "IND",
+          "probability": 12.13,
+          "first_shot_rate": 16.67,
+          "first_basket_rate": 16.67,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1643412,
+          "player_name": "Kingston Flemings",
+          "team": "ATL",
+          "probability": 6.97,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 4,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1629638,
+          "player_name": "Nickeil Alexander-Walker",
+          "team": "ATL",
+          "probability": 6.88,
+          "first_shot_rate": 33.33,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1629614,
+          "player_name": "Andrew Nembhard",
+          "team": "IND",
+          "probability": 6.65,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630168,
+          "player_name": "Onyeka Okongwu",
+          "team": "ATL",
+          "probability": 6.62,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630700,
+          "player_name": "Dyson Daniels",
+          "team": "ATL",
+          "probability": 5.97,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1627783,
+          "player_name": "Pascal Siakam",
+          "team": "IND",
+          "probability": 5.65,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630174,
+          "player_name": "Aaron Nesmith",
+          "team": "IND",
+          "probability": 5.43,
+          "first_shot_rate": 16.67,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        }
+      ],
+      "status": "estimated",
+      "reason": "Observed first-basket rates where available; limited-history players use estimated scoring-efficiency priors. Starting lineups are not confirmed and opening-tip odds are not included."
+    },
+    {
+      "game_id": "0022600339",
+      "away_team": "TOR",
+      "home_team": "SAS",
+      "lineup_status": "previous_confirmed_lineup",
+      "lineup_sources": {
+        "away": "previous_confirmed_lineup",
+        "away_previous_game_id": "401910072",
+        "home": "projected_by_minutes"
+      },
+      "projected_starters": [
+        {
+          "player_id": 1630567,
+          "player_name": "Scottie Barnes",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 30.5,
+          "fg_pct": 0.5
+        },
+        {
+          "player_id": 1643512,
+          "player_name": "Allen Graves",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 0.0,
+          "fg_pct": 0.0
+        },
+        {
+          "player_id": 1627751,
+          "player_name": "Jakob Poeltl",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 26.0,
+          "fg_pct": 0.353
+        },
+        {
+          "player_id": 1630193,
+          "player_name": "Immanuel Quickley",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 34.5,
+          "fg_pct": 0.526
+        },
+        {
+          "player_id": 1642266,
+          "player_name": "Ja'Kobe Walter",
+          "team": "TOR",
+          "side": "away",
+          "minutes": 14.5,
+          "fg_pct": 0.333
+        },
+        {
+          "player_id": 1628368,
+          "player_name": "De'Aaron Fox",
+          "team": "SAS",
+          "side": "home",
+          "minutes": 31.0,
+          "fg_pct": 0.533
+        },
+        {
+          "player_id": 1630170,
+          "player_name": "Devin Vassell",
+          "team": "SAS",
+          "side": "home",
+          "minutes": 31.0,
+          "fg_pct": 0.565
+        },
+        {
+          "player_id": 1641705,
+          "player_name": "Victor Wembanyama",
+          "team": "SAS",
+          "side": "home",
+          "minutes": 30.5,
+          "fg_pct": 0.5
+        },
+        {
+          "player_id": 1642844,
+          "player_name": "Dylan Harper",
+          "team": "SAS",
+          "side": "home",
+          "minutes": 28.0,
+          "fg_pct": 0.55
+        },
+        {
+          "player_id": 203084,
+          "player_name": "Harrison Barnes",
+          "team": "SAS",
+          "side": "home",
+          "minutes": 26.5,
+          "fg_pct": 0.75
+        }
+      ],
+      "source": "ESPN NBA play-by-play",
+      "history_games": 100,
+      "players": [
+        {
+          "player_id": 1630567,
+          "player_name": "Scottie Barnes",
+          "team": "TOR",
+          "probability": 23.1,
+          "first_shot_rate": 80.0,
+          "first_basket_rate": 60.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1641705,
+          "player_name": "Victor Wembanyama",
+          "team": "SAS",
+          "probability": 12.22,
+          "first_shot_rate": 40.0,
+          "first_basket_rate": 20.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "projected_by_minutes"
+        },
+        {
+          "player_id": 203084,
+          "player_name": "Harrison Barnes",
+          "team": "SAS",
+          "probability": 10.64,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 2,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "projected_by_minutes"
+        },
+        {
+          "player_id": 1627751,
+          "player_name": "Jakob Poeltl",
+          "team": "TOR",
+          "probability": 10.63,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 16.67,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1642844,
+          "player_name": "Dylan Harper",
+          "team": "SAS",
+          "probability": 9.63,
+          "first_shot_rate": null,
+          "first_basket_rate": null,
+          "starts_sample": 0,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "projected_by_minutes"
+        },
+        {
+          "player_id": 1628368,
+          "player_name": "De'Aaron Fox",
+          "team": "SAS",
+          "probability": 6.97,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 5,
+          "estimate_source": "historical_blend",
+          "lineup_status": "projected_by_minutes"
+        },
+        {
+          "player_id": 1630193,
+          "player_name": "Immanuel Quickley",
+          "team": "TOR",
+          "probability": 6.82,
+          "first_shot_rate": 33.33,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1630170,
+          "player_name": "Devin Vassell",
+          "team": "SAS",
+          "probability": 6.36,
+          "first_shot_rate": 42.86,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
+          "estimate_source": "historical_blend",
+          "lineup_status": "projected_by_minutes"
+        },
+        {
+          "player_id": 1642266,
+          "player_name": "Ja'Kobe Walter",
+          "team": "TOR",
+          "probability": 4.66,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "estimate_source": "historical_blend",
+          "lineup_status": "previous_confirmed_lineup"
+        },
+        {
+          "player_id": 1643512,
+          "player_name": "Allen Graves",
+          "team": "TOR",
+          "probability": 2.97,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 5,

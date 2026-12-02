@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02T14:44:12.788821+00:00",
+  "generated_at": "2026-12-02T16:25:08.212458+00:00",
   "league": "NBA",
   "season": "2026-27",
   "slate_type": "future",
   "slate_date": "2026-12-03",
-  "game_count": 5,
+  "game_count": 3,
   "model_version": "nba-betting-v1",
   "model_status": {
     "game_projections": true,
@@ -31,1238 +31,6 @@
     "threes": 0.07
   },
   "games": [
-    {
-      "game_id": "0022600336",
-      "season": "2026-27",
-      "game_type": "REG",
-      "game_date": "2026-12-03",
-      "game_time": "1900-01-01T19:00:00Z",
-      "game_datetime": "2026-12-03T19:00:00Z",
-      "game_datetime_utc": "2026-12-04T00:00:00Z",
-      "status": "7:00 pm ET",
-      "status_code": 1,
-      "venue": "State Farm Arena",
-      "arena": "State Farm Arena",
-      "arena_city": "Atlanta",
-      "arena_state": "GA",
-      "week_number": 7,
-      "week_name": "Week 7",
-      "away_team": "IND",
-      "home_team": "ATL",
-      "away_record": "7-14",
-      "home_record": "13-7",
-      "model": {
-        "away_score": 109.5,
-        "home_score": 117.8,
-        "projected_total": 227.3,
-        "home_margin": 8.3,
-        "away_margin": -8.3,
-        "projected_winner": "ATL",
-        "away_win_probability": 32.0,
-        "home_win_probability": 68.0,
-        "confidence": 90.0
-      },
-      "team_profiles": {
-        "away": {
-          "team": "IND",
-          "team_name": "Indiana Pacers",
-          "conference": "East",
-          "games": {
-            "current": 21,
-            "previous": 82
-          },
-          "weights": {
-            "current_season": 1.0,
-            "last_season": 0.0
-          },
-          "per_game": {
-            "pts": 111.5,
-            "pts_allowed": 114.7,
-            "point_diff": -3.2,
-            "reb": 0.0,
-            "ast": 0.0,
-            "tov": 0.0,
-            "fg3m": 0.0
-          },
-          "percentages": {
-            "fg_pct": 0.0,
-            "fg3_pct": 0.0,
-            "ft_pct": 0.0
-          },
-          "ratings": {
-            "offense_index": 0.9892,
-            "defense_index": 1.0176
-          }
-        },
-        "home": {
-          "team": "ATL",
-          "team_name": "Atlanta Hawks",
-          "conference": "East",
-          "games": {
-            "current": 20,
-            "previous": 82
-          },
-          "weights": {
-            "current_season": 1.0,
-            "last_season": 0.0
-          },
-          "per_game": {
-            "pts": 115.2,
-            "pts_allowed": 111.5,
-            "point_diff": 3.6,
-            "reb": 0.0,
-            "ast": 0.0,
-            "tov": 0.0,
-            "fg3m": 0.0
-          },
-          "percentages": {
-            "fg_pct": 0.0,
-            "fg3_pct": 0.0,
-            "ft_pct": 0.0
-          },
-          "ratings": {
-            "offense_index": 1.0221,
-            "defense_index": 0.9892
-          }
-        }
-      },
-      "standings": {
-        "away": {
-          "record": "7-14",
-          "wins": 7,
-          "losses": 14,
-          "win_pct": 0.3333333333333333,
-          "nba_rank": 14,
-          "conference_rank": 7,
-          "division_rank": 2,
-          "home_record": "0-0",
-          "road_record": "1-0",
-          "last_10": "1-0",
-          "conference_record": "0.5",
-          "division_record": "",
-          "points_per_game": 123.0,
-          "opponent_points_per_game": 120.0,
-          "point_differential": 3.0
-        },
-        "home": {
-          "record": "13-7",
-          "wins": 13,
-          "losses": 7,
-          "win_pct": 0.65,
-          "nba_rank": 11,
-          "conference_rank": 3,
-          "division_rank": 1,
-          "home_record": "0-0",
-          "road_record": "1-0",
-          "last_10": "1-0",
-          "conference_record": "0.5",
-          "division_record": "",
-          "points_per_game": 132.0,
-          "opponent_points_per_game": 125.0,
-          "point_differential": 7.0
-        }
-      },
-      "player_projections": {
-        "away": [
-          {
-            "player_id": 1629614,
-            "player_name": "Andrew Nembhard",
-            "team": "IND",
-            "position": "G-F",
-            "position_group": "G/F",
-            "number": "2",
-            "games": {
-              "current": 17,
-              "last_season": 57,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.85,
-              "last_season": 0.15,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 32.4,
-              "pts": 15.4,
-              "reb": 3.0,
-              "ast": 8.1,
-              "stl": 0.8,
-              "blk": 0.2,
-              "tov": 2.8,
-              "fg3m": 2.2,
-              "pra": 26.5,
-              "pr": 18.4,
-              "pa": 23.5,
-              "ra": 11.1,
-              "pts_sd": 6.911,
-              "reb_sd": 1.827,
-              "ast_sd": 3.297,
-              "fg3m_sd": 1.226,
-              "stl_sd": 0.958,
-              "blk_sd": 0.35,
-              "pra_sd": 8.415,
-              "pr_sd": 7.207,
-              "pa_sd": 7.93,
-              "ra_sd": 4.239
-            }
-          },
-          {
-            "player_id": 1627783,
-            "player_name": "Pascal Siakam",
-            "team": "IND",
-            "position": "F",
-            "position_group": "F",
-            "number": "43",
-            "games": {
-              "current": 20,
-              "last_season": 62,
-              "matchup_last_season": 3
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 32.0,
-              "pts": 22.7,
-              "reb": 6.0,
-              "ast": 3.5,
-              "stl": 0.9,
-              "blk": 0.4,
-              "tov": 1.9,
-              "fg3m": 1.7,
-              "pra": 32.2,
-              "pr": 28.7,
-              "pa": 26.2,
-              "ra": 9.6,
-              "pts_sd": 6.484,
-              "reb_sd": 2.669,
-              "ast_sd": 1.982,
-              "fg3m_sd": 1.409,
-              "stl_sd": 0.96,
-              "blk_sd": 0.689,
-              "pra_sd": 8.103,
-              "pr_sd": 7.888,
-              "pa_sd": 6.777,
-              "ra_sd": 3.257
-            }
-          },
-          {
-            "player_id": 1630174,
-            "player_name": "Aaron Nesmith",
-            "team": "IND",
-            "position": "G-F",
-            "position_group": "G/F",
-            "number": "23",
-            "games": {
-              "current": 18,
-              "last_season": 45,
-              "matchup_last_season": 3
-            },
-            "weights": {
-              "current_season": 0.9,
-              "last_season": 0.1,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 28.1,
-              "pts": 12.6,
-              "reb": 3.1,
-              "ast": 2.1,
-              "stl": 0.7,
-              "blk": 0.3,
-              "tov": 1.4,
-              "fg3m": 1.7,
-              "pra": 17.8,
-              "pr": 15.7,
-              "pa": 14.7,
-              "ra": 5.2,
-              "pts_sd": 7.378,
-              "reb_sd": 2.637,
-              "ast_sd": 1.717,
-              "fg3m_sd": 1.638,
-              "stl_sd": 0.839,
-              "blk_sd": 0.695,
-              "pra_sd": 8.327,
-              "pr_sd": 7.772,
-              "pa_sd": 7.95,
-              "ra_sd": 3.172
-            }
-          },
-          {
-            "player_id": 1627826,
-            "player_name": "Ivica Zubac",
-            "team": "IND",
-            "position": "C",
-            "position_group": "C",
-            "number": "40",
-            "games": {
-              "current": 16,
-              "last_season": 48,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.8,
-              "last_season": 0.2,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 26.3,
-              "pts": 11.6,
-              "reb": 11.1,
-              "ast": 2.2,
-              "stl": 0.1,
-              "blk": 0.7,
-              "tov": 1.9,
-              "fg3m": 0.0,
-              "pra": 24.8,
-              "pr": 22.7,
-              "pa": 13.8,
-              "ra": 13.2,
-              "pts_sd": 6.455,
-              "reb_sd": 4.041,
-              "ast_sd": 1.363,
-              "stl_sd": 0.57,
-              "blk_sd": 0.834,
-              "pra_sd": 8.706,
-              "pr_sd": 8.543,
-              "pa_sd": 6.675,
-              "ra_sd": 4.257
-            }
-          },
-          {
-            "player_id": 1626162,
-            "player_name": "Kelly Oubre Jr.",
-            "team": "IND",
-            "position": "F-G",
-            "position_group": "G/F",
-            "number": "10",
-            "games": {
-              "current": 19,
-              "last_season": 50,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.95,
-              "last_season": 0.05,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 25.6,
-              "pts": 14.3,
-              "reb": 3.7,
-              "ast": 1.6,
-              "stl": 1.2,
-              "blk": 0.8,
-              "tov": 1.4,
-              "fg3m": 1.4,
-              "pra": 19.6,
-              "pr": 18.0,
-              "pa": 15.9,
-              "ra": 5.3,
-              "pts_sd": 7.391,
-              "reb_sd": 2.634,
-              "ast_sd": 1.325,
-              "fg3m_sd": 1.415,
-              "stl_sd": 1.225,
-              "blk_sd": 0.735,
-              "pra_sd": 8.808,
-              "pr_sd": 8.345,
-              "pa_sd": 7.841,
-              "ra_sd": 3.128
-            }
-          },
-          {
-            "player_id": 1631245,
-            "player_name": "Quenton Jackson",
-            "team": "IND",
-            "position": "G",
-            "position_group": "G",
-            "number": "29",
-            "games": {
-              "current": 20,
-              "last_season": 49,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 21.4,
-              "pts": 8.9,
-              "reb": 3.0,
-              "ast": 2.5,
-              "stl": 1.2,
-              "blk": 0.3,
-              "tov": 1.3,
-              "fg3m": 1.0,
-              "pra": 14.4,
-              "pr": 12.0,
-              "pa": 11.4,
-              "ra": 5.5,
-              "pts_sd": 6.168,
-              "reb_sd": 1.842,
-              "ast_sd": 2.345,
-              "fg3m_sd": 1.061,
-              "stl_sd": 0.859,
-              "blk_sd": 0.331,
-              "pra_sd": 8.603,
-              "pr_sd": 7.054,
-              "pa_sd": 7.7,
-              "ra_sd": 3.45
-            }
-          },
-          {
-            "player_id": 1630167,
-            "player_name": "Obi Toppin",
-            "team": "IND",
-            "position": "F",
-            "position_group": "F",
-            "number": "1",
-            "games": {
-              "current": 18,
-              "last_season": 24,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.9,
-              "last_season": 0.1,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 20.0,
-              "pts": 11.3,
-              "reb": 3.9,
-              "ast": 1.5,
-              "stl": 0.2,
-              "blk": 0.2,
-              "tov": 0.8,
-              "fg3m": 1.3,
-              "pra": 16.8,
-              "pr": 15.3,
-              "pa": 12.8,
-              "ra": 5.4,
-              "pts_sd": 6.858,
-              "reb_sd": 2.263,
-              "ast_sd": 1.367,
-              "fg3m_sd": 1.744,
-              "stl_sd": 0.834,
-              "blk_sd": 0.204,
-              "pra_sd": 8.746,
-              "pr_sd": 8.196,
-              "pa_sd": 7.43,
-              "ra_sd": 2.851
-            }
-          },
-          {
-            "player_id": 1641716,
-            "player_name": "Jarace Walker",
-            "team": "IND",
-            "position": "F",
-            "position_group": "F",
-            "number": "5",
-            "games": {
-              "current": 19,
-              "last_season": 76,
-              "matchup_last_season": 3
-            },
-            "weights": {
-              "current_season": 0.95,
-              "last_season": 0.05,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 18.0,
-              "pts": 7.8,
-              "reb": 5.1,
-              "ast": 2.1,
-              "stl": 0.7,
-              "blk": 0.4,
-              "tov": 1.3,
-              "fg3m": 1.2,
-              "pra": 15.0,
-              "pr": 12.8,
-              "pa": 9.9,
-              "ra": 7.2,
-              "pts_sd": 5.649,
-              "reb_sd": 2.911,
-              "ast_sd": 1.949,
-              "fg3m_sd": 1.297,
-              "stl_sd": 1.012,
-              "blk_sd": 0.505,
-              "pra_sd": 8.033,
-              "pr_sd": 6.829,
-              "pa_sd": 6.532,
-              "ra_sd": 4.407
-            }
-          },
-          {
-            "player_id": 1630643,
-            "player_name": "Jay Huff",
-            "team": "IND",
-            "position": "C",
-            "position_group": "C",
-            "number": "32",
-            "games": {
-              "current": 16,
-              "last_season": 82,
-              "matchup_last_season": 3
-            },
-            "weights": {
-              "current_season": 0.8,
-              "last_season": 0.2,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 16.3,
-              "pts": 7.9,
-              "reb": 3.2,
-              "ast": 0.9,
-              "stl": 0.1,
-              "blk": 1.0,
-              "tov": 0.7,
-              "fg3m": 1.1,
-              "pra": 12.0,
-              "pr": 11.2,
-              "pa": 8.8,
-              "ra": 4.1,
-              "pts_sd": 5.703,
-              "reb_sd": 2.519,
-              "ast_sd": 1.249,
-              "fg3m_sd": 1.362,
-              "stl_sd": 0.805,
-              "blk_sd": 1.386,
-              "pra_sd": 7.387,
-              "pr_sd": 7.04,
-              "pa_sd": 6.041,
-              "ra_sd": 2.99
-            }
-          },
-          {
-            "player_id": 204456,
-            "player_name": "T.J. McConnell",
-            "team": "IND",
-            "position": "G",
-            "position_group": "G",
-            "number": "9",
-            "games": {
-              "current": 9,
-              "last_season": 56,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.45,
-              "last_season": 0.55,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 15.8,
-              "pts": 9.2,
-              "reb": 2.2,
-              "ast": 4.5,
-              "stl": 1.1,
-              "blk": 0.2,
-              "tov": 1.2,
-              "fg3m": 0.1,
-              "pra": 15.8,
-              "pr": 11.3,
-              "pa": 13.6,
-              "ra": 6.6,
-              "pts_sd": 4.638,
-              "reb_sd": 1.558,
-              "ast_sd": 2.397,
-              "fg3m_sd": 0.594,
-              "stl_sd": 0.953,
-              "blk_sd": 0.386,
-              "pra_sd": 6.384,
-              "pr_sd": 5.127,
-              "pa_sd": 5.778,
-              "ra_sd": 3.282
-            }
-          },
-          {
-            "player_id": 1641771,
-            "player_name": "Jalen Slawson",
-            "team": "IND",
-            "position": "F",
-            "position_group": "F",
-            "number": "18",
-            "games": {
-              "current": 18,
-              "last_season": 13,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.9,
-              "last_season": 0.1,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 15.6,
-              "pts": 4.9,
-              "reb": 3.8,
-              "ast": 1.5,
-              "stl": 0.9,
-              "blk": 0.9,
-              "tov": 0.9,
-              "fg3m": 0.5,
-              "pra": 10.1,
-              "pr": 8.6,
-              "pa": 6.3,
-              "ra": 5.2
-            }
-          },
-          {
-            "player_id": 1641738,
-            "player_name": "Kobe Brown",
-            "team": "IND",
-            "position": "F",
-            "position_group": "F",
-            "number": "24",
-            "games": {
-              "current": 9,
-              "last_season": 61,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.45,
-              "last_season": 0.55,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 13.3,
-              "pts": 5.0,
-              "reb": 2.6,
-              "ast": 1.0,
-              "stl": 0.3,
-              "blk": 0.1,
-              "tov": 0.6,
-              "fg3m": 0.6,
-              "pra": 8.6,
-              "pr": 7.6,
-              "pa": 6.0,
-              "ra": 3.6,
-              "pts_sd": 5.129,
-              "reb_sd": 2.834,
-              "ast_sd": 1.523,
-              "fg3m_sd": 1.078,
-              "stl_sd": 0.687,
-              "blk_sd": 0.44,
-              "pra_sd": 8.047,
-              "pr_sd": 7.187,
-              "pa_sd": 5.912,
-              "ra_sd": 3.847
-            }
-          },
-          {
-            "player_id": 1626204,
-            "player_name": "Larry Nance Jr.",
-            "team": "IND",
-            "position": "F-C",
-            "position_group": "F/C",
-            "number": "22",
-            "games": {
-              "current": 20,
-              "last_season": 35,
-              "matchup_last_season": 3
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 12.4,
-              "pts": 3.9,
-              "reb": 2.5,
-              "ast": 0.9,
-              "stl": 0.6,
-              "blk": 0.2,
-              "tov": 0.7,
-              "fg3m": 0.6,
-              "pra": 7.3,
-              "pr": 6.4,
-              "pa": 4.8,
-              "ra": 3.4,
-              "pts_sd": 3.329,
-              "reb_sd": 1.679,
-              "ast_sd": 0.923,
-              "fg3m_sd": 0.695,
-              "stl_sd": 0.812,
-              "blk_sd": 0.453,
-              "pra_sd": 4.728,
-              "pr_sd": 4.251,
-              "pa_sd": 3.754,
-              "ra_sd": 2.224
-            }
-          },
-          {
-            "player_id": 1643552,
-            "player_name": "Braden Smith",
-            "team": "IND",
-            "position": "G",
-            "position_group": "G",
-            "number": "3",
-            "games": {
-              "current": 13,
-              "last_season": 0,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.65,
-              "last_season": 0.35,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 9.9,
-              "pts": 2.9,
-              "reb": 0.8,
-              "ast": 1.9,
-              "stl": 0.5,
-              "blk": 0.1,
-              "tov": 0.6,
-              "fg3m": 0.3,
-              "pra": 5.6,
-              "pr": 3.7,
-              "pa": 4.7,
-              "ra": 2.7
-            }
-          }
-        ],
-        "home": [
-          {
-            "player_id": 1630552,
-            "player_name": "Jalen Johnson",
-            "team": "ATL",
-            "position": "F",
-            "position_group": "F",
-            "number": "1",
-            "games": {
-              "current": 17,
-              "last_season": 72,
-              "matchup_last_season": 3
-            },
-            "weights": {
-              "current_season": 0.85,
-              "last_season": 0.15,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 34.3,
-              "pts": 21.4,
-              "reb": 9.8,
-              "ast": 7.2,
-              "stl": 1.5,
-              "blk": 0.6,
-              "tov": 3.2,
-              "fg3m": 1.2,
-              "pra": 38.3,
-              "pr": 31.2,
-              "pa": 28.5,
-              "ra": 16.9,
-              "pts_sd": 7.627,
-              "reb_sd": 3.349,
-              "ast_sd": 3.155,
-              "fg3m_sd": 1.364,
-              "stl_sd": 1.181,
-              "blk_sd": 0.646,
-              "pra_sd": 10.673,
-              "pr_sd": 9.066,
-              "pa_sd": 8.978,
-              "ra_sd": 5.519
-            }
-          },
-          {
-            "player_id": 1630700,
-            "player_name": "Dyson Daniels",
-            "team": "ATL",
-            "position": "G",
-            "position_group": "G",
-            "number": "5",
-            "games": {
-              "current": 20,
-              "last_season": 76,
-              "matchup_last_season": 3
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 31.9,
-              "pts": 10.8,
-              "reb": 7.9,
-              "ast": 6.2,
-              "stl": 2.8,
-              "blk": 0.4,
-              "tov": 1.4,
-              "fg3m": 0.4,
-              "pra": 24.9,
-              "pr": 18.7,
-              "pa": 17.0,
-              "ra": 14.1,
-              "pts_sd": 5.544,
-              "reb_sd": 2.546,
-              "ast_sd": 2.876,
-              "fg3m_sd": 0.537,
-              "stl_sd": 1.227,
-              "blk_sd": 0.657,
-              "pra_sd": 7.684,
-              "pr_sd": 6.643,
-              "pa_sd": 6.597,
-              "ra_sd": 4.109
-            }
-          },
-          {
-            "player_id": 1629638,
-            "player_name": "Nickeil Alexander-Walker",
-            "team": "ATL",
-            "position": "G",
-            "position_group": "G",
-            "number": "7",
-            "games": {
-              "current": 20,
-              "last_season": 78,
-              "matchup_last_season": 3
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 31.4,
-              "pts": 20.9,
-              "reb": 3.3,
-              "ast": 3.1,
-              "stl": 1.4,
-              "blk": 0.4,
-              "tov": 1.9,
-              "fg3m": 3.3,
-              "pra": 27.3,
-              "pr": 24.2,
-              "pa": 24.0,
-              "ra": 6.4,
-              "pts_sd": 6.877,
-              "reb_sd": 2.074,
-              "ast_sd": 1.877,
-              "fg3m_sd": 1.799,
-              "stl_sd": 1.023,
-              "blk_sd": 0.801,
-              "pra_sd": 7.841,
-              "pr_sd": 7.617,
-              "pa_sd": 6.956,
-              "ra_sd": 3.193
-            }
-          },
-          {
-            "player_id": 1630168,
-            "player_name": "Onyeka Okongwu",
-            "team": "ATL",
-            "position": "F-C",
-            "position_group": "F/C",
-            "number": "17",
-            "games": {
-              "current": 20,
-              "last_season": 74,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 30.9,
-              "pts": 13.6,
-              "reb": 8.5,
-              "ast": 2.4,
-              "stl": 0.7,
-              "blk": 0.9,
-              "tov": 1.3,
-              "fg3m": 1.8,
-              "pra": 24.6,
-              "pr": 22.2,
-              "pa": 16.0,
-              "ra": 10.9,
-              "pts_sd": 6.49,
-              "reb_sd": 3.127,
-              "ast_sd": 1.767,
-              "fg3m_sd": 1.727,
-              "stl_sd": 1.001,
-              "blk_sd": 1.127,
-              "pra_sd": 7.789,
-              "pr_sd": 7.466,
-              "pa_sd": 6.725,
-              "ra_sd": 3.838
-            }
-          },
-          {
-            "player_id": 1629652,
-            "player_name": "Luguentz Dort",
-            "team": "ATL",
-            "position": "G",
-            "position_group": "G",
-            "number": "0",
-            "games": {
-              "current": 20,
-              "last_season": 69,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 25.5,
-              "pts": 9.1,
-              "reb": 3.8,
-              "ast": 1.4,
-              "stl": 1.1,
-              "blk": 0.2,
-              "tov": 1.1,
-              "fg3m": 1.5,
-              "pra": 14.4,
-              "pr": 13.0,
-              "pa": 10.6,
-              "ra": 5.2,
-              "pts_sd": 4.68,
-              "reb_sd": 1.875,
-              "ast_sd": 1.126,
-              "fg3m_sd": 1.342,
-              "stl_sd": 1.002,
-              "blk_sd": 0.647,
-              "pra_sd": 5.811,
-              "pr_sd": 5.448,
-              "pa_sd": 4.96,
-              "ra_sd": 2.484
-            }
-          },
-          {
-            "player_id": 1630598,
-            "player_name": "Aaron Wiggins",
-            "team": "ATL",
-            "position": "G",
-            "position_group": "G",
-            "number": "2",
-            "games": {
-              "current": 20,
-              "last_season": 65,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 25.2,
-              "pts": 13.9,
-              "reb": 4.0,
-              "ast": 2.1,
-              "stl": 0.7,
-              "blk": 0.3,
-              "tov": 1.6,
-              "fg3m": 2.7,
-              "pra": 20.0,
-              "pr": 17.9,
-              "pa": 16.0,
-              "ra": 6.2,
-              "pts_sd": 6.069,
-              "reb_sd": 2.022,
-              "ast_sd": 1.76,
-              "fg3m_sd": 1.448,
-              "stl_sd": 1.177,
-              "blk_sd": 0.706,
-              "pra_sd": 8.074,
-              "pr_sd": 7.267,
-              "pa_sd": 6.863,
-              "ra_sd": 3.048
-            }
-          },
-          {
-            "player_id": 1642933,
-            "player_name": "Keshon Gilbert",
-            "team": "ATL",
-            "position": "G",
-            "position_group": "G",
-            "number": "00",
-            "games": {
-              "current": 0,
-              "last_season": 4,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.0,
-              "last_season": 1.0,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 18.4,
-              "pts": 4.2,
-              "reb": 1.2,
-              "ast": 3.0,
-              "stl": 0.8,
-              "blk": 1.0,
-              "tov": 2.0,
-              "fg3m": 0.0,
-              "pra": 8.4,
-              "pr": 5.4,
-              "pa": 7.2,
-              "ra": 4.2
-            }
-          },
-          {
-            "player_id": 1643412,
-            "player_name": "Kingston Flemings",
-            "team": "ATL",
-            "position": "G",
-            "position_group": "G",
-            "number": "4",
-            "games": {
-              "current": 16,
-              "last_season": 0,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.8,
-              "last_season": 0.2,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 18.1,
-              "pts": 5.5,
-              "reb": 2.2,
-              "ast": 3.4,
-              "stl": 0.6,
-              "blk": 0.2,
-              "tov": 1.7,
-              "fg3m": 0.5,
-              "pra": 11.1,
-              "pr": 7.8,
-              "pa": 8.9,
-              "ra": 5.6
-            }
-          },
-          {
-            "player_id": 1630592,
-            "player_name": "Jalen Wilson",
-            "team": "ATL",
-            "position": "F",
-            "position_group": "F",
-            "number": "22",
-            "games": {
-              "current": 0,
-              "last_season": 54,
-              "matchup_last_season": 3
-            },
-            "weights": {
-              "current_season": 0.0,
-              "last_season": 1.0,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 15.9,
-              "pts": 6.5,
-              "reb": 2.2,
-              "ast": 0.9,
-              "stl": 0.5,
-              "blk": 0.0,
-              "tov": 0.8,
-              "fg3m": 1.2,
-              "pra": 9.6,
-              "pr": 8.7,
-              "pa": 7.3,
-              "ra": 3.1,
-              "pts_sd": 4.775,
-              "reb_sd": 2.044,
-              "ast_sd": 1.358,
-              "fg3m_sd": 1.046,
-              "stl_sd": 0.659,
-              "blk_sd": 0.191,
-              "pra_sd": 7.019,
-              "pr_sd": 6.2,
-              "pa_sd": 5.544,
-              "ra_sd": 2.984
-            }
-          },
-          {
-            "player_id": 1630557,
-            "player_name": "Corey Kispert",
-            "team": "ATL",
-            "position": "F",
-            "position_group": "F",
-            "number": "24",
-            "games": {
-              "current": 13,
-              "last_season": 58,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.65,
-              "last_season": 0.35,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 15.1,
-              "pts": 8.8,
-              "reb": 1.8,
-              "ast": 1.5,
-              "stl": 0.2,
-              "blk": 0.2,
-              "tov": 0.7,
-              "fg3m": 1.6,
-              "pra": 12.2,
-              "pr": 10.7,
-              "pa": 10.3,
-              "ra": 3.3,
-              "pts_sd": 6.319,
-              "reb_sd": 1.795,
-              "ast_sd": 1.556,
-              "fg3m_sd": 1.288,
-              "stl_sd": 0.555,
-              "blk_sd": 0.41,
-              "pra_sd": 7.73,
-              "pr_sd": 7.25,
-              "pa_sd": 6.749,
-              "ra_sd": 2.685
-            }
-          },
-          {
-            "player_id": 1627827,
-            "player_name": "Dorian Finney-Smith",
-            "team": "ATL",
-            "position": "F",
-            "position_group": "F",
-            "number": "8",
-            "games": {
-              "current": 6,
-              "last_season": 37,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.3,
-              "last_season": 0.7,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 13.0,
-              "pts": 3.0,
-              "reb": 2.1,
-              "ast": 0.6,
-              "stl": 0.4,
-              "blk": 0.1,
-              "tov": 0.5,
-              "fg3m": 0.6,
-              "pra": 5.8,
-              "pr": 5.1,
-              "pa": 3.7,
-              "ra": 2.7,
-              "pts_sd": 2.667,
-              "reb_sd": 1.346,
-              "ast_sd": 1.04,
-              "fg3m_sd": 0.693,
-              "stl_sd": 0.603,
-              "blk_sd": 0.374,
-              "pra_sd": 3.573,
-              "pr_sd": 3.202,
-              "pa_sd": 3.126,
-              "ra_sd": 1.66
-            }
-          },
-          {
-            "player_id": 1642484,
-            "player_name": "RayJ Dennis",
-            "team": "ATL",
-            "position": "G",
-            "position_group": "G",
-            "number": "00",
-            "games": {
-              "current": 5,
-              "last_season": 17,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.25,
-              "last_season": 0.75,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 11.3,
-              "pts": 4.4,
-              "reb": 1.6,
-              "ast": 2.0,
-              "stl": 0.3,
-              "blk": 0.2,
-              "tov": 0.9,
-              "fg3m": 0.7,
-              "pra": 8.0,
-              "pr": 6.0,
-              "pa": 6.4,
-              "ra": 3.6,
-              "pts_sd": 5.123,
-              "reb_sd": 1.625,
-              "ast_sd": 2.221,
-              "fg3m_sd": 1.131,
-              "stl_sd": 0.562,
-              "blk_sd": 0.752,
-              "pra_sd": 8.041,
-              "pr_sd": 6.343,
-              "pa_sd": 6.799,
-              "ra_sd": 3.466
-            }
-          },
-          {
-            "player_id": 1643544,
-            "player_name": "Zuby Ejiofor",
-            "team": "ATL",
-            "position": "F",
-            "position_group": "F",
-            "number": "20",
-            "games": {
-              "current": 14,
-              "last_season": 0,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.7,
-              "last_season": 0.3,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 9.2,
-              "pts": 3.4,
-              "reb": 2.2,
-              "ast": 0.8,
-              "stl": 0.3,
-              "blk": 0.2,
-              "tov": 0.4,
-              "fg3m": 0.4,
-              "pra": 6.4,
-              "pr": 5.6,
-              "pa": 4.2,
-              "ra": 2.9
-            }
-          }
-        ]
-      },
-      "markets": {
-        "moneyline": null,
-        "spread": null,
-        "total": null,
-        "team_totals": null,
-        "quarters": null,
-        "first_basket": null,
-        "player_props": null
-      },
-      "edges": [],
-      "best_bets": []
-    },
     {
       "game_id": "0022600337",
       "season": "2026-27",
@@ -2743,6 +1511,48 @@
       "player_projections": {
         "away": [
           {
+            "player_id": 201935,
+            "player_name": "James Harden",
+            "team": "CLE",
+            "position": "G",
+            "position_group": "G",
+            "number": "1",
+            "games": {
+              "current": 19,
+              "last_season": 70,
+              "matchup_last_season": 2
+            },
+            "weights": {
+              "current_season": 0.95,
+              "last_season": 0.05,
+              "matchup": 0.2
+            },
+            "projection": {
+              "min": 33.8,
+              "pts": 21.5,
+              "reb": 4.9,
+              "ast": 6.6,
+              "stl": 0.9,
+              "blk": 0.5,
+              "tov": 3.5,
+              "fg3m": 3.2,
+              "pra": 33.0,
+              "pr": 26.3,
+              "pa": 28.1,
+              "ra": 11.5,
+              "pts_sd": 7.719,
+              "reb_sd": 2.477,
+              "ast_sd": 2.689,
+              "fg3m_sd": 1.756,
+              "stl_sd": 1.154,
+              "blk_sd": 0.668,
+              "pra_sd": 9.331,
+              "pr_sd": 8.795,
+              "pa_sd": 8.138,
+              "ra_sd": 4.056
+            }
+          },
+          {
             "player_id": 1628378,
             "player_name": "Donovan Mitchell",
             "team": "CLE",
@@ -3576,6 +2386,48 @@
             }
           },
           {
+            "player_id": 1631159,
+            "player_name": "Leonard Miller",
+            "team": "CHI",
+            "position": "F",
+            "position_group": "F",
+            "number": "11",
+            "games": {
+              "current": 12,
+              "last_season": 46,
+              "matchup_last_season": 2
+            },
+            "weights": {
+              "current_season": 0.6,
+              "last_season": 0.4,
+              "matchup": 0.2
+            },
+            "projection": {
+              "min": 14.6,
+              "pts": 6.1,
+              "reb": 3.3,
+              "ast": 0.8,
+              "stl": 0.3,
+              "blk": 0.4,
+              "tov": 0.8,
+              "fg3m": 0.5,
+              "pra": 10.1,
+              "pr": 9.4,
+              "pa": 6.9,
+              "ra": 4.1,
+              "pts_sd": 6.947,
+              "reb_sd": 3.376,
+              "ast_sd": 1.293,
+              "fg3m_sd": 0.866,
+              "stl_sd": 0.645,
+              "blk_sd": 0.634,
+              "pra_sd": 10.882,
+              "pr_sd": 10.051,
+              "pa_sd": 7.808,
+              "ra_sd": 4.214
+            }
+          },
+          {
             "player_id": 1641722,
             "player_name": "Jordan Hawkins",
             "team": "CHI",
@@ -3647,1131 +2499,6 @@
               "pr": 8.1,
               "pa": 5.9,
               "ra": 3.5
-            }
-          }
-        ]
-      },
-      "markets": {
-        "moneyline": null,
-        "spread": null,
-        "total": null,
-        "team_totals": null,
-        "quarters": null,
-        "first_basket": null,
-        "player_props": null
-      },
-      "edges": [],
-      "best_bets": []
-    },
-    {
-      "game_id": "0022600339",
-      "season": "2026-27",
-      "game_type": "REG",
-      "game_date": "2026-12-03",
-      "game_time": "1900-01-01T20:00:00Z",
-      "game_datetime": "2026-12-03T20:00:00Z",
-      "game_datetime_utc": "2026-12-04T01:00:00Z",
-      "status": "8:00 pm ET",
-      "status_code": 1,
-      "venue": "Frost Bank Center",
-      "arena": "Frost Bank Center",
-      "arena_city": "San Antonio",
-      "arena_state": "TX",
-      "week_number": 7,
-      "week_name": "Week 7",
-      "away_team": "TOR",
-      "home_team": "SAS",
-      "away_record": "8-12",
-      "home_record": "17-5",
-      "model": {
-        "away_score": 106.2,
-        "home_score": 116.3,
-        "projected_total": 222.5,
-        "home_margin": 10.1,
-        "away_margin": -10.1,
-        "projected_winner": "SAS",
-        "away_win_probability": 28.6,
-        "home_win_probability": 71.4,
-        "confidence": 90.0
-      },
-      "team_profiles": {
-        "away": {
-          "team": "TOR",
-          "team_name": "Toronto Raptors",
-          "conference": "East",
-          "games": {
-            "current": 20,
-            "previous": 82
-          },
-          "weights": {
-            "current_season": 1.0,
-            "last_season": 0.0
-          },
-          "per_game": {
-            "pts": 112.6,
-            "pts_allowed": 111.1,
-            "point_diff": 1.5,
-            "reb": 0.0,
-            "ast": 0.0,
-            "tov": 0.0,
-            "fg3m": 0.0
-          },
-          "percentages": {
-            "fg_pct": 0.0,
-            "fg3_pct": 0.0,
-            "ft_pct": 0.0
-          },
-          "ratings": {
-            "offense_index": 0.999,
-            "defense_index": 0.9857
-          }
-        },
-        "home": {
-          "team": "SAS",
-          "team_name": "San Antonio Spurs",
-          "conference": "West",
-          "games": {
-            "current": 22,
-            "previous": 82
-          },
-          "weights": {
-            "current_season": 1.0,
-            "last_season": 0.0
-          },
-          "per_game": {
-            "pts": 117.2,
-            "pts_allowed": 106.7,
-            "point_diff": 10.5,
-            "reb": 0.0,
-            "ast": 0.0,
-            "tov": 0.0,
-            "fg3m": 0.0
-          },
-          "percentages": {
-            "fg_pct": 0.0,
-            "fg3_pct": 0.0,
-            "ft_pct": 0.0
-          },
-          "ratings": {
-            "offense_index": 1.0398,
-            "defense_index": 0.9467
-          }
-        }
-      },
-      "standings": {
-        "away": {
-          "record": "8-12",
-          "wins": 8,
-          "losses": 12,
-          "win_pct": 0.4,
-          "nba_rank": 1,
-          "conference_rank": 4,
-          "division_rank": 2,
-          "home_record": "1-0",
-          "road_record": "0-0",
-          "last_10": "1-0",
-          "conference_record": "0.5",
-          "division_record": "0.5",
-          "points_per_game": 135.0,
-          "opponent_points_per_game": 92.0,
-          "point_differential": 43.0
-        },
-        "home": {
-          "record": "17-5",
-          "wins": 17,
-          "losses": 5,
-          "win_pct": 0.7727272727272727,
-          "nba_rank": 23,
-          "conference_rank": 9,
-          "division_rank": 4,
-          "home_record": "0-1",
-          "road_record": "0-0",
-          "last_10": "0-1",
-          "conference_record": "1.5",
-          "division_record": "1.0",
-          "points_per_game": 104.0,
-          "opponent_points_per_game": 116.0,
-          "point_differential": -12.0
-        }
-      },
-      "player_projections": {
-        "away": [
-          {
-            "player_id": 1630567,
-            "player_name": "Scottie Barnes",
-            "team": "TOR",
-            "position": "F-G",
-            "position_group": "G/F",
-            "number": "4",
-            "games": {
-              "current": 15,
-              "last_season": 80,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.75,
-              "last_season": 0.25,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 34.5,
-              "pts": 22.4,
-              "reb": 6.2,
-              "ast": 4.7,
-              "stl": 1.6,
-              "blk": 1.2,
-              "tov": 3.0,
-              "fg3m": 1.1,
-              "pra": 33.3,
-              "pr": 28.6,
-              "pa": 27.1,
-              "ra": 10.9,
-              "pts_sd": 5.916,
-              "reb_sd": 3.547,
-              "ast_sd": 3.101,
-              "fg3m_sd": 1.057,
-              "stl_sd": 1.041,
-              "blk_sd": 1.368,
-              "pra_sd": 8.907,
-              "pr_sd": 7.721,
-              "pa_sd": 7.039,
-              "ra_sd": 5.233
-            }
-          },
-          {
-            "player_id": 1630193,
-            "player_name": "Immanuel Quickley",
-            "team": "TOR",
-            "position": "G",
-            "position_group": "G",
-            "number": "5",
-            "games": {
-              "current": 18,
-              "last_season": 70,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.9,
-              "last_season": 0.1,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 32.4,
-              "pts": 17.6,
-              "reb": 3.7,
-              "ast": 6.3,
-              "stl": 1.1,
-              "blk": 0.1,
-              "tov": 1.1,
-              "fg3m": 2.6,
-              "pra": 27.5,
-              "pr": 21.2,
-              "pa": 23.8,
-              "ra": 10.0,
-              "pts_sd": 7.029,
-              "reb_sd": 2.05,
-              "ast_sd": 2.667,
-              "fg3m_sd": 1.603,
-              "stl_sd": 1.001,
-              "blk_sd": 0.259,
-              "pra_sd": 8.144,
-              "pr_sd": 7.519,
-              "pa_sd": 7.819,
-              "ra_sd": 3.062
-            }
-          },
-          {
-            "player_id": 1642266,
-            "player_name": "Ja'Kobe Walter",
-            "team": "TOR",
-            "position": "G",
-            "position_group": "G",
-            "number": "14",
-            "games": {
-              "current": 20,
-              "last_season": 72,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 31.6,
-              "pts": 10.2,
-              "reb": 3.9,
-              "ast": 2.0,
-              "stl": 1.0,
-              "blk": 0.3,
-              "tov": 0.8,
-              "fg3m": 1.9,
-              "pra": 16.1,
-              "pr": 14.2,
-              "pa": 12.2,
-              "ra": 5.9,
-              "pts_sd": 5.721,
-              "reb_sd": 2.027,
-              "ast_sd": 1.096,
-              "fg3m_sd": 1.52,
-              "stl_sd": 1.014,
-              "blk_sd": 0.432,
-              "pra_sd": 6.975,
-              "pr_sd": 6.643,
-              "pa_sd": 6.013,
-              "ra_sd": 2.531
-            }
-          },
-          {
-            "player_id": 1627751,
-            "player_name": "Jakob Poeltl",
-            "team": "TOR",
-            "position": "C",
-            "position_group": "C",
-            "number": "19",
-            "games": {
-              "current": 18,
-              "last_season": 46,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.9,
-              "last_season": 0.1,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 25.2,
-              "pts": 9.1,
-              "reb": 6.6,
-              "ast": 1.8,
-              "stl": 1.0,
-              "blk": 1.0,
-              "tov": 1.4,
-              "fg3m": 0.0,
-              "pra": 17.6,
-              "pr": 15.8,
-              "pa": 10.9,
-              "ra": 8.5,
-              "pts_sd": 5.852,
-              "reb_sd": 3.409,
-              "ast_sd": 1.706,
-              "stl_sd": 0.859,
-              "blk_sd": 0.785,
-              "pra_sd": 8.88,
-              "pr_sd": 8.125,
-              "pa_sd": 6.455,
-              "ra_sd": 4.467
-            }
-          },
-          {
-            "player_id": 1642867,
-            "player_name": "Collin Murray-Boyles",
-            "team": "TOR",
-            "position": "F",
-            "position_group": "F",
-            "number": "30",
-            "games": {
-              "current": 18,
-              "last_season": 57,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.9,
-              "last_season": 0.1,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 23.7,
-              "pts": 10.1,
-              "reb": 4.9,
-              "ast": 1.5,
-              "stl": 1.5,
-              "blk": 1.0,
-              "tov": 1.6,
-              "fg3m": 0.7,
-              "pra": 16.5,
-              "pr": 15.0,
-              "pa": 11.6,
-              "ra": 6.4,
-              "pts_sd": 5.292,
-              "reb_sd": 3.386,
-              "ast_sd": 1.652,
-              "fg3m_sd": 0.68,
-              "stl_sd": 1.04,
-              "blk_sd": 1.132,
-              "pra_sd": 8.01,
-              "pr_sd": 7.162,
-              "pa_sd": 6.105,
-              "ra_sd": 4.219
-            }
-          },
-          {
-            "player_id": 1642347,
-            "player_name": "Jamal Shead",
-            "team": "TOR",
-            "position": "G",
-            "position_group": "G",
-            "number": "1",
-            "games": {
-              "current": 20,
-              "last_season": 82,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 22.8,
-              "pts": 7.9,
-              "reb": 1.8,
-              "ast": 5.8,
-              "stl": 0.7,
-              "blk": 0.2,
-              "tov": 1.6,
-              "fg3m": 1.1,
-              "pra": 15.5,
-              "pr": 9.7,
-              "pa": 13.6,
-              "ra": 7.6,
-              "pts_sd": 4.563,
-              "reb_sd": 1.456,
-              "ast_sd": 2.703,
-              "fg3m_sd": 0.968,
-              "stl_sd": 0.991,
-              "blk_sd": 0.42,
-              "pra_sd": 6.259,
-              "pr_sd": 5.081,
-              "pa_sd": 5.903,
-              "ra_sd": 2.958
-            }
-          },
-          {
-            "player_id": 1641869,
-            "player_name": "Malachi Smith",
-            "team": "TOR",
-            "position": "G",
-            "position_group": "G",
-            "number": "18",
-            "games": {
-              "current": 4,
-              "last_season": 15,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.2,
-              "last_season": 0.8,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 19.9,
-              "pts": 6.7,
-              "reb": 2.8,
-              "ast": 2.8,
-              "stl": 0.6,
-              "blk": 0.2,
-              "tov": 0.8,
-              "fg3m": 1.0,
-              "pra": 12.3,
-              "pr": 9.5,
-              "pa": 9.6,
-              "ra": 5.6,
-              "pts_sd": 5.922,
-              "reb_sd": 2.384,
-              "ast_sd": 2.685,
-              "fg3m_sd": 1.589,
-              "stl_sd": 0.862,
-              "blk_sd": 0.594,
-              "pra_sd": 9.27,
-              "pr_sd": 7.345,
-              "pa_sd": 7.549,
-              "ra_sd": 4.791
-            }
-          },
-          {
-            "player_id": 1642419,
-            "player_name": "Jamison Battle",
-            "team": "TOR",
-            "position": "F",
-            "position_group": "F",
-            "number": "77",
-            "games": {
-              "current": 20,
-              "last_season": 61,
-              "matchup_last_season": 1
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.1
-            },
-            "projection": {
-              "min": 19.1,
-              "pts": 8.1,
-              "reb": 2.0,
-              "ast": 0.3,
-              "stl": 0.5,
-              "blk": 0.1,
-              "tov": 0.6,
-              "fg3m": 1.7,
-              "pra": 10.4,
-              "pr": 10.1,
-              "pa": 8.4,
-              "ra": 2.2,
-              "pts_sd": 3.838,
-              "reb_sd": 1.324,
-              "ast_sd": 0.613,
-              "fg3m_sd": 1.117,
-              "stl_sd": 0.37,
-              "blk_sd": 0.218,
-              "pra_sd": 4.743,
-              "pr_sd": 4.488,
-              "pa_sd": 4.081,
-              "ra_sd": 1.6
-            }
-          },
-          {
-            "player_id": 1643512,
-            "player_name": "Allen Graves",
-            "team": "TOR",
-            "position": "F",
-            "position_group": "F",
-            "number": "22",
-            "games": {
-              "current": 20,
-              "last_season": 0,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 18.6,
-              "pts": 6.2,
-              "reb": 3.6,
-              "ast": 0.8,
-              "stl": 0.8,
-              "blk": 0.3,
-              "tov": 0.3,
-              "fg3m": 0.9,
-              "pra": 10.6,
-              "pr": 9.8,
-              "pa": 7.0,
-              "ra": 4.4
-            }
-          },
-          {
-            "player_id": 203937,
-            "player_name": "Kyle Anderson",
-            "team": "TOR",
-            "position": "F-G",
-            "position_group": "G/F",
-            "number": "13",
-            "games": {
-              "current": 10,
-              "last_season": 43,
-              "matchup_last_season": 4
-            },
-            "weights": {
-              "current_season": 0.5,
-              "last_season": 0.5,
-              "matchup": 0.25
-            },
-            "projection": {
-              "min": 13.6,
-              "pts": 3.5,
-              "reb": 2.0,
-              "ast": 2.3,
-              "stl": 0.5,
-              "blk": 0.4,
-              "tov": 0.5,
-              "fg3m": 0.0,
-              "pra": 7.8,
-              "pr": 5.5,
-              "pa": 5.9,
-              "ra": 4.3,
-              "pts_sd": 4.511,
-              "reb_sd": 2.186,
-              "ast_sd": 2.04,
-              "fg3m_sd": 0.294,
-              "stl_sd": 0.899,
-              "blk_sd": 0.76,
-              "pra_sd": 6.702,
-              "pr_sd": 5.739,
-              "pa_sd": 5.504,
-              "ra_sd": 3.311
-            }
-          },
-          {
-            "player_id": 1642918,
-            "player_name": "Alijah Martin",
-            "team": "TOR",
-            "position": "G",
-            "position_group": "G",
-            "number": "55",
-            "games": {
-              "current": 18,
-              "last_season": 23,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.9,
-              "last_season": 0.1,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 11.1,
-              "pts": 4.2,
-              "reb": 1.6,
-              "ast": 0.7,
-              "stl": 0.4,
-              "blk": 0.1,
-              "tov": 0.8,
-              "fg3m": 0.7,
-              "pra": 6.5,
-              "pr": 5.8,
-              "pa": 4.9,
-              "ra": 2.3,
-              "pts_sd": 2.891,
-              "reb_sd": 1.807,
-              "ast_sd": 0.846,
-              "fg3m_sd": 0.388,
-              "stl_sd": 0.885,
-              "blk_sd": 0.491,
-              "pra_sd": 4.867,
-              "pr_sd": 4.362,
-              "pa_sd": 3.493,
-              "ra_sd": 2.191
-            }
-          },
-          {
-            "player_id": 1631218,
-            "player_name": "Trayce Jackson-Davis",
-            "team": "TOR",
-            "position": "F",
-            "position_group": "F",
-            "number": "32",
-            "games": {
-              "current": 14,
-              "last_season": 53,
-              "matchup_last_season": 1
-            },
-            "weights": {
-              "current_season": 0.7,
-              "last_season": 0.3,
-              "matchup": 0.1
-            },
-            "projection": {
-              "min": 9.1,
-              "pts": 3.1,
-              "reb": 2.7,
-              "ast": 0.6,
-              "stl": 0.5,
-              "blk": 0.5,
-              "tov": 0.2,
-              "fg3m": 0.0,
-              "pra": 6.3,
-              "pr": 5.8,
-              "pa": 3.7,
-              "ra": 3.2,
-              "pts_sd": 3.365,
-              "reb_sd": 2.93,
-              "ast_sd": 0.944,
-              "fg3m_sd": 0.137,
-              "stl_sd": 0.51,
-              "blk_sd": 0.637,
-              "pra_sd": 6.204,
-              "pr_sd": 5.868,
-              "pa_sd": 3.702,
-              "ra_sd": 3.337
-            }
-          }
-        ],
-        "home": [
-          {
-            "player_id": 1630170,
-            "player_name": "Devin Vassell",
-            "team": "SAS",
-            "position": "G-F",
-            "position_group": "G/F",
-            "number": "24",
-            "games": {
-              "current": 20,
-              "last_season": 67,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 30.9,
-              "pts": 13.0,
-              "reb": 4.0,
-              "ast": 3.2,
-              "stl": 1.8,
-              "blk": 0.4,
-              "tov": 1.1,
-              "fg3m": 2.1,
-              "pra": 20.1,
-              "pr": 17.0,
-              "pa": 16.1,
-              "ra": 7.2,
-              "pts_sd": 6.36,
-              "reb_sd": 1.966,
-              "ast_sd": 1.511,
-              "fg3m_sd": 1.726,
-              "stl_sd": 0.942,
-              "blk_sd": 0.546,
-              "pra_sd": 7.11,
-              "pr_sd": 6.865,
-              "pa_sd": 6.645,
-              "ra_sd": 2.421
-            }
-          },
-          {
-            "player_id": 1641705,
-            "player_name": "Victor Wembanyama",
-            "team": "SAS",
-            "position": "F-C",
-            "position_group": "F/C",
-            "number": "1",
-            "games": {
-              "current": 20,
-              "last_season": 64,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 30.8,
-              "pts": 28.3,
-              "reb": 12.4,
-              "ast": 3.2,
-              "stl": 1.3,
-              "blk": 3.7,
-              "tov": 2.4,
-              "fg3m": 1.7,
-              "pra": 43.9,
-              "pr": 40.7,
-              "pa": 31.5,
-              "ra": 15.6,
-              "pts_sd": 8.578,
-              "reb_sd": 3.555,
-              "ast_sd": 1.912,
-              "fg3m_sd": 1.797,
-              "stl_sd": 0.959,
-              "blk_sd": 1.922,
-              "pra_sd": 11.053,
-              "pr_sd": 10.412,
-              "pa_sd": 9.125,
-              "ra_sd": 4.513
-            }
-          },
-          {
-            "player_id": 1642844,
-            "player_name": "Dylan Harper",
-            "team": "SAS",
-            "position": "G",
-            "position_group": "G",
-            "number": "2",
-            "games": {
-              "current": 17,
-              "last_season": 69,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 0.85,
-              "last_season": 0.15,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 29.7,
-              "pts": 16.5,
-              "reb": 5.1,
-              "ast": 4.8,
-              "stl": 1.0,
-              "blk": 0.1,
-              "tov": 1.4,
-              "fg3m": 1.1,
-              "pra": 26.4,
-              "pr": 21.6,
-              "pa": 21.3,
-              "ra": 9.9,
-              "pts_sd": 5.775,
-              "reb_sd": 1.592,
-              "ast_sd": 2.328,
-              "fg3m_sd": 0.916,
-              "stl_sd": 0.983,
-              "blk_sd": 0.614,
-              "pra_sd": 6.894,
-              "pr_sd": 5.988,
-              "pa_sd": 6.453,
-              "ra_sd": 3.367
-            }
-          },
-          {
-            "player_id": 1628368,
-            "player_name": "De'Aaron Fox",
-            "team": "SAS",
-            "position": "G",
-            "position_group": "G",
-            "number": "4",
-            "games": {
-              "current": 19,
-              "last_season": 72,
-              "matchup_last_season": 1
-            },
-            "weights": {
-              "current_season": 0.95,
-              "last_season": 0.05,
-              "matchup": 0.1
-            },
-            "projection": {
-              "min": 29.3,
-              "pts": 13.2,
-              "reb": 3.6,
-              "ast": 5.0,
-              "stl": 1.1,
-              "blk": 0.4,
-              "tov": 2.5,
-              "fg3m": 0.9,
-              "pra": 21.8,
-              "pr": 16.8,
-              "pa": 18.2,
-              "ra": 8.6,
-              "pts_sd": 7.041,
-              "reb_sd": 1.941,
-              "ast_sd": 2.451,
-              "fg3m_sd": 1.357,
-              "stl_sd": 1.068,
-              "blk_sd": 0.475,
-              "pra_sd": 7.82,
-              "pr_sd": 7.6,
-              "pa_sd": 7.392,
-              "ra_sd": 2.845
-            }
-          },
-          {
-            "player_id": 1630577,
-            "player_name": "Julian Champagnie",
-            "team": "SAS",
-            "position": "F",
-            "position_group": "F",
-            "number": "30",
-            "games": {
-              "current": 22,
-              "last_season": 82,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 27.8,
-              "pts": 11.3,
-              "reb": 5.1,
-              "ast": 1.9,
-              "stl": 0.7,
-              "blk": 0.5,
-              "tov": 0.8,
-              "fg3m": 2.7,
-              "pra": 18.2,
-              "pr": 16.4,
-              "pa": 13.1,
-              "ra": 7.0,
-              "pts_sd": 6.667,
-              "reb_sd": 2.696,
-              "ast_sd": 1.177,
-              "fg3m_sd": 2.028,
-              "stl_sd": 0.963,
-              "blk_sd": 0.67,
-              "pra_sd": 7.997,
-              "pr_sd": 7.676,
-              "pa_sd": 6.953,
-              "ra_sd": 3.126
-            }
-          },
-          {
-            "player_id": 1629640,
-            "player_name": "Keldon Johnson",
-            "team": "SAS",
-            "position": "F-G",
-            "position_group": "G/F",
-            "number": "3",
-            "games": {
-              "current": 22,
-              "last_season": 82,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 24.0,
-              "pts": 8.2,
-              "reb": 4.9,
-              "ast": 2.1,
-              "stl": 0.7,
-              "blk": 0.0,
-              "tov": 1.1,
-              "fg3m": 0.6,
-              "pra": 15.2,
-              "pr": 13.1,
-              "pa": 10.3,
-              "ra": 7.1,
-              "pts_sd": 6.0,
-              "reb_sd": 2.733,
-              "ast_sd": 1.318,
-              "fg3m_sd": 1.225,
-              "stl_sd": 0.755,
-              "blk_sd": 0.409,
-              "pra_sd": 6.963,
-              "pr_sd": 6.72,
-              "pa_sd": 6.309,
-              "ra_sd": 2.953
-            }
-          },
-          {
-            "player_id": 1628436,
-            "player_name": "Luke Kornet",
-            "team": "SAS",
-            "position": "C-F",
-            "position_group": "F/C",
-            "number": "7",
-            "games": {
-              "current": 22,
-              "last_season": 68,
-              "matchup_last_season": 1
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.1
-            },
-            "projection": {
-              "min": 15.3,
-              "pts": 4.1,
-              "reb": 4.1,
-              "ast": 1.3,
-              "stl": 0.1,
-              "blk": 0.5,
-              "tov": 0.3,
-              "fg3m": 0.0,
-              "pra": 9.5,
-              "pr": 8.2,
-              "pa": 5.4,
-              "ra": 5.4,
-              "pts_sd": 4.51,
-              "reb_sd": 2.874,
-              "ast_sd": 1.352,
-              "stl_sd": 0.68,
-              "blk_sd": 1.125,
-              "pra_sd": 6.562,
-              "pr_sd": 6.249,
-              "pa_sd": 4.893,
-              "ra_sd": 3.241
-            }
-          },
-          {
-            "player_id": 203084,
-            "player_name": "Harrison Barnes",
-            "team": "SAS",
-            "position": "F",
-            "position_group": "F",
-            "number": "40",
-            "games": {
-              "current": 20,
-              "last_season": 77,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 14.1,
-              "pts": 6.7,
-              "reb": 1.3,
-              "ast": 1.3,
-              "stl": 0.5,
-              "blk": 0.1,
-              "tov": 0.6,
-              "fg3m": 1.4,
-              "pra": 9.3,
-              "pr": 7.9,
-              "pa": 8.0,
-              "ra": 2.6,
-              "pts_sd": 6.101,
-              "reb_sd": 1.919,
-              "ast_sd": 1.449,
-              "fg3m_sd": 1.496,
-              "stl_sd": 0.823,
-              "blk_sd": 0.431,
-              "pra_sd": 7.266,
-              "pr_sd": 6.926,
-              "pa_sd": 6.515,
-              "ra_sd": 2.318
-            }
-          },
-          {
-            "player_id": 1642868,
-            "player_name": "Carter Bryant",
-            "team": "SAS",
-            "position": "F",
-            "position_group": "F",
-            "number": "11",
-            "games": {
-              "current": 21,
-              "last_season": 71,
-              "matchup_last_season": 2
-            },
-            "weights": {
-              "current_season": 1.0,
-              "last_season": 0.0,
-              "matchup": 0.2
-            },
-            "projection": {
-              "min": 12.6,
-              "pts": 3.9,
-              "reb": 1.7,
-              "ast": 0.6,
-              "stl": 0.2,
-              "blk": 0.3,
-              "tov": 0.6,
-              "fg3m": 1.0,
-              "pra": 6.2,
-              "pr": 5.6,
-              "pa": 4.5,
-              "ra": 2.3,
-              "pts_sd": 4.211,
-              "reb_sd": 2.083,
-              "ast_sd": 1.041,
-              "fg3m_sd": 1.028,
-              "stl_sd": 0.513,
-              "blk_sd": 0.732,
-              "pra_sd": 6.252,
-              "pr_sd": 5.569,
-              "pa_sd": 4.859,
-              "ra_sd": 2.762
-            }
-          },
-          {
-            "player_id": 1629162,
-            "player_name": "Jordan McLaughlin",
-            "team": "SAS",
-            "position": "G",
-            "position_group": "G",
-            "number": "0",
-            "games": {
-              "current": 15,
-              "last_season": 44,
-              "matchup_last_season": 1
-            },
-            "weights": {
-              "current_season": 0.75,
-              "last_season": 0.25,
-              "matchup": 0.1
-            },
-            "projection": {
-              "min": 9.3,
-              "pts": 2.6,
-              "reb": 1.3,
-              "ast": 1.3,
-              "stl": 0.9,
-              "blk": 0.1,
-              "tov": 0.3,
-              "fg3m": 0.3,
-              "pra": 5.3,
-              "pr": 3.9,
-              "pa": 4.0,
-              "ra": 2.7,
-              "pts_sd": 2.151,
-              "reb_sd": 0.973,
-              "ast_sd": 1.112,
-              "fg3m_sd": 0.579,
-              "stl_sd": 0.663,
-              "blk_sd": 0.211,
-              "pra_sd": 3.251,
-              "pr_sd": 2.625,
-              "pa_sd": 2.721,
-              "ra_sd": 1.756
-            }
-          },
-          {
-            "player_id": 1642357,
-            "player_name": "David Jones Garcia",
-            "team": "SAS",
-            "position": "G",
-            "position_group": "G",
-            "number": "25",
-            "games": {
-              "current": 6,
-              "last_season": 11,
-              "matchup_last_season": 1
-            },
-            "weights": {
-              "current_season": 0.3,
-              "last_season": 0.7,
-              "matchup": 0.1
-            },
-            "projection": {
-              "min": 5.3,
-              "pts": 2.3,
-              "reb": 0.8,
-              "ast": 1.0,
-              "stl": 0.4,
-              "blk": 0.1,
-              "tov": 0.4,
-              "fg3m": 0.2,
-              "pra": 4.1,
-              "pr": 3.1,
-              "pa": 3.3,
-              "ra": 1.8
-            }
-          },
-          {
-            "player_id": 1643542,
-            "player_name": "Tarris Reed Jr.",
-            "team": "SAS",
-            "position": "C",
-            "position_group": "C",
-            "number": "10",
-            "games": {
-              "current": 13,
-              "last_season": 0,
-              "matchup_last_season": 0
-            },
-            "weights": {
-              "current_season": 0.65,
-              "last_season": 0.35,
-              "matchup": 0.0
-            },
-            "projection": {
-              "min": 4.5,
-              "pts": 1.2,
-              "reb": 2.1,
-              "ast": 0.2,
-              "stl": 0.1,
-              "blk": 0.2,
-              "tov": 0.5,
-              "fg3m": 0.0,
-              "pra": 3.5,
-              "pr": 3.3,
-              "pa": 1.4,
-              "ra": 2.3
             }
           }
         ]
@@ -5119,6 +2846,90 @@
               "pr_sd": 6.176,
               "pa_sd": 5.533,
               "ra_sd": 2.53
+            }
+          },
+          {
+            "player_id": 1629004,
+            "player_name": "Svi Mykhailiuk",
+            "team": "UTA",
+            "position": "G-F",
+            "position_group": "G/F",
+            "number": "10",
+            "games": {
+              "current": 20,
+              "last_season": 50,
+              "matchup_last_season": 4
+            },
+            "weights": {
+              "current_season": 1.0,
+              "last_season": 0.0,
+              "matchup": 0.25
+            },
+            "projection": {
+              "min": 20.0,
+              "pts": 8.2,
+              "reb": 2.2,
+              "ast": 1.7,
+              "stl": 0.6,
+              "blk": 0.0,
+              "tov": 1.1,
+              "fg3m": 2.0,
+              "pra": 12.1,
+              "pr": 10.4,
+              "pa": 9.9,
+              "ra": 4.0,
+              "pts_sd": 5.584,
+              "reb_sd": 1.46,
+              "ast_sd": 1.429,
+              "fg3m_sd": 1.456,
+              "stl_sd": 0.814,
+              "blk_sd": 0.24,
+              "pra_sd": 6.44,
+              "pr_sd": 6.007,
+              "pa_sd": 5.958,
+              "ra_sd": 2.291
+            }
+          },
+          {
+            "player_id": 1630182,
+            "player_name": "Josh Green",
+            "team": "UTA",
+            "position": "G",
+            "position_group": "G",
+            "number": "5",
+            "games": {
+              "current": 20,
+              "last_season": 58,
+              "matchup_last_season": 2
+            },
+            "weights": {
+              "current_season": 1.0,
+              "last_season": 0.0,
+              "matchup": 0.2
+            },
+            "projection": {
+              "min": 19.9,
+              "pts": 4.4,
+              "reb": 2.0,
+              "ast": 0.8,
+              "stl": 0.5,
+              "blk": 0.2,
+              "tov": 0.7,
+              "fg3m": 0.8,
+              "pra": 7.3,
+              "pr": 6.5,
+              "pa": 5.2,
+              "ra": 2.9,
+              "pts_sd": 3.916,
+              "reb_sd": 1.658,
+              "ast_sd": 0.926,
+              "fg3m_sd": 0.918,
+              "stl_sd": 0.815,
+              "blk_sd": 0.307,
+              "pra_sd": 5.273,
+              "pr_sd": 4.836,
+              "pa_sd": 4.335,
+              "ra_sd": 2.137
             }
           },
           {
@@ -5734,6 +3545,48 @@
             }
           },
           {
+            "player_id": 1629057,
+            "player_name": "Robert Williams III",
+            "team": "POR",
+            "position": "C-F",
+            "position_group": "F/C",
+            "number": "35",
+            "games": {
+              "current": 16,
+              "last_season": 59,
+              "matchup_last_season": 1
+            },
+            "weights": {
+              "current_season": 0.8,
+              "last_season": 0.2,
+              "matchup": 0.1
+            },
+            "projection": {
+              "min": 16.7,
+              "pts": 6.1,
+              "reb": 5.9,
+              "ast": 1.1,
+              "stl": 0.7,
+              "blk": 1.1,
+              "tov": 0.7,
+              "fg3m": 0.0,
+              "pra": 13.1,
+              "pr": 12.0,
+              "pa": 7.2,
+              "ra": 7.0,
+              "pts_sd": 4.029,
+              "reb_sd": 3.195,
+              "ast_sd": 0.938,
+              "fg3m_sd": 0.448,
+              "stl_sd": 0.722,
+              "blk_sd": 1.278,
+              "pra_sd": 6.151,
+              "pr_sd": 5.966,
+              "pa_sd": 4.208,
+              "ra_sd": 3.441
+            }
+          },
+          {
             "player_id": 1630695,
             "player_name": "Micah Potter",
             "team": "POR",
@@ -5847,6 +3700,48 @@
               "pr": 4.1,
               "pa": 3.1,
               "ra": 1.4
+            }
+          },
+          {
+            "player_id": 1642905,
+            "player_name": "Yang Hansen",
+            "team": "POR",
+            "position": "C",
+            "position_group": "C",
+            "number": "16",
+            "games": {
+              "current": 11,
+              "last_season": 43,
+              "matchup_last_season": 5
+            },
+            "weights": {
+              "current_season": 0.55,
+              "last_season": 0.45,
+              "matchup": 0.25
+            },
+            "projection": {
+              "min": 7.8,
+              "pts": 2.5,
+              "reb": 1.5,
+              "ast": 0.5,
+              "stl": 0.2,
+              "blk": 0.2,
+              "tov": 0.8,
+              "fg3m": 0.3,
+              "pra": 4.5,
+              "pr": 3.9,
+              "pa": 3.0,
+              "ra": 2.0,
+              "pts_sd": 2.21,
+              "reb_sd": 1.548,
+              "ast_sd": 0.827,
+              "fg3m_sd": 0.324,
+              "stl_sd": 0.258,
+              "blk_sd": 0.527,
+              "pra_sd": 4.018,
+              "pr_sd": 3.472,
+              "pa_sd": 2.763,
+              "ra_sd": 2.104
             }
           },
           {
