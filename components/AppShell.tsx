@@ -86,8 +86,8 @@ const sports: {
 ];
 
 const ncaaSports = [
-  { label: "NCAA Basketball", emoji: "🏀", path: "/ncaa/basketball" },
   { label: "NCAA Baseball", emoji: "⚾", path: "/ncaa/baseball" },
+  { label: "NCAA Basketball", emoji: "🏀", path: "/ncaa/basketball" },
   { label: "NCAA Football", emoji: "🏈", path: "/ncaa/football" },
 ] as const;
 const ncaaNavItems: NavItem[] = [
