@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import GamblyButton from "@/components/GamblyButton";
 
 type Sport = "mlb" | "nfl" | "nba" | "nhl" | "wnba" | "mls" | "ufc";
 type MarketType = "moneyline" | "spread" | "total" | "player_prop" | "ko" | "submission" | "decision" | "distance" | "round";
 const isBasketball = (sport:Sport) => sport === "nba" || sport === "wnba";
 type PickTab = MarketType | "combos" | "first_basket" | "anytime_goal" | "first_goal" | "home_run" | "anytime_td" | "first_td";
 type MainTab = "parlay" | "straight" | "lotto";
-type Leg = { id: string; game: string; pick: string; odds: number; probability: number; source: string; marketType: MarketType };
+type Leg = { id: string; game: string; date?: string; pick: string; odds: number; probability: number; source: string; marketType: MarketType };
 type Ticket = { legs: Leg[]; odds: number; probability: number };
 const num = (x: unknown): number | null => typeof x === "number" && Number.isFinite(x) ? x : null;
 const normalizeProbability = (x: unknown): number | null => {
@@ -58,6 +59,7 @@ const nhlProbabilities = (awayMean: number, homeMean: number, line: number, kind
 
 const list = (payload: any): any[] => Array.isArray(payload) ? payload : Array.isArray(payload?.games) ? payload.games : [];
 const key = (g: any) => String(g?.game_id ?? "");
+const gameDate = (g: any): string | undefined => { const d = g?.game_date ?? g?.date ?? g?.slate_date; return typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined; };
 const matchup = (g: any) => String(g?.away_team ?? g?.away ?? "?") + " @ " + String(g?.home_team ?? g?.home ?? "?");
 const same = (a: any, b: any) => (Boolean(key(a)) && key(a) === key(b)) || matchup(a) === matchup(b);
 const ticket = (legs: Leg[]): Ticket => {
@@ -79,7 +81,7 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
     if (price === null || price === 0 || p === null || price < -100000 || price > 100000) return;
     // Only genuine sportsbook prices and independently modeled probabilities qualify.
     if (out.some(existing => existing.id === key(game) + ":" + pick)) return;
-    out.push({ id: key(game) + ":" + pick, game: matchup(game), pick, odds: price, probability: p, source, marketType });
+    out.push({ id: key(game) + ":" + pick, game: matchup(game), date: gameDate(game), pick, odds: price, probability: p, source, marketType });
   };
   for (const game of projections) {
     const market = markets.find(m => same(m, game));
@@ -492,7 +494,7 @@ function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, m
   return selected.sort((a, b) => b.probability - a.probability);
 }
 
-function PickCard({ ticket: t, index, category }: { ticket: Ticket; index: number; category: "parlay" | "straight" | "lotto" }) {
+function PickCard({ ticket: t, index, category, sport }: { ticket: Ticket; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport }) {
   // Multiplying leg probabilities and decimal odds is not a valid joint
   // model or confirmed sportsbook quote for a same-game parlay.
   const hasSameGameLegs = new Set(t.legs.map(leg => leg.game)).size < t.legs.length;
@@ -529,6 +531,7 @@ function PickCard({ ticket: t, index, category }: { ticket: Ticket; index: numbe
       </div>
       <span className={"rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider " + accent}>{category === "lotto" ? "High Risk" : category === "straight" ? "Straight" : "Parlay"}</span>
     </div>
+    <GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />
   </article>;
 }
 
@@ -560,7 +563,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       const res = await fetch(path, { cache: "no-store" });
       if (!res.ok) { if (path.includes("player_prop") || path.includes("first_basket") || path.includes("injuries")) return {}; throw new Error("Missing " + path); }
       return res.json();
-    })).then((payloads) => {
+    })).then(async (payloads) => {
       const [p, m] = payloads;
       const props = isBasketball(sport) || sport === "nfl" || sport === "nhl" ? payloads[2] : {};
       const baskets = isBasketball(sport) ? payloads[3] : {};
@@ -568,12 +571,21 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       const injuryData = sport === "ufc" ? {} : payloads[payloads.length - 1];
       const injuryRows: InjuryRow[] = Array.isArray(injuryData?.injuries) ? injuryData.injuries : [];
       if (!active) return;
-      const candidates = buildCandidates(sport, list(p), list(m), Array.isArray(props?.props) ? props.props : [], injuryRows, sport === "nfl" && Array.isArray(payloads[3]?.players) ? payloads[3].players : sport === "nhl" && Array.isArray(payloads[3]?.games) ? payloads[3].games : []);
+      // The NFL/NHL projection files do not always carry dates. Resolve
+      // them from the same slate, using only exact game IDs.
+      const projections = list(p);
+      let slateGames: any[] = [];
+      if (sport !== "ufc" && projections.some(g => !gameDate(g))) {
+        try { const res = await fetch(`/data/${sport}/${next ? "next/" : ""}slate.json`, {cache:"no-store"}); if (res.ok) slateGames = list(await res.json()); } catch { /* Do not substitute an assumed date. */ }
+      }
+      if (!active) return;
+      const datedGames = projections.map(g => ({...g, game_date:gameDate(g) ?? gameDate(slateGames.find(row=>key(row) && key(row)===key(g))) ?? (typeof p?.slate_date === "string" ? p.slate_date : undefined)}));
+      const candidates = buildCandidates(sport, datedGames, list(m), Array.isArray(props?.props) ? props.props : [], injuryRows, sport === "nfl" && Array.isArray(payloads[3]?.players) ? payloads[3].players : sport === "nhl" && Array.isArray(payloads[3]?.games) ? payloads[3].games : []);
       setLegs(candidates);
       setSlateGameCount(list(p).length);
       const injuryLookup = new Map(injuryRows.filter(row => row.team).map(row => [injuryKey(row.team) + ":" + injuryKey(row.player_name ?? row.player ?? row.name), injuryStatus(row)]));
       setBasketGames(Array.isArray(baskets?.games) ? baskets.games.map((game: any) => ({
-        ...game, players: (game.players ?? []).filter((player: any) => {
+        ...game, game_date: gameDate(game) ?? gameDate(datedGames.find(g=>key(g)===key(game))), players: (game.players ?? []).filter((player: any) => {
           const status = injuryLookup.get(injuryKey(player.team) + ":" + injuryKey(player.player_name));
           return !status || (!isUnavailable(status) && !isUncertain(status));
         }),
@@ -684,7 +696,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
         const price = prices.sort((a, b) => (num(b.odds) ?? -Infinity) - (num(a.odds) ?? -Infinity))[0];
         const odds = num(price?.odds);
         if (odds === null || odds === 0 || Math.abs(odds) < 100) continue;
-        results.push({ id: String(game.game_id) + ":" + String(player.player_id), game: matchupName,
+        results.push({ id: String(game.game_id) + ":" + String(player.player_id), game: matchupName, date: gameDate(game),
           pick: String(player.player_name) + " · First Basket", odds, probability,
           source: String(price.sportsbook) + " first-basket odds + Alpha Wagerz model", marketType: "player_prop" });
       }
@@ -740,8 +752,8 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
 
         </div>
         {categoryTab === "first_basket" && isBasketball(sport) ? (basketTickets.length
-          ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{basketTickets.map((t, i) => <PickCard key={"basket" + mainTab + i} ticket={t} index={i} category={section.category} />)}</div>
-          : <p className="rounded-2xl border border-white/10 p-6 text-center text-sm text-slate-400">No first-basket selections meet this category’s price and model criteria on the current slate.</p>) : ["anytime_goal", "first_goal", "home_run", "anytime_td", "first_td"].includes(categoryTab) ? <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center text-sm text-slate-400">This scorer market requires matching player-level model probabilities and verified sportsbook odds. No eligible priced selections are currently available. The category will remain empty rather than display invented odds.</p> : section.tickets.length ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{section.tickets.map((t, i) => <PickCard key={mainTab + categoryTab + i} ticket={t} index={i} category={section.category} />)}</div> :
+          ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{basketTickets.map((t, i) => <PickCard key={"basket" + mainTab + i} ticket={t} index={i} category={section.category} sport={sport} />)}</div>
+          : <p className="rounded-2xl border border-white/10 p-6 text-center text-sm text-slate-400">No first-basket selections meet this category’s price and model criteria on the current slate.</p>) : ["anytime_goal", "first_goal", "home_run", "anytime_td", "first_td"].includes(categoryTab) ? <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center text-sm text-slate-400">This scorer market requires matching player-level model probabilities and verified sportsbook odds. No eligible priced selections are currently available. The category will remain empty rather than display invented odds.</p> : section.tickets.length ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{section.tickets.map((t, i) => <PickCard key={mainTab + categoryTab + i} ticket={t} index={i} category={section.category} sport={sport} />)}</div> :
           <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-sm text-slate-400">No qualifying {pickTabs.find(tab => tab.id === categoryTab)?.label.toLowerCase()} {mainTab === "parlay" ? "parlay" : mainTab === "straight" ? "straight" : "lotto"} picks are available from verified sportsbook prices and model probabilities for this slate. No picks were fabricated.</p>}
       </section>
     </>}
