@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T21:42:33.694999+00:00",
+  "generated_at": "2026-12-02T22:51:25.287108+00:00",
   "source": "Open-Meteo",
   "games": [
     {
@@ -11,27 +11,8 @@
       "longitude": -84.4008,
       "roof": "retractable",
       "kickoff": "2026-12-06T13:00",
-      "available": true,
-      "weather": {
-        "forecast_time": "2026-12-06T13:00",
-        "temperature_f": 69.6,
-        "feels_like_f": 71.8,
-        "humidity_pct": 87.0,
-        "precip_probability_pct": 39.0,
-        "precipitation_in": 0.008,
-        "wind_mph": 8.6,
-        "wind_gust_mph": 24.8,
-        "weather_code": 51,
-        "conditions": "Light Drizzle"
-      },
-      "context": {
-        "severity_score": 0.45,
-        "passing_factor": 0.992,
-        "rushing_factor": 1.002,
-        "scoring_factor": 0.994,
-        "kicking_factor": 0.991,
-        "classification": "MINOR"
-      }
+      "available": false,
+      "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     {
       "game_id": "2026_13_JAX_CHI",
@@ -42,27 +23,8 @@
       "longitude": -87.6167,
       "roof": "outdoor",
       "kickoff": "2026-12-06T13:00",
-      "available": true,
-      "weather": {
-        "forecast_time": "2026-12-06T13:00",
-        "temperature_f": 47.8,
-        "feels_like_f": 40.7,
-        "humidity_pct": 97.0,
-        "precip_probability_pct": 90.0,
-        "precipitation_in": 0.169,
-        "wind_mph": 14.8,
-        "wind_gust_mph": 30.0,
-        "weather_code": 63,
-        "conditions": "Rain"
-      },
-      "context": {
-        "severity_score": 6.0,
-        "passing_factor": 0.892,
-        "rushing_factor": 1.03,
-        "scoring_factor": 0.922,
-        "kicking_factor": 0.88,
-        "classification": "SEVERE"
-      }
+      "available": false,
+      "reason": "forecast_error: <urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     {
       "game_id": "2026_13_CIN_CLE",

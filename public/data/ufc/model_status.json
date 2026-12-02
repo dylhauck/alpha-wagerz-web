@@ -620,7 +620,7 @@
     "matched_fights": 45,
     "explicit_market_retry_count": 0,
     "partial_market_recovery": {
-      "requested": 11,
+      "requested": 12,
       "batches": 2,
       "improved": 0,
       "errors": {},
@@ -750,6 +750,21 @@
             "method",
             "moneyline",
             "spread",
+            "total"
+          ],
+          "accepted": false
+        },
+        "76673220": {
+          "before": [
+            "distance",
+            "moneyline",
+            "round",
+            "total"
+          ],
+          "returned": [
+            "distance",
+            "moneyline",
+            "round",
             "total"
           ],
           "accepted": false
@@ -1218,22 +1233,19 @@
           "bet365 NJ": {
             "market_labels": [
               "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
               "Round Betting",
-              "Spread",
               "Totals"
             ],
-            "numbered_home": true,
+            "numbered_home": null,
             "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
+              "moneyline": 0,
+              "spread": 0,
+              "total": 4,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
               "distance": 2,
-              "round": 9
+              "round": 3
             }
           }
         }
@@ -1473,7 +1485,7 @@
       }
     },
     "quoted_fights": 18,
-    "quotes": 288,
+    "quotes": 272,
     "observed_markets": [
       "Fight to Go the Distance",
       "ML",
@@ -1750,28 +1762,28 @@
       ]
     },
     "numbered_label_orientation": {
-      "unresolved": 10,
-      "1_home": 8
+      "unresolved": 11,
+      "1_home": 7
     },
     "status": "ok",
     "market_counts": {
-      "moneyline": 66,
-      "spread": 12,
-      "total": 54,
-      "ko": 16,
-      "submission": 16,
-      "decision": 28,
+      "moneyline": 64,
+      "spread": 10,
+      "total": 56,
+      "ko": 14,
+      "submission": 14,
+      "decision": 24,
       "distance": 30,
-      "round": 66
+      "round": 60
     },
     "espn_fallback": {
-      "requested": 20,
-      "explicitly_oriented": 20,
+      "requested": 21,
+      "explicitly_oriented": 21,
       "quoted_fights": 1,
       "market_counts": {
         "total": 2
       },
-      "prop_collections_requested": 13,
+      "prop_collections_requested": 14,
       "prop_types": [
         "Fight To Go The Distance"
       ],
@@ -1781,7 +1793,7 @@
       "errors": {}
     },
     "espn_card_fallback": {
-      "requested_fights": 16,
+      "requested_fights": 17,
       "quoted_fights": 0,
       "errors": {
         "600062700": "HTTPError",
@@ -1789,7 +1801,7 @@
       }
     },
     "combined_quoted_fights": 18,
-    "combined_quotes": 290,
+    "combined_quotes": 274,
     "combined_status": "ok"
   },
   "slates": [
