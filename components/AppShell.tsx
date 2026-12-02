@@ -9,6 +9,7 @@ import {
   BookOpen,
   CalendarDays,
   ChevronDown,
+  ChevronRight,
   CloudSun,
   Home,
   LineChart,
@@ -28,7 +29,10 @@ type Sport =
   | "NHL"
   | "WNBA"
   | "MLS"
-  | "UFC";
+  | "UFC"
+  | "NCAA Basketball"
+  | "NCAA Baseball"
+  | "NCAA Football";
 
 type NavItem = {
   label: string;
@@ -79,6 +83,15 @@ const sports: {
     emoji: "🥊",
     path: "/ufc",
   },
+];
+
+const ncaaSports = [
+  { label: "NCAA Basketball", emoji: "🏀", path: "/ncaa/basketball" },
+  { label: "NCAA Baseball", emoji: "⚾", path: "/ncaa/baseball" },
+  { label: "NCAA Football", emoji: "🏈", path: "/ncaa/football" },
+] as const;
+const ncaaNavItems: NavItem[] = [
+  { label: "Slate Summary", path: "", icon: Home },
 ];
 
 const mlbNavItems: NavItem[] = [
@@ -238,15 +251,18 @@ export function AppShell({
 
   const [sportsOpen, setSportsOpen] =
     useState(false);
+  const [ncaaOpen, setNcaaOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] =
     useState(false);
 
   useEffect(() => {
     setMobileNavOpen(false);
     setSportsOpen(false);
+    setNcaaOpen(false);
   }, [pathname]);
 
-  const activeSport: Sport =
+  const activeNcaaSport = ncaaSports.find(sport => pathname === sport.path || pathname.startsWith(`${sport.path}/`));
+  const activeSport: Sport = activeNcaaSport ? activeNcaaSport.label :
     pathname.startsWith("/nfl")
       ? "NFL"
       : pathname.startsWith("/nba")
@@ -262,12 +278,13 @@ export function AppShell({
           : "MLB";
 
   const selectedSport =
-    sports.find(
+    [...sports, ...ncaaSports].find(
       (sport) =>
         sport.label === activeSport,
     ) ?? sports[0];
 
   const navItems =
+    activeNcaaSport ? ncaaNavItems :
     activeSport === "MLB"
       ? mlbNavItems
       : activeSport === "NFL"
@@ -283,9 +300,11 @@ export function AppShell({
         : placeholderNavItems;
 
   function handleSportChange(
-    sport: (typeof sports)[number],
+    sport: { path: string },
   ) {
     setSportsOpen(false);
+    setNcaaOpen(false);
+    setMobileNavOpen(false);
     router.push(sport.path);
   }
 
@@ -429,14 +448,13 @@ export function AppShell({
         <div className="relative mb-3">
           <button
             type="button"
-            onClick={() =>
-              setSportsOpen(
-                (open) => !open,
-              )
-            }
+            onClick={() => {
+              setNcaaOpen(false);
+              setSportsOpen(open => !open);
+            }}
             className="relative flex w-full items-center justify-between overflow-hidden rounded-xl border border-cyan-300/35 bg-cyan-300/10 px-3 py-3 text-sm font-bold text-white shadow-[0_0_18px_rgba(35,216,255,0.12)] transition hover:bg-cyan-300/15"
             aria-expanded={sportsOpen}
-            aria-haspopup="listbox"
+            aria-controls={mobile ? "alpha-mobile-sports" : "alpha-desktop-sports"}
           >
             <span className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-gradient-to-b from-cyan-300 to-pink-400 shadow-[0_0_12px_rgba(35,216,255,0.75)]" />
 
@@ -462,7 +480,8 @@ export function AppShell({
 
           {sportsOpen && (
             <div
-              className={`left-0 right-0 z-50 mt-2 overflow-hidden rounded-2xl border border-cyan-300/20 bg-[#08101f] shadow-2xl ${
+              id={mobile ? "alpha-mobile-sports" : "alpha-desktop-sports"}
+              className={`left-0 right-0 z-50 mt-2 rounded-2xl border border-cyan-300/20 bg-[#08101f] shadow-2xl ${
                 mobile ? "relative" : "absolute top-full"
               }`}
             >
@@ -485,7 +504,7 @@ export function AppShell({
                         );
                       }
                     }}
-                    className={`flex w-full items-center gap-3 px-3 py-3 text-left text-sm font-bold transition ${
+                    className={`flex w-full items-center gap-3 px-3 py-3 text-left text-sm font-bold transition first:rounded-t-2xl ${
                       isSelected
                         ? "bg-cyan-300/15 text-white"
                         : "bg-[#08101f] text-slate-400 hover:bg-[#111c31] hover:text-white"
@@ -501,6 +520,58 @@ export function AppShell({
                   </button>
                 );
               })}
+              <div
+                className="relative"
+                onMouseEnter={() => { if (!mobile) setNcaaOpen(true); }}
+                onMouseLeave={() => { if (!mobile) setNcaaOpen(false); }}
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setNcaaOpen(false);
+                }}
+                onKeyDown={event => {
+                  if (event.key === "Escape" && ncaaOpen) {
+                    event.stopPropagation();
+                    setNcaaOpen(false);
+                    event.currentTarget.querySelector("button")?.focus();
+                  }
+                }}
+              >
+                <button
+                  type="button"
+                  aria-expanded={ncaaOpen}
+                  aria-controls={mobile ? "alpha-mobile-ncaa" : "alpha-desktop-ncaa"}
+                  onClick={() => setNcaaOpen(open => mobile ? !open : true)}
+                  className={`flex w-full items-center gap-3 rounded-b-2xl px-3 py-3 text-left text-sm font-bold transition ${activeNcaaSport || ncaaOpen ? "bg-cyan-300/15 text-white" : "bg-[#08101f] text-slate-400 hover:bg-[#111c31] hover:text-white"}`}
+                >
+                  <span className="text-base" aria-hidden="true">🎓</span>
+                  <span>NCAA</span>
+                  {mobile ? <ChevronDown size={17} className={`ml-auto transition-transform ${ncaaOpen ? "rotate-180" : ""}`}/> : <ChevronRight size={17} className="ml-auto"/>}
+                </button>
+                {ncaaOpen && (
+                  <div
+                    id={mobile ? "alpha-mobile-ncaa" : "alpha-desktop-ncaa"}
+                    className={mobile ? "mx-2 mb-2 border-l border-cyan-300/25 pl-2" : "absolute bottom-0 left-full z-[60] w-60 pl-1"}
+                  >
+                    <div className="overflow-hidden rounded-xl border border-cyan-300/20 bg-[#08101f] shadow-2xl">
+                      {ncaaSports.map(sport => (
+                        <Link
+                          key={sport.path}
+                          href={sport.path}
+                          aria-current={activeNcaaSport?.path === sport.path ? "page" : undefined}
+                          onClick={() => {
+                            setNcaaOpen(false);
+                            setSportsOpen(false);
+                            setMobileNavOpen(false);
+                          }}
+                          className={`flex items-center gap-3 px-3 py-3 text-sm font-bold transition ${activeNcaaSport?.path === sport.path ? "bg-cyan-300/15 text-white" : "text-slate-400 hover:bg-[#111c31] hover:text-white"}`}
+                        >
+                          <span aria-hidden="true">{sport.emoji}</span>
+                          {sport.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -551,7 +622,7 @@ export function AppShell({
           })}
         </nav>
 
-        <div
+        {!activeNcaaSport && <div
           className={
             mobile
               ? "mt-5 space-y-2 pb-5"
@@ -610,14 +681,14 @@ export function AppShell({
               {nextSlateLabel}
             </Link>
           )}
-        </div>
+        </div>}
       </>
     );
   }
 
   return (
     <div className="min-h-screen">
-      <aside className="fixed left-0 top-0 hidden h-screen w-56 border-r border-cyan-300/10 bg-slate-950/90 p-3 backdrop-blur-xl lg:block">
+      <aside className="fixed left-0 top-0 z-40 hidden h-screen w-56 border-r border-cyan-300/10 bg-slate-950/90 p-3 backdrop-blur-xl lg:block">
         {renderSidebarContent(false)}
       </aside>
 
