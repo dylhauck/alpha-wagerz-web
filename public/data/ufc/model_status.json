@@ -2,28 +2,28 @@
   "samples": 3966,
   "validated": true,
   "test_samples": 794,
-  "brier": 0.2276144849234467,
+  "brier": 0.22761449221496424,
   "model": "Chronological regularized logistic / Elo, holdout tested",
   "cohorts": {
     "established": {
       "samples": 3966,
       "validated": true,
       "test_samples": 794,
-      "brier": 0.2276144849234467,
+      "brier": 0.22761449221496424,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "limited": {
       "samples": 2630,
       "validated": true,
       "test_samples": 526,
-      "brier": 0.23555766523782382,
+      "brier": 0.23555766492897093,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "newcomer": {
       "samples": 1690,
       "validated": true,
       "test_samples": 338,
-      "brier": 0.23741591285469069,
+      "brier": 0.23741591285469063,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "debut": {
@@ -43,7 +43,7 @@
     "samples": 8673,
     "validated": true,
     "test_samples": 4337,
-    "log_loss": 0.9675568077168069,
+    "log_loss": 0.9675568077168135,
     "baseline_log_loss": 1.0140946156383055
   },
   "finish_model": {
@@ -257,6 +257,24 @@
     }
   },
   "market_coverage": {
+    "selected_response_keys": [
+      "bookmakers",
+      "count"
+    ],
+    "account_selected_bookmakers": [
+      "FanDuel",
+      "DraftKings"
+    ],
+    "priced_events_by_book": {
+      "FanDuel": {
+        "ufc_events": 0,
+        "current_next_matched": 0
+      },
+      "DraftKings": {
+        "ufc_events": 0,
+        "current_next_matched": 0
+      }
+    },
     "provider_events": 66,
     "requested_bookmakers": [
       "FanDuel",
@@ -587,100 +605,31 @@
       }
     ],
     "matched_fights": 44,
-    "single_event_probes": [
-      {
-        "event_id": "77364218",
-        "mode": "explicit",
-        "response_keys": [
-          "away",
-          "awayId",
-          "bookmakers",
-          "date",
-          "home",
-          "homeId",
-          "id",
-          "league",
-          "sport",
-          "status",
-          "urls"
-        ],
-        "bookmaker_data": false
-      },
-      {
-        "event_id": "77364218",
-        "mode": "account_default",
-        "response_keys": [
-          "error_type"
-        ],
-        "bookmaker_data": false
-      },
-      {
-        "event_id": "77119744",
-        "mode": "explicit",
-        "response_keys": [
-          "away",
-          "awayId",
-          "bookmakers",
-          "date",
-          "home",
-          "homeId",
-          "id",
-          "league",
-          "sport",
-          "status",
-          "urls"
-        ],
-        "bookmaker_data": false
-      },
-      {
-        "event_id": "77119744",
-        "mode": "account_default",
-        "response_keys": [
-          "error_type"
-        ],
-        "bookmaker_data": false
-      },
-      {
-        "event_id": "75445096",
-        "mode": "explicit",
-        "response_keys": [
-          "away",
-          "awayId",
-          "bookmakers",
-          "date",
-          "home",
-          "homeId",
-          "id",
-          "league",
-          "sport",
-          "status",
-          "urls"
-        ],
-        "bookmaker_data": false
-      },
-      {
-        "event_id": "75445096",
-        "mode": "account_default",
-        "response_keys": [
-          "error_type"
-        ],
-        "bookmaker_data": false
-      }
-    ],
+    "explicit_market_retry_count": 0,
     "snapshots": 44,
     "snapshots_with_bookmakers": 0,
     "quoted_fights": 0,
     "quotes": 0,
     "observed_markets": [],
-    "status": "no_quotes",
+    "status": "no_selected_book_coverage",
+    "market_counts": {
+      "moneyline": 0,
+      "spread": 0,
+      "total": 0,
+      "ko": 0,
+      "submission": 0,
+      "decision": 0,
+      "distance": 0,
+      "round": 0
+    },
     "espn_fallback": {
       "requested": 24,
       "explicitly_oriented": 24,
-      "quoted_fights": 12,
+      "quoted_fights": 11,
       "market_counts": {
-        "total": 24
+        "total": 22
       },
-      "prop_collections_requested": 17,
+      "prop_collections_requested": 16,
       "prop_types": [
         "Fight To Go The Distance"
       ],
@@ -697,8 +646,8 @@
         "600061401": "HTTPError"
       }
     },
-    "combined_quoted_fights": 12,
-    "combined_quotes": 24,
+    "combined_quoted_fights": 11,
+    "combined_quotes": 22,
     "combined_status": "ok"
   },
   "slates": [
