@@ -21,16 +21,19 @@ export default function WNBALayout({
     pathname === "/wnba/next" ||
     pathname.startsWith("/wnba/next/");
 
+  const historicalPage = /\/(players|teams)$/.test(pathname);
+  const todayLabel = () => new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
   const [displayedDate,setDisplayedDate]=useState("");
   useEffect(()=>{
     let active=true;
-    setDisplayedDate("");
+    setDisplayedDate(todayLabel());
+    if(historicalPage)return;
     fetch(`/data/wnba/${isNextSlate?"next/":""}slate.json`,{cache:"no-store"})
       .then(r=>{if(!r.ok)throw Error("Slate unavailable");return r.json()})
-      .then(data=>{if(active)setDisplayedDate(data.slate_date?formatDate(data.slate_date):"No scheduled slate")})
-      .catch(()=>{if(active)setDisplayedDate("Schedule unavailable")});
+      .then(data=>{if(active)setDisplayedDate(data.slate_date?formatDate(data.slate_date):todayLabel())})
+      .catch(()=>{if(active)setDisplayedDate(todayLabel())});
     return ()=>{active=false};
-  },[isNextSlate]);
+  },[isNextSlate,historicalPage]);
 
   return (
     <AppShell>

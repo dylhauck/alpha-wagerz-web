@@ -10,6 +10,7 @@ import {
   Trophy,
 } from "lucide-react";
 import PlayerPropsModal from "@/components/wnba/PlayerPropsModal";
+import EmptySlate from "@/components/wnba/EmptySlate";
 
 type WNBATeam = {
   abbr?: string;
@@ -1157,6 +1158,7 @@ export default function WNBAPage() {
 
   const [loading, setLoading] =
     useState(true);
+  const [scheduleUnavailable,setScheduleUnavailable]=useState(false);
 
   useEffect(() => {
     async function loadSlate() {
@@ -1201,6 +1203,8 @@ export default function WNBAPage() {
         const slatePayload =
           await slateResponse.json();
 
+        if (!Array.isArray(slatePayload) && !Array.isArray(slatePayload?.games)) throw new Error("Invalid WNBA slate");
+        setScheduleUnavailable(false);
         const loadedGames: WNBAGame[] =
           Array.isArray(slatePayload)
             ? slatePayload
@@ -1264,6 +1268,7 @@ export default function WNBAPage() {
           );
         }
       } catch {
+        setScheduleUnavailable(true);
         setGames([]);
         setTeams([]);
         setMatchupGames([]);
@@ -1345,23 +1350,13 @@ export default function WNBAPage() {
 
   if (!selectedGame) {
     return (
-      <div className="space-y-5">
-        <section className="glass rounded-3xl p-6">
-          <div className="text-center">
-            <div className="text-xs font-black uppercase tracking-[0.3em] text-cyan-200/70">
-              Alpha Wagerz WNBA
-            </div>
-
-            <h1 className="mt-2 text-3xl font-black neon-text sm:text-5xl">
-              WNBA Slate Summary
-            </h1>
-
-            <p className="mt-3 text-sm text-slate-400">
-              WNBA slate data has not
-              been generated yet.
-            </p>
+      <div>
+        <div className="mb-4 flex justify-center">
+          <div className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-5 py-2 text-center text-xs font-black uppercase tracking-[0.2em] text-cyan-200">
+            0 WNBA Games Loaded For {isNextSlate ? "Next Slate" : "Current Slate"}
           </div>
-        </section>
+        </div>
+        <EmptySlate next={isNextSlate} unavailable={scheduleUnavailable} />
       </div>
     );
   }
