@@ -84,7 +84,7 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
     out.push({ id: key(game) + ":" + pick, game: matchup(game), date: gameDate(game), pick, odds: price, probability: p, source, marketType });
   };
   for (const game of projections) {
-    const market = markets.find(m => same(m, game));
+    const market = markets.find(m => sport === "ufc" ? Boolean(key(game)) && key(m) === key(game) : same(m, game));
     if (!market) continue;
     const away = String(game.away_team ?? game.away ?? market.away_team ?? "");
     const home = String(game.home_team ?? game.home ?? market.home_team ?? "");
@@ -94,6 +94,8 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
       const best = new Map<string, any>();
       for (const q of market.quotes) {
         if (!["moneyline","spread","total","ko","submission","decision","distance","round"].includes(q.type) || typeof q.pick !== "string" || num(q.odds) === null || Math.abs(q.odds) < 100) continue;
+        // A higher-priced but unmodeled quote must not hide a valid model/price pair.
+        if (normalizeProbability(q.probability) === null || !q.bookmaker || !Number.isInteger(q.odds) || Math.abs(q.odds) > 100000) continue;
         if (!best.has(q.pick) || q.odds > best.get(q.pick).odds) best.set(q.pick, q);
       }
       for (const q of best.values()) add(game, q.pick, q.odds, q.probability, String(q.bookmaker) + " + " + (q.model_status ?? "UFC holdout-tested model"), q.type as MarketType);
