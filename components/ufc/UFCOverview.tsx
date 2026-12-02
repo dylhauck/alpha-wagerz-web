@@ -129,9 +129,9 @@ const box="rounded-2xl border border-white/10 bg-white/[0.035] p-4";
 const label="text-[10px] font-black uppercase tracking-widest text-slate-500";
 // Use the same paired market rows for every fight length.
 const projectionMarkets=[
-  ["moneyline","Moneyline"],["ko","KO/TKO"],
-  ["spread","Spread"],["decision","Decision"],
-  ["distance","Fight Distance"],["submission","Submission"],
+  ["moneyline","Moneyline"],["spread","Spread"],
+  ["ko","KO/TKO"],["decision","Decision"],
+  ["submission","Submission"],["distance","Fight Distance"],
   ["total","Total Rounds"],["round","Round Betting"],
 ] as const;
 type MarketSection=(typeof projectionMarkets)[number];
