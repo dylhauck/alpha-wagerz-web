@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-02T22:47:49.562704+00:00",
+  "league": "NCAA Football",
+  "current_season": "2026",
+  "last_season": "2025",
+  "model_version": "college-scoring-baseline-v1",
+  "calibrated": false,
+  "history_games": 1610,
+  "archive_errors": {},
+  "historical_scoreboard_errors": [],
+  "score_model": {
+    "Full Game": {
+      "residual_samples": 1209,
+      "margin_rmse": 17.696558400954224,
+      "total_rmse": 16.16467995638647
+    },
+    "Q1": {
+      "residual_samples": 100,
+      "margin_rmse": 7.5510657739810405,
+      "total_rmse": 7.023537116502452
+    },
+    "Q2": {
+      "residual_samples": 100,
+      "margin_rmse": 10.095926439957008,
+      "total_rmse": 7.501224376702436
+    },
+    "Q3": {
+      "residual_samples": 100,
+      "margin_rmse": 7.725828923682203,
+      "total_rmse": 6.647515288067107
+    },
+    "Q4": {
+      "residual_samples": 100,
+      "margin_rmse": 8.867531481912446,
+      "total_rmse": 7.094388168023648
+    },
+    "1H": {
+      "residual_samples": 100,
+      "margin_rmse": 11.978138998737377,
+      "total_rmse": 10.847373613676163
+    },
+    "2H": {
+      "residual_samples": 100,
+      "margin_rmse": 11.848986341966622,
+      "total_rmse": 10.339763853513839
+    }
+  },
+  "market_coverage": {
+    "status": "ok",
+    "matched": 10,
+    "market_games": 10,
+    "event_leagues": {
+      "usa-nfl": 12,
+      "usa-conference-usa-championship": 1,
+      "usa-sun-belt-conference-championship": 1,
+      "usa-pac-12-conference-championship": 1,
+      "usa-big-12-conference-championship": 1,
+      "usa-mountain-west-conference-championship": 1,
+      "usa-ncaa-division-iii-playoffs": 8,
+      "usa-atlantic-coast-conference-championship": 1,
+      "usa-ncaa-division-i-fcs-playoffs": 8,
+      "usa-mid-american-conference-championship": 1,
+      "usa-ncaa-division-ii-playoffs": 4,
+      "usa-college": 2,
+      "usa-southwestern-athletic-conference-championship": 1,
+      "usa-southeastern-conference-championship": 1,
+      "usa-american-conference-championship": 1,
+      "usa-big-ten-conference-championship": 1
+    }
+  },
+  "injury_status": "provider_reported",
+  "slate_games": [
+    5,
+    5
+  ],
+  "player_history": {
+    "source": "ESPN historical player box scores via SportsDataverse",
+    "status": "ok",
+    "available_seasons": [
+      2025,
+      2026
+    ],
+    "archive_errors": {},
+    "team_assignment": "last recorded appearance; not current roster",
+    "average_basis": "games with recorded metric"
+  },
+  "player_count": 4479
+}
