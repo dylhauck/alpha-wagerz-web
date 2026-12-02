@@ -263,7 +263,10 @@
     ],
     "account_selected_bookmakers": [
       "FanDuel",
-      "DraftKings"
+      "DraftKings",
+      "BetRivers",
+      "Fanatics",
+      "bet365 NJ"
     ],
     "priced_events_by_book": {
       "FanDuel": {
@@ -273,12 +276,27 @@
       "DraftKings": {
         "ufc_events": 0,
         "current_next_matched": 0
+      },
+      "BetRivers": {
+        "ufc_events": 19,
+        "current_next_matched": 15
+      },
+      "Fanatics": {
+        "ufc_events": 0,
+        "current_next_matched": 0
+      },
+      "bet365 NJ": {
+        "ufc_events": 21,
+        "current_next_matched": 16
       }
     },
     "provider_events": 66,
     "requested_bookmakers": [
       "FanDuel",
-      "DraftKings"
+      "DraftKings",
+      "BetRivers",
+      "Fanatics",
+      "bet365 NJ"
     ],
     "provider_event_sample": [
       {
@@ -584,11 +602,6 @@
     ],
     "unmatched_fights": [
       {
-        "date": "2026-12-12",
-        "a": "Chris Padilla",
-        "b": "Chase Hooper"
-      },
-      {
         "date": "2027-01-16",
         "a": "Chris Curtis",
         "b": "Geoff Neal"
@@ -604,18 +617,292 @@
         "b": "Vinicius Oliveira"
       }
     ],
-    "matched_fights": 44,
+    "matched_fights": 45,
     "explicit_market_retry_count": 0,
-    "snapshots": 44,
-    "snapshots_with_bookmakers": 0,
-    "quoted_fights": 0,
-    "quotes": 0,
-    "observed_markets": [],
-    "status": "no_selected_book_coverage",
+    "snapshots": 45,
+    "snapshots_with_bookmakers": 18,
+    "quoted_fights": 18,
+    "quotes": 130,
+    "observed_markets": [
+      "Fight to Go the Distance",
+      "ML",
+      "Method of Victory",
+      "Round Betting",
+      "Spread",
+      "Total Rounds",
+      "Totals"
+    ],
+    "specialty_market_samples": {
+      "bet365 NJ | Method of Victory": [
+        {
+          "label": "By Decision or Technical Decision (1)",
+          "home": "3.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By Decision or Technical Decision (2)",
+          "home": "4.10",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By KO, TKO or DQ (1)",
+          "home": "3.70",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By KO, TKO or DQ (2)",
+          "home": "8.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By Submission (1)",
+          "home": "23.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By Submission (2)",
+          "home": "5.75",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Draw",
+          "home": "81.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By Decision or Technical Decision (1)",
+          "home": "4.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        }
+      ],
+      "bet365 NJ | Fight to Go the Distance": [
+        {
+          "label": "No",
+          "under": "1.76",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "2.00",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.37",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "3.00",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.50",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "2.55",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.25",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "3.80",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        }
+      ],
+      "BetRivers | Fight to Go the Distance": [
+        {
+          "label": "No",
+          "under": "1.800",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "1.950",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.320",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "3.200",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.470",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "2.550",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.260",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "3.650",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        }
+      ],
+      "bet365 NJ | Round Betting": [
+        {
+          "label": "Draw",
+          "home": "81.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Points (1)",
+          "home": "3.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Points (2)",
+          "home": "4.20",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (1)",
+          "home": "5.50",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (2)",
+          "home": "9.50",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (Either)",
+          "home": "3.75",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 2 (1)",
+          "home": "7.50",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 2 (2)",
+          "home": "13.50",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        }
+      ]
+    },
+    "status": "ok",
     "market_counts": {
-      "moneyline": 0,
-      "spread": 0,
-      "total": 0,
+      "moneyline": 66,
+      "spread": 12,
+      "total": 52,
       "ko": 0,
       "submission": 0,
       "decision": 0,
@@ -625,16 +912,16 @@
     "espn_fallback": {
       "requested": 24,
       "explicitly_oriented": 24,
-      "quoted_fights": 11,
+      "quoted_fights": 1,
       "market_counts": {
-        "total": 22
+        "total": 2
       },
       "prop_collections_requested": 16,
       "prop_types": [
         "Fight To Go The Distance"
       ],
       "prop_errors": {
-        "HTTPError": 8
+        "HTTPError": 6
       },
       "errors": {}
     },
@@ -646,8 +933,8 @@
         "600061401": "HTTPError"
       }
     },
-    "combined_quoted_fights": 11,
-    "combined_quotes": 22,
+    "combined_quoted_fights": 18,
+    "combined_quotes": 132,
     "combined_status": "ok"
   },
   "slates": [
