@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 type Sport = "mlb" | "nfl" | "nba" | "nhl" | "wnba" | "mls" | "ufc";
 type MarketType = "moneyline" | "spread" | "total" | "player_prop" | "ko" | "submission" | "decision" | "distance" | "round";
+const isBasketball = (sport:Sport) => sport === "nba" || sport === "wnba";
 type PickTab = MarketType | "combos" | "first_basket" | "anytime_goal" | "first_goal" | "home_run" | "anytime_td" | "first_td";
 type MainTab = "parlay" | "straight" | "lotto";
 type Leg = { id: string; game: string; pick: string; odds: number; probability: number; source: string; marketType: MarketType };
@@ -94,28 +95,28 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
         if (!best.has(q.pick) || q.odds > best.get(q.pick).odds) best.set(q.pick, q);
       }
       for (const q of best.values()) add(game, q.pick, q.odds, q.probability, String(q.bookmaker) + " + " + (q.model_status ?? "UFC holdout-tested model"), q.type as MarketType);
-    } else if (sport === "nba") {
+    } else if (isBasketball(sport)) {
       const model = game.model ?? {};
       const full = market.full_game ?? {};
       const ml = full.moneyline;
-      add(game, away + " ML", ml?.away, model.away_win_probability, "NBA model + live sportsbook");
-      add(game, home + " ML", ml?.home, model.home_win_probability, "NBA model + live sportsbook");
+      add(game, away + " ML", ml?.away, model.away_win_probability, sport.toUpperCase()+" model + live sportsbook");
+      add(game, home + " ML", ml?.home, model.home_win_probability, sport.toUpperCase()+" model + live sportsbook");
       const spread = full.spread ?? {};
       const homeMargin = num(model.home_margin) ?? (num(model.home_score) !== null && num(model.away_score) !== null ? model.home_score - model.away_score : null);
-      add(game, home + " " + fmtSpread(spread.home_line) + " spread", spread.home_odds, modeledCover(homeMargin, spread.home_line, model.margin_sd), "NBA model margin distribution", "spread");
-      add(game, away + " " + fmtSpread(spread.away_line) + " spread", spread.away_odds, modeledCover(homeMargin === null ? null : -homeMargin, spread.away_line, model.margin_sd), "NBA model margin distribution", "spread");
+      add(game, home + " " + fmtSpread(spread.home_line) + " spread", spread.home_odds, modeledCover(homeMargin, spread.home_line, model.margin_sd), sport.toUpperCase()+" model margin distribution", "spread");
+      add(game, away + " " + fmtSpread(spread.away_line) + " spread", spread.away_odds, modeledCover(homeMargin === null ? null : -homeMargin, spread.away_line, model.margin_sd), sport.toUpperCase()+" model margin distribution", "spread");
       const total = full.total ?? {};
       const over = modeledOver(model.projected_total, total.line, model.total_sd);
-      add(game, "Over " + total.line, total.over_odds, over, "NBA model total distribution", "total");
-      add(game, "Under " + total.line, total.under_odds, over === null ? null : 1 - over, "NBA model total distribution", "total");
+      add(game, "Over " + total.line, total.over_odds, over, sport.toUpperCase()+" model total distribution", "total");
+      add(game, "Under " + total.line, total.under_odds, over === null ? null : 1 - over, sport.toUpperCase()+" model total distribution", "total");
       // NBA game projections provide means but no standard deviations.
       // Use an explicit approximate game-level variance, never sportsbook-implied odds.
-      if (num(model.margin_sd) === null && homeMargin !== null) {
+      if (sport === "nba" && num(model.margin_sd) === null && homeMargin !== null) {
         const estimatedMarginSd = 12;
         add(game, home + " " + fmtSpread(spread.home_line) + " spread", spread.home_odds, modeledCover(homeMargin, spread.home_line, estimatedMarginSd), "NBA projection + approximate 12-point margin SD", "spread");
         add(game, away + " " + fmtSpread(spread.away_line) + " spread", spread.away_odds, modeledCover(-homeMargin, spread.away_line, estimatedMarginSd), "NBA projection + approximate 12-point margin SD", "spread");
       }
-      if (num(model.total_sd) === null && num(model.projected_total) !== null) {
+      if (sport === "nba" && num(model.total_sd) === null && num(model.projected_total) !== null) {
         const approximateOver = modeledOver(model.projected_total, total.line, 17);
         add(game, "Over " + total.line, total.over_odds, approximateOver, "NBA projection + approximate 17-point total SD", "total");
         add(game, "Under " + total.line, total.under_odds, approximateOver === null ? null : 1 - approximateOver, "NBA projection + approximate 17-point total SD", "total");
@@ -171,7 +172,7 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
   }
   // Player props require both a real sportsbook price and a model distribution
   // (explicit over/under probability or modeled mean plus modeled SD).
-  if (sport === "nba") {
+  if (isBasketball(sport)) {
     // Provider sometimes supplies an alternate 0.5 made-three line with a
     // one-sided or mismatched price even when a normal 2.5+ line exists.
     // Require a two-sided quote, and never prefer that suspect alternate.
@@ -213,7 +214,7 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
       // Do not treat a zero-minute or inactive player's baseline as a
       // confident under. A valid active-minute projection is required.
       const projectedMinutes = num(projection.min);
-      if (projectedMinutes === null || projectedMinutes < 28 || mean === null || mean <= 0) continue;
+      if (projectedMinutes === null || projectedMinutes < (sport === "wnba" ? 24 : 28) || mean === null || mean <= 0) continue;
       // A guessed variance is not a calibrated betting probability.
       const sd = num(projection[metric + "_sd"]) ?? num(player.distribution?.[metric]?.sd);
       const explicitOver = normalizeProbability(player.probabilities?.[metric]?.over);
@@ -223,8 +224,8 @@ function buildCandidates(sport: Sport, projections: any[], markets: any[], propM
       // Near-certainty from an approximate variance is a warning sign,
       // not evidence of a 99–100% hit rate. Suppress these estimates.
       if (over < 0.05 || over > 0.95) continue;
-      add(game, prop.player_name + " Over " + line + " " + metric.toUpperCase(), prop.over_odds, over, "NBA model player distribution + sportsbook", "player_prop");
-      add(game, prop.player_name + " Under " + line + " " + metric.toUpperCase(), prop.under_odds, 1 - over, "NBA player model distribution + sportsbook", "player_prop");
+      add(game, prop.player_name + " Over " + line + " " + metric.toUpperCase(), prop.over_odds, over, sport.toUpperCase()+" model player distribution + sportsbook", "player_prop");
+      add(game, prop.player_name + " Under " + line + " " + metric.toUpperCase(), prop.under_odds, 1 - over, sport.toUpperCase()+" player model distribution + sportsbook", "player_prop");
     }
   }
   if (sport === "nhl") {
@@ -549,21 +550,21 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       nhl: ["/data/nhl/projections.json", "/data/nhl/live_team_markets.json"],
       nfl: ["/data/nfl/game_projections.json", "/data/nfl/market.json"],
       mlb: ["/data/mlb/game_projections.json", "/data/mlb/market_lines.json"],
-      wnba: ["/data/wnba/game_projections.json", "/data/wnba/market.json"],
+      wnba: ["/data/wnba/betting_projections.json", "/data/wnba/live_team_markets.json"],
       mls: ["/data/mls/game_projections.json", "/data/mls/market.json"],
       ufc: ["/data/ufc/game_projections.json", "/data/ufc/market.json"],
     };
     setLoading(true);
-    Promise.all([...paths[sport], ...(sport === "nba" ? ["/data/nba/player_prop_markets.json", "/data/nba/first_basket.json", "/data/nba/first_basket_markets.json"] : sport === "nfl" ? ["/data/nfl/player_props.json", "/data/nfl/player_projections.json"] : sport === "nhl" ? ["/data/nhl/player_prop_markets.json", "/data/nhl/anytime_goals.json"] : []), ...(sport === "ufc" ? [] : ["/data/" + sport + "/injuries.json"])].map(async path => {
+    Promise.all([...paths[sport], ...(isBasketball(sport) ? [`/data/${sport}/player_prop_markets.json`, `/data/${sport}/first_basket.json`, `/data/${sport}/first_basket_markets.json`] : sport === "nfl" ? ["/data/nfl/player_props.json", "/data/nfl/player_projections.json"] : sport === "nhl" ? ["/data/nhl/player_prop_markets.json", "/data/nhl/anytime_goals.json"] : []), ...(sport === "ufc" ? [] : ["/data/" + sport + "/injuries.json"])].map(async path => {
       if (next) path = path.replace(`/data/${sport}/`, `/data/${sport}/next/`);
       const res = await fetch(path, { cache: "no-store" });
       if (!res.ok) { if (path.includes("player_prop") || path.includes("first_basket") || path.includes("injuries")) return {}; throw new Error("Missing " + path); }
       return res.json();
     })).then((payloads) => {
       const [p, m] = payloads;
-      const props = sport === "nba" || sport === "nfl" || sport === "nhl" ? payloads[2] : {};
-      const baskets = sport === "nba" ? payloads[3] : {};
-      const basketOdds = sport === "nba" ? payloads[4] : {};
+      const props = isBasketball(sport) || sport === "nfl" || sport === "nhl" ? payloads[2] : {};
+      const baskets = isBasketball(sport) ? payloads[3] : {};
+      const basketOdds = isBasketball(sport) ? payloads[4] : {};
       const injuryData = sport === "ufc" ? {} : payloads[payloads.length - 1];
       const injuryRows: InjuryRow[] = Array.isArray(injuryData?.injuries) ? injuryData.injuries : [];
       if (!active) return;
@@ -638,7 +639,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
   const expandedParlayCategory = categoryTab === "player_prop" || categoryTab === "combos";
   const smallSlateTeamParlay = sport !== "ufc" && mainTab === "parlay" && slateGameCount > 0 && slateGameCount <= 4 &&
     (categoryTab === "moneyline" || categoryTab === "spread" || categoryTab === "total");
-  const nbaTeamLotto = sport === "nba" && mainTab === "lotto" &&
+  const nbaTeamLotto = isBasketball(sport) && mainTab === "lotto" &&
     (categoryTab === "spread" || categoryTab === "total");
   const searchSignature = sport + "|" + mainTab + "|" + categoryTab + "|" + slateGameCount;
   useEffect(() => {
@@ -705,6 +706,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     { id: "total", label: sport === "ufc" ? "Total Rounds" : "Over / Unders" },
     ...(sport === "ufc" ? ([{id:"ko",label:"KO/TKO"},{id:"submission",label:"Submission"},{id:"decision",label:"Decision"},{id:"distance",label:"Fight Distance"},{id:"round",label:"Round Betting"}] as {id:PickTab;label:string}[]) : [{id:"player_prop" as const,label:"Player Props"}]),
     { id: "combos", label: "Combos" },
+    ...(sport === "wnba" ? [{id:"first_basket" as const,label:"First Basket"}] : []),
 
     ...(sport === "mlb" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
     ...(sport === "nfl" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }, { id: "first_td" as const, label: "First TD Scorers" }] : []),
@@ -737,7 +739,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
           </div>
 
         </div>
-        {categoryTab === "first_basket" && sport === "nba" ? (basketTickets.length
+        {categoryTab === "first_basket" && isBasketball(sport) ? (basketTickets.length
           ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{basketTickets.map((t, i) => <PickCard key={"basket" + mainTab + i} ticket={t} index={i} category={section.category} />)}</div>
           : <p className="rounded-2xl border border-white/10 p-6 text-center text-sm text-slate-400">No first-basket selections meet this category’s price and model criteria on the current slate.</p>) : ["anytime_goal", "first_goal", "home_run", "anytime_td", "first_td"].includes(categoryTab) ? <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center text-sm text-slate-400">This scorer market requires matching player-level model probabilities and verified sportsbook odds. No eligible priced selections are currently available. The category will remain empty rather than display invented odds.</p> : section.tickets.length ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{section.tickets.map((t, i) => <PickCard key={mainTab + categoryTab + i} ticket={t} index={i} category={section.category} />)}</div> :
           <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-sm text-slate-400">No qualifying {pickTabs.find(tab => tab.id === categoryTab)?.label.toLowerCase()} {mainTab === "parlay" ? "parlay" : mainTab === "straight" ? "straight" : "lotto"} picks are available from verified sportsbook prices and model probabilities for this slate. No picks were fabricated.</p>}

@@ -198,6 +198,8 @@ const nbaNavItems: NavItem[] = [
   },
 ];
 
+const wnbaNavItems: NavItem[] = nbaNavItems.map(item => ({...item,label:item.label.replace("NBA","WNBA")}));
+
 const nhlNavItems: NavItem[] = [
   { label: "Slate Summary", path: "", icon: Home },
   { label: "NHL Players", path: "/players", icon: Users },
@@ -272,6 +274,8 @@ export function AppShell({
         ? nflNavItems
         : activeSport === "NBA"
           ? nbaNavItems
+        : activeSport === "WNBA"
+          ? wnbaNavItems
         : activeSport === "NHL"
           ? nhlNavItems
         : activeSport === "UFC"
@@ -315,6 +319,8 @@ export function AppShell({
       "/nba/next/",
     ));
 
+  const isWNBANextSection = activeSport === "WNBA" && (pathname === "/wnba/next" || pathname.startsWith("/wnba/next/"));
+
   const isNHLNextSection =
     activeSport === "NHL" &&
     (pathname === "/nhl/next" || pathname.startsWith("/nhl/next/"));
@@ -323,6 +329,7 @@ export function AppShell({
     isMLBTomorrowSection ||
     isNFLNextSection ||
     isNBANextSection ||
+    isWNBANextSection ||
     isNHLNextSection ||
     (activeSport === "UFC" && (pathname === "/ufc/next" || pathname.startsWith("/ufc/next/")));
 
@@ -343,6 +350,8 @@ export function AppShell({
           ? isNBANextSection
             ? "/nba/next"
             : "/nba"
+          : activeSport === "WNBA"
+            ? isWNBANextSection ? "/wnba/next" : "/wnba"
           : activeSport === "NHL"
             ? isNHLNextSection ? "/nhl/next" : "/nhl"
           : activeSport === "UFC"
@@ -371,6 +380,7 @@ export function AppShell({
         ? "/nfl/next"
         : activeSport === "NBA"
           ? "/nba/next"
+          : activeSport === "WNBA" ? "/wnba/next"
           : activeSport === "NHL"
             ? "/nhl/next"
           : activeSport === "UFC" ? "/ufc/next" : "";
@@ -501,6 +511,7 @@ export function AppShell({
 
             const href =
               activeSport === "UFC" && ["/fighters", "/rankings", "/how-to"].includes(item.path) ? `/ufc${item.path}` :
+              activeSport === "WNBA" && item.path === "/how-to" ? "/wnba/how-to" :
               item.path === ""
                 ? slateBasePath || "/"
                 : `${slateBasePath}${item.path}`;
@@ -573,6 +584,7 @@ export function AppShell({
 
           {(activeSport === "MLB" ||
             activeSport === "NBA" ||
+            activeSport === "WNBA" ||
             activeSport === "NFL" ||
             activeSport === "NHL" ||
             activeSport === "UFC") && (
