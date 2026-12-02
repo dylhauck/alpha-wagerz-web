@@ -60,8 +60,13 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
    return sort.desc?-diff:diff;
   });
  },[columns,rows,search,sort]);
- const [page,setPage]=useState(0);const pageSize=100;const maxPage=Math.max(0,Math.ceil(filtered.length/pageSize)-1);const activePage=Math.min(page,maxPage);
  const isInjuries=view==="injuries";
+ const [page,setPage]=useState(0);
+ const pageSize=isInjuries?100:25;
+ const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+ const maxPage=totalPages-1;
+ const activePage=Math.min(page,maxPage);
+ const pageStart=activePage*pageSize;
  const selectedSeason=scope==="career"?"Available History":seasonLabel(sport,scope==="last_season"?seasons.last:seasons.current)||(scope==="last_season"?"Last Season":"Current Season");
  return <main className="space-y-5 pb-16">
   {isInjuries&&<div className="flex flex-col items-center justify-center gap-3 text-center">
@@ -83,8 +88,19 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
     <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{filtered.length} {view} loaded</span>
    </div>
    {status==="loading"?<p className="p-6 text-center text-slate-400">Loading college data…</p>:status==="unavailable"?<p className="p-6 text-center text-slate-400">Verified {view} data has not been published.</p>:!filtered.length?<p className="p-6 text-center text-slate-400">No matching records reported.</p>:<>
-    <div className="table-scroll"><table className="w-full text-white"><thead><tr className="border-b border-cyan-300/20">{columns.map(c=><th key={c.key} className={cell}><button onClick={()=>{setSort(s=>({key:c.key,desc:s.key===c.key?!s.desc:true}));setPage(0)}} className="text-cyan-200">{c.label}{sort.key===c.key?(sort.desc?" ↓":" ↑"):""}</button></th>)}</tr></thead><tbody>{filtered.slice(activePage*pageSize,(activePage+1)*pageSize).map((r,i)=><tr key={i} className="border-b border-white/5 hover:bg-white/5">{columns.map((c,j)=><td key={c.key} className={cell+(j===0?" text-left":"")}>{j===0&&view==="teams"?<span className="flex items-center gap-3">{teams.find(t=>t.abbr===r.team)?.logo&&<img alt="" src={teams.find(t=>t.abbr===r.team)!.logo} className="h-8 w-8 object-contain"/>}{fmt(c.read(r))}</span>:fmt(c.read(r))}</td>)}</tr>)}</tbody></table></div>
-    {maxPage>0&&<div className="mt-4 flex items-center justify-center gap-4 text-sm text-slate-300"><button disabled={!activePage} onClick={()=>setPage(activePage-1)}>Previous</button><span>{activePage+1} / {maxPage+1}</span><button disabled={activePage>=maxPage} onClick={()=>setPage(activePage+1)}>Next</button></div>}
+    <div className="table-scroll"><table className="w-full text-white"><thead><tr className="border-b border-cyan-300/20">{columns.map(c=><th key={c.key} className={cell}><button onClick={()=>{setSort(s=>({key:c.key,desc:s.key===c.key?!s.desc:true}));setPage(0)}} className="text-cyan-200">{c.label}{sort.key===c.key?(sort.desc?" ↓":" ↑"):""}</button></th>)}</tr></thead><tbody>{filtered.slice(pageStart,pageStart+pageSize).map((r,i)=><tr key={i} className="border-b border-white/5 hover:bg-white/5">{columns.map((c,j)=><td key={c.key} className={cell+(j===0?" text-left":"")}>{j===0&&view==="teams"?<span className="flex items-center gap-3">{teams.find(t=>t.abbr===r.team)?.logo&&<img alt="" src={teams.find(t=>t.abbr===r.team)!.logo} className="h-8 w-8 object-contain"/>}{fmt(c.read(r))}</span>:fmt(c.read(r))}</td>)}</tr>)}</tbody></table></div>
+    {isInjuries?maxPage>0&&<div className="mt-4 flex items-center justify-center gap-4 text-sm text-slate-300"><button disabled={!activePage} onClick={()=>setPage(activePage-1)}>Previous</button><span>{activePage+1} / {maxPage+1}</span><button disabled={activePage>=maxPage} onClick={()=>setPage(activePage+1)}>Next</button></div>:(
+     <nav aria-label={name+" "+view+" pagination"} className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-4 sm:flex-row">
+      <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
+       Showing {pageStart+1}-{Math.min(pageStart+pageSize,filtered.length)} of {filtered.length}
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+       <button type="button" onClick={()=>setPage(Math.max(0,activePage-1))} disabled={activePage<=0} className="rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-black uppercase tracking-[0.12em] text-cyan-100 transition hover:bg-cyan-300/15 disabled:cursor-not-allowed disabled:opacity-35">Previous</button>
+       <div className="min-w-[110px] text-center text-xs font-black uppercase tracking-[0.12em] text-slate-300">Page {activePage+1} of {totalPages}</div>
+       <button type="button" onClick={()=>setPage(Math.min(maxPage,activePage+1))} disabled={activePage>=maxPage} className="rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-black uppercase tracking-[0.12em] text-cyan-100 transition hover:bg-cyan-300/15 disabled:cursor-not-allowed disabled:opacity-35">Next</button>
+      </div>
+     </nav>
+    )}
    </>}
    </div>
   </section>
