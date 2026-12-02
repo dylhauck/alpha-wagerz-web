@@ -18,6 +18,12 @@ type Goalie = { player_id: string; name: string; team: string; games: number; sa
 type Team = { team: string; games: number; wins: number; goals_for_per_game: number; goals_against_per_game: number };
 type Player = { player_id: string; name: string; team: string; position: string; games: number; goals: number; assists: number; points: number; shots: number; goals_per_game: number; shots_per_game: number };
 type Projection = { game_id: number; away: string; home: string; away_goals: number | null; home_goals: number | null; sample_games: number; probabilities?: { away_win_probability: number; home_win_probability: number; away_puck_line_plus_1_5_probability: number; home_puck_line_minus_1_5_probability: number; calibrated: boolean; method: string } | null };
+type PeriodProbabilities = {
+  away_win_probability:number; home_win_probability:number; tie_probability:number;
+  away_moneyline_probability:number; home_moneyline_probability:number;
+  goal_difference_min:number; goal_difference_probabilities:number[]; total_goal_probabilities:number[];
+};
+type PeriodProjection = {away_goals:number|null; home_goals:number|null; sample_games:number; probabilities?:PeriodProbabilities|null};
 type HistorySeason = "current" | "last" | "three";
 type History = { game_id: number; players: Array<{ player_id: string; player: string; team: string; opponent: string; position: string; games: number; goals: number; assists: number; points: number; shots: number; goals_per_game: number; shots_per_game: number }>; seasons?: Record<HistorySeason, History["players"]> };
 type Mode = "summary" | "players" | "teams" | "projections" | "injuries" | "how-to";
@@ -241,17 +247,38 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
           const teamTotals=market.team_totals as {away?:number;home?:number}|undefined;
           const oddsText=(n:number|undefined)=>n==null?"Unavailable":(n>0?"+":"")+n;
           const lineText=(n:number|undefined)=>n==null?"Unavailable":(n>0?"+":"")+n;
-          const implied=(n:number|undefined)=>n==null?null:n<0?-n/(-n+100):100/(n+100);
+          const implied=(n:number|undefined)=>n==null||!Number.isFinite(n)||Math.abs(n)<100?null:n<0?-n/(-n+100):100/(n+100);
           const percent=(n:number|null|undefined)=>n==null?"Unavailable":(n*100).toFixed(1)+"%";
           const diff=(a:number|null|undefined,b:number|null|undefined)=>a==null||b==null?"Unavailable":(a-b>0?"+":"")+(a-b).toFixed(2);
 
-          const period=((data.period_projections?.games||[]) as Array<{game_id:number;periods:Record<string,{away_goals:number|null;home_goals:number|null;sample_games:number}>}>).find(p=>p.game_id===active?.game_id)?.periods?.[projectionPeriod];
+          const period=((data.period_projections?.games||[]) as Array<{game_id:number;periods:Record<string,PeriodProjection>}>).find(p=>p.game_id===active?.game_id)?.periods?.[projectionPeriod];
+          const isFull=projectionPeriod==="Full Game";
+          const pp=isFull?null:period?.probabilities;
+          const awayML=isFull?full?.probabilities?.away_win_probability:pp?.away_moneyline_probability;
+          const homeML=isFull?full?.probabilities?.home_win_probability:pp?.home_moneyline_probability;
+          const edge=(p:number|null|undefined,price:number|undefined)=>{const q=implied(price);return p==null||q==null?null:p-q;};
+          const edgeText=(p:number|null|undefined,price:number|undefined)=>{const e=edge(p,price);return e==null?"Unavailable":isFull?e.toFixed(3):(e>=0?"+":"")+(e*100).toFixed(1)+" pp";};
+          const periodProbability=(distribution:number[]|undefined,predicate:(index:number)=>boolean)=>Array.isArray(distribution)&&distribution.length?Math.max(0,Math.min(1,distribution.reduce((sum,p,index)=>sum+(predicate(index)?p:0),0))):null;
+          const awayCover=pp&&spread?.away_line!=null?periodProbability(pp.goal_difference_probabilities,i=>i+pp.goal_difference_min+spread.away_line!>0):null;
+          const homeCover=pp&&spread?.home_line!=null?periodProbability(pp.goal_difference_probabilities,i=>-(i+pp.goal_difference_min)+spread.home_line!>0):null;
+          const overProb=pp&&bookTotal!=null?periodProbability(pp.total_goal_probabilities,i=>i>bookTotal):null;
+          const underProb=pp&&bookTotal!=null?periodProbability(pp.total_goal_probabilities,i=>i<bookTotal):null;
           const awayGoals=projectionPeriod==="Full Game"?full?.away_goals:period?.away_goals;
           const homeGoals=projectionPeriod==="Full Game"?full?.home_goals:period?.home_goals;
           const total=awayGoals!=null&&homeGoals!=null?awayGoals+homeGoals:null;
           const margin=awayGoals!=null&&homeGoals!=null?homeGoals-awayGoals:null;
           const fmt=(n:number|null|undefined)=>n==null?"—":n.toFixed(2);
           const teamAway=active?.away||"Away",teamHome=active?.home||"Home";
+          const periodMLPick=[{team:teamAway,price:ml?.away,p:awayML},{team:teamHome,price:ml?.home,p:homeML}]
+            .map(x=>({...x,edge:edge(x.p,x.price)})).filter(x=>x.edge!=null&&x.edge>0).sort((a,b)=>b.edge!-a.edge!)[0];
+          const periodCandidates=[
+            {label:teamAway+" ML",probability:implied(ml?.away)!=null?pp?.away_win_probability:null},
+            {label:teamHome+" ML",probability:implied(ml?.home)!=null?pp?.home_win_probability:null},
+            {label:teamAway+" "+lineText(spread?.away_line),probability:implied(spread?.away_odds)!=null?awayCover:null},
+            {label:teamHome+" "+lineText(spread?.home_line),probability:implied(spread?.home_odds)!=null?homeCover:null},
+            {label:"OVER "+bookTotal,probability:implied(market.total?.over_odds)!=null?overProb:null},
+            {label:"UNDER "+bookTotal,probability:implied(market.total?.under_odds)!=null?underProb:null},
+          ];
           const box="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-white/[0.035] p-4";
           const heading="mb-3 text-[11px] font-black uppercase tracking-wide text-slate-400";
           return <>
@@ -261,12 +288,12 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
                 <p className="mt-1 text-xs font-bold text-slate-400">{active?.venue||"Venue unavailable"} · {active?.start_time_utc?new Date(active.start_time_utc).toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"})+" CT":"Time TBD"}</p>
               </div>
 
-            <div className="shrink-0"><MostConfidentBet candidates={projectionPeriod==="Full Game"&&full?.probabilities?[
+            <div className="shrink-0"><MostConfidentBet candidates={isFull?(full?.probabilities?[
                 {label:`${teamAway} ML`,probability:full.probabilities.away_win_probability},
                 {label:`${teamHome} ML`,probability:full.probabilities.home_win_probability},
                 {label:`${teamAway} +1.5`,probability:full.probabilities.away_puck_line_plus_1_5_probability},
                 {label:`${teamHome} -1.5`,probability:full.probabilities.home_puck_line_minus_1_5_probability},
-              ]:[]} note="Uncalibrated Poisson baseline from observed goals. Overtime ties split evenly. No goalie/injury adjustments or sportsbook payout inputs; use cautiously." /></div>
+              ]:[]):periodCandidates} note={isFull?"Uncalibrated Poisson baseline from observed goals. Overtime ties split evenly. No goalie/injury adjustments or sportsbook payout inputs; use cautiously.":"Period scoring baseline; confidence is outright win probability, excluding pushes. Period ties are not overtime wins."} /></div>
             </div>
 
             <div className="mb-4 grid gap-3 md:grid-cols-3">
@@ -277,10 +304,13 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
               </div>
               <div className="rounded-2xl border border-pink-300/15 bg-pink-300/10 p-4">
                 <div className={heading}>Win Probability</div>
-                {projectionPeriod==="Full Game"&&full?.probabilities?<>
-                  <p className="font-black text-white">{teamAway}: {(full.probabilities.away_win_probability*100).toFixed(1)}%</p>
-                  <p className="mt-1 font-black text-white">{teamHome}: {(full.probabilities.home_win_probability*100).toFixed(1)}%</p>
-                  
+                {isFull&&full?.probabilities?<>
+                  <p className="font-black text-white">{teamAway}: {percent(full.probabilities.away_win_probability)}</p>
+                  <p className="mt-1 font-black text-white">{teamHome}: {percent(full.probabilities.home_win_probability)}</p>
+                </>:pp?<>
+                  <p className="font-black text-white">{teamAway}: {percent(pp.away_win_probability)}</p>
+                  <p className="mt-1 font-black text-white">{teamHome}: {percent(pp.home_win_probability)}</p>
+                  <p className="mt-1 text-xs font-bold text-slate-300">Tie: {percent(pp.tie_probability)}</p>
                 </>:<p className="text-sm font-bold text-slate-400">Insufficient data for probability estimate</p>}
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.055] p-4">
@@ -291,17 +321,17 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
             </div>
             <div className="mt-4 grid gap-3 lg:grid-cols-2">
               <div className={box}>
-                <div className={heading}>Moneyline</div>
+                <div className={heading} title={isFull?undefined:"Two-way period moneyline probabilities are conditional on no tie; ties push."}>Moneyline{!isFull&&<span className="ml-2 normal-case tracking-normal text-slate-500">Tie void</span>}</div>
                 <div className="flex flex-1 flex-col rounded-xl border border-pink-300/20 bg-pink-300/[0.045] p-4">
                   <div className="grid min-h-[190px] gap-3 md:grid-cols-2">
                   {[teamAway,teamHome].map((team,index)=><div key={team} className="min-w-0 rounded-xl border border-white/10 bg-black/20 p-4">
                     <div className="mb-3 flex items-center gap-3"><img src={team===teamAway?active?.away_logo:active?.home_logo} alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0 object-contain"/><p className="text-lg font-black text-white">{team} ML {oddsText(index===0?ml?.away:ml?.home)}</p></div>
                     <div className="grid grid-cols-3 gap-2">
-                      {[["Market Prob.",percent(implied(index===0?ml?.away:ml?.home))],["Alpha Prob.",projectionPeriod==="Full Game"&&full?.probabilities?(100*(index===0?full.probabilities.away_win_probability:full.probabilities.home_win_probability)).toFixed(1)+"%":"Unavailable"],["Margin Edge",projectionPeriod==="Full Game"&&full?.probabilities&&implied(index===0?ml?.away:ml?.home)!=null?((index===0?full.probabilities.away_win_probability:full.probabilities.home_win_probability)-implied(index===0?ml?.away:ml?.home)!).toFixed(3):"Unavailable"]].map(([label,value])=><div key={label} className="rounded-xl border border-white/10 bg-slate-950/40 p-3"><p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p><p className="mt-1 text-sm font-black text-white">{value}</p></div>)}
+                      {[["Market Prob.",percent(implied(index===0?ml?.away:ml?.home))],["Alpha Prob.",percent(index===0?awayML:homeML)],["Margin Edge",edgeText(index===0?awayML:homeML,index===0?ml?.away:ml?.home)]].map(([label,value])=><div key={label} className="rounded-xl border border-white/10 bg-slate-950/40 p-3"><p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p><p className="mt-1 break-words text-xs font-black text-white sm:text-sm">{value}</p></div>)}
                     </div>
                   </div>)}
                   </div>
-                <div className="mt-auto pt-3"><div className="rounded-xl border border-pink-300/25 bg-pink-300/10 px-4 py-3 text-center"><p className="text-[10px] font-black uppercase tracking-widest text-pink-200/75">Alpha Pick</p><p className="mt-1 text-xl font-black text-pink-200">{ml?.away!=null&&ml?.home!=null&&full?.probabilities?((full.probabilities.away_win_probability>=full.probabilities.home_win_probability?teamAway:teamHome)+" ML "+oddsText(full.probabilities.away_win_probability>=full.probabilities.home_win_probability?ml.away:ml.home)):"Unavailable — no sportsbook line"}</p></div></div>
+                <div className="mt-auto pt-3"><div className="rounded-xl border border-pink-300/25 bg-pink-300/10 px-4 py-3 text-center"><p className="text-[10px] font-black uppercase tracking-widest text-pink-200/75">Alpha Pick</p><p className="mt-1 text-xl font-black text-pink-200">{isFull?(ml?.away!=null&&ml?.home!=null&&full?.probabilities?((full.probabilities.away_win_probability>=full.probabilities.home_win_probability?teamAway:teamHome)+" ML "+oddsText(full.probabilities.away_win_probability>=full.probabilities.home_win_probability?ml.away:ml.home)):"Unavailable — no sportsbook line"):(periodMLPick?periodMLPick.team+" ML "+oddsText(periodMLPick.price):"No qualifying selection")}</p></div></div>
                 </div>
               </div>
               <div className={box}>
@@ -310,7 +340,7 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
                   <div className="grid min-h-[190px] gap-3 md:grid-cols-2">
                     <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3">
                       <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Sportsbook Spread</p>
-                      {([teamAway,teamHome] as string[]).map(team=><div key={team} className="mt-3 flex items-center gap-2"><img src={team===teamAway?active?.away_logo:active?.home_logo} alt="" width={30} height={30} className="h-[30px] w-[30px] shrink-0 object-contain"/><p className="text-sm font-black text-white">{team} {lineText(team===teamAway?spread?.away_line:spread?.home_line)}</p></div>)}
+                      {([teamAway,teamHome] as string[]).map(team=><div key={team} className="mt-3 flex items-center gap-2"><img src={team===teamAway?active?.away_logo:active?.home_logo} alt="" width={30} height={30} className="h-[30px] w-[30px] shrink-0 object-contain"/><p className="text-sm font-black text-white">{team} {lineText(team===teamAway?spread?.away_line:spread?.home_line)}</p>{!isFull&&<span className="ml-auto text-xs font-bold text-cyan-200">{percent(team===teamAway?awayCover:homeCover)}</span>}</div>)}
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       {([["Alpha Score",teamAway+" "+fmt(awayGoals)+" · "+teamHome+" "+fmt(homeGoals)],["Alpha Margin",margin==null?"Unavailable":(margin>=0?teamHome:teamAway)+" by "+fmt(Math.abs(margin))],["Market Margin",spread?.home_line==null?"Unavailable":(spread.home_line<0?teamHome:teamAway)+" by "+fmt(Math.abs(spread.home_line))],["Margin Edge",spread?.home_line==null||margin==null?"Unavailable":diff(margin,-spread.home_line)]] as [string,string][]).map(([label,value])=><div key={label} className="rounded-xl border border-white/10 bg-slate-950/40 p-3"><p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p><p className="mt-1 text-sm font-black text-white">{value}</p></div>)}
@@ -320,7 +350,7 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
                 </div>
               </div>
               <div className={box+" lg:col-span-2"}>
-                <div className={heading}>Over / Under</div>
+                <div className={heading}>Over / Under</div>{!isFull&&pp&&bookTotal!=null&&<p className="mb-3 text-xs font-bold text-cyan-200">Over: {percent(overProb)} · Under: {percent(underProb)}{Number.isInteger(bookTotal)&&" · Push: "+percent(periodProbability(pp.total_goal_probabilities,i=>i===bookTotal))}</p>}
                 <div className="grid gap-3 sm:grid-cols-3">
                   {([["Sportsbook Line",bookTotal==null?"Unavailable":String(bookTotal)],["Alpha Projection",fmt(total)],["Difference",diff(total,bookTotal)]] as [string,string][]).map(([label,value])=><div key={label} className="rounded-xl border border-white/10 bg-slate-950/40 p-3"><p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p><p className="mt-1 text-sm font-black text-white">{value}</p></div>)}
                 </div>
