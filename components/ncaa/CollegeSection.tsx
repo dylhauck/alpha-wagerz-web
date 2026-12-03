@@ -14,7 +14,7 @@ type Sport="basketball"|"football";
 type Props={sport:Sport;next:boolean;view:string};
 type ATSRecord={wins:number;losses:number;pushes:number;record:string;games_with_line:number;ats_pct:number|null;source:string;as_of:string;status?:string};
 type Block={ats?:ATSRecord|null;season?:string;games?:number;record?:{wins:number;losses:number;win_pct:number|null};per_game?:Record<string,number|null>};
-type Row={team?:string;team_name?:string;player_name?:string;position?:string;status?:string;detail?:string;current_season?:Block;last_season?:Block;career?:Block};
+type Row={team?:string;team_name?:string;player_name?:string;position?:string;status?:string;detail?:string;source?:string;report_date?:string;current_season?:Block;last_season?:Block;career?:Block};
 type Team={abbr:string;name:string;logo?:string};
 type Column={key:string;label:string;read:(r:Row)=>string|number|null|undefined;sortValue?:(r:Row)=>number|null|undefined};
 const heading="text-3xl font-black neon-text sm:text-5xl";
@@ -39,14 +39,14 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
    if(!alive)return;
    const list=view==="teams"?data.teams:view==="players"?data.players:data.injuries;
    if(!Array.isArray(list))throw Error("invalid");
-   setTeams(Array.isArray(t)?t:[]);setRows(list);setStatus(data.status==="unavailable"?"unavailable":"ok");
+   setTeams(Array.isArray(t)?t:[]);setRows(list);setStatus(data.status==="unavailable"||(view==="injuries"&&!list.length)?"unavailable":view==="injuries"&&data.status==="partial"?"partial":"ok");
    setSeasons({current:String(data.current_season??""),last:String(data.last_season??"")});
   }).catch(()=>{if(alive)setStatus("unavailable")});
   return()=>{alive=false};
  },[root,view,next]);
  const columns:Column[]=useMemo(()=>{
   const stat=(k:string)=>(r:Row)=>r[scope]?.per_game?.[k];
-  if(view==="injuries")return [{key:"player",label:"Player",read:r=>r.player_name},{key:"team",label:"Team",read:r=>r.team},{key:"position",label:"Pos",read:r=>r.position},{key:"status",label:"Status",read:r=>r.status},{key:"detail",label:"Details",read:r=>r.detail}];
+  if(view==="injuries")return [{key:"player",label:"Player",read:r=>r.player_name},{key:"team",label:"Team",read:r=>r.team},{key:"position",label:"Pos",read:r=>r.position},{key:"status",label:"Status",read:r=>r.status},{key:"detail",label:"Details",read:r=>r.detail},{key:"updated",label:"Updated",read:r=>r.report_date?.slice(0,10)},{key:"source",label:"Source",read:r=>r.source}];
   const common:Column[]=[{key:"name",label:view==="teams"?"Team":"Player",read:r=>view==="teams"?r.team_name:r.player_name},
    ...(view==="players"?[{key:"team",label:"Last Recorded Team",read:(r:Row)=>r.team},{key:"position",label:"Pos",read:(r:Row)=>r.position}]:[]),
    {key:"games",label:"Games",read:r=>r[scope]?.games}];
@@ -91,11 +91,12 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
     </div>
    </div>}
    <div className="p-4">
-   {!centeredSearch&&<div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+   {!centeredSearch&&<div className={"mb-4 flex flex-wrap items-center gap-3 "+(isInjuries?"justify-center":"justify-between")}>
     <input aria-label="Search table" value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder="Search..." className="rounded-xl border border-white/10 bg-slate-950 px-4 py-2 text-sm text-white"/>
-    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{filtered.length} {view} loaded</span>
+    {!isInjuries&&<span className="text-xs font-bold uppercase tracking-wider text-slate-400">{filtered.length} {view} loaded</span>}
    </div>}
-   {status==="loading"?<p className="p-6 text-center text-slate-400">Loading college data…</p>:status==="unavailable"?<p className="p-6 text-center text-slate-400">Verified {view} data has not been published.</p>:!filtered.length?<p className="p-6 text-center text-slate-400">No matching records reported.</p>:<>
+   {isInjuries&&status==="partial"&&<p className="mb-3 text-center text-xs text-slate-400">Reported availability only · unlisted players are not confirmed healthy.</p>}
+   {status==="loading"?<p className="p-6 text-center text-slate-400">Loading college data…</p>:status==="unavailable"?<p className="p-6 text-center text-slate-400">{isInjuries?"No verified injury reports were received. Player availability is unconfirmed.":`Verified ${view} data has not been published.`}</p>:!filtered.length?<p className="p-6 text-center text-slate-400">No matching records reported.</p>:<>
     <div className="table-scroll"><table className="w-full text-white"><thead><tr className="border-b border-cyan-300/20">{columns.map(c=><th key={c.key} className={cell}><button onClick={()=>{setSort(s=>({key:c.key,desc:s.key===c.key?!s.desc:true}));setPage(0)}} className="text-cyan-200">{c.label}{sort.key===c.key?(sort.desc?" ↓":" ↑"):""}</button></th>)}</tr></thead><tbody>{filtered.slice(pageStart,pageStart+pageSize).map((r,i)=><tr key={i} className="border-b border-white/5 hover:bg-white/5">{columns.map((c,j)=><td key={c.key} className={cell+(j===0&&view!=="players"?" text-left":c.key==="ats_pct"?" text-cyan-100":"")} title={c.key.startsWith("ats_")&&r[scope]?.ats?`${r[scope]!.ats!.source} · ${r[scope]!.ats!.games_with_line} games with a line · as of ${r[scope]!.ats!.as_of.slice(0,10)}${r[scope]!.ats!.status==="stale"?" (cached; refresh unavailable)":""}`:undefined}>{j===0&&view==="teams"?<span className="flex items-center gap-3">{teams.find(t=>t.abbr===r.team)?.logo&&<img alt="" src={teams.find(t=>t.abbr===r.team)!.logo} className="h-8 w-8 object-contain"/>}{fmt(c.read(r))}</span>:c.key==="ats_pct"&&typeof c.read(r)==="number"?Number(c.read(r)).toFixed(1)+"%":fmt(c.read(r))}</td>)}</tr>)}</tbody></table></div>
     {isInjuries?maxPage>0&&<div className="mt-4 flex items-center justify-center gap-4 text-sm text-slate-300"><button disabled={!activePage} onClick={()=>setPage(activePage-1)}>Previous</button><span>{activePage+1} / {maxPage+1}</span><button disabled={activePage>=maxPage} onClick={()=>setPage(activePage+1)}>Next</button></div>:(
      <nav aria-label={name+" "+view+" pagination"} className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-4 sm:flex-row">
