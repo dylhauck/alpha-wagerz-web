@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:50:20.771420+00:00",
+  "generated_at": "2026-12-03T16:57:04.791475+00:00",
   "model": "nfl_rankings",
   "model_version": "1.0",
   "philosophy": {
@@ -26,12 +26,12 @@
     }
   },
   "counts": {
-    "game_bets": 20,
+    "game_bets": 19,
     "player_props": 0,
-    "all_candidates": 20,
-    "best_bets": 10,
-    "strong_plays": 2,
-    "leans": 4,
+    "all_candidates": 19,
+    "best_bets": 9,
+    "strong_plays": 3,
+    "leans": 3,
     "passes": 4
   },
   "best_bets": [
@@ -322,15 +322,17 @@
         "confidence_score": 83.1,
         "confidence_label": "ELITE"
       }
-    },
+    }
+  ],
+  "strong_plays": [
     {
       "ranking_type": "game_bet",
-      "tier": "BEST BET",
-      "ranking_score": 86.63,
-      "confidence": 80.9,
-      "upstream_label": "ELITE",
-      "edge_strength": 4.6,
-      "edge": 0.115,
+      "tier": "STRONG PLAY",
+      "ranking_score": 85.09,
+      "confidence": 78.7,
+      "upstream_label": "STRONG",
+      "edge_strength": 4.44,
+      "edge": 0.111,
       "market_type": "moneyline",
       "game_id": "2026_13_JAX_CHI",
       "matchup": "JAX @ CHI",
@@ -350,21 +352,19 @@
         "home_team": "CHI",
         "market": "moneyline",
         "selection": "JAX",
-        "edge": 0.115,
-        "confidence_score": 80.9,
-        "confidence_label": "ELITE"
+        "edge": 0.111,
+        "confidence_score": 78.7,
+        "confidence_label": "STRONG"
       }
-    }
-  ],
-  "strong_plays": [
+    },
     {
       "ranking_type": "game_bet",
       "tier": "STRONG PLAY",
-      "ranking_score": 83.48,
-      "confidence": 76.4,
+      "ranking_score": 84.6,
+      "confidence": 78.0,
       "upstream_label": "STRONG",
-      "edge_strength": 4.7333,
-      "edge": 7.1,
+      "edge_strength": 4.8667,
+      "edge": 7.3,
       "market_type": "game_total",
       "game_id": "2026_13_DET_ATL",
       "matchup": "DET @ ATL",
@@ -384,8 +384,8 @@
         "home_team": "ATL",
         "market": "game_total",
         "selection": "UNDER 54.5",
-        "edge": 7.1,
-        "confidence_score": 76.4,
+        "edge": 7.3,
+        "confidence_score": 78.0,
         "confidence_label": "STRONG"
       }
     },
@@ -518,15 +518,17 @@
         "confidence_score": 57.9,
         "confidence_label": "LEAN"
       }
-    },
+    }
+  ],
+  "passes": [
     {
       "ranking_type": "game_bet",
-      "tier": "LEAN",
-      "ranking_score": 67.27,
-      "confidence": 54.2,
-      "upstream_label": "LEAN",
-      "edge_strength": 2.9333,
-      "edge": 4.4,
+      "tier": "PASS",
+      "ranking_score": 59.91,
+      "confidence": 49.4,
+      "upstream_label": "PASS",
+      "edge_strength": 2.5333,
+      "edge": 3.8,
       "market_type": "game_total",
       "game_id": "2026_13_CIN_CLE",
       "matchup": "CIN @ CLE",
@@ -546,13 +548,11 @@
         "home_team": "CLE",
         "market": "game_total",
         "selection": "OVER 41.5",
-        "edge": 4.4,
-        "confidence_score": 54.2,
-        "confidence_label": "LEAN"
+        "edge": 3.8,
+        "confidence_score": 49.4,
+        "confidence_label": "PASS"
       }
-    }
-  ],
-  "passes": [
+    },
     {
       "ranking_type": "game_bet",
       "tier": "PASS",
@@ -646,38 +646,6 @@
         "selection": "OVER 40.5",
         "edge": 1.7,
         "confidence_score": 32.7,
-        "confidence_label": "PASS"
-      }
-    },
-    {
-      "ranking_type": "game_bet",
-      "tier": "PASS",
-      "ranking_score": 32.65,
-      "confidence": 31.4,
-      "upstream_label": "PASS",
-      "edge_strength": 1.0667,
-      "edge": 1.6,
-      "market_type": "game_total",
-      "game_id": "2026_13_WAS_TEN",
-      "matchup": "WAS @ TEN",
-      "away_team": "WAS",
-      "home_team": "TEN",
-      "team": "",
-      "pick": "OVER 44.5",
-      "line": "",
-      "odds": "",
-      "sportsbook": "",
-      "projection": "",
-      "projection_confidence": "",
-      "source": "nfl_game_edges",
-      "raw": {
-        "game_id": "2026_13_WAS_TEN",
-        "away_team": "WAS",
-        "home_team": "TEN",
-        "market": "game_total",
-        "selection": "OVER 44.5",
-        "edge": 1.6,
-        "confidence_score": 31.4,
         "confidence_label": "PASS"
       }
     }
@@ -973,12 +941,12 @@
     },
     {
       "ranking_type": "game_bet",
-      "tier": "BEST BET",
-      "ranking_score": 86.63,
-      "confidence": 80.9,
-      "upstream_label": "ELITE",
-      "edge_strength": 4.6,
-      "edge": 0.115,
+      "tier": "STRONG PLAY",
+      "ranking_score": 85.09,
+      "confidence": 78.7,
+      "upstream_label": "STRONG",
+      "edge_strength": 4.44,
+      "edge": 0.111,
       "market_type": "moneyline",
       "game_id": "2026_13_JAX_CHI",
       "matchup": "JAX @ CHI",
@@ -998,19 +966,19 @@
         "home_team": "CHI",
         "market": "moneyline",
         "selection": "JAX",
-        "edge": 0.115,
-        "confidence_score": 80.9,
-        "confidence_label": "ELITE"
+        "edge": 0.111,
+        "confidence_score": 78.7,
+        "confidence_label": "STRONG"
       }
     },
     {
       "ranking_type": "game_bet",
       "tier": "STRONG PLAY",
-      "ranking_score": 83.48,
-      "confidence": 76.4,
+      "ranking_score": 84.6,
+      "confidence": 78.0,
       "upstream_label": "STRONG",
-      "edge_strength": 4.7333,
-      "edge": 7.1,
+      "edge_strength": 4.8667,
+      "edge": 7.3,
       "market_type": "game_total",
       "game_id": "2026_13_DET_ATL",
       "matchup": "DET @ ATL",
@@ -1030,8 +998,8 @@
         "home_team": "ATL",
         "market": "game_total",
         "selection": "UNDER 54.5",
-        "edge": 7.1,
-        "confidence_score": 76.4,
+        "edge": 7.3,
+        "confidence_score": 78.0,
         "confidence_label": "STRONG"
       }
     },
@@ -1160,38 +1128,6 @@
         "selection": "OVER 38.5",
         "edge": 4.9,
         "confidence_score": 57.9,
-        "confidence_label": "LEAN"
-      }
-    },
-    {
-      "ranking_type": "game_bet",
-      "tier": "LEAN",
-      "ranking_score": 67.27,
-      "confidence": 54.2,
-      "upstream_label": "LEAN",
-      "edge_strength": 2.9333,
-      "edge": 4.4,
-      "market_type": "game_total",
-      "game_id": "2026_13_CIN_CLE",
-      "matchup": "CIN @ CLE",
-      "away_team": "CIN",
-      "home_team": "CLE",
-      "team": "",
-      "pick": "OVER 41.5",
-      "line": "",
-      "odds": "",
-      "sportsbook": "",
-      "projection": "",
-      "projection_confidence": "",
-      "source": "nfl_game_edges",
-      "raw": {
-        "game_id": "2026_13_CIN_CLE",
-        "away_team": "CIN",
-        "home_team": "CLE",
-        "market": "game_total",
-        "selection": "OVER 41.5",
-        "edge": 4.4,
-        "confidence_score": 54.2,
         "confidence_label": "LEAN"
       }
     }
@@ -1487,12 +1423,12 @@
     },
     {
       "ranking_type": "game_bet",
-      "tier": "BEST BET",
-      "ranking_score": 86.63,
-      "confidence": 80.9,
-      "upstream_label": "ELITE",
-      "edge_strength": 4.6,
-      "edge": 0.115,
+      "tier": "STRONG PLAY",
+      "ranking_score": 85.09,
+      "confidence": 78.7,
+      "upstream_label": "STRONG",
+      "edge_strength": 4.44,
+      "edge": 0.111,
       "market_type": "moneyline",
       "game_id": "2026_13_JAX_CHI",
       "matchup": "JAX @ CHI",
@@ -1512,19 +1448,19 @@
         "home_team": "CHI",
         "market": "moneyline",
         "selection": "JAX",
-        "edge": 0.115,
-        "confidence_score": 80.9,
-        "confidence_label": "ELITE"
+        "edge": 0.111,
+        "confidence_score": 78.7,
+        "confidence_label": "STRONG"
       }
     },
     {
       "ranking_type": "game_bet",
       "tier": "STRONG PLAY",
-      "ranking_score": 83.48,
-      "confidence": 76.4,
+      "ranking_score": 84.6,
+      "confidence": 78.0,
       "upstream_label": "STRONG",
-      "edge_strength": 4.7333,
-      "edge": 7.1,
+      "edge_strength": 4.8667,
+      "edge": 7.3,
       "market_type": "game_total",
       "game_id": "2026_13_DET_ATL",
       "matchup": "DET @ ATL",
@@ -1544,8 +1480,8 @@
         "home_team": "ATL",
         "market": "game_total",
         "selection": "UNDER 54.5",
-        "edge": 7.1,
-        "confidence_score": 76.4,
+        "edge": 7.3,
+        "confidence_score": 78.0,
         "confidence_label": "STRONG"
       }
     },
@@ -1679,12 +1615,12 @@
     },
     {
       "ranking_type": "game_bet",
-      "tier": "LEAN",
-      "ranking_score": 67.27,
-      "confidence": 54.2,
-      "upstream_label": "LEAN",
-      "edge_strength": 2.9333,
-      "edge": 4.4,
+      "tier": "PASS",
+      "ranking_score": 59.91,
+      "confidence": 49.4,
+      "upstream_label": "PASS",
+      "edge_strength": 2.5333,
+      "edge": 3.8,
       "market_type": "game_total",
       "game_id": "2026_13_CIN_CLE",
       "matchup": "CIN @ CLE",
@@ -1704,9 +1640,9 @@
         "home_team": "CLE",
         "market": "game_total",
         "selection": "OVER 41.5",
-        "edge": 4.4,
-        "confidence_score": 54.2,
-        "confidence_label": "LEAN"
+        "edge": 3.8,
+        "confidence_score": 49.4,
+        "confidence_label": "PASS"
       }
     },
     {
@@ -1802,38 +1738,6 @@
         "selection": "OVER 40.5",
         "edge": 1.7,
         "confidence_score": 32.7,
-        "confidence_label": "PASS"
-      }
-    },
-    {
-      "ranking_type": "game_bet",
-      "tier": "PASS",
-      "ranking_score": 32.65,
-      "confidence": 31.4,
-      "upstream_label": "PASS",
-      "edge_strength": 1.0667,
-      "edge": 1.6,
-      "market_type": "game_total",
-      "game_id": "2026_13_WAS_TEN",
-      "matchup": "WAS @ TEN",
-      "away_team": "WAS",
-      "home_team": "TEN",
-      "team": "",
-      "pick": "OVER 44.5",
-      "line": "",
-      "odds": "",
-      "sportsbook": "",
-      "projection": "",
-      "projection_confidence": "",
-      "source": "nfl_game_edges",
-      "raw": {
-        "game_id": "2026_13_WAS_TEN",
-        "away_team": "WAS",
-        "home_team": "TEN",
-        "market": "game_total",
-        "selection": "OVER 44.5",
-        "edge": 1.6,
-        "confidence_score": 31.4,
         "confidence_label": "PASS"
       }
     }
