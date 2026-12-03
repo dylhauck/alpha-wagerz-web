@@ -81,7 +81,6 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
      <h1 className={heading}>{name} {view==="teams"?"Teams":"Players"}</h1>
      <div className="mt-3 flex items-center justify-center gap-2 text-sm font-bold text-slate-400"><Trophy size={16} className="text-cyan-300"/><span>{selectedSeason} Per-Game Averages</span></div>
      <div className="mt-6 flex flex-wrap justify-center gap-2">{(["current_season","last_season"] as const).map(x=><button key={x} type="button" aria-pressed={scope===x} onClick={()=>{setScope(x);setPage(0)}} className={"rounded-xl border px-4 py-2 text-xs font-black uppercase tracking-wide transition "+(scope===x?"border-pink-300/60 bg-pink-500/15 text-pink-100":"border-white/10 bg-slate-950/40 text-slate-400 hover:border-cyan-300/35 hover:text-cyan-100")}>{x==="current_season"?"Current Season":"Last Season"}</button>)}</div>
-     {view==="players"&&<p className="mt-3 text-xs font-semibold text-slate-400">Historical box scores · last recorded team · averages over recorded metrics</p>}
      {centeredSearch&&<>
       <div className="relative mt-5 w-full max-w-[360px]">
        <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"/>
