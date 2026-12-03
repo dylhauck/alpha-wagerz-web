@@ -727,7 +727,8 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     ...(sport === "wnba" ? [{id:"first_basket" as const,label:"First Basket"}] : []),
 
     ...(sport === "mlb" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
-    ...(sport === "nfl" || sport === "ncaa/football" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }, { id: "first_td" as const, label: "First TD Scorers" }] : []),
+    ...(sport === "nfl" || sport === "ncaa/football" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }] : []),
+    ...(sport === "nfl" ? [{ id: "first_td" as const, label: "First TD Scorers" }] : []),
   ];
   return <main className="mx-auto max-w-7xl space-y-9 px-3 pb-20 sm:px-5">
     <header className="pt-1 text-center">

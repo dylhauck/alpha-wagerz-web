@@ -30,7 +30,7 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
  const [sort,setSort]=useState({key:"games",desc:true});
  const root="/data/ncaa/"+sport;
  const name=sport==="basketball"?"NCAA Basketball":"NCAA Football";
- const centeredSearch=(sport==="basketball"&&view==="teams")||view==="players";
+ const centeredSearch=view==="teams"||view==="players";
  useEffect(()=>{
   let alive=true;
   const folder=root+(next?"/next":"");
@@ -50,7 +50,7 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
   const common:Column[]=[{key:"name",label:view==="teams"?"Team":"Player",read:r=>view==="teams"?r.team_name:r.player_name},
    ...(view==="players"?[{key:"team",label:"Last Recorded Team",read:(r:Row)=>r.team},{key:"position",label:"Pos",read:(r:Row)=>r.position}]:[]),
    {key:"games",label:"Games",read:r=>r[scope]?.games}];
-  if(view==="teams")return [...common,{key:"wins",label:"W",read:r=>r[scope]?.record?.wins},{key:"losses",label:"L",read:r=>r[scope]?.record?.losses},{key:"winpct",label:"Win %",read:r=>r[scope]?.record?.win_pct==null?null:100*r[scope]!.record!.win_pct!},{key:"pf",label:"Points/G",read:stat("pts")},{key:"pa",label:"Allowed/G",read:stat("pts_allowed")},{key:"diff",label:"Margin/G",read:stat("point_diff")},...(sport==="basketball"?[{key:"ats_record",label:"ATS Record",read:(r:Row)=>r[scope]?.ats?.record,sortValue:(r:Row)=>r[scope]?.ats?.wins},{key:"ats_pct",label:"ATS%",read:(r:Row)=>r[scope]?.ats?.ats_pct}]:[])];
+  if(view==="teams")return [...common,{key:"wins",label:"W",read:r=>r[scope]?.record?.wins},{key:"losses",label:"L",read:r=>r[scope]?.record?.losses},{key:"winpct",label:"Win %",read:r=>r[scope]?.record?.win_pct==null?null:100*r[scope]!.record!.win_pct!},{key:"pf",label:"Points/G",read:stat("pts")},{key:"pa",label:"Allowed/G",read:stat("pts_allowed")},{key:"diff",label:"Margin/G",read:stat("point_diff")},{key:"ats_record",label:"ATS Record",read:(r:Row)=>r[scope]?.ats?.record,sortValue:(r:Row)=>r[scope]?.ats?.wins},{key:"ats_pct",label:"ATS%",read:(r:Row)=>r[scope]?.ats?.ats_pct}];
   const fields=sport==="basketball"?[["min","MIN/G"],["pts","PTS/G"],["reb","REB/G"],["ast","AST/G"],["stl","STL/G"],["blk","BLK/G"],["tov","TOV/G"],["fg3m","3PM/G"]]:[["pass_yards","Pass Yds/G"],["pass_tds","Pass TD/G"],["rush_yards","Rush Yds/G"],["rush_tds","Rush TD/G"],["receptions","Rec/G"],["receiving_yards","Rec Yds/G"],["receiving_tds","Rec TD/G"]];
   return [...common,...fields.map(([key,label])=>({key,label,read:stat(key)}))];
  },[scope,view,sport]);
