@@ -724,7 +724,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     { id: "total", label: sport === "ufc" ? "Total Rounds" : "Over / Unders" },
     ...(sport === "ufc" ? ([{id:"ko",label:"KO/TKO"},{id:"submission",label:"Submission"},{id:"decision",label:"Decision"},{id:"distance",label:"Fight Distance"},{id:"round",label:"Round Betting"}] as {id:PickTab;label:string}[]) : [{id:"player_prop" as const,label:"Player Props"}]),
     { id: "combos", label: "Combos" },
-    ...(sport === "wnba" || sport === "ncaa/basketball" ? [{id:"first_basket" as const,label:"First Basket"}] : []),
+    ...(sport === "wnba" ? [{id:"first_basket" as const,label:"First Basket"}] : []),
 
     ...(sport === "mlb" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
     ...(sport === "nfl" || sport === "ncaa/football" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }, { id: "first_td" as const, label: "First TD Scorers" }] : []),
