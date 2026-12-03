@@ -47,7 +47,7 @@ type WNBAGame = {
 };
 
 type MatchupStats = {
-  games: number;
+  games: number | null;
   min_per_game: number;
   pts_per_game: number;
   reb_per_game: number;
@@ -70,7 +70,7 @@ type SeasonSplit = MatchupStats & {
 type PlayerSplits = {
   current_season: SeasonSplit;
   last_season: SeasonSplit;
-  last_3_seasons: SeasonSplit;
+  last_2_seasons: SeasonSplit;
 };
 
 type WNBAPlayerMatchup = {
@@ -106,7 +106,7 @@ type WNBAPlayerMatchupPayload = {
 type SeasonFilter =
   | "current_season"
   | "last_season"
-  | "last_3_seasons";
+  | "last_2_seasons";
 
 type SortKey =
   | "player_name"
@@ -507,14 +507,14 @@ function PlayerMatchupTable({
 }) {
   const [seasonFilter, setSeasonFilter] =
     useState<SeasonFilter>(
-      "last_3_seasons",
+      "last_2_seasons",
     );
 
   const [positionFilter, setPositionFilter] =
     useState("ALL");
 
   const [sortKey, setSortKey] =
-    useState<SortKey>("fantasy_per_game");
+    useState<SortKey>("games");
 
   const [sortDirection, setSortDirection] =
     useState<SortDirection>("desc");
@@ -723,8 +723,8 @@ function PlayerMatchupTable({
                 label: "Last Season",
               },
               {
-                key: "last_3_seasons",
-                label: "Last 3 Seasons",
+                key: "last_2_seasons",
+                label: "Last 2 Seasons",
               },
             ].map((option) => {
               const active =
@@ -917,51 +917,51 @@ function PlayerMatchupTable({
                   </td>
 
                   <td className="px-4 py-3 text-center font-black text-white">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : stats.games}
+                    {player.matchup_history_unavailable || stats.games == null ? "—" : stats.games}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatStat(stats.min_per_game)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.min_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatStat(stats.pts_per_game)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.pts_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatStat(stats.fg3m_per_game)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.fg3m_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatStat(stats.reb_per_game)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.reb_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatStat(stats.ast_per_game)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.ast_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatStat(stats.stl_per_game)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.stl_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatStat(stats.blk_per_game)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.blk_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatStat(stats.tov_per_game)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.tov_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatPercentage(stats.fg_pct)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatPercentage(stats.fg_pct)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatPercentage(stats.fg3_pct)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatPercentage(stats.fg3_pct)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games || !stats.min_per_game) ? "—" : formatPercentage(stats.ft_pct)}
+                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatPercentage(stats.ft_pct)}
                   </td>
 
                 </tr>
@@ -1005,6 +1005,7 @@ type FirstBasketGame = {
   status: string;
   reason?: string | null;
   history_games: number;
+  other_player_probability?: number;
   lineup_status: string;
   lineup_sources?: Record<string, string>;
   projected_starters?: Array<{ player_id?: number | null; player_name: string; team: string; side: string }>;
@@ -1054,9 +1055,7 @@ function FirstBasketGraph({
   // Never synthesize a ranked starting five from minutes when the model
   // explicitly marks a matchup unavailable. That fallback ignores injuries
   // and can display players who are ruled out or on another roster.
-  const projectedLineup = game?.status === "estimated"
-    ? (game.projected_starters || [])
-    : [];
+  const projectedLineup = game?.projected_starters || [];
   return (
     <div className="rounded-2xl border border-cyan-300/20 bg-slate-950/40 p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1067,6 +1066,7 @@ function FirstBasketGraph({
           <h2 className="mt-1 text-xl font-black text-white">
             {awayTeam} @ {homeTeam} — First Basket Rankings
           </h2>
+          {projectedLineup.length===10&&<p className="mt-2 text-xs text-slate-400">Projected starters · recent verified lineups · historical first field goal estimates{game?.other_player_probability!=null?` · Other players: ${game.other_player_probability.toFixed(1)}%`:""}</p>}
         </div>
         {candidates[0] && (
           <div className="rounded-xl border border-emerald-300/25 bg-emerald-400/10 px-4 py-2">
@@ -1169,7 +1169,6 @@ export default function WNBAPage() {
           teamsResponse,
           matchupResponse,
           firstBasketResponse,
-          nextFirstBasketResponse,
         ] = await Promise.all([
           fetch(
             root+"/slate.json",
@@ -1191,8 +1190,7 @@ export default function WNBAPage() {
               cache: "no-store",
             },
           ),
-          fetch("/data/ncaa/basketball/first_basket.json", { cache: "no-store" }),
-          fetch("/data/ncaa/basketball/next/first_basket.json", { cache: "no-store" }),
+          fetch(root+"/first_basket.json", { cache: "no-store" }),
         ]);
 
         if (!slateResponse.ok) {
@@ -1243,23 +1241,9 @@ export default function WNBAPage() {
         // The slate can roll forward before the daily model refresh publishes
         // the current first-basket file. Use already-generated next-slate
         // forecasts only for exact matching game IDs; never mix slates.
-        const currentFirstBasket = firstBasketResponse.ok
-          ? await firstBasketResponse.json() : {};
-        const nextFirstBasket = nextFirstBasketResponse.ok
-          ? await nextFirstBasketResponse.json() : {};
-        const validGameIds = new Set(loadedGames.map(game => String(game.game_id)));
-        const currentRows: FirstBasketGame[] = Array.isArray(currentFirstBasket?.games)
-          ? currentFirstBasket.games : [];
-        const nextRows: FirstBasketGame[] = Array.isArray(nextFirstBasket?.games)
-          ? nextFirstBasket.games : [];
-        const byGame = new Map<string, FirstBasketGame>();
-        for (const row of nextRows) {
-          if (validGameIds.has(String(row.game_id))) byGame.set(String(row.game_id), row);
-        }
-        for (const row of currentRows) {
-          if (validGameIds.has(String(row.game_id))) byGame.set(String(row.game_id), row);
-        }
-        setFirstBasketGames([...byGame.values()]);
+        const firstBasketPayload=firstBasketResponse.ok?await firstBasketResponse.json():{};
+        const validGameIds=new Set(loadedGames.map(game=>String(game.game_id)));
+        setFirstBasketGames(Array.isArray(firstBasketPayload.games)?firstBasketPayload.games.filter((game:FirstBasketGame)=>validGameIds.has(String(game.game_id))):[]);
 
         if (loadedGames.length) {
           setSelectedGameId(
@@ -1273,13 +1257,14 @@ export default function WNBAPage() {
         setGames([]);
         setTeams([]);
         setMatchupGames([]);
+        setFirstBasketGames([]);
       } finally {
         setLoading(false);
       }
     }
 
     loadSlate();
-  }, []);
+  }, [root]);
 
   const selectedGame =
     useMemo(() => {
@@ -1305,37 +1290,7 @@ export default function WNBAPage() {
         return null;
       }
 
-      const selectedAway =
-        normalizeTeam(
-          selectedGame.away_abbr ||
-            selectedGame.away_team,
-        );
-
-      const selectedHome =
-        normalizeTeam(
-          selectedGame.home_abbr ||
-            selectedGame.home_team,
-        );
-
-      return (
-        matchupGames.find(
-          (game) =>
-            String(game.game_id) ===
-            String(
-              selectedGame.game_id,
-            ),
-        ) ||
-        matchupGames.find(
-          (game) =>
-            normalizeTeam(
-              game.away_team,
-            ) === selectedAway &&
-            normalizeTeam(
-              game.home_team,
-            ) === selectedHome,
-        ) ||
-        null
-      );
+      return matchupGames.find(game=>String(game.game_id)===String(selectedGame.game_id)&&(!game.game_date||game.game_date===selectedGame.game_date))||null;
     }, [
       matchupGames,
       selectedGame,
@@ -1539,10 +1494,7 @@ export default function WNBAPage() {
                 </div>
 
                 <div className="mt-2 text-xs font-bold text-slate-500">
-                  Run the NCAA Basketball player
-                  matchup pipeline to
-                  regenerate
-                  player_matchups.json.
+                  Verified opponent history has not been published for this game.
                 </div>
               </div>
             )}
