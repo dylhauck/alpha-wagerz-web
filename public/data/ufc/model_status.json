@@ -2,28 +2,28 @@
   "samples": 3966,
   "validated": true,
   "test_samples": 794,
-  "brier": 0.2276144849234467,
+  "brier": 0.22761449221496424,
   "model": "Chronological regularized logistic / Elo, holdout tested",
   "cohorts": {
     "established": {
       "samples": 3966,
       "validated": true,
       "test_samples": 794,
-      "brier": 0.2276144849234467,
+      "brier": 0.22761449221496424,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "limited": {
       "samples": 2630,
       "validated": true,
       "test_samples": 526,
-      "brier": 0.23555766523782382,
+      "brier": 0.23555766492897093,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "newcomer": {
       "samples": 1690,
       "validated": true,
       "test_samples": 338,
-      "brier": 0.23741591285469069,
+      "brier": 0.23741591285469063,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "debut": {
@@ -43,7 +43,7 @@
     "samples": 8673,
     "validated": true,
     "test_samples": 4337,
-    "log_loss": 0.9675568077168069,
+    "log_loss": 0.9675568077168135,
     "baseline_log_loss": 1.0140946156383055
   },
   "finish_model": {
@@ -63,8 +63,8 @@
   "history_events": 798,
   "source_events": 798,
   "profile_coverage": {
-    "scheduled_fighters": 96,
-    "career_records": 96,
+    "scheduled_fighters": 94,
+    "career_records": 94,
     "missing_records": [],
     "missing_physical": {
       "height_in": [],
@@ -140,7 +140,7 @@
     }
   },
   "professional_mma": {
-    "scheduled": 96,
+    "scheduled": 94,
     "complete_career_histories": 1,
     "missing_career_histories": [
       "Robert Bryczek",
@@ -168,8 +168,6 @@
       "Luke Riley",
       "Yaroslav Amosov",
       "Ian Machado Garry",
-      "Israel Adesanya",
-      "Shara Magomedov",
       "Chris Gutierrez",
       "Cody Haddon",
       "Chris Padilla",
@@ -240,7 +238,7 @@
       "Gabriel Bonfim"
     ],
     "cached_profiles": 3,
-    "attempted_profiles": 113,
+    "attempted_profiles": 111,
     "cohorts": {
       "newcomer": {
         "samples": 0,
@@ -602,11 +600,6 @@
     ],
     "unmatched_fights": [
       {
-        "date": "2026-12-05",
-        "a": "Israel Adesanya",
-        "b": "Shara Magomedov"
-      },
-      {
         "date": "2027-01-16",
         "a": "Chris Curtis",
         "b": "Geoff Neal"
@@ -625,7 +618,7 @@
     "matched_fights": 44,
     "explicit_market_retry_count": 0,
     "partial_market_recovery": {
-      "requested": 6,
+      "requested": 8,
       "batches": 1,
       "improved": 0,
       "errors": {},
@@ -637,6 +630,40 @@
           ],
           "returned": [
             "moneyline",
+            "total"
+          ],
+          "accepted": false
+        },
+        "76673204": {
+          "before": [
+            "distance",
+            "moneyline",
+            "round",
+            "spread",
+            "total"
+          ],
+          "returned": [
+            "distance",
+            "moneyline",
+            "round",
+            "spread",
+            "total"
+          ],
+          "accepted": false
+        },
+        "76673212": {
+          "before": [
+            "distance",
+            "method",
+            "moneyline",
+            "round",
+            "total"
+          ],
+          "returned": [
+            "distance",
+            "method",
+            "moneyline",
+            "round",
             "total"
           ],
           "accepted": false
@@ -987,22 +1014,19 @@
           "bet365 NJ": {
             "market_labels": [
               "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
               "Round Betting",
-              "Spread",
-              "Totals"
+              "Spread"
             ],
-            "numbered_home": true,
+            "numbered_home": null,
             "parsed_counts": {
-              "moneyline": 2,
+              "moneyline": 0,
               "spread": 2,
-              "total": 2,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
               "distance": 2,
-              "round": 9
+              "round": 3
             }
           }
         }
@@ -1035,13 +1059,12 @@
               "ML",
               "Method of Victory",
               "Round Betting",
-              "Spread",
               "Totals"
             ],
             "numbered_home": true,
             "parsed_counts": {
               "moneyline": 2,
-              "spread": 2,
+              "spread": 0,
               "total": 2,
               "ko": 2,
               "submission": 2,
@@ -1428,7 +1451,7 @@
       }
     },
     "quoted_fights": 19,
-    "quotes": 339,
+    "quotes": 319,
     "observed_markets": [
       "Fight to Go the Distance",
       "ML",
@@ -1502,72 +1525,6 @@
           "row_keys": [
             "label",
             "under"
-          ]
-        }
-      ],
-      "bet365 NJ | Method of Victory": [
-        {
-          "label": "By Decision or Technical Decision (1)",
-          "home": "3.45",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By Decision or Technical Decision (2)",
-          "home": "3.90",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By KO, TKO or DQ (1)",
-          "home": "2.60",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By KO, TKO or DQ (2)",
-          "home": "13.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By Submission (1)",
-          "home": "21.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By Submission (2)",
-          "home": "8.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Draw",
-          "home": "81.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By Decision or Technical Decision (1)",
-          "home": "3.00",
-          "row_keys": [
-            "home",
-            "label"
           ]
         }
       ],
@@ -1702,38 +1659,102 @@
             "under"
           ]
         }
+      ],
+      "bet365 NJ | Method of Victory": [
+        {
+          "label": "By Decision or Technical Decision (1)",
+          "home": "3.45",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By Decision or Technical Decision (2)",
+          "home": "3.90",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By KO, TKO or DQ (1)",
+          "home": "2.60",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By KO, TKO or DQ (2)",
+          "home": "13.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By Submission (1)",
+          "home": "21.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By Submission (2)",
+          "home": "8.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Draw",
+          "home": "81.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By Decision or Technical Decision (1)",
+          "home": "3.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        }
       ]
     },
     "numbered_label_orientation": {
-      "unresolved": 12,
-      "1_home": 7
+      "unresolved": 13,
+      "1_home": 6
     },
     "status": "ok",
     "market_counts": {
-      "moneyline": 68,
-      "spread": 24,
-      "total": 78,
-      "ko": 14,
-      "submission": 14,
-      "decision": 26,
+      "moneyline": 66,
+      "spread": 22,
+      "total": 76,
+      "ko": 12,
+      "submission": 12,
+      "decision": 22,
       "distance": 46,
-      "round": 69
+      "round": 63
     },
     "espn_fallback": {
-      "requested": 18,
-      "explicitly_oriented": 18,
+      "requested": 19,
+      "explicitly_oriented": 19,
       "quoted_fights": 0,
       "market_counts": {},
-      "prop_collections_requested": 11,
+      "prop_collections_requested": 13,
       "prop_types": [
         "Fight To Go The Distance"
       ],
       "prop_errors": {
         "HTTPError": 4
       },
-      "errors": {
-        "HTTPError": 1
-      }
+      "errors": {}
     },
     "espn_card_fallback": {
       "requested_fights": 17,
@@ -1744,15 +1765,15 @@
       }
     },
     "combined_quoted_fights": 19,
-    "combined_quotes": 339,
+    "combined_quotes": 319,
     "combined_status": "ok"
   },
   "slates": [
     {
-      "event": "UFC Fight Night: Adesanya vs Magomedov",
-      "scheduled": 14,
-      "win_projections": 14,
-      "method_projections": 14
+      "event": "UFC Fight Night: Adesanya vs Kopylov",
+      "scheduled": 13,
+      "win_projections": 13,
+      "method_projections": 13
     },
     {
       "event": "UFC 335: Oliveira vs. Lopes",
