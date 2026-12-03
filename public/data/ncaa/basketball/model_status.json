@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:24:39.382893+00:00",
+  "generated_at": "2026-12-03T15:57:04.300834+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -30,8 +30,7 @@
     "matched": 44,
     "market_games": 44,
     "event_leagues": {
-      "international-eurocup-women-group-f": 1,
-      "usa-ncaa-women": 112,
+      "usa-ncaa-women": 111,
       "lithuania-nkl": 17,
       "international-eurocup-women-group-c": 1,
       "international-eurocup-women-group-a": 2,
@@ -74,6 +73,7 @@
       "puerto-rico-superior-nacional": 9,
       "usa-nba": 5,
       "argentina-lnb": 2,
+      "chinese-taipei-uba": 3,
       "australia-nbl": 4,
       "philippines-ncaa": 1,
       "australia-wnbl": 3,
@@ -177,7 +177,7 @@
       "czechia-zbl-women": 2,
       "croatia-prva-liga": 6,
       "spain-liga-femenina-women": 6,
-      "italy-serie-b-group-b": 2,
+      "italy-serie-b-group-b": 1,
       "portugal-proliga": 7,
       "portugal-campeonato-nacional-liga-feminina": 1,
       "kosovo-superliga": 2,
@@ -207,7 +207,7 @@
       "international-liga-sudamericana-knockout-stage": 1
     }
   },
-  "injury_status": "unavailable",
+  "injury_status": "partial",
   "injury_coverage": {
     "sources": {
       "espn": {
@@ -217,17 +217,27 @@
       "action_network": {
         "status": "unavailable",
         "error": "ValueError"
+      },
+      "public_availability": {
+        "status": "ok",
+        "rows": 85,
+        "tables": 79
       }
     },
     "team_requests": 24,
     "team_errors": 24,
-    "reported_players": 0,
+    "reported_players": 85,
     "scope": "Reported availability only; missing players are not confirmed healthy."
   },
   "slate_games": [
     29,
     21
   ],
+  "period_history": {
+    "archives": {},
+    "games_with_periods": 1781,
+    "games_total": 8081
+  },
   "ats_coverage": {
     "2026": {
       "status": "cached",
@@ -262,7 +272,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-03T15:24:38.570334+00:00",
+      "as_of": "2026-12-03T15:57:03.682087+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
