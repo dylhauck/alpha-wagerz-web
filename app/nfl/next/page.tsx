@@ -51,6 +51,7 @@ type NFLPlayer = {
 
 
   games_vs_opponent?: number;
+  season_games?: number;
 
 
 
@@ -192,7 +193,8 @@ type MatchupView =
 
   | "touchdown"
 
-  | "history";
+  | "history"
+  | "season";
 
 
 
@@ -330,6 +332,7 @@ type PlayerSortKey =
       NFLPlayer,
 
       | "games_vs_opponent"
+      | "season_games"
 
       | "pass_yards_per_game"
 
@@ -699,13 +702,50 @@ const RECEIVER_COLUMNS: PlayerColumn[] = [
 
 
 
+type SeasonStatRow = {
+  season: number | string;
+  player_id: string | number;
+  games: number;
+  passing?: { yards?: number; tds?: number; interceptions?: number };
+  rushing?: { carries?: number; yards?: number; tds?: number };
+  receiving?: { targets?: number; receptions?: number; yards?: number; tds?: number };
+};
+
+type SeasonStatIndex = Map<string, SeasonStatRow[]>;
+
+function seasonRosterPlayers(roster: NFLPlayer[], stats: SeasonStatIndex, year: string): NFLPlayer[] {
+  return roster.map(({ player_id, player, name, team, position }) => {
+    const rows = player_id == null ? [] : stats.get(`${year}:${player_id}`) ?? [];
+    const games = rows.reduce((sum, row) => sum + row.games, 0);
+    // The provider groups observed game totals by player AND team. Sum each stint
+    // before dividing so traded players get an all-team season average.
+    const average = (get: (row: SeasonStatRow) => number | undefined) => {
+      if (!games) return undefined;
+      const values = rows.map(get);
+      if (!values.every(v => typeof v === "number" && Number.isFinite(v))) return undefined;
+      return values.reduce<number>((sum, v) => sum + (v ?? 0), 0) / games;
+    };
+    return {
+      player_id, player, name, team, position,
+      season_games: rows.length ? games : undefined,
+      pass_yards_per_game: average(r => r.passing?.yards),
+      pass_tds_per_game: average(r => r.passing?.tds),
+      interceptions_per_game: average(r => r.passing?.interceptions),
+      carries_per_game: average(r => r.rushing?.carries),
+      rush_yards_per_game: average(r => r.rushing?.yards),
+      rush_tds_per_game: average(r => r.rushing?.tds),
+      targets_per_game: average(r => r.receiving?.targets),
+      receptions_per_game: average(r => r.receiving?.receptions),
+      receiving_yards_per_game: average(r => r.receiving?.yards),
+      receiving_tds_per_game: average(r => r.receiving?.tds),
+    };
+  });
+}
+
 function safeNumber(value: unknown) {
-
+  if (value == null || value === "") return null;
   const numeric = Number(value);
-
-
-
-  if (Number.isNaN(numeric)) {
+  if (!Number.isFinite(numeric)) {
 
     return null;
 
@@ -1751,6 +1791,9 @@ function PlayerMatchupTable({
   players,
 
   touchdownPlayers,
+  seasonPlayers,
+  seasonError,
+  onSeasonRequest,
 
   onPlayerClick,
 
@@ -1761,6 +1804,9 @@ function PlayerMatchupTable({
   players: NFLPlayer[];
 
   touchdownPlayers: NFLTouchdownProjection[];
+  seasonPlayers: NFLPlayer[] | null;
+  seasonError: boolean;
+  onSeasonRequest: () => void;
 
   onPlayerClick: (player: NFLPlayer) => void;
 
@@ -1812,67 +1858,23 @@ function PlayerMatchupTable({
 
 
 
-  const columns =
+  const isSeason = matchupView === "season";
+  const columns = useMemo(() => {
+    const base = columnsForPosition(positionFilter);
+    if (!isSeason) return base;
+    const seasonColumns = positionFilter === "ALL"
+      ? [...new Map([...QB_COLUMNS, ...RB_COLUMNS, ...RECEIVER_COLUMNS].map(c => [c.key, c])).values()]
+      : base;
+    return seasonColumns.map((c): PlayerColumn => c.key === "games_vs_opponent"
+      ? { ...c, key: "season_games", label: "Games" }
+      : c);
+  }, [positionFilter, isSeason]);
 
-    useMemo(
-
-      () =>
-
-        columnsForPosition(
-
-          positionFilter,
-
-        ),
-
-      [positionFilter],
-
-    );
-
-
-
-  const filteredPlayers =
-
-    useMemo(() => {
-
-      if (positionFilter === "ALL") {
-
-        return players.filter((player) =>
-
-          Boolean(
-
-            normalizePosition(
-
-              player.position,
-
-            ),
-
-          ),
-
-        );
-
-      }
-
-
-
-      return players.filter(
-
-        (player) =>
-
-          normalizePosition(
-
-            player.position,
-
-          ) === positionFilter,
-
-      );
-
-    }, [
-
-      players,
-
-      positionFilter,
-
-    ]);
+  const tablePlayers = isSeason ? seasonPlayers : players;
+  const filteredPlayers = useMemo(() => (tablePlayers ?? []).filter(player => {
+    const pos = normalizePosition(player.position);
+    return Boolean(pos) && (positionFilter === "ALL" || pos === positionFilter);
+  }), [tablePlayers, positionFilter]);
 
 
 
@@ -1958,13 +1960,9 @@ function PlayerMatchupTable({
 
 
 
-    const nextSort =
-
-      defaultSortForPosition(
-
-        position,
-
-      );
+    const nextSort = isSeason
+      ? { key: "season_games" as const, direction: "desc" as const }
+      : defaultSortForPosition(position);
 
 
 
@@ -2044,7 +2042,7 @@ function PlayerMatchupTable({
 
             ? "Touchdown Probability"
 
-            : "Matchup History"}
+            : isSeason ? "Current Season Stats" : "Matchup History"}
 
         </div>
 
@@ -2052,7 +2050,7 @@ function PlayerMatchupTable({
 
         <h2 className="mt-1 text-lg font-black text-white">
 
-          {title}
+          {isSeason ? title.split(" vs ")[0] : title}
 
         </h2>
 
@@ -2060,74 +2058,36 @@ function PlayerMatchupTable({
 
         <div className="mt-3 flex justify-center">
 
-          <div className="inline-flex rounded-2xl border border-white/10 bg-slate-950/50 p-1">
-
-            <button
-
-              type="button"
-
-              onClick={() =>
-
-                setMatchupView(
-
-                  "touchdown",
-
-                )
-
-              }
-
-              className={`rounded-xl px-5 py-2.5 text-xs font-black uppercase tracking-[0.1em] transition ${
-
-                matchupView ===
-
-                "touchdown"
-
-                  ? "border border-cyan-300/50 bg-cyan-300/15 text-cyan-100 shadow-[0_0_18px_rgba(35,216,255,0.12)]"
-
-                  : "border border-transparent text-slate-500 hover:text-white"
-
-              }`}
-
-            >
-
-              Touchdown Graph
-
-            </button>
-
-
-
-            <button
-
-              type="button"
-
-              onClick={() =>
-
-                setMatchupView(
-
-                  "history",
-
-                )
-
-              }
-
-              className={`rounded-xl px-5 py-2.5 text-xs font-black uppercase tracking-[0.1em] transition ${
-
-                matchupView ===
-
-                "history"
-
-                  ? "border border-cyan-300/50 bg-cyan-300/15 text-cyan-100 shadow-[0_0_18px_rgba(35,216,255,0.12)]"
-
-                  : "border border-transparent text-slate-500 hover:text-white"
-
-              }`}
-
-            >
-
-              Matchup History
-
-            </button>
-
+          <div className="inline-flex flex-wrap justify-center rounded-2xl border border-white/10 bg-slate-950/50 p-1">
+            {([
+              ["touchdown", "Touchdown Graph"],
+              ["history", "Matchup History"],
+              ["season", "Season Stats"],
+            ] as const).map(([view, label]) => (
+              <button
+                key={view}
+                type="button"
+                aria-pressed={matchupView === view}
+                onClick={() => {
+                  if (view === "season") onSeasonRequest();
+                  if (view !== matchupView) {
+                    setMatchupView(view);
+                    const nextSort = view === "season"
+                      ? { key: "season_games" as const, direction: "desc" as const }
+                      : defaultSortForPosition(positionFilter);
+                    setSortKey(nextSort.key);
+                    setSortDirection(nextSort.direction);
+                  }
+                }}
+                className={`rounded-xl px-3 py-2.5 text-xs font-black uppercase tracking-[0.1em] transition sm:px-5 ${
+                  matchupView === view
+                    ? "border border-cyan-300/50 bg-cyan-300/15 text-cyan-100 shadow-[0_0_18px_rgba(35,216,255,0.12)]"
+                    : "border border-transparent text-slate-500 hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
         </div>
@@ -2195,6 +2155,10 @@ function PlayerMatchupTable({
 
         />
 
+      ) : isSeason && seasonPlayers === null ? (
+        <div className="border-t border-white/10 p-6 text-center text-sm text-slate-500">
+          {seasonError ? "Current season stats are unavailable." : "Loading season stats..."}
+        </div>
       ) : sortedPlayers.length ? (
 
         <div className="table-scroll overflow-x-auto border-t border-white/10">
@@ -2413,11 +2377,9 @@ function PlayerMatchupTable({
 
         <div className="border-t border-white/10 p-6 text-center text-sm text-slate-500">
 
-          {players.length
-
+          {tablePlayers?.length
             ? `No ${positionFilter} players loaded for this matchup.`
-
-            : "Player matchup data not loaded yet."}
+            : isSeason ? "Verified roster season stats are unavailable." : "Player matchup data not loaded yet."}
 
         </div>
 
@@ -2624,6 +2586,40 @@ function GameSelector({
 
 
 export default function NFLPage() {
+
+  const [seasonRequested, setSeasonRequested] = useState(false);
+  const [seasonStats, setSeasonStats] = useState<{ years: Set<string>; byId: SeasonStatIndex } | null>(null);
+  const [seasonError, setSeasonError] = useState(false);
+
+  useEffect(() => {
+    if (!seasonRequested) return;
+    let cancelled = false;
+    async function loadSeasonStats() {
+      try {
+        const response = await fetch("/data/nfl/player_stats.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Season stats unavailable");
+        const payload = await response.json();
+        if (!Array.isArray(payload)) throw new Error("Invalid season stats");
+        const byId: SeasonStatIndex = new Map();
+        const years = new Set<string>();
+        for (const row of payload as SeasonStatRow[]) {
+          if (row.player_id == null || !row.season || !Number.isInteger(row.games) || row.games <= 0) continue;
+          const year = String(row.season);
+          years.add(year);
+          const key = `${year}:${row.player_id}`;
+          const rows = byId.get(key) ?? [];
+          rows.push(row);
+          byId.set(key, rows);
+        }
+        if (!years.size) throw new Error("No valid season stats");
+        if (!cancelled) setSeasonStats({ years, byId });
+      } catch {
+        if (!cancelled) setSeasonError(true);
+      }
+    }
+    loadSeasonStats();
+    return () => { cancelled = true; };
+  }, [seasonRequested]);
 
   const [games, setGames] =
 
@@ -3492,6 +3488,9 @@ export default function NFLPage() {
         title={`${awayCode} Players vs ${homeCode}`}
 
         players={awayPlayers}
+        seasonPlayers={seasonStats && seasonStats.years.has(String(selectedGame.season)) ? seasonRosterPlayers(awayPlayers, seasonStats.byId, String(selectedGame.season)) : null}
+        seasonError={seasonError || (seasonStats !== null && !seasonStats.years.has(String(selectedGame.season)))}
+        onSeasonRequest={() => setSeasonRequested(true)}
 
         touchdownPlayers={
 
@@ -3514,6 +3513,9 @@ export default function NFLPage() {
         title={`${homeCode} Players vs ${awayCode}`}
 
         players={homePlayers}
+        seasonPlayers={seasonStats && seasonStats.years.has(String(selectedGame.season)) ? seasonRosterPlayers(homePlayers, seasonStats.byId, String(selectedGame.season)) : null}
+        seasonError={seasonError || (seasonStats !== null && !seasonStats.years.has(String(selectedGame.season)))}
+        onSeasonRequest={() => setSeasonRequested(true)}
 
         touchdownPlayers={
 
