@@ -16,7 +16,7 @@ import {
   Trophy,
 } from "lucide-react";
 
-type Sport = "MLB" | "NFL";
+type Sport = "MLB" | "NFL" | "NCAA Baseball";
 
 type SportHowToPageProps = {
   sport: Sport;
@@ -197,6 +197,103 @@ const quickTipsMLB = [
   "Re-check outdoor games because forecasts and roof decisions can change.",
 ];
 
+const ncaaBaseballData: GuideItem[] = [
+  {
+    "title": "Projection & Probability",
+    "text": "The full-game college scoring baseline estimates runs and win probabilities using historical NCAA results. These are preliminary, uncalibrated model estimates, not guaranteed outcomes or sportsbook-implied probabilities."
+  },
+  {
+    "title": "Moneyline / Run Line / Total",
+    "text": "A moneyline is a price on the winner. A run line is a handicap measured in runs. A game total is the combined runs threshold. Prices and lines are sportsbook data; projected runs and margins are model data."
+  },
+  {
+    "title": "Margin Edge",
+    "text": "Compare a projected scoring margin or total with the corresponding sportsbook threshold. A difference is not a win probability or a guarantee. Missing market lines are unavailable, not zero."
+  },
+  {
+    "title": "GP, AB, H, R & RBI",
+    "text": "Games played, official at-bats, hits, runs scored and runs batted in. At-bats exclude walks and certain other plate appearances."
+  },
+  {
+    "title": "AVG, OBP, SLG & OPS",
+    "text": "Batting average is hits divided by at-bats. On-base percentage measures reaching base through hits, walks and hit-by-pitches. Slugging is total bases per at-bat. OPS adds OBP and SLG."
+  },
+  {
+    "title": "HR, HR/G, Games With HR % & SB",
+    "text": "Home runs, home runs per recorded game, percentage of recorded games with at least one home run, and stolen bases. Historical HR frequency is not a matchup-specific HR projection."
+  },
+  {
+    "title": "IP, ERA & WHIP",
+    "text": "Innings pitched use baseball notation: 6.1 means six innings and one out, not 6.1 decimal innings. ERA is earned runs per nine innings; WHIP is walks plus hits per inning pitched."
+  },
+  {
+    "title": "K, K/G, K/9 & HR/9",
+    "text": "Strikeouts, strikeouts per appearance, strikeouts per nine innings and home runs allowed per nine innings. Relief appearances and starts can have very different workloads."
+  },
+  {
+    "title": "Team Records & Run Differential",
+    "text": "W, L and T are wins, losses and ties. Win percentage reflects the published historical record. RS and RA are runs scored and allowed; run differential is RS minus RA. Per Game divides the totals by games played."
+  },
+  {
+    "title": "Matchup History & Starting Lineups",
+    "text": "Historical team assignments and box scores are not confirmed starting lineups. Pitcher-specific opponent history and game-specific home run probabilities are not yet published."
+  },
+  {
+    "title": "Weather & Injuries",
+    "text": "Wind, temperature and precipitation can affect baseball conditions. Verified college weather and injury feeds are not yet published; an empty report does not confirm player availability."
+  }
+];
+
+const ncaaBaseballPages: PageGuide[] = [
+  {
+    "name": "Current Slate / Next Slate",
+    "text": "Use the slate switch to browse the current day or next available scheduled date. Select a matchup from the horizontal ticker. Game times are displayed in Central Time; no verified schedule and no scheduled games are different states."
+  },
+  {
+    "name": "Hitters",
+    "text": "Switch between Current Season and Last Season, search by player or team and sort the columns. Compare AVG, OBP, SLG, OPS, HR and HR/G together, considering games and at-bats."
+  },
+  {
+    "name": "Pitchers",
+    "text": "Search and sort season pitching data using IP, ERA, WHIP, K, K/G and K/9. Review workload before comparing starters and relievers. Historical records do not identify a confirmed starter."
+  },
+  {
+    "name": "Teams",
+    "text": "Select a season on the top row and Per Game or Totals on the second row. Compare team records, runs scored, runs allowed and run differential. Search or sort to find relevant teams."
+  },
+  {
+    "name": "Weather Report",
+    "text": "Check game-day conditions when verified data becomes available. This feed is not yet published; independently confirm venue and conditions before relying on them."
+  },
+  {
+    "name": "Projections",
+    "text": "Select the game and compare full-game moneyline probabilities, run line and game total with projected margin and runs. First-inning, first-five-inning, team totals and player models are not yet published."
+  },
+  {
+    "name": "Alpha Picks",
+    "text": "Explore Straight Bets, Parlays and Lottos, with Moneylines, Spreads, Over / Unders, Player Props, Combos and Home Runs. Selections require a genuine sportsbook quote and a model probability; unsupported markets may be empty."
+  },
+  {
+    "name": "Injury Report",
+    "text": "Review verified availability when reports become available. No verified college injury feed is currently published; do not interpret an empty report as a healthy roster."
+  },
+  {
+    "name": "How To",
+    "text": "Use this guide to understand the stats and distinguish historical performance, game projections and sportsbook markets."
+  }
+];
+
+const quickTipsNCAABaseball = [
+  "Historical home run frequency is not a game-specific probability.",
+  "Compare rates using meaningful at-bat and innings samples.",
+  "Check the announced lineup and starter independently.",
+  "College baseball games may have different scheduled lengths; verify market settlement rules.",
+  "A missing line or statistic is not a zero.",
+  "Verify current and prior season coverage before comparing teams.",
+  "Preliminary model probabilities are not calibrated guarantees.",
+  "Parlay legs may be correlated; a larger payout does not imply a better chance of winning."
+];
+
 function SectionHeading({
   eyebrow,
   title,
@@ -268,12 +365,12 @@ function ExampleNFL() {
   );
 }
 
-function ExampleMLB() {
+function ExampleMLB({ college = false }: { college?: boolean }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/70">
       <div className="border-b border-white/10 px-5 py-4">
         <div className="text-xs font-black uppercase tracking-[0.2em] text-pink-200/70">
-          MLB Research Example
+          {college ? "NCAA Baseball Research Example" : "MLB Research Example"}
         </div>
         <div className="mt-1 text-lg font-black text-white">
           Building a Full Matchup Read
@@ -284,15 +381,15 @@ function ExampleMLB() {
         {[
           [
             "Pitching",
-            "Review the starter, bullpen and the skills that directly affect the market you are considering.",
+            college ? "Compare recorded pitcher workload, ERA, WHIP and strikeout rates; independently confirm the starter." : "Review the starter, bullpen and the skills that directly affect the market you are considering.",
           ],
           [
             "Hitting",
-            "Check the lineup's power, contact and relevant handedness splits.",
+            college ? "Compare observed AVG, OPS and HR frequency, then independently confirm the batting order." : "Check the lineup's power, contact and relevant handedness splits.",
           ],
           [
             "Environment",
-            "Use park, temperature, wind, humidity and roof status to understand run and HR conditions.",
+            college ? "Confirm venue, scheduled game length and weather separately when the site has no verified reports." : "Use park, temperature, wind, humidity and roof status to understand run and HR conditions.",
           ],
           [
             "Market",
@@ -310,9 +407,7 @@ function ExampleMLB() {
       </div>
 
       <div className="border-t border-white/10 px-5 py-4 text-sm leading-6 text-slate-400">
-        The strongest MLB reads usually come from several pieces of evidence pointing
-        in the same direction. A favorable weather environment alone is not enough if
-        the pitching matchup, lineup or market does not support it.
+        {college ? "For a hypothetical game, compare both teams’ observed run scoring and prevention with the projected total and actual market. Historical batting or pitching rates are supporting context, not independent game-specific player projections." : "The strongest MLB reads usually come from several pieces of evidence pointing in the same direction. A favorable weather environment alone is not enough if the pitching matchup, lineup or market does not support it."}
       </div>
     </div>
   );
@@ -320,9 +415,10 @@ function ExampleMLB() {
 
 export default function SportHowToPage({ sport }: SportHowToPageProps) {
   const isNFL = sport === "NFL";
-  const dataItems = isNFL ? nflData : mlbData;
-  const pageGuides = isNFL ? nflPages : mlbPages;
-  const tips = isNFL ? quickTipsNFL : quickTipsMLB;
+  const isCollegeBaseball = sport === "NCAA Baseball";
+  const dataItems = isNFL ? nflData : isCollegeBaseball ? ncaaBaseballData : mlbData;
+  const pageGuides = isNFL ? nflPages : isCollegeBaseball ? ncaaBaseballPages : mlbPages;
+  const tips = isNFL ? quickTipsNFL : isCollegeBaseball ? quickTipsNCAABaseball : quickTipsMLB;
 
   return (
     <div className="space-y-5 pt-4">
@@ -355,7 +451,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
           text={
             isNFL
               ? "Alpha Wagerz combines NFL slate information, player and team data, matchup history, weather, injuries, projections and sportsbook markets so you can research a bet from several angles instead of relying on one number."
-              : "Alpha Wagerz combines MLB slate information, pitching, hitting, matchup context, park and weather conditions, projections and sportsbook markets so you can research the entire game environment before deciding on a play."
+              : isCollegeBaseball ? "Alpha Wagerz NCAA Baseball brings together historical college batting, pitching and team results, scheduled matchups, preliminary full-game projections and available sportsbook markets. Coverage varies by season; unsupported data remains unavailable." : "Alpha Wagerz combines MLB slate information, pitching, hitting, matchup context, park and weather conditions, projections and sportsbook markets so you can research the entire game environment before deciding on a play."
           }
         />
 
@@ -420,7 +516,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
           text={
             isNFL
               ? "Use the game ticker to select a matchup. The selected game drives the context shown throughout the slate. In opponent-history tables, use the position filters and clickable column headers to isolate the data that matters."
-              : "Use the game selector to move through the day's matchups. Keep the selected game in mind as you move into pitching, hitting, weather and projection pages so every stat is being read in the correct matchup context."
+              : isCollegeBaseball ? "Choose Current Slate or Next Slate and select a matchup from the ticker. The hitter and pitcher tables show recorded season performance, not confirmed starters. Game-specific home run and matchup history models are not yet published." : "Use the game selector to move through the day's matchups. Keep the selected game in mind as you move into pitching, hitting, weather and projection pages so every stat is being read in the correct matchup context."
           }
         />
 
@@ -438,8 +534,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
             <BarChart3 className="text-cyan-200" size={22} />
             <div className="mt-3 font-black text-white">Read The Relevant Stats</div>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Focus on the statistics connected to your market. Passing yards, for example,
-              should be researched differently than an anytime TD or an MLB home-run market.
+              {isCollegeBaseball ? "Focus on the relevant baseball statistics: run scoring for totals, run prevention for team matchups and workload for pitcher statistics." : "Focus on the statistics connected to your market. Passing yards, for example, should be researched differently than an anytime TD or an MLB home-run market."}
             </p>
           </div>
 
@@ -505,15 +600,15 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
       <section className="glass rounded-3xl p-5 sm:p-6">
         <SectionHeading
           eyebrow="How To Build A Bet"
-          title={isNFL ? "Reading A Player Prop" : "Building An MLB Matchup Read"}
+          title={isNFL ? "Reading A Player Prop" : isCollegeBaseball ? "Building An NCAA Baseball Matchup Read" : "Building An MLB Matchup Read"}
           text={
             isNFL
               ? "When a player has sportsbook markets available, click the player's name. Alpha can show the sportsbook line beside the model projection so the market disagreement is easy to understand."
-              : "MLB research is strongest when the pitcher, lineup, splits, environment and market all support the same general conclusion."
+              : isCollegeBaseball ? "Compare the college team scoring baseline with the actual sportsbook market. Use recorded hitter and pitcher statistics as context, and independently verify unavailable lineup and weather information." : "MLB research is strongest when the pitcher, lineup, splits, environment and market all support the same general conclusion."
           }
         />
 
-        {isNFL ? <ExampleNFL /> : <ExampleMLB />}
+        {isNFL ? <ExampleNFL /> : <ExampleMLB college={isCollegeBaseball} />}
       </section>
 
       <section className="glass rounded-3xl p-5 sm:p-6">
