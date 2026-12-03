@@ -6,9 +6,10 @@ import GamblyButton from "@/components/GamblyButton";
 type Sport = "mlb" | "nfl" | "nba" | "nhl" | "wnba" | "mls" | "ufc" | "ncaa/basketball" | "ncaa/football";
 const isCollege=(sport:Sport)=>sport==="ncaa/basketball"||sport==="ncaa/football";
 const displaySport=(sport:Sport)=>sport==="ncaa/basketball"?"NCAA Basketball":sport==="ncaa/football"?"NCAA Football":sport.toUpperCase();
-type MarketType = "moneyline" | "spread" | "total" | "player_prop" | "ko" | "submission" | "decision" | "distance" | "round";
+type MarketType = "moneyline" | "spread" | "total" | "player_prop" | "ko" | "submission" | "decision" | "distance" | "round" | "anytime_td";
+const isFootball = (sport:Sport) => sport === "nfl" || sport === "ncaa/football";
 const isBasketball = (sport:Sport) => sport === "nba" || sport === "wnba";
-type PickTab = MarketType | "combos" | "first_basket" | "anytime_goal" | "first_goal" | "home_run" | "anytime_td" | "first_td";
+type PickTab = MarketType | "combos" | "first_basket" | "anytime_goal" | "first_goal" | "home_run";
 type MainTab = "parlay" | "straight" | "lotto";
 type Leg = { id: string; game: string; date?: string; pick: string; odds: number; probability: number; source: string; marketType: MarketType };
 type Ticket = { legs: Leg[]; odds: number; probability: number };
@@ -74,6 +75,37 @@ const injuryKey = (value: unknown) => String(value ?? "").toLowerCase().normaliz
 const injuryStatus = (row: InjuryRow) => String(row.status ?? "").toUpperCase().replace(/[^A-Z]/g, "");
 const isUnavailable = (status: string) => /^(OUT|IR|INJUREDRESERVE|PUP|NFI|SUSPENDED|DOUBTFUL)$/.test(status);
 const isUncertain = (status: string) => /^(QUESTIONABLE|GAMETIMEDECISION|GTD|DAYTODAY)$/.test(status);
+// Match a full-game scorer price to the independently modeled player.
+function touchdownLegs(sport:Sport,games:any[],prices:any[],players:any[],injuryRows:InjuryRow[]):Leg[]{
+  const normalized=(v:unknown)=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const team=(v:unknown)=>{const k=normalized(v);return sport==="nfl"?({la:"lar",jac:"jax",wsh:"was",oak:"lv",sd:"lac",stl:"lar",no:"no"} as Record<string,string>)[k]??k:k;};
+  const blocked=(status:unknown)=>/^(out|outforseason|ir|injuredreserve|pup|nfi|suspended|doubtful|questionable|gametimedecision|gtd|daytoday)$/.test(normalized(status));
+  const best=new Map<string,Leg>();
+  for(const quote of prices){
+    const price=num(quote.yes_odds);
+    if(quote.prop_type!=="anytime_touchdown"||price===null||!Number.isInteger(price)||Math.abs(price)<100||Math.abs(price)>100000||!quote.sportsbook)continue;
+    const game=games.find(g=>key(g)&&key(g)===key(quote));
+    if(!game||!gameDate(game)||(gameDate(quote)&&gameDate(quote)!==gameDate(game)))continue;
+    const sides=[team(game.away_team??game.away),team(game.home_team??game.home)];
+    const name=normalized(quote.player_name);
+    if(!name)continue;
+    const matches=players.filter(p=>key(p)===key(game)&&normalized(p.player_name??p.player??p.name)===name&&sides.includes(team(p.team))&&
+      (!quote.team||team(quote.team)===team(p.team))&&(!quote.player_id||String(quote.player_id)===String(p.player_id))&&
+      (!gameDate(p)||gameDate(p)===gameDate(game)));
+    if(matches.length!==1)continue;
+    const p=matches[0];
+    if(sport==="ncaa/football"&&p.roster_verified!==true)continue;
+    if(sport==="nfl"&&(!(num(p.inputs?.current_games)!>0)||!(num(p.inputs?.availability_factor)!>0)||!(num(p.inputs?.usage_percentage)!>0)))continue;
+    if(blocked(p.inputs?.injury_status)||injuryRows.some(x=>team(x.team)===team(p.team)&&normalized(x.player_name??x.player??x.name)===name&&blocked(x.status)))continue;
+    const pct=num(p.touchdown_probability);
+    if(pct===null||pct<=0||pct>=100)continue;
+    const id=key(game)+":anytime_td:"+name;
+    const leg:Leg={id,game:matchup(game),date:gameDate(game),pick:String(p.player_name??p.player??p.name)+" · Anytime TD",odds:price,probability:pct/100,source:String(quote.sportsbook)+" + "+(sport==="nfl"?"NFL touchdown model":"college observed scoring baseline"),marketType:"anytime_td"};
+    if(!best.has(id)||price>best.get(id)!.odds)best.set(id,leg);
+  }
+  return [...best.values()].sort((a,b)=>b.probability-a.probability);
+}
+
 function buildCandidates(sport: Sport, projections: any[], markets: any[], propMarkets: any[] = [], injuryRows: InjuryRow[] = [], nflPlayers: any[] = []): Leg[] {
   const out: Leg[] = [];
   const injuries = new Map(injuryRows.filter(row => row.team && (row.player_name || row.player || row.name)).map(row => [injuryKey(row.team) + ":" + injuryKey(row.player_name ?? row.player ?? row.name), injuryStatus(row)]));
@@ -502,6 +534,7 @@ function PickCard({ ticket: t, index, category, sport }: { ticket: Ticket; index
   // Multiplying leg probabilities and decimal odds is not a valid joint
   // model or confirmed sportsbook quote for a same-game parlay.
   const hasSameGameLegs = new Set(t.legs.map(leg => leg.game)).size < t.legs.length;
+  const tdTicket=t.legs.some(l=>l.marketType==="anytime_td");
   const accent = category === "lotto" ? "text-fuchsia-200 border-fuchsia-400/25 bg-fuchsia-400/10" : category === "straight" ? "text-emerald-200 border-emerald-400/25 bg-emerald-400/10" : "text-cyan-200 border-cyan-400/25 bg-cyan-400/10";
   return <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#121d30] via-[#0c1525] to-[#0a1020] shadow-[0_12px_35px_rgba(0,0,0,0.18)] transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:shadow-[0_18px_45px_rgba(0,0,0,0.3)]">
     <div className="h-[2px] bg-gradient-to-r from-cyan-400/80 via-fuchsia-400/60 to-transparent" />
@@ -511,7 +544,7 @@ function PickCard({ ticket: t, index, category, sport }: { ticket: Ticket; index
         <p className="mt-1 text-lg font-black text-white">{t.legs.length === 1 ? "Straight Bet" : t.legs.length + "-Leg " + (category === "lotto" ? "Lotto" : "Parlay")}</p>
       </div>
       <div className="text-right">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{hasSameGameLegs ? "Indicative Odds" : "Total Odds"}</p>
+        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{hasSameGameLegs || (tdTicket&&t.legs.length>1) ? "Indicative Odds" : "Total Odds"}</p>
         <span className="mt-1 inline-block rounded-lg border border-fuchsia-300/25 bg-fuchsia-300/10 px-3 py-1 text-lg font-black tabular-nums text-fuchsia-200">{fmtOdds(t.odds)}</span>
       </div>
     </div>
@@ -535,7 +568,7 @@ function PickCard({ ticket: t, index, category, sport }: { ticket: Ticket; index
       </div>
       <span className={"rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider " + accent}>{category === "lotto" ? "High Risk" : category === "straight" ? "Straight" : "Parlay"}</span>
     </div>
-    {!isCollege(sport)&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
+    {!isCollege(sport)&&!tdTicket&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
   </article>;
 }
 
@@ -564,10 +597,10 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       "ncaa/football": ["/data/ncaa/football/betting_projections.json","/data/ncaa/football/live_team_markets.json"],
     };
     setLoading(true);
-    Promise.all([...paths[sport], ...(isBasketball(sport) ? [`/data/${sport}/player_prop_markets.json`, `/data/${sport}/first_basket.json`, `/data/${sport}/first_basket_markets.json`] : sport === "nfl" ? ["/data/nfl/player_props.json", "/data/nfl/player_projections.json"] : sport === "nhl" ? ["/data/nhl/player_prop_markets.json", "/data/nhl/anytime_goals.json"] : []), ...(sport === "ufc" ? [] : ["/data/" + sport + "/injuries.json"])].map(async path => {
+    Promise.all([...paths[sport], ...(isBasketball(sport) ? [`/data/${sport}/player_prop_markets.json`, `/data/${sport}/first_basket.json`, `/data/${sport}/first_basket_markets.json`] : sport === "nfl" ? ["/data/nfl/player_props.json", "/data/nfl/player_projections.json"] : sport === "nhl" ? ["/data/nhl/player_prop_markets.json", "/data/nhl/anytime_goals.json"] : []), ...(sport === "nfl" ? ["/data/nfl/touchdown_projections.json"] : sport === "ncaa/football" ? ["/data/ncaa/football/player_props.json","/data/ncaa/football/touchdown_projections.json"] : []), ...(sport === "ufc" ? [] : ["/data/" + sport + "/injuries.json"])].map(async path => {
       if (next) path = path.replace(`/data/${sport}/`, `/data/${sport}/next/`);
       const res = await fetch(path, { cache: "no-store" });
-      if (!res.ok) { if (path.includes("player_prop") || path.includes("first_basket") || path.includes("injuries")) return {}; throw new Error("Missing " + path); }
+      if (!res.ok) { if (path.includes("player_prop") || path.includes("first_basket") || path.includes("injuries") || path.includes("touchdown_projections")) return {}; throw new Error("Missing " + path); }
       return res.json();
     })).then(async (payloads) => {
       const [p, m] = payloads;
@@ -587,6 +620,11 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       if (!active) return;
       const datedGames = projections.map(g => ({...g, game_date:gameDate(g) ?? gameDate(slateGames.find(row=>key(row) && key(row)===key(g))) ?? (typeof p?.slate_date === "string" ? p.slate_date : undefined)}));
       const candidates = buildCandidates(sport, datedGames, list(m), Array.isArray(props?.props) ? props.props : [], injuryRows, sport === "nfl" && Array.isArray(payloads[3]?.players) ? payloads[3].players : sport === "nhl" && Array.isArray(payloads[3]?.games) ? payloads[3].games : []);
+      if(isFootball(sport)){
+        const tdPrices=sport==="nfl"?props:payloads[payloads.length-3];
+        const tdModels=payloads[payloads.length-2];
+        candidates.push(...touchdownLegs(sport,datedGames,Array.isArray(tdPrices?.props)?tdPrices.props:[],Array.isArray(tdModels?.players)?tdModels.players:[],injuryRows));
+      }
       setLegs(candidates);
       setSlateGameCount(list(p).length);
       const injuryLookup = new Map(injuryRows.filter(row => row.team).map(row => [injuryKey(row.team) + ":" + injuryKey(row.player_name ?? row.player ?? row.name), injuryStatus(row)]));
@@ -604,7 +642,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     return () => { active = false; };
   }, [sport, next]);
   const categoryTab = mainTab === "parlay" ? parlayTab : mainTab === "straight" ? straightTab : lottoTab;
-  const eligibleLegs = useMemo(() => categoryTab === "combos" ? legs : legs.filter(leg => leg.marketType === categoryTab), [legs, categoryTab]);
+  const eligibleLegs = useMemo(() => categoryTab === "combos" ? legs.filter(leg=>leg.marketType!=="anytime_td") : legs.filter(leg => leg.marketType === categoryTab), [legs, categoryTab]);
   const straights = useMemo(() => {
     // Never recommend opposite outcomes from the same game/market, or
     // multiple contradictory props on the same player.
@@ -620,6 +658,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     const playerName = (leg: Leg) =>
       leg.pick.split(/\s+(?:Over|Under)\s+/i)[0].trim().toLowerCase();
     const conflicts = (a: Leg, b: Leg) => {
+      if(a.marketType==="anytime_td"&&b.marketType==="anytime_td")return a.id===b.id;
       if (a.marketType === "player_prop" && b.marketType === "player_prop") {
         return a.game === b.game && playerName(a) === playerName(b);
       }
@@ -670,7 +709,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
         sport === "ufc" || (!smallSlateTeamParlay && !expandedParlayCategory && !nbaTeamLotto && sport !== "nhl"),
         smallSlateTeamParlay || expandedParlayCategory || nbaTeamLotto,
         sport === "ufc" ? 6 : expandedParlayCategory ? 9 : 6,
-        sport === "ufc"
+        sport === "ufc" || categoryTab === "anytime_td"
       );
       setComputedTickets({ signature: searchSignature, tickets });
     }, 0);
@@ -728,7 +767,6 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
 
     ...(sport === "mlb" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
     ...(sport === "nfl" || sport === "ncaa/football" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }] : []),
-    ...(sport === "nfl" ? [{ id: "first_td" as const, label: "First TD Scorers" }] : []),
   ];
   return <main className="mx-auto max-w-7xl space-y-9 px-3 pb-20 sm:px-5">
     <header className="pt-1 text-center">
@@ -760,8 +798,8 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
         </div>
         {categoryTab === "first_basket" && isBasketball(sport) ? (basketTickets.length
           ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{basketTickets.map((t, i) => <PickCard key={"basket" + mainTab + i} ticket={t} index={i} category={section.category} sport={sport} />)}</div>
-          : <p className="rounded-2xl border border-white/10 p-6 text-center text-sm text-slate-400">No first-basket selections meet this category’s price and model criteria on the current slate.</p>) : ["anytime_goal", "first_goal", "home_run", "anytime_td", "first_td"].includes(categoryTab) ? <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center text-sm text-slate-400">This scorer market requires matching player-level model probabilities and verified sportsbook odds. No eligible priced selections are currently available. The category will remain empty rather than display invented odds.</p> : section.tickets.length ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{section.tickets.map((t, i) => <PickCard key={mainTab + categoryTab + i} ticket={t} index={i} category={section.category} sport={sport} />)}</div> :
-          <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-sm text-slate-400">No qualifying {pickTabs.find(tab => tab.id === categoryTab)?.label.toLowerCase()} {mainTab === "parlay" ? "parlay" : mainTab === "straight" ? "straight" : "lotto"} picks are available from verified sportsbook prices and model probabilities for this slate. No picks were fabricated.</p>}
+          : <p className="rounded-2xl border border-white/10 p-6 text-center text-sm text-slate-400">No first-basket selections meet this category’s price and model criteria on the current slate.</p>) : ["anytime_goal", "first_goal", "home_run"].includes(categoryTab) ? <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center text-sm text-slate-400">This scorer market requires matching player-level model probabilities and verified sportsbook odds. No eligible priced selections are currently available. The category will remain empty rather than display invented odds.</p> : section.tickets.length ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{section.tickets.map((t, i) => <PickCard key={mainTab + categoryTab + i} ticket={t} index={i} category={section.category} sport={sport} />)}</div> :
+          <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-sm text-slate-400">{categoryTab==="anytime_td"&&mainTab!=="straight"?"Anytime TD tickets require at least three distinct games with qualifying priced scorers. ":""}No qualifying {pickTabs.find(tab => tab.id === categoryTab)?.label.toLowerCase()} {mainTab === "parlay" ? "parlay" : mainTab === "straight" ? "straight" : "lotto"} picks are available from verified sportsbook prices and model probabilities for this slate. No picks were fabricated.</p>}
       </section>
     </>}
   </main>;
