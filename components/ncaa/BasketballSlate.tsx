@@ -48,18 +48,18 @@ type WNBAGame = {
 
 type MatchupStats = {
   games: number | null;
-  min_per_game: number;
-  pts_per_game: number;
-  reb_per_game: number;
-  ast_per_game: number;
-  stl_per_game: number;
-  blk_per_game: number;
-  tov_per_game: number;
-  fg3m_per_game: number;
-  fg_pct: number;
-  fg3_pct: number;
-  ft_pct: number;
-  fantasy_per_game: number;
+  min_per_game: number | null;
+  pts_per_game: number | null;
+  reb_per_game: number | null;
+  ast_per_game: number | null;
+  stl_per_game: number | null;
+  blk_per_game: number | null;
+  tov_per_game: number | null;
+  fg3m_per_game: number | null;
+  fg_pct: number | null;
+  fg3_pct: number | null;
+  ft_pct: number | null;
+  fantasy_per_game: number | null;
 };
 
 type SeasonSplit = MatchupStats & {
@@ -71,6 +71,7 @@ type PlayerSplits = {
   current_season: SeasonSplit;
   last_season: SeasonSplit;
   last_2_seasons: SeasonSplit;
+  season_averages?: SeasonSplit;
 };
 
 type WNBAPlayerMatchup = {
@@ -106,7 +107,7 @@ type WNBAPlayerMatchupPayload = {
 type SeasonFilter =
   | "current_season"
   | "last_season"
-  | "last_2_seasons";
+  | "season_averages";
 
 type SortKey =
   | "player_name"
@@ -445,9 +446,9 @@ function GameSelector({
 }
 
 function formatPercentage(
-  value: number,
+  value: number | null,
 ) {
-  if (!Number.isFinite(value)) {
+  if (value == null || !Number.isFinite(value)) {
     return "—";
   }
 
@@ -462,10 +463,10 @@ function formatPercentage(
 }
 
 function formatStat(
-  value: number,
+  value: number | null,
   digits = 1,
 ) {
-  if (!Number.isFinite(value)) {
+  if (value == null || !Number.isFinite(value)) {
     return "—";
   }
 
@@ -507,8 +508,10 @@ function PlayerMatchupTable({
 }) {
   const [seasonFilter, setSeasonFilter] =
     useState<SeasonFilter>(
-      "last_2_seasons",
+      "season_averages",
     );
+
+  const isSeasonAverages = seasonFilter === "season_averages";
 
   const [positionFilter, setPositionFilter] =
     useState("ALL");
@@ -566,19 +569,19 @@ function PlayerMatchupTable({
           player.splits?.[
             seasonFilter
           ] || {
-            games: 0,
-            min_per_game: 0,
-            pts_per_game: 0,
-            reb_per_game: 0,
-            ast_per_game: 0,
-            stl_per_game: 0,
-            blk_per_game: 0,
-            tov_per_game: 0,
-            fg3m_per_game: 0,
-            fg_pct: 0,
-            fg3_pct: 0,
-            ft_pct: 0,
-            fantasy_per_game: 0,
+            games: null,
+            min_per_game: null,
+            pts_per_game: null,
+            reb_per_game: null,
+            ast_per_game: null,
+            stl_per_game: null,
+            blk_per_game: null,
+            tov_per_game: null,
+            fg3m_per_game: null,
+            fg_pct: null,
+            fg3_pct: null,
+            ft_pct: null,
+            fantasy_per_game: null,
           },
       }));
 
@@ -598,12 +601,10 @@ function PlayerMatchupTable({
             b.player.position,
           );
       } else {
-        const aValue =
-          Number(a.stats[sortKey]) || 0;
-
-        const bValue =
-          Number(b.stats[sortKey]) || 0;
-
+        const aValue = a.stats[sortKey];
+        const bValue = b.stats[sortKey];
+        if (aValue == null) return bValue == null ? 0 : 1;
+        if (bValue == null) return -1;
         comparison = aValue - bValue;
       }
 
@@ -706,8 +707,7 @@ function PlayerMatchupTable({
               </div>
 
               <div className="mt-1 text-xl font-black text-white">
-                {team} Players vs{" "}
-                {opponent}
+                {isSeasonAverages ? `${team} Players — Current Season Averages` : `${team} Players vs ${opponent}`}
               </div>
             </div>
           </div>
@@ -723,8 +723,8 @@ function PlayerMatchupTable({
                 label: "Last Season",
               },
               {
-                key: "last_2_seasons",
-                label: "Last 2 Seasons",
+                key: "season_averages",
+                label: "Season Averages",
               },
             ].map((option) => {
               const active =
@@ -784,6 +784,9 @@ function PlayerMatchupTable({
         </div>
       </div>
 
+      {isSeasonAverages && players.length > 0 && !players.some(player => player.splits?.season_averages) && (
+        <p className="px-4 py-3 text-center text-xs text-slate-400">Season averages have not been published yet.</p>
+      )}
       <div className="table-scroll overflow-x-auto">
         <table className="min-w-[1450px] w-full border-collapse text-sm">
           <thead>
@@ -801,7 +804,7 @@ function PlayerMatchupTable({
                 ],
                 [
                   "games",
-                  "Games vs Opp",
+                  isSeasonAverages ? "Games" : "Games vs Opp",
                   "text-center",
                 ],
                 [
@@ -906,8 +909,7 @@ function PlayerMatchupTable({
                     </button>
 
                     <div className="mt-0.5 text-xs font-bold text-slate-500">
-                      {player.team} vs{" "}
-                      {player.opponent}
+                      {isSeasonAverages ? player.team : `${player.team} vs ${player.opponent}`}
                     </div>
                   </td>
 
@@ -917,51 +919,51 @@ function PlayerMatchupTable({
                   </td>
 
                   <td className="px-4 py-3 text-center font-black text-white">
-                    {player.matchup_history_unavailable || stats.games == null ? "—" : stats.games}
+                    {(!isSeasonAverages && player.matchup_history_unavailable) || stats.games == null ? "—" : stats.games}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.min_per_game)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatStat(stats.min_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.pts_per_game)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatStat(stats.pts_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.fg3m_per_game)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatStat(stats.fg3m_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.reb_per_game)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatStat(stats.reb_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.ast_per_game)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatStat(stats.ast_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.stl_per_game)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatStat(stats.stl_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.blk_per_game)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatStat(stats.blk_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatStat(stats.tov_per_game)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatStat(stats.tov_per_game)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatPercentage(stats.fg_pct)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatPercentage(stats.fg_pct)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatPercentage(stats.fg3_pct)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatPercentage(stats.fg3_pct)}
                   </td>
 
                   <td className="px-4 py-3 text-center font-bold text-slate-300">
-                    {(player.matchup_history_unavailable || !stats.games) ? "—" : formatPercentage(stats.ft_pct)}
+                    {((!isSeasonAverages && player.matchup_history_unavailable) || !stats.games) ? "—" : formatPercentage(stats.ft_pct)}
                   </td>
 
                 </tr>
