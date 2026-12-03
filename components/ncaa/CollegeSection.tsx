@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { Trophy } from "lucide-react";
+import { Search, Trophy } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import AlphaPicks from "@/components/AlphaPicks";
 import BasketballSlate from "@/components/ncaa/BasketballSlate";
@@ -12,10 +12,11 @@ import FootballProjections from "@/components/ncaa/FootballProjections";
 
 type Sport="basketball"|"football";
 type Props={sport:Sport;next:boolean;view:string};
-type Block={season?:string;games?:number;record?:{wins:number;losses:number;win_pct:number|null};per_game?:Record<string,number|null>};
+type ATSRecord={wins:number;losses:number;pushes:number;record:string;games_with_line:number;ats_pct:number|null;source:string;as_of:string;status?:string};
+type Block={ats?:ATSRecord|null;season?:string;games?:number;record?:{wins:number;losses:number;win_pct:number|null};per_game?:Record<string,number|null>};
 type Row={team?:string;team_name?:string;player_name?:string;position?:string;status?:string;detail?:string;current_season?:Block;last_season?:Block;career?:Block};
 type Team={abbr:string;name:string;logo?:string};
-type Column={key:string;label:string;read:(r:Row)=>string|number|null|undefined};
+type Column={key:string;label:string;read:(r:Row)=>string|number|null|undefined;sortValue?:(r:Row)=>number|null|undefined};
 const heading="text-3xl font-black neon-text sm:text-5xl";
 const seasonLabel=(sport:Sport,year:string)=>/^\d{4}$/.test(year)?(sport==="basketball"?`${Number(year)-1}–${year.slice(-2)} Season`:`${year} Season`):"";
 const cell="whitespace-nowrap px-3 py-3 text-center text-sm font-bold";
@@ -29,6 +30,7 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
  const [sort,setSort]=useState({key:"games",desc:true});
  const root="/data/ncaa/"+sport;
  const name=sport==="basketball"?"NCAA Basketball":"NCAA Football";
+ const basketballTeams=sport==="basketball"&&view==="teams";
  useEffect(()=>{
   let alive=true;
   const folder=root+(next?"/next":"");
@@ -48,14 +50,14 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
   const common:Column[]=[{key:"name",label:view==="teams"?"Team":"Player",read:r=>view==="teams"?r.team_name:r.player_name},
    ...(view==="players"?[{key:"team",label:"Last Recorded Team",read:(r:Row)=>r.team},{key:"position",label:"Pos",read:(r:Row)=>r.position}]:[]),
    {key:"games",label:"Games",read:r=>r[scope]?.games}];
-  if(view==="teams")return [...common,{key:"wins",label:"W",read:r=>r[scope]?.record?.wins},{key:"losses",label:"L",read:r=>r[scope]?.record?.losses},{key:"winpct",label:"Win %",read:r=>r[scope]?.record?.win_pct==null?null:100*r[scope]!.record!.win_pct!},{key:"pf",label:"Points/G",read:stat("pts")},{key:"pa",label:"Allowed/G",read:stat("pts_allowed")},{key:"diff",label:"Margin/G",read:stat("point_diff")}];
+  if(view==="teams")return [...common,{key:"wins",label:"W",read:r=>r[scope]?.record?.wins},{key:"losses",label:"L",read:r=>r[scope]?.record?.losses},{key:"winpct",label:"Win %",read:r=>r[scope]?.record?.win_pct==null?null:100*r[scope]!.record!.win_pct!},{key:"pf",label:"Points/G",read:stat("pts")},{key:"pa",label:"Allowed/G",read:stat("pts_allowed")},{key:"diff",label:"Margin/G",read:stat("point_diff")},...(sport==="basketball"?[{key:"ats_record",label:"ATS Record",read:(r:Row)=>r[scope]?.ats?.record,sortValue:(r:Row)=>r[scope]?.ats?.wins},{key:"ats_pct",label:"ATS%",read:(r:Row)=>r[scope]?.ats?.ats_pct}]:[])];
   const fields=sport==="basketball"?[["min","MIN/G"],["pts","PTS/G"],["reb","REB/G"],["ast","AST/G"],["stl","STL/G"],["blk","BLK/G"],["tov","TOV/G"],["fg3m","3PM/G"]]:[["pass_yards","Pass Yds/G"],["pass_tds","Pass TD/G"],["rush_yards","Rush Yds/G"],["rush_tds","Rush TD/G"],["receptions","Rec/G"],["receiving_yards","Rec Yds/G"],["receiving_tds","Rec TD/G"]];
   return [...common,...fields.map(([key,label])=>({key,label,read:stat(key)}))];
  },[scope,view,sport]);
  const filtered=useMemo(()=>{
   const col=columns.find(c=>c.key===sort.key)??columns[0];
   return rows.filter(r=>[r.player_name,r.team_name,r.team,r.position,r.status].some(v=>String(v??"").toLowerCase().includes(search.toLowerCase()))).sort((a,b)=>{
-   const av=col.read(a),bv=col.read(b);if(av==null)return bv==null?0:1;if(bv==null)return -1;
+   const av=col.sortValue?col.sortValue(a):col.read(a),bv=col.sortValue?col.sortValue(b):col.read(b);if(av==null)return bv==null?0:1;if(bv==null)return -1;
    const diff=typeof av==="number"&&typeof bv==="number"?av-bv:String(av).localeCompare(String(bv));
    return sort.desc?-diff:diff;
   });
@@ -80,15 +82,22 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
      <div className="mt-3 flex items-center justify-center gap-2 text-sm font-bold text-slate-400"><Trophy size={16} className="text-cyan-300"/><span>{selectedSeason} Per-Game Averages</span></div>
      <div className="mt-6 flex flex-wrap justify-center gap-2">{(["current_season","last_season",...(view==="players"?["career"]:[])] as ("current_season"|"last_season"|"career")[]).map(x=><button key={x} type="button" aria-pressed={scope===x} onClick={()=>{setScope(x);setPage(0)}} className={"rounded-xl border px-4 py-2 text-xs font-black uppercase tracking-wide transition "+(scope===x?"border-pink-300/60 bg-pink-500/15 text-pink-100":"border-white/10 bg-slate-950/40 text-slate-400 hover:border-cyan-300/35 hover:text-cyan-100")}>{x==="current_season"?"Current Season":x==="last_season"?"Last Season":"Available History"}</button>)}</div>
      {view==="players"&&<p className="mt-3 text-xs font-semibold text-slate-400">Historical box scores · last recorded team · averages over recorded metrics</p>}
+     {basketballTeams&&<>
+      <div className="relative mt-5 w-full max-w-[360px]">
+       <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"/>
+       <input type="text" aria-label="Search teams" value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder="Search team..." className="w-full rounded-xl border border-white/10 bg-slate-950/60 py-3 pl-11 pr-4 text-sm font-bold text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50"/>
+      </div>
+      <div className="mt-4 flex flex-wrap justify-center gap-3"><div className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-black uppercase tracking-[0.14em] text-cyan-200">{filtered.length.toLocaleString()} Teams Loaded</div></div>
+     </>}
     </div>
    </div>}
    <div className="p-4">
-   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+   {!basketballTeams&&<div className="mb-4 flex flex-wrap items-center justify-between gap-3">
     <input aria-label="Search table" value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder="Search..." className="rounded-xl border border-white/10 bg-slate-950 px-4 py-2 text-sm text-white"/>
     <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{filtered.length} {view} loaded</span>
-   </div>
+   </div>}
    {status==="loading"?<p className="p-6 text-center text-slate-400">Loading college data…</p>:status==="unavailable"?<p className="p-6 text-center text-slate-400">Verified {view} data has not been published.</p>:!filtered.length?<p className="p-6 text-center text-slate-400">No matching records reported.</p>:<>
-    <div className="table-scroll"><table className="w-full text-white"><thead><tr className="border-b border-cyan-300/20">{columns.map(c=><th key={c.key} className={cell}><button onClick={()=>{setSort(s=>({key:c.key,desc:s.key===c.key?!s.desc:true}));setPage(0)}} className="text-cyan-200">{c.label}{sort.key===c.key?(sort.desc?" ↓":" ↑"):""}</button></th>)}</tr></thead><tbody>{filtered.slice(pageStart,pageStart+pageSize).map((r,i)=><tr key={i} className="border-b border-white/5 hover:bg-white/5">{columns.map((c,j)=><td key={c.key} className={cell+(j===0?" text-left":"")}>{j===0&&view==="teams"?<span className="flex items-center gap-3">{teams.find(t=>t.abbr===r.team)?.logo&&<img alt="" src={teams.find(t=>t.abbr===r.team)!.logo} className="h-8 w-8 object-contain"/>}{fmt(c.read(r))}</span>:fmt(c.read(r))}</td>)}</tr>)}</tbody></table></div>
+    <div className="table-scroll"><table className="w-full text-white"><thead><tr className="border-b border-cyan-300/20">{columns.map(c=><th key={c.key} className={cell}><button onClick={()=>{setSort(s=>({key:c.key,desc:s.key===c.key?!s.desc:true}));setPage(0)}} className="text-cyan-200">{c.label}{sort.key===c.key?(sort.desc?" ↓":" ↑"):""}</button></th>)}</tr></thead><tbody>{filtered.slice(pageStart,pageStart+pageSize).map((r,i)=><tr key={i} className="border-b border-white/5 hover:bg-white/5">{columns.map((c,j)=><td key={c.key} className={cell+(j===0?" text-left":c.key==="ats_pct"?" text-cyan-100":"")} title={c.key.startsWith("ats_")&&r[scope]?.ats?`${r[scope]!.ats!.source} · ${r[scope]!.ats!.games_with_line} games with a line · as of ${r[scope]!.ats!.as_of.slice(0,10)}${r[scope]!.ats!.status==="stale"?" (cached; refresh unavailable)":""}`:undefined}>{j===0&&view==="teams"?<span className="flex items-center gap-3">{teams.find(t=>t.abbr===r.team)?.logo&&<img alt="" src={teams.find(t=>t.abbr===r.team)!.logo} className="h-8 w-8 object-contain"/>}{fmt(c.read(r))}</span>:c.key==="ats_pct"&&typeof c.read(r)==="number"?Number(c.read(r)).toFixed(1)+"%":fmt(c.read(r))}</td>)}</tr>)}</tbody></table></div>
     {isInjuries?maxPage>0&&<div className="mt-4 flex items-center justify-center gap-4 text-sm text-slate-300"><button disabled={!activePage} onClick={()=>setPage(activePage-1)}>Previous</button><span>{activePage+1} / {maxPage+1}</span><button disabled={activePage>=maxPage} onClick={()=>setPage(activePage+1)}>Next</button></div>:(
      <nav aria-label={name+" "+view+" pagination"} className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-4 sm:flex-row">
       <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
