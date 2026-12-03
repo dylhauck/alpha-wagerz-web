@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 
 import { NFLTeamLogo } from "@/components/nfl/NFLTeamLogo";
 
-import PlayerPropsModal from "@/components/nfl/PlayerPropsModal";
+
 
 import {
 
@@ -200,6 +200,11 @@ type MatchupView =
 type NFLTouchdownProjection = {
 
   player_id?: string | number;
+  player_name?: string;
+  sample_games?: number;
+  games_with_td?: number;
+  observed_rush_td_pct?: number;
+  observed_rec_td_pct?: number;
 
   player?: string;
 
@@ -1547,7 +1552,7 @@ function touchdownPlayerName(
 
   return (
 
-    player.player ||
+    player.player_name || player.player ||
 
     "Unknown Player"
 
@@ -1566,7 +1571,8 @@ function touchdownMetricNumber(value: unknown): number | null {
 function normalizeTouchdownProbability(value: unknown) {
   const numeric = touchdownMetricNumber(value);
   if (numeric === null) return null;
-  return Math.max(0, Math.min(100, numeric <= 1 ? numeric * 100 : numeric));
+  // NCAA model publishes percentage points, including values below 1%.
+  return numeric >= 0 && numeric <= 100 ? numeric : null;
 }
 
 function TouchdownChanceGraph({
@@ -1601,15 +1607,11 @@ function TouchdownChanceGraph({
     suffix: string;
     decimals: number;
   }[] = [
-    { label: "TD Chance", description: "Anytime touchdown probability", getValue: p => normalizeTouchdownProbability(p.touchdown_probability), suffix: "%", decimals: 1 },
-    { label: "Rush TD", description: "Rushing touchdown probability", getValue: p => normalizeTouchdownProbability(p.scoring?.rushing_td_probability), suffix: "%", decimals: 1 },
-    { label: "Rec TD", description: "Receiving touchdown probability", getValue: p => normalizeTouchdownProbability(p.scoring?.receiving_td_probability), suffix: "%", decimals: 1 },
-    { label: "Expected TDs", description: "Expected touchdown count for this game (not a probability)", getValue: p => touchdownMetricNumber(p.touchdown_lambda), suffix: "", decimals: 2 },
-    { label: "Usage", description: "Projected team opportunity share (QB: passing attempts; RB/WR/TE: carries + targets among projected players)", getValue: p => touchdownMetricNumber(p.inputs?.usage_percentage), suffix: "%", decimals: 1 },
-    { label: "Scoring", description: "Scoring environment factor", getValue: p => touchdownMetricNumber(p.environment?.scoring_factor), suffix: "", decimals: 2 },
-    { label: "Matchup", description: "Overall matchup factor", getValue: p => touchdownMetricNumber(p.matchup?.overall_factor), suffix: "", decimals: 2 },
-    { label: "Rush Match", description: "Rushing matchup factor", getValue: p => touchdownMetricNumber(p.matchup?.rushing_factor), suffix: "", decimals: 2 },
-    { label: "Pass Match", description: "Passing matchup factor", getValue: p => touchdownMetricNumber(p.matchup?.passing_factor), suffix: "", decimals: 2 },
+    { label: "TD Chance", description: "Smoothed historical anytime touchdown frequency; preliminary college model", getValue: p => normalizeTouchdownProbability(p.touchdown_probability), suffix: "%", decimals: 1 },
+    { label: "Rush TD", description: "Observed games with a rushing touchdown, as a percentage of recorded offensive appearances", getValue: p => touchdownMetricNumber(p.observed_rush_td_pct), suffix: "%", decimals: 1 },
+    { label: "Rec TD", description: "Observed games with a receiving touchdown, as a percentage of recorded offensive appearances", getValue: p => touchdownMetricNumber(p.observed_rec_td_pct), suffix: "%", decimals: 1 },
+    { label: "Games", description: "Current-team offensive appearances used by the model", getValue: p => touchdownMetricNumber(p.sample_games), suffix: "", decimals: 0 },
+    { label: "Games With TD", description: "Observed games with at least one rushing or receiving touchdown", getValue: p => touchdownMetricNumber(p.games_with_td), suffix: "", decimals: 0 },
   ];
   const sortedPlayers = graphPlayers.map((player, index) => ({ player, rank: index + 1 }))
     .sort((a, b) => {
@@ -1655,16 +1657,6 @@ function TouchdownChanceGraph({
     if (value === null) {
       return "border-white/15 bg-white/[0.06] text-slate-200";
     }
-    // Scoring and matchup factors are centered on 1.00 (neutral).
-    // Categorize them against that baseline, even if every player in
-    // a matchup has the same factor.
-    if (index >= 5) {
-      if (value >= 1.10) return "border-emerald-200/35 bg-gradient-to-br from-emerald-700 to-green-500 text-white";
-      if (value >= 1.04) return "border-lime-200/35 bg-gradient-to-br from-lime-700 to-lime-500 text-white";
-      if (value >= 0.98) return "border-yellow-200/35 bg-gradient-to-br from-yellow-700 to-yellow-500 text-white";
-      if (value >= 0.92) return "border-orange-200/35 bg-gradient-to-br from-orange-800 to-orange-500 text-white";
-      return "border-red-200/35 bg-gradient-to-br from-red-800 to-red-500 text-white";
-    }
     const range = ranges[index];
     if (!range || range.min === range.max) {
       return "border-white/15 bg-white/[0.06] text-slate-200";
@@ -1696,7 +1688,7 @@ function TouchdownChanceGraph({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-base font-black text-white">{position === "ALL" ? "All" : position} Touchdown Rankings</div>
-            <div className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{graphPlayers.length} players loaded</div>
+            <div className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{graphPlayers.length} players loaded · preliminary college scoring model</div>
           </div>
           <div className="rounded-xl border border-emerald-300/25 bg-emerald-400/10 px-4 py-2">
             <div className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">TOP TARGET</div>
@@ -1704,7 +1696,7 @@ function TouchdownChanceGraph({
           </div>
         </div>
         <div className="table-scroll overflow-x-auto">
-          <table className="w-full min-w-[1240px] border-separate border-spacing-y-1 text-xs">
+          <table className="w-full min-w-[760px] border-separate border-spacing-y-1 text-xs">
             <caption className="sr-only">Sortable touchdown projections. Rank and Top Target reflect touchdown chance regardless of sorting. Colors compare values within each column; missing or equal values are neutral.</caption>
             <thead>
               <tr className="text-[10px] font-black uppercase text-slate-300">
@@ -2418,7 +2410,7 @@ function PlayerMatchupTable({
 
             ? `No ${positionFilter} players loaded for this matchup.`
 
-            : "Player matchup data not loaded yet."}
+            : "Verified player matchup history is unavailable."}
 
         </div>
 
@@ -2942,7 +2934,7 @@ export default function CollegeFootballSlate() {
 
     loadSlate();
 
-  }, []);
+  }, [root]);
 
 
 
@@ -3534,85 +3526,26 @@ export default function CollegeFootballSlate() {
 
 
 
-      <PlayerPropsModal
-
-        open={Boolean(
-
-          selectedPlayer,
-
-        )}
-
-        onClose={() =>
-
-          setSelectedPlayer(null)
-
-        }
-
-        playerName={
-
-          selectedPlayer?.playerName ||
-
-          null
-
-        }
-
-        playerId={
-
-          selectedPlayer?.playerId ||
-
-          null
-
-        }
-
-        team={
-
-          selectedPlayer?.team ||
-
-          null
-
-        }
-
-        position={
-
-          selectedPlayer?.position ||
-
-          null
-
-        }
-
-        eventId={
-
-          selectedOddsGame
-
-            ?.event_id != null
-
-            ? String(
-
-                selectedOddsGame.event_id,
-
-              )
-
-            : null
-
-        }
-
-        gameId={
-
-          selectedGame.game_id != null
-
-            ? String(
-
-                selectedGame.game_id,
-
-              )
-
-            : null
-
-        }
-
-        slate="current"
-
-      />
+      {selectedPlayer&&(
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={()=>setSelectedPlayer(null)}>
+          <section role="dialog" aria-modal="true" aria-label={selectedPlayer.playerName||"College player"} onClick={event=>event.stopPropagation()} className="glass w-full max-w-xl rounded-3xl p-6 text-white">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-xl font-black neon-text">{selectedPlayer.playerName}</h2>
+              <button type="button" autoFocus onClick={()=>setSelectedPlayer(null)} className="rounded-xl border border-white/10 px-3 py-2 text-sm font-bold text-slate-300">Close</button>
+            </div>
+            <p className="mt-2 text-sm text-slate-400">{selectedPlayer.team} · {selectedPlayer.position}</p>
+            {(()=>{
+              const td=selectedGameTouchdowns.find(p=>String(p.player_id)===selectedPlayer.playerId&&p.team===selectedPlayer.team);
+              const history=[...awayPlayers,...homePlayers].find(p=>String(p.player_id)===selectedPlayer.playerId&&p.team===selectedPlayer.team);
+              const chance=normalizeTouchdownProbability(td?.touchdown_probability);
+              return <div className="mt-5 grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-cyan-300/20 bg-cyan-300/10 p-4"><div className="text-xs font-bold uppercase text-cyan-200">TD Chance</div><div className="mt-2 text-lg font-black">{chance===null?"Unavailable":chance.toFixed(1)+"%"}</div></div>
+                <div className="rounded-xl border border-white/10 p-4"><div className="text-xs font-bold uppercase text-slate-400">Games vs Opponent</div><div className="mt-2 text-lg font-black">{history?.games_vs_opponent??"Unavailable"}</div></div>
+              </div>;
+            })()}
+          </section>
+        </div>
+      )}
 
     </div>
 
