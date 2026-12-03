@@ -290,7 +290,7 @@ export function AppShell({
     ) ?? sports[0];
 
   const navItems =
-    activeNcaaSport ? (activeNcaaSport.label === "NCAA Baseball" ? [{label:"Slate Summary",path:"",icon:Home}] : ncaaNavItems.flatMap(item => activeNcaaSport.label === "NCAA Football" && item.path === "/projections" ? [{label:"Weather Report",path:"/weather",icon:CloudSun},item] : [item])) :
+    activeNcaaSport ? (activeNcaaSport.label === "NCAA Baseball" ? mlbNavItems.map(item=>({...item,label:item.label.replace("MLB","NCAA Baseball")})) : ncaaNavItems.flatMap(item => activeNcaaSport.label === "NCAA Football" && item.path === "/projections" ? [{label:"Weather Report",path:"/weather",icon:CloudSun},item] : [item])) :
     activeSport === "MLB"
       ? mlbNavItems
       : activeSport === "NFL"
@@ -350,7 +350,7 @@ export function AppShell({
     activeSport === "NHL" &&
     (pathname === "/nhl/next" || pathname.startsWith("/nhl/next/"));
 
-  const isCollegeActive=Boolean(activeNcaaSport && activeNcaaSport.label!=="NCAA Baseball");
+  const isCollegeActive=Boolean(activeNcaaSport);
   const isCollegeNext=isCollegeActive && pathname.startsWith(selectedSport.path+"/next");
   const isNextSection =
     isCollegeNext ||

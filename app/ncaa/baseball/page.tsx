@@ -1,13 +1,2 @@
-import { AppShell } from "@/components/AppShell";
-import ComingSoonPage from "@/components/ComingSoonPage";
-
-export default function NCAABaseballPage() {
-  return (
-    <AppShell>
-      <ComingSoonPage
-        title="NCAA Baseball"
-        subtitle="NCAA baseball analytics, projections, and matchup data are not yet available."
-      />
-    </AppShell>
-  );
-}
+import BaseballSection from "@/components/ncaa/BaseballSection";
+export default function NCAABaseballPage(){return <BaseballSection next={false} view="slate"/>;}

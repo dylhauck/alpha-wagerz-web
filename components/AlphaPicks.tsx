@@ -3,9 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import GamblyButton from "@/components/GamblyButton";
 
-type Sport = "mlb" | "nfl" | "nba" | "nhl" | "wnba" | "mls" | "ufc" | "ncaa/basketball" | "ncaa/football";
-const isCollege=(sport:Sport)=>sport==="ncaa/basketball"||sport==="ncaa/football";
-const displaySport=(sport:Sport)=>sport==="ncaa/basketball"?"NCAA Basketball":sport==="ncaa/football"?"NCAA Football":sport.toUpperCase();
+type Sport = "mlb" | "nfl" | "nba" | "nhl" | "wnba" | "mls" | "ufc" | "ncaa/basketball" | "ncaa/football" | "ncaa/baseball";
+const isCollege=(sport:Sport)=>sport==="ncaa/basketball"||sport==="ncaa/football"||sport==="ncaa/baseball";
+const displaySport=(sport:Sport)=>sport==="ncaa/basketball"?"NCAA Basketball":sport==="ncaa/football"?"NCAA Football":sport==="ncaa/baseball"?"NCAA Baseball":sport.toUpperCase();
 type MarketType = "moneyline" | "spread" | "total" | "player_prop" | "ko" | "submission" | "decision" | "distance" | "round" | "anytime_td";
 const isFootball = (sport:Sport) => sport === "nfl" || sport === "ncaa/football";
 const isBasketball = (sport:Sport) => sport === "nba" || sport === "wnba";
@@ -595,6 +595,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       ufc: ["/data/ufc/game_projections.json", "/data/ufc/market.json"],
       "ncaa/basketball": ["/data/ncaa/basketball/betting_projections.json","/data/ncaa/basketball/live_team_markets.json"],
       "ncaa/football": ["/data/ncaa/football/betting_projections.json","/data/ncaa/football/live_team_markets.json"],
+      "ncaa/baseball": ["/data/ncaa/baseball/betting_projections.json","/data/ncaa/baseball/live_team_markets.json"],
     };
     setLoading(true);
     Promise.all([...paths[sport], ...(isBasketball(sport) ? [`/data/${sport}/player_prop_markets.json`, `/data/${sport}/first_basket.json`, `/data/${sport}/first_basket_markets.json`] : sport === "nfl" ? ["/data/nfl/player_props.json", "/data/nfl/player_projections.json"] : sport === "nhl" ? ["/data/nhl/player_prop_markets.json", "/data/nhl/anytime_goals.json"] : []), ...(sport === "nfl" ? ["/data/nfl/touchdown_projections.json"] : sport === "ncaa/football" ? ["/data/ncaa/football/player_props.json","/data/ncaa/football/touchdown_projections.json"] : []), ...(sport === "ufc" ? [] : ["/data/" + sport + "/injuries.json"])].map(async path => {
@@ -765,7 +766,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     { id: "combos", label: "Combos" },
     ...(sport === "wnba" ? [{id:"first_basket" as const,label:"First Basket"}] : []),
 
-    ...(sport === "mlb" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
+    ...(sport === "mlb" || sport === "ncaa/baseball" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
     ...(sport === "nfl" || sport === "ncaa/football" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }] : []),
   ];
   return <main className="mx-auto max-w-7xl space-y-9 px-3 pb-20 sm:px-5">
