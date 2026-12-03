@@ -3193,119 +3193,32 @@ export default function NFLPage() {
 
 
 
-  /*
+  // Normalize provider-specific NFL abbreviations before matching model rows.
+  const normalizeTeam = (value?: string) => {
+    const code = String(value || "").trim().toUpperCase();
+    const aliases: Record<string, string> = {
+      LA: "LAR",
+      JAC: "JAX",
+      WSH: "WAS",
+      OAK: "LV",
+      SD: "LAC",
+      STL: "LAR",
+    };
+    return aliases[code] || code;
+  };
 
-   * Match the TD model to each side.
+  const matchesTeam = (team?: string, ...candidates: (string | undefined)[]) => {
+    const code = normalizeTeam(team);
+    return Boolean(code) && candidates.some(candidate => normalizeTeam(candidate) === code);
+  };
 
-   *
+  const awayTouchdownPlayers = selectedGameTouchdowns.filter(player =>
+    matchesTeam(player.team, awayCode, selectedGame.away_team)
+  );
 
-   * The model uses the team abbreviation,
-
-   * while the slate may contain both the
-
-   * abbreviation and full team name.
-
-   *
-
-   * We therefore accept either representation.
-
-   */
-
-  const awayTouchdownPlayers =
-
-    selectedGameTouchdowns.filter(
-
-      (player) => {
-
-        const team = String(
-
-          player.team || "",
-
-        )
-
-          .trim()
-
-          .toUpperCase();
-
-
-
-        return (
-
-          team ===
-
-            String(awayCode)
-
-              .trim()
-
-              .toUpperCase() ||
-
-          team ===
-
-            String(
-
-              selectedGame.away_team,
-
-            )
-
-              .trim()
-
-              .toUpperCase()
-
-        );
-
-      },
-
-    );
-
-
-
-  const homeTouchdownPlayers =
-
-    selectedGameTouchdowns.filter(
-
-      (player) => {
-
-        const team = String(
-
-          player.team || "",
-
-        )
-
-          .trim()
-
-          .toUpperCase();
-
-
-
-        return (
-
-          team ===
-
-            String(homeCode)
-
-              .trim()
-
-              .toUpperCase() ||
-
-          team ===
-
-            String(
-
-              selectedGame.home_team,
-
-            )
-
-              .trim()
-
-              .toUpperCase()
-
-        );
-
-      },
-
-    );
-
-
+  const homeTouchdownPlayers = selectedGameTouchdowns.filter(player =>
+    matchesTeam(player.team, homeCode, selectedGame.home_team)
+  );
 
   return (
 
