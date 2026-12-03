@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:08:09.434383+00:00",
+  "generated_at": "2026-12-03T15:24:37.577230+00:00",
   "league": "NCAA Football",
   "current_season": "2026",
   "last_season": "2025",
@@ -89,6 +89,27 @@
     5,
     5
   ],
+  "ats_coverage": {
+    "2025": {
+      "status": "cached",
+      "matched_teams": 135,
+      "source_teams": 137,
+      "as_of": "2026-12-03T15:17:10.226940+00:00",
+      "unmatched": [
+        "E Carolina",
+        "Sacramento State"
+      ]
+    },
+    "2026": {
+      "status": "ok",
+      "matched_teams": 137,
+      "source_teams": 138,
+      "as_of": "2026-12-03T15:24:37.403653+00:00",
+      "unmatched": [
+        "E Carolina"
+      ]
+    }
+  },
   "player_history": {
     "source": "ESPN historical player box scores via SportsDataverse",
     "status": "ok",
@@ -100,5 +121,12 @@
     "team_assignment": "last recorded appearance; not current roster",
     "average_basis": "games with recorded metric"
   },
-  "player_count": 4479
+  "player_count": 4479,
+  "touchdown_coverage": {
+    "raw_quotes": 631,
+    "rosters_requested": 20,
+    "rosters_loaded": 20,
+    "matched_quotes": 431,
+    "modeled_players": 166
+  }
 }
