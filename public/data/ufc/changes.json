@@ -1,5 +1,717 @@
 {
-  "updated_at": "2026-12-03T16:01:50.876878+00:00",
-  "changes": [],
+  "updated_at": "2026-12-03T16:19:17.094476+00:00",
+  "changes": [
+    {
+      "id": "espn-600062700-06734ca9d88dec3a-1338e2c7480bdf9e",
+      "event_id": "espn-600062700",
+      "date": "2026-12-05",
+      "status": "removed_from_card",
+      "fighter_a": "Israel Adesanya",
+      "fighter_a_id": "1338e2c7480bdf9e",
+      "fighter_b": "Shara Magomedov",
+      "fighter_b_id": "06734ca9d88dec3a",
+      "weight_class": "Middleweight",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+      "scheduled_rounds": 5,
+      "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+      "session_start_time": "2026-12-05T18:00:00+00:00",
+      "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+      "card_order": 13,
+      "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+      "history": [
+        "Israel Adesanya: 2026-03-28 L vs Joe Pyfer (KO/TKO )",
+        "Israel Adesanya: 2025-02-01 L vs Nassourdine Imavov (KO/TKO )",
+        "Israel Adesanya: 2024-08-17 L vs Dricus Du Plessis (Submission )",
+        "Israel Adesanya: 2023-09-09 L vs Sean Strickland (Decision - Unanimous )",
+        "Israel Adesanya: 2023-04-08 W vs Alex Pereira (KO/TKO )",
+        "Shara Magomedov: 2026-06-27 W vs Michel Pereira (Decision - Unanimous )",
+        "Shara Magomedov: 2025-07-26 W vs Marc-Andre Barriault (Decision - Unanimous )",
+        "Shara Magomedov: 2025-02-01 L vs Michael Page (Decision - Unanimous )",
+        "Shara Magomedov: 2024-10-26 W vs Armen Petrosyan (KO/TKO )",
+        "Shara Magomedov: 2024-08-03 W vs Michal Oleksiejczuk (Decision - Unanimous )"
+      ],
+      "head_to_head": [],
+      "win_probability_a": 0.44883656465493343,
+      "win_probability_b": 0.5511634353450665,
+      "win_model_status": "Historical UFC model",
+      "win_model_cohort": "established",
+      "method_probabilities": {
+        "Israel Adesanya by KO/TKO": 0.22332345424734865,
+        "Israel Adesanya by Submission": 0.06405726004105021,
+        "Israel Adesanya by Decision": 0.16145585036653462,
+        "Shara Magomedov by KO/TKO": 0.3302892599897265,
+        "Shara Magomedov by Submission": 0.13482316129056418,
+        "Shara Magomedov by Decision": 0.08605101406477578
+      },
+      "method_model_status": "Conditional finish model passed held-out log-loss baseline",
+      "outcomes": [
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 1,
+          "half": 0,
+          "probability": 0.025287167734003267
+        },
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 1,
+          "half": 1,
+          "probability": 0.04852184416764673
+        },
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 2,
+          "half": 0,
+          "probability": 0.01263660530912282
+        },
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 2,
+          "half": 1,
+          "probability": 0.11424650643946335
+        },
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 3,
+          "half": 0,
+          "probability": 0.007489583089057485
+        },
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 3,
+          "half": 1,
+          "probability": 0.007122005723934431
+        },
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 4,
+          "half": 0,
+          "probability": 0.001904372856491351
+        },
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 4,
+          "half": 1,
+          "probability": 0.002181332048917445
+        },
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 5,
+          "half": 0,
+          "probability": 0.0019795651858541524
+        },
+        {
+          "side": "a",
+          "method": "KO/TKO",
+          "round": 5,
+          "half": 1,
+          "probability": 0.0019544716928576117
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 1,
+          "half": 0,
+          "probability": 0.01180696120055399
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 1,
+          "half": 1,
+          "probability": 0.01636742161811426
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 2,
+          "half": 0,
+          "probability": 0.00802976055144755
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 2,
+          "half": 1,
+          "probability": 0.010105557322260744
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 3,
+          "half": 0,
+          "probability": 0.004331554934575392
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 3,
+          "half": 1,
+          "probability": 0.006196820438782929
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 4,
+          "half": 0,
+          "probability": 0.00177965498299648
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 4,
+          "half": 1,
+          "probability": 0.001929407479471964
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 5,
+          "half": 0,
+          "probability": 0.0016557278524371504
+        },
+        {
+          "side": "a",
+          "method": "Submission",
+          "round": 5,
+          "half": 1,
+          "probability": 0.0018543936604097555
+        },
+        {
+          "side": "a",
+          "method": "Decision",
+          "round": 5,
+          "half": 1,
+          "probability": 0.16145585036653462
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 1,
+          "half": 0,
+          "probability": 0.0391737017879594
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 1,
+          "half": 1,
+          "probability": 0.038361551527539214
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 2,
+          "half": 0,
+          "probability": 0.05447501123953026
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 2,
+          "half": 1,
+          "probability": 0.09495418852393475
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 3,
+          "half": 0,
+          "probability": 0.04587133219786984
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 3,
+          "half": 1,
+          "probability": 0.011390685968980815
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 4,
+          "half": 0,
+          "probability": 0.003148621186633661
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 4,
+          "half": 1,
+          "probability": 0.003594228734133028
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 5,
+          "half": 0,
+          "probability": 0.036090597726578875
+        },
+        {
+          "side": "b",
+          "method": "KO/TKO",
+          "round": 5,
+          "half": 1,
+          "probability": 0.0032293410965666958
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 1,
+          "half": 0,
+          "probability": 0.018644859993721216
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 1,
+          "half": 1,
+          "probability": 0.02563483593626999
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 2,
+          "half": 0,
+          "probability": 0.0128037913641505
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 2,
+          "half": 1,
+          "probability": 0.016020735781675854
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 3,
+          "half": 0,
+          "probability": 0.007015003662028951
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 3,
+          "half": 1,
+          "probability": 0.009945756365296555
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 4,
+          "half": 0,
+          "probability": 0.0029474385875127287
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 4,
+          "half": 1,
+          "probability": 0.03599551941026114
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 5,
+          "half": 0,
+          "probability": 0.0027471794355541676
+        },
+        {
+          "side": "b",
+          "method": "Submission",
+          "round": 5,
+          "half": 1,
+          "probability": 0.0030680407540930876
+        },
+        {
+          "side": "b",
+          "method": "Decision",
+          "round": 5,
+          "half": 1,
+          "probability": 0.08605101406477578
+        }
+      ],
+      "decision_margin_distribution": {
+        "8": 0.016666666666666666,
+        "16": 0.03333333333333333,
+        "4": 0.016666666666666666,
+        "19": 0.01,
+        "7": 0.13333333333333333,
+        "17": 0.023333333333333334,
+        "23": 0.0033333333333333335,
+        "5": 0.11333333333333333,
+        "11": 0.08,
+        "15": 0.1,
+        "13": 0.06666666666666667,
+        "3": 0.10666666666666667,
+        "18": 0.02666666666666667,
+        "9": 0.08,
+        "1": 0.09,
+        "-1": 0.016666666666666666,
+        "6": 0.013333333333333334,
+        "2": 0.01,
+        "10": 0.02666666666666667,
+        "20": 0.0033333333333333335,
+        "12": 0.016666666666666666,
+        "22": 0.0033333333333333335,
+        "14": 0.01
+      },
+      "spread_model_status": "Historical pooled scorecard-margin baseline; not independently calibrated",
+      "outcome_model_cohort": "limited_history",
+      "comparison": [
+        {
+          "id": "1338e2c7480bdf9e",
+          "name": "Israel Adesanya",
+          "weight_class": "Middleweight Bout",
+          "gender": "men",
+          "rating": 1595.6,
+          "wins": 13,
+          "losses": 6,
+          "other": 0,
+          "last_fight": "2026-03-28",
+          "stats": {
+            "strikes": 3.8589683935230457,
+            "takedowns": -1.105730278723527,
+            "knockdowns": -0.14037433155080212,
+            "submission_attempts": -0.20125223613595708
+          },
+          "history": [
+            {
+              "date": "2021-03-06",
+              "opponent": "Jan Blachowicz",
+              "opponent_id": "99df7d0a2a08a8a8",
+              "result": "L",
+              "weight_class": "UFC Light Heavyweight Title Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "5",
+              "time": "5:00"
+            },
+            {
+              "date": "2021-06-12",
+              "opponent": "Marvin Vettori",
+              "opponent_id": "7acbb0972e75281a",
+              "result": "W",
+              "weight_class": "UFC Middleweight Title Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "5",
+              "time": "5:00"
+            },
+            {
+              "date": "2022-02-12",
+              "opponent": "Robert Whittaker",
+              "opponent_id": "e1147d3d2dabe1ce",
+              "result": "W",
+              "weight_class": "UFC Middleweight Title Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "5",
+              "time": "5:00"
+            },
+            {
+              "date": "2022-07-02",
+              "opponent": "Jared Cannonier",
+              "opponent_id": "13a0275fa13c4d26",
+              "result": "W",
+              "weight_class": "UFC Middleweight Title Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "5",
+              "time": "5:00"
+            },
+            {
+              "date": "2022-11-12",
+              "opponent": "Alex Pereira",
+              "opponent_id": "e5549c82bfb5582d",
+              "result": "L",
+              "weight_class": "UFC Middleweight Title Bout",
+              "gender": "men",
+              "method": "KO/TKO ",
+              "round": "5",
+              "time": "2:01"
+            },
+            {
+              "date": "2023-04-08",
+              "opponent": "Alex Pereira",
+              "opponent_id": "e5549c82bfb5582d",
+              "result": "W",
+              "weight_class": "UFC Middleweight Title Bout",
+              "gender": "men",
+              "method": "KO/TKO ",
+              "round": "2",
+              "time": "4:21"
+            },
+            {
+              "date": "2023-09-09",
+              "opponent": "Sean Strickland",
+              "opponent_id": "0d8011111be000b2",
+              "result": "L",
+              "weight_class": "UFC Middleweight Title Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "5",
+              "time": "5:00"
+            },
+            {
+              "date": "2024-08-17",
+              "opponent": "Dricus Du Plessis",
+              "opponent_id": "0d7b51c9d2649a6e",
+              "result": "L",
+              "weight_class": "UFC Middleweight Title Bout",
+              "gender": "men",
+              "method": "Submission ",
+              "round": "4",
+              "time": "3:38"
+            },
+            {
+              "date": "2025-02-01",
+              "opponent": "Nassourdine Imavov",
+              "opponent_id": "881bf86d4cba8578",
+              "result": "L",
+              "weight_class": "Middleweight Bout",
+              "gender": "men",
+              "method": "KO/TKO ",
+              "round": "2",
+              "time": "0:30"
+            },
+            {
+              "date": "2026-03-28",
+              "opponent": "Joe Pyfer",
+              "opponent_id": "c1085e1701b13eca",
+              "result": "L",
+              "weight_class": "Middleweight Bout",
+              "gender": "men",
+              "method": "KO/TKO ",
+              "round": "2",
+              "time": "4:18"
+            }
+          ],
+          "physical": {
+            "name": "Israel Adesanya",
+            "height_in": 76,
+            "reach_in": 80.0,
+            "dob": "1989-07-22",
+            "stance": "Switch"
+          },
+          "physical_sources": {},
+          "career_record": {
+            "wins": 24,
+            "losses": 6,
+            "draws": 0
+          },
+          "career_record_source": "https://www.ufc.com/athlete/israel-adesanya",
+          "career_record_as_of": "2026-12-02",
+          "career_stats": {
+            "ko_wins": 16,
+            "submission_wins": 0,
+            "decision_wins": 8,
+            "finish_rate": 0.6666666666666666,
+            "win_rate": 0.8
+          },
+          "career_stats_source": "https://www.ufc.com/athlete/israel-adesanya",
+          "career_stats_record": {
+            "wins": 24,
+            "losses": 6,
+            "draws": 0
+          },
+          "career_rating": 1617.9,
+          "career_rating_source": "Verified career record; record-only estimate",
+          "ufc_stats": {
+            "bouts": 19,
+            "wins": 13,
+            "losses": 6,
+            "draws": 0,
+            "no_contests": 0,
+            "ko_wins": 5,
+            "submission_wins": 0,
+            "decision_wins": 8,
+            "finish_rate": 0.38461538461538464,
+            "win_rate": 0.6842105263157895,
+            "win_streak": 0,
+            "average_minutes": 17.147368421052633,
+            "duration_samples": 19,
+            "last_fight": "2026-03-28",
+            "other": 0,
+            "known_method_wins": 13
+          }
+        },
+        {
+          "id": "06734ca9d88dec3a",
+          "name": "Shara Magomedov",
+          "weight_class": "Middleweight Bout",
+          "gender": "men",
+          "rating": 1572.5,
+          "wins": 6,
+          "losses": 1,
+          "other": 0,
+          "last_fight": "2026-06-27",
+          "stats": {
+            "strikes": 27.896404149416203,
+            "takedowns": -1.1428571428571428,
+            "knockdowns": 0.24644136391124344,
+            "submission_attempts": 0.0
+          },
+          "history": [
+            {
+              "date": "2023-10-21",
+              "opponent": "Bruno Silva",
+              "opponent_id": "12ebd7d157e91701",
+              "result": "W",
+              "weight_class": "Middleweight Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "3",
+              "time": "5:00"
+            },
+            {
+              "date": "2024-06-22",
+              "opponent": "Antonio Trocoli",
+              "opponent_id": "6d48a2df51749d91",
+              "result": "W",
+              "weight_class": "Middleweight Bout",
+              "gender": "men",
+              "method": "KO/TKO ",
+              "round": "3",
+              "time": "2:27"
+            },
+            {
+              "date": "2024-08-03",
+              "opponent": "Michal Oleksiejczuk",
+              "opponent_id": "0d65c432720accb9",
+              "result": "W",
+              "weight_class": "Middleweight Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "3",
+              "time": "5:00"
+            },
+            {
+              "date": "2024-10-26",
+              "opponent": "Armen Petrosyan",
+              "opponent_id": "369ea36e450ae62a",
+              "result": "W",
+              "weight_class": "Middleweight Bout",
+              "gender": "men",
+              "method": "KO/TKO ",
+              "round": "2",
+              "time": "4:52"
+            },
+            {
+              "date": "2025-02-01",
+              "opponent": "Michael Page",
+              "opponent_id": "a67d071163962af8",
+              "result": "L",
+              "weight_class": "Middleweight Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "3",
+              "time": "5:00"
+            },
+            {
+              "date": "2025-07-26",
+              "opponent": "Marc-Andre Barriault",
+              "opponent_id": "8e9eb3fc86db0f7d",
+              "result": "W",
+              "weight_class": "Middleweight Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "3",
+              "time": "5:00"
+            },
+            {
+              "date": "2026-06-27",
+              "opponent": "Michel Pereira",
+              "opponent_id": "595db60957de51d3",
+              "result": "W",
+              "weight_class": "Middleweight Bout",
+              "gender": "men",
+              "method": "Decision - Unanimous ",
+              "round": "3",
+              "time": "5:00"
+            }
+          ],
+          "physical": {
+            "name": "Shara Magomedov",
+            "height_in": 74,
+            "reach_in": 73.0,
+            "dob": "1994-05-16",
+            "stance": "Orthodox"
+          },
+          "physical_sources": {},
+          "career_record": {
+            "wins": 17,
+            "losses": 1,
+            "draws": 0
+          },
+          "career_record_source": "https://www.ufc.com/athlete/shara-magomedov",
+          "career_record_as_of": "2026-12-02",
+          "career_stats": {
+            "ko_wins": 12,
+            "submission_wins": 0,
+            "decision_wins": 5,
+            "finish_rate": 0.7058823529411765,
+            "win_rate": 0.9444444444444444
+          },
+          "career_stats_source": "https://www.ufc.com/athlete/shara-magomedov",
+          "career_stats_record": {
+            "wins": 17,
+            "losses": 1,
+            "draws": 0
+          },
+          "career_rating": 1684.6,
+          "career_rating_source": "Verified career record; record-only estimate",
+          "ufc_stats": {
+            "bouts": 7,
+            "wins": 6,
+            "losses": 1,
+            "draws": 0,
+            "no_contests": 0,
+            "ko_wins": 2,
+            "submission_wins": 0,
+            "decision_wins": 4,
+            "finish_rate": 0.3333333333333333,
+            "win_rate": 0.8571428571428571,
+            "win_streak": 2,
+            "average_minutes": 13.902380952380952,
+            "duration_samples": 7,
+            "last_fight": "2026-06-27",
+            "other": 0,
+            "known_method_wins": 6
+          }
+        }
+      ],
+      "markets": [],
+      "analysis_scopes": {
+        "ufc": {
+          "win_probability_a": 0.44883656465493343,
+          "win_probability_b": 0.5511634353450665,
+          "method_probabilities": {
+            "Israel Adesanya by KO/TKO": 0.22332345424734865,
+            "Israel Adesanya by Submission": 0.06405726004105021,
+            "Israel Adesanya by Decision": 0.16145585036653462,
+            "Shara Magomedov by KO/TKO": 0.3302892599897265,
+            "Shara Magomedov by Submission": 0.13482316129056418,
+            "Shara Magomedov by Decision": 0.08605101406477578
+          }
+        },
+        "career": {
+          "win_probability_a": null,
+          "win_probability_b": null,
+          "method_probabilities": {}
+        }
+      },
+      "observed_at": "2026-12-03T16:18:43.214434+00:00"
+    }
+  ],
   "confirmed_reports": []
 }
