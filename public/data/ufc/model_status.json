@@ -2,28 +2,28 @@
   "samples": 3966,
   "validated": true,
   "test_samples": 794,
-  "brier": 0.2276144849234467,
+  "brier": 0.22761449221496424,
   "model": "Chronological regularized logistic / Elo, holdout tested",
   "cohorts": {
     "established": {
       "samples": 3966,
       "validated": true,
       "test_samples": 794,
-      "brier": 0.2276144849234467,
+      "brier": 0.22761449221496424,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "limited": {
       "samples": 2630,
       "validated": true,
       "test_samples": 526,
-      "brier": 0.23555766523782382,
+      "brier": 0.23555766492897093,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "newcomer": {
       "samples": 1690,
       "validated": true,
       "test_samples": 338,
-      "brier": 0.23741591285469069,
+      "brier": 0.23741591285469063,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "debut": {
@@ -43,7 +43,7 @@
     "samples": 8673,
     "validated": true,
     "test_samples": 4337,
-    "log_loss": 0.9675568077168069,
+    "log_loss": 0.9675568077168135,
     "baseline_log_loss": 1.0140946156383055
   },
   "finish_model": {
@@ -286,8 +286,8 @@
         "current_next_matched": 0
       },
       "bet365 NJ": {
-        "ufc_events": 21,
-        "current_next_matched": 16
+        "ufc_events": 22,
+        "current_next_matched": 17
       }
     },
     "provider_events": 66,
@@ -625,17 +625,19 @@
     "matched_fights": 44,
     "explicit_market_retry_count": 0,
     "partial_market_recovery": {
-      "requested": 5,
+      "requested": 6,
       "batches": 1,
       "improved": 0,
       "errors": {},
       "events": {
         "77364218": {
           "before": [
-            "moneyline"
+            "moneyline",
+            "total"
           ],
           "returned": [
-            "moneyline"
+            "moneyline",
+            "total"
           ],
           "accepted": false
         },
@@ -665,6 +667,15 @@
           ],
           "accepted": false
         },
+        "75480936": {
+          "before": [
+            "moneyline"
+          ],
+          "returned": [
+            "moneyline"
+          ],
+          "accepted": false
+        },
         "77426592": {
           "before": [
             "moneyline"
@@ -686,7 +697,7 @@
       }
     },
     "snapshots": 44,
-    "snapshots_with_bookmakers": 18,
+    "snapshots_with_bookmakers": 19,
     "fight_market_coverage": {
       "77364218": {
         "fighter_a": "Robert Bryczek",
@@ -710,13 +721,14 @@
           },
           "bet365 NJ": {
             "market_labels": [
-              "ML"
+              "ML",
+              "Totals"
             ],
             "numbered_home": null,
             "parsed_counts": {
               "moneyline": 2,
               "spread": 0,
-              "total": 0,
+              "total": 2,
               "ko": 0,
               "submission": 0,
               "decision": 0,
@@ -1319,7 +1331,24 @@
       "75480936": {
         "fighter_a": "Brandon Moreno",
         "fighter_b": "Charles Johnson",
-        "books": {}
+        "books": {
+          "bet365 NJ": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          }
+        }
       },
       "77426592": {
         "fighter_a": "Sergei Pavlovich",
@@ -1398,8 +1427,8 @@
         }
       }
     },
-    "quoted_fights": 18,
-    "quotes": 337,
+    "quoted_fights": 19,
+    "quotes": 341,
     "observed_markets": [
       "Fight to Go the Distance",
       "ML",
@@ -1470,72 +1499,6 @@
         {
           "label": "Yes",
           "under": "1.950",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        }
-      ],
-      "bet365 NJ | Fight to Go the Distance": [
-        {
-          "label": "No",
-          "under": "1.86",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "1.86",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.76",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "2.00",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.25",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "3.80",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "2.00",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "1.76",
           "row_keys": [
             "label",
             "under"
@@ -1673,17 +1636,83 @@
             "label"
           ]
         }
+      ],
+      "bet365 NJ | Fight to Go the Distance": [
+        {
+          "label": "No",
+          "under": "1.86",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "1.86",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.76",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "2.00",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.25",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "3.80",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "2.00",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "1.76",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        }
       ]
     },
     "numbered_label_orientation": {
-      "unresolved": 11,
+      "unresolved": 12,
       "1_home": 7
     },
     "status": "ok",
     "market_counts": {
-      "moneyline": 66,
+      "moneyline": 68,
       "spread": 24,
-      "total": 78,
+      "total": 80,
       "ko": 14,
       "submission": 14,
       "decision": 26,
@@ -1693,10 +1722,8 @@
     "espn_fallback": {
       "requested": 18,
       "explicitly_oriented": 18,
-      "quoted_fights": 1,
-      "market_counts": {
-        "total": 2
-      },
+      "quoted_fights": 0,
+      "market_counts": {},
       "prop_collections_requested": 11,
       "prop_types": [
         "Fight To Go The Distance"
@@ -1714,8 +1741,8 @@
         "600061401": "HTTPError"
       }
     },
-    "combined_quoted_fights": 18,
-    "combined_quotes": 339,
+    "combined_quoted_fights": 19,
+    "combined_quotes": 341,
     "combined_status": "ok"
   },
   "slates": [
