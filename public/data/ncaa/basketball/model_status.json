@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T13:42:03.033186+00:00",
+  "generated_at": "2026-12-03T15:08:11.359061+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -30,9 +30,6 @@
     "matched": 44,
     "market_games": 44,
     "event_leagues": {
-      "russia-russian-cup-women": 2,
-      "belarus-championship-group-a": 4,
-      "qatar-qbl": 5,
       "international-eurocup-women-group-f": 1,
       "usa-ncaa-women": 111,
       "lithuania-nkl": 18,
@@ -46,7 +43,8 @@
       "czechia-nbl": 6,
       "montenegro-i-a-mckl": 11,
       "international-european-north-basketball-league-group-b": 1,
-      "denmark-kvindebasketligaen": 1,
+      "qatar-qbl": 4,
+      "denmark-kvindebasketligaen": 2,
       "denmark-basketligaen": 1,
       "international-eurocup-women-group-h": 1,
       "international-euroleague": 10,
@@ -145,6 +143,7 @@
       "japan-b-league-one": 11,
       "new-zealand-tauihi-league-women-playoffs": 1,
       "belarus-championship-group-b": 1,
+      "belarus-championship-group-a": 3,
       "turkiye-super-lig": 4,
       "cyprus-division-a": 2,
       "kazakhstan-national-league": 2,
@@ -163,7 +162,7 @@
       "france-u21-espoirs-elite": 8,
       "sweden-svenska-basketligan-women": 5,
       "switzerland-nlb": 5,
-      "netherlands-eredivisie-women": 1,
+      "netherlands-eredivisie-women": 2,
       "england-slb-women": 3,
       "norway-blno": 3,
       "bosnia-and-herzegovina-1-division-women": 9,
@@ -178,7 +177,7 @@
       "czechia-zbl-women": 2,
       "croatia-prva-liga": 6,
       "spain-liga-femenina-women": 6,
-      "italy-serie-b-group-b": 1,
+      "italy-serie-b-group-b": 2,
       "portugal-proliga": 7,
       "portugal-campeonato-nacional-liga-feminina": 1,
       "kosovo-superliga": 2,
@@ -201,18 +200,103 @@
       "norway-blno-women": 1,
       "italy-serie-a": 1,
       "croatia-a1-liga-women": 1,
-      "italy-serie-b-group-a": 1,
+      "italy-serie-b-group-a": 2,
       "france-lfb-women": 1,
       "italy-serie-a2": 3,
       "brazil-paulista-divisao-especial-women-playoffs": 1,
       "international-liga-sudamericana-knockout-stage": 1
     }
   },
-  "injury_status": "provider_reported",
+  "injury_status": "unavailable",
+  "injury_coverage": {
+    "sources": {
+      "espn": {
+        "status": "empty",
+        "rows": 0
+      },
+      "action_network": {
+        "status": "unavailable",
+        "error": "ValueError"
+      }
+    },
+    "team_requests": 24,
+    "team_errors": 24,
+    "reported_players": 0,
+    "scope": "Reported availability only; missing players are not confirmed healthy."
+  },
   "slate_games": [
     29,
     21
   ],
+  "ats_coverage": {
+    "2026": {
+      "status": "cached",
+      "matched_teams": 339,
+      "source_teams": 364,
+      "as_of": "2026-12-03T14:51:16.993141+00:00",
+      "unmatched": [
+        "Abl Christian",
+        "Albany",
+        "CS Northridge",
+        "E Carolina",
+        "E Tennessee St",
+        "E Texas A&M",
+        "Florida Intl",
+        "Georgia So",
+        "Illinois Chicago",
+        "J Madison",
+        "LIU",
+        "Loyola Mymt",
+        "Maryland ES",
+        "Middle Tenn",
+        "Mt St Mary's",
+        "N Iowa",
+        "NC Asheville",
+        "NC Wilmington",
+        "NW State",
+        "S Utah",
+        "SE Missouri St",
+        "Seattle",
+        "Tenn Tech",
+        "UCSD",
+        "W Georgia"
+      ]
+    },
+    "2027": {
+      "status": "ok",
+      "matched_teams": 339,
+      "source_teams": 365,
+      "as_of": "2026-12-03T15:08:10.281106+00:00",
+      "unmatched": [
+        "Abl Christian",
+        "Albany",
+        "CS Northridge",
+        "E Carolina",
+        "E Tennessee St",
+        "E Texas A&M",
+        "Florida Intl",
+        "Georgia So",
+        "Illinois Chicago",
+        "J Madison",
+        "LIU",
+        "Loyola Mymt",
+        "Maryland ES",
+        "Middle Tenn",
+        "Mt St Mary's",
+        "N Iowa",
+        "NC Asheville",
+        "NC Wilmington",
+        "NW State",
+        "S Utah",
+        "SE Missouri St",
+        "Seattle",
+        "Tenn Tech",
+        "UCSD",
+        "W Florida",
+        "W Georgia"
+      ]
+    }
+  },
   "player_history": {
     "source": "ESPN historical player box scores via SportsDataverse",
     "status": "ok",

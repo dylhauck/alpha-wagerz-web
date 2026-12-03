@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T13:42:00.852576+00:00",
+  "generated_at": "2026-12-03T15:08:09.434383+00:00",
   "league": "NCAA Football",
   "current_season": "2026",
   "last_season": "2025",
@@ -7,36 +7,24 @@
   "calibrated": false,
   "slate_date": "2026-12-04",
   "game_count": 5,
-  "injuries": [
-    {
-      "player_id": "",
-      "player_name": "Kahleil Jackson",
-      "team": "FLA",
-      "status": "Out",
-      "detail": "Jackson still hasn't seen the field during his freshman season, but he won't be suited up for Saturday's game. The reason for his absence isn't yet known.",
-      "position": "WR",
-      "source": "ESPN college"
+  "injuries": [],
+  "status": "unavailable",
+  "coverage": {
+    "sources": {
+      "espn": {
+        "status": "empty",
+        "rows": 0
+      },
+      "action_network": {
+        "status": "unavailable",
+        "error": "ValueError"
+      }
     },
-    {
-      "player_id": "",
-      "player_name": "Braylen Walker",
-      "team": "RICE",
-      "status": "Active",
-      "detail": "Walker, a true freshman, was seeing his first action. Rice decided to get a look at the future in this game. AJ Padgett, also a true freshman, got his first career start. Notably, though, both Padgett and Walker retained their redshirts.",
-      "position": "WR",
-      "source": "ESPN college"
-    },
-    {
-      "player_id": "",
-      "player_name": "Will Bettridge",
-      "team": "UVA",
-      "status": "Active",
-      "detail": "Bettridge made all four field goals he attempted in the win Saturday. The kicker has made seven of nine field goal attempts so far this season after taking over the starting job five weeks ago.",
-      "position": "PK",
-      "source": "ESPN college"
-    }
-  ],
-  "status": "provider_reported",
+    "team_requests": 20,
+    "team_errors": 20,
+    "reported_players": 0,
+    "scope": "Reported availability only; missing players are not confirmed healthy."
+  },
   "games": [
     {
       "game_id": "401869535",
