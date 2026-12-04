@@ -618,26 +618,11 @@
     "matched_fights": 44,
     "explicit_market_retry_count": 0,
     "partial_market_recovery": {
-      "requested": 5,
+      "requested": 4,
       "batches": 1,
       "improved": 0,
       "errors": {},
       "events": {
-        "77364218": {
-          "before": [
-            "distance",
-            "moneyline",
-            "round",
-            "total"
-          ],
-          "returned": [
-            "distance",
-            "moneyline",
-            "round",
-            "total"
-          ],
-          "accepted": false
-        },
         "76883464": {
           "before": [
             "moneyline"
@@ -705,19 +690,21 @@
             "market_labels": [
               "Fight to Go the Distance",
               "ML",
+              "Method of Victory",
               "Round Betting",
+              "Spread",
               "Totals"
             ],
-            "numbered_home": null,
+            "numbered_home": true,
             "parsed_counts": {
               "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
+              "spread": 2,
+              "total": 2,
+              "ko": 2,
+              "submission": 2,
+              "decision": 4,
               "distance": 2,
-              "round": 3
+              "round": 9
             }
           }
         }
@@ -1453,7 +1440,7 @@
       }
     },
     "quoted_fights": 20,
-    "quotes": 422,
+    "quotes": 436,
     "observed_markets": [
       "Fight to Go the Distance",
       "ML",
@@ -1530,69 +1517,69 @@
           ]
         }
       ],
-      "bet365 NJ | Fight to Go the Distance": [
+      "bet365 NJ | Method of Victory": [
         {
-          "label": "No",
-          "under": "1.50",
+          "label": "By Decision or Technical Decision (1)",
+          "home": "3.35",
           "row_keys": [
-            "label",
-            "under"
+            "home",
+            "label"
           ]
         },
         {
-          "label": "Yes",
-          "under": "2.55",
+          "label": "By Decision or Technical Decision (2)",
+          "home": "8.50",
           "row_keys": [
-            "label",
-            "under"
+            "home",
+            "label"
           ]
         },
         {
-          "label": "No",
-          "under": "1.86",
+          "label": "By KO, TKO or DQ (1)",
+          "home": "2.15",
           "row_keys": [
-            "label",
-            "under"
+            "home",
+            "label"
           ]
         },
         {
-          "label": "Yes",
-          "under": "1.86",
+          "label": "By KO, TKO or DQ (2)",
+          "home": "5.00",
           "row_keys": [
-            "label",
-            "under"
+            "home",
+            "label"
           ]
         },
         {
-          "label": "No",
-          "under": "1.76",
+          "label": "By Submission (1)",
+          "home": "15.00",
           "row_keys": [
-            "label",
-            "under"
+            "home",
+            "label"
           ]
         },
         {
-          "label": "Yes",
-          "under": "2.00",
+          "label": "By Submission (2)",
+          "home": "26.00",
           "row_keys": [
-            "label",
-            "under"
+            "home",
+            "label"
           ]
         },
         {
-          "label": "No",
-          "under": "1.25",
+          "label": "Draw",
+          "home": "81.00",
           "row_keys": [
-            "label",
-            "under"
+            "home",
+            "label"
           ]
         },
         {
-          "label": "Yes",
-          "under": "3.80",
+          "label": "By Decision or Technical Decision (1)",
+          "home": "3.40",
           "row_keys": [
-            "label",
-            "under"
+            "home",
+            "label"
           ]
         }
       ],
@@ -1662,94 +1649,94 @@
           ]
         }
       ],
-      "bet365 NJ | Method of Victory": [
+      "bet365 NJ | Fight to Go the Distance": [
         {
-          "label": "By Decision or Technical Decision (1)",
-          "home": "3.40",
+          "label": "No",
+          "under": "1.50",
           "row_keys": [
-            "home",
-            "label"
+            "label",
+            "under"
           ]
         },
         {
-          "label": "By Decision or Technical Decision (2)",
-          "home": "3.75",
+          "label": "Yes",
+          "under": "2.55",
           "row_keys": [
-            "home",
-            "label"
+            "label",
+            "under"
           ]
         },
         {
-          "label": "By KO, TKO or DQ (1)",
-          "home": "2.65",
+          "label": "No",
+          "under": "1.86",
           "row_keys": [
-            "home",
-            "label"
+            "label",
+            "under"
           ]
         },
         {
-          "label": "By KO, TKO or DQ (2)",
-          "home": "13.50",
+          "label": "Yes",
+          "under": "1.86",
           "row_keys": [
-            "home",
-            "label"
+            "label",
+            "under"
           ]
         },
         {
-          "label": "By Submission (1)",
-          "home": "21.00",
+          "label": "No",
+          "under": "1.76",
           "row_keys": [
-            "home",
-            "label"
+            "label",
+            "under"
           ]
         },
         {
-          "label": "By Submission (2)",
-          "home": "8.50",
+          "label": "Yes",
+          "under": "2.00",
           "row_keys": [
-            "home",
-            "label"
+            "label",
+            "under"
           ]
         },
         {
-          "label": "Draw",
-          "home": "81.00",
+          "label": "No",
+          "under": "1.25",
           "row_keys": [
-            "home",
-            "label"
+            "label",
+            "under"
           ]
         },
         {
-          "label": "By Decision or Technical Decision (1)",
-          "home": "3.00",
+          "label": "Yes",
+          "under": "3.80",
           "row_keys": [
-            "home",
-            "label"
+            "label",
+            "under"
           ]
         }
       ]
     },
     "numbered_label_orientation": {
-      "unresolved": 12,
-      "1_home": 8
+      "1_home": 9,
+      "unresolved": 11
     },
     "status": "ok",
     "market_counts": {
       "moneyline": 72,
-      "spread": 26,
-      "total": 104,
-      "ko": 16,
-      "submission": 16,
-      "decision": 32,
+      "spread": 28,
+      "total": 102,
+      "ko": 18,
+      "submission": 18,
+      "decision": 36,
       "distance": 54,
-      "round": 102
+      "round": 108
     },
     "espn_fallback": {
-      "requested": 15,
-      "explicitly_oriented": 15,
+      "requested": 14,
+      "explicitly_oriented": 14,
       "quoted_fights": 0,
       "market_counts": {},
-      "prop_collections_requested": 10,
+      "prop_collections_requested": 9,
       "prop_types": [
         "Fight To Go The Distance"
       ],
@@ -1759,7 +1746,7 @@
       "errors": {}
     },
     "espn_card_fallback": {
-      "requested_fights": 15,
+      "requested_fights": 14,
       "quoted_fights": 0,
       "errors": {
         "600062700": "HTTPError",
@@ -1767,7 +1754,7 @@
       }
     },
     "combined_quoted_fights": 20,
-    "combined_quotes": 422,
+    "combined_quotes": 436,
     "combined_status": "ok"
   },
   "slates": [
