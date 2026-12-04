@@ -237,7 +237,7 @@
       "Sean Brady",
       "Gabriel Bonfim"
     ],
-    "cached_profiles": 3,
+    "cached_profiles": 4,
     "attempted_profiles": 111,
     "cohorts": {
       "newcomer": {
@@ -623,17 +623,15 @@
       "improved": 0,
       "errors": {},
       "events": {
-        "76673204": {
+        "77364218": {
           "before": [
             "distance",
-            "method",
             "moneyline",
             "round",
             "total"
           ],
           "returned": [
             "distance",
-            "method",
             "moneyline",
             "round",
             "total"
@@ -707,21 +705,19 @@
             "market_labels": [
               "Fight to Go the Distance",
               "ML",
-              "Method of Victory",
               "Round Betting",
-              "Spread",
               "Totals"
             ],
-            "numbered_home": true,
+            "numbered_home": null,
             "parsed_counts": {
               "moneyline": 2,
-              "spread": 2,
+              "spread": 0,
               "total": 4,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
               "distance": 2,
-              "round": 9
+              "round": 3
             }
           }
         }
@@ -975,20 +971,22 @@
           "bet365 NJ": {
             "market_labels": [
               "Fight to Go the Distance",
+              "ML",
               "Method of Victory",
               "Round Betting",
+              "Spread",
               "Totals"
             ],
-            "numbered_home": null,
+            "numbered_home": true,
             "parsed_counts": {
-              "moneyline": 0,
-              "spread": 0,
+              "moneyline": 2,
+              "spread": 2,
               "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
+              "ko": 2,
+              "submission": 2,
+              "decision": 4,
               "distance": 2,
-              "round": 3
+              "round": 9
             }
           }
         }
@@ -1455,7 +1453,7 @@
       }
     },
     "quoted_fights": 20,
-    "quotes": 420,
+    "quotes": 422,
     "observed_markets": [
       "Fight to Go the Distance",
       "ML",
@@ -1532,72 +1530,6 @@
           ]
         }
       ],
-      "bet365 NJ | Round Betting": [
-        {
-          "label": "Draw",
-          "home": "81.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Points (1)",
-          "home": "3.35",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Points (2)",
-          "home": "8.50",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 1 (1)",
-          "home": "3.90",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 1 (2)",
-          "home": "9.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 1 (Either)",
-          "home": "2.95",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 2 (1)",
-          "home": "5.50",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 2 (2)",
-          "home": "13.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        }
-      ],
       "bet365 NJ | Fight to Go the Distance": [
         {
           "label": "No",
@@ -1664,9 +1596,17 @@
           ]
         }
       ],
-      "bet365 NJ | Method of Victory": [
+      "bet365 NJ | Round Betting": [
         {
-          "label": "By Decision or Technical Decision (1)",
+          "label": "Draw",
+          "home": "81.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Points (1)",
           "home": "3.35",
           "row_keys": [
             "home",
@@ -1674,7 +1614,7 @@
           ]
         },
         {
-          "label": "By Decision or Technical Decision (2)",
+          "label": "Points (2)",
           "home": "8.50",
           "row_keys": [
             "home",
@@ -1682,8 +1622,66 @@
           ]
         },
         {
+          "label": "Round 1 (1)",
+          "home": "3.90",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (2)",
+          "home": "9.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (Either)",
+          "home": "2.95",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 2 (1)",
+          "home": "5.50",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 2 (2)",
+          "home": "13.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        }
+      ],
+      "bet365 NJ | Method of Victory": [
+        {
+          "label": "By Decision or Technical Decision (1)",
+          "home": "3.40",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "By Decision or Technical Decision (2)",
+          "home": "3.75",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
           "label": "By KO, TKO or DQ (1)",
-          "home": "2.15",
+          "home": "2.65",
           "row_keys": [
             "home",
             "label"
@@ -1691,7 +1689,7 @@
         },
         {
           "label": "By KO, TKO or DQ (2)",
-          "home": "5.00",
+          "home": "13.50",
           "row_keys": [
             "home",
             "label"
@@ -1699,7 +1697,7 @@
         },
         {
           "label": "By Submission (1)",
-          "home": "15.00",
+          "home": "21.00",
           "row_keys": [
             "home",
             "label"
@@ -1707,7 +1705,7 @@
         },
         {
           "label": "By Submission (2)",
-          "home": "26.00",
+          "home": "8.50",
           "row_keys": [
             "home",
             "label"
@@ -1723,7 +1721,7 @@
         },
         {
           "label": "By Decision or Technical Decision (1)",
-          "home": "3.40",
+          "home": "3.00",
           "row_keys": [
             "home",
             "label"
@@ -1732,12 +1730,12 @@
       ]
     },
     "numbered_label_orientation": {
-      "1_home": 8,
-      "unresolved": 12
+      "unresolved": 12,
+      "1_home": 8
     },
     "status": "ok",
     "market_counts": {
-      "moneyline": 70,
+      "moneyline": 72,
       "spread": 26,
       "total": 104,
       "ko": 16,
@@ -1769,7 +1767,7 @@
       }
     },
     "combined_quoted_fights": 20,
-    "combined_quotes": 420,
+    "combined_quotes": 422,
     "combined_status": "ok"
   },
   "slates": [
