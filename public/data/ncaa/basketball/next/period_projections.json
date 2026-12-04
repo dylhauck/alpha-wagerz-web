@@ -1,406 +1,2431 @@
 {
-  "generated_at": "2026-12-03T18:36:47.007316+00:00",
+  "generated_at": "2026-12-04T13:35:26.742015+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
   "model_version": "college-scoring-baseline-v1",
   "calibrated": false,
-  "slate_date": "2026-12-04",
-  "game_count": 21,
+  "slate_date": "2026-12-05",
+  "game_count": 121,
   "games": [
     {
-      "game_id": "401926079",
-      "away": "JVCU",
-      "home": "PV",
+      "game_id": "401909745",
+      "away": "ARIZ",
+      "home": "SJU",
+      "periods": {
+        "1st Half": {
+          "away_points": 33.02,
+          "home_points": 42.87,
+          "away_win_probability": 0.18330369999999999,
+          "home_win_probability": 0.8166962999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 34.89,
+          "home_points": 46.36,
+          "away_win_probability": 0.13015000000000002,
+          "home_win_probability": 0.86985,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401918951",
+      "away": "LOU",
+      "home": "MICH",
+      "periods": {
+        "1st Half": {
+          "away_points": 40.1,
+          "home_points": 36.46,
+          "away_win_probability": 0.6306952,
+          "home_win_probability": 0.36930480000000004,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 39.29,
+          "home_points": 41.36,
+          "away_win_probability": 0.4194766,
+          "home_win_probability": 0.5805234,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401909754",
+      "away": "MEM",
+      "home": "BAY",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.49,
+          "home_points": 43.74,
+          "away_win_probability": 0.09586209999999999,
+          "home_win_probability": 0.9041379,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 36.12,
+          "home_points": 44.05,
+          "away_win_probability": 0.2180531,
+          "home_win_probability": 0.7819468999999999,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401909700",
+      "away": "DAY",
+      "home": "FSU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.52,
+          "home_points": 42.19,
+          "away_win_probability": 0.1227607,
+          "home_win_probability": 0.8772392999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 34.82,
+          "home_points": 44.72,
+          "away_win_probability": 0.16564820000000002,
+          "home_win_probability": 0.8343518,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401909538",
+      "away": "PROV",
+      "home": "URI",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.23,
+          "home_points": 39.62,
+          "away_win_probability": 0.14835330000000002,
+          "home_win_probability": 0.8516467,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 33.28,
+          "home_points": 43.47,
+          "away_win_probability": 0.1587671,
+          "home_win_probability": 0.8412329,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401906809",
+      "away": "ASU",
+      "home": "OU",
+      "periods": {
+        "1st Half": {
+          "away_points": 36.23,
+          "home_points": 33.38,
+          "away_win_probability": 0.6028439,
+          "home_win_probability": 0.39715609999999996,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 37.65,
+          "home_points": 38.54,
+          "away_win_probability": 0.46541849999999996,
+          "home_win_probability": 0.5345815,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401911265",
+      "away": "FAU",
+      "home": "SBU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.42,
+          "home_points": 41.26,
+          "away_win_probability": 0.1391181,
+          "home_win_probability": 0.8608819,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.21,
+          "home_points": 44.75,
+          "away_win_probability": 0.1744474,
+          "home_win_probability": 0.8255526000000001,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401909497",
+      "away": "NEB",
+      "home": "CREI",
+      "periods": {
+        "1st Half": {
+          "away_points": 33.55,
+          "home_points": 41.21,
+          "away_win_probability": 0.2412533,
+          "home_win_probability": 0.7587467,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.51,
+          "home_points": 43.23,
+          "away_win_probability": 0.2242163,
+          "home_win_probability": 0.7757837000000001,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401926797",
+      "away": "CTDM",
+      "home": "LIB",
       "periods": {}
     },
     {
-      "game_id": "401911708",
-      "away": "GRAM",
-      "home": "TNST",
+      "game_id": "401923308",
+      "away": "STBK",
+      "home": "ME",
       "periods": {
         "1st Half": {
-          "away_points": 37.22,
-          "home_points": 36.92,
-          "away_win_probability": 0.5111846,
-          "home_win_probability": 0.4888154,
-          "sample_games": 6
+          "away_points": 26.98,
+          "home_points": 36.97,
+          "away_win_probability": 0.1799915,
+          "home_win_probability": 0.8200085,
+          "sample_games": 8
         },
         "2nd Half": {
-          "away_points": 40.67,
-          "home_points": 41.38,
-          "away_win_probability": 0.4722786,
-          "home_win_probability": 0.5277214,
-          "sample_games": 6
+          "away_points": 37.65,
+          "home_points": 40.97,
+          "away_win_probability": 0.37252090000000004,
+          "home_win_probability": 0.6274791,
+          "sample_games": 8
         }
       }
     },
     {
-      "game_id": "401924706",
-      "away": "COLU",
-      "home": "NHVN",
+      "game_id": "401921805",
+      "away": "APP",
+      "home": "UK",
       "periods": {
         "1st Half": {
-          "away_points": 27.21,
-          "home_points": 37.2,
-          "away_win_probability": 0.1776685,
-          "home_win_probability": 0.8223315,
+          "away_points": 31.11,
+          "home_points": 38.95,
+          "away_win_probability": 0.2364882,
+          "home_win_probability": 0.7635118,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 33.37,
+          "home_points": 42.14,
+          "away_win_probability": 0.1948928,
+          "home_win_probability": 0.8051072,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401921033",
+      "away": "JCSU",
+      "home": "GASO",
+      "periods": {}
+    },
+    {
+      "game_id": "401919852",
+      "away": "HC",
+      "home": "STO",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.05,
+          "home_points": 43.44,
+          "away_win_probability": 0.0792798,
+          "home_win_probability": 0.9207202,
           "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 33.21,
+          "home_points": 40.5,
+          "away_win_probability": 0.2370843,
+          "home_win_probability": 0.7629157,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401919213",
+      "away": "YSU",
+      "home": "RMU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.3,
+          "home_points": 40.55,
+          "away_win_probability": 0.1514028,
+          "home_win_probability": 0.8485971999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 35.49,
+          "home_points": 41.61,
+          "away_win_probability": 0.27422630000000003,
+          "home_win_probability": 0.7257737,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401919210",
+      "away": "NKU",
+      "home": "DETM",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.91,
+          "home_points": 39.81,
+          "away_win_probability": 0.23448039999999998,
+          "home_win_probability": 0.7655196,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 37.19,
+          "home_points": 42.77,
+          "away_win_probability": 0.2920107,
+          "home_win_probability": 0.7079892999999999,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401911821",
+      "away": "ETSU",
+      "home": "VMI",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.36,
+          "home_points": 41.44,
+          "away_win_probability": 0.1341964,
+          "home_win_probability": 0.8658036,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 36.11,
+          "home_points": 41.57,
+          "away_win_probability": 0.29619599999999996,
+          "home_win_probability": 0.703804,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911820",
+      "away": "CIT",
+      "home": "WCU",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.87,
+          "home_points": 41.94,
+          "away_win_probability": 0.1781403,
+          "home_win_probability": 0.8218597,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 34.53,
+          "home_points": 45.08,
+          "away_win_probability": 0.150433,
+          "home_win_probability": 0.849567,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911397",
+      "away": "QUC",
+      "home": "GWEB",
+      "periods": {
+        "1st Half": {
+          "away_points": 33.23,
+          "home_points": 43.16,
+          "away_win_probability": 0.1815723,
+          "home_win_probability": 0.8184277,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 35.74,
+          "home_points": 46.11,
+          "away_win_probability": 0.1545629,
+          "home_win_probability": 0.8454371,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911041",
+      "away": "EMU",
+      "home": "BALL",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.46,
+          "home_points": 37.72,
+          "away_win_probability": 0.198153,
+          "home_win_probability": 0.8018470000000001,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 34.05,
+          "home_points": 41.68,
+          "away_win_probability": 0.22721270000000002,
+          "home_win_probability": 0.7727873,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401921812",
+      "away": "HOF",
+      "home": "LSU",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.16,
+          "home_points": 42.44,
+          "away_win_probability": 0.0953493,
+          "home_win_probability": 0.9046506999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 32.03,
+          "home_points": 43.83,
+          "away_win_probability": 0.12359149999999999,
+          "home_win_probability": 0.8764085,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401929278",
+      "away": "LAS",
+      "home": "DREX",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.81,
+          "home_points": 38.83,
+          "away_win_probability": 0.2311722,
+          "home_win_probability": 0.7688278,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 33.77,
+          "home_points": 43.45,
+          "away_win_probability": 0.1709338,
+          "home_win_probability": 0.8290662000000001,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401929041",
+      "away": "OMA",
+      "home": "LIN",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.72,
+          "home_points": 42.23,
+          "away_win_probability": 0.1080072,
+          "home_win_probability": 0.8919928,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 33.53,
+          "home_points": 42.8,
+          "away_win_probability": 0.18151630000000002,
+          "home_win_probability": 0.8184837,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401927370",
+      "away": "WKU",
+      "home": "EVAN",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.43,
+          "home_points": 39.48,
+          "away_win_probability": 0.2035207,
+          "home_win_probability": 0.7964793,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 36.7,
+          "home_points": 43.5,
+          "away_win_probability": 0.2521514,
+          "home_win_probability": 0.7478486,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401926759",
+      "away": "MONM",
+      "home": "LEH",
+      "periods": {
+        "1st Half": {
+          "away_points": 26.58,
+          "home_points": 42.62,
+          "away_win_probability": 0.0709454,
+          "home_win_probability": 0.9290546000000001,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 33.26,
+          "home_points": 43.67,
+          "away_win_probability": 0.15332679999999999,
+          "home_win_probability": 0.8466732,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401922286",
+      "away": "UPST",
+      "home": "NCCU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.21,
+          "home_points": 41.59,
+          "away_win_probability": 0.1284188,
+          "home_win_probability": 0.8715812,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 33.51,
+          "home_points": 43.37,
+          "away_win_probability": 0.1666311,
+          "home_win_probability": 0.8333689,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401922255",
+      "away": "PCC",
+      "home": "UWF",
+      "periods": {}
+    },
+    {
+      "game_id": "401922226",
+      "away": "FLO",
+      "home": "UNF",
+      "periods": {}
+    },
+    {
+      "game_id": "401921160",
+      "away": "NCAT",
+      "home": "UMES",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.71,
+          "home_points": 36.95,
+          "away_win_probability": 0.28369900000000003,
+          "home_win_probability": 0.716301,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.66,
+          "home_points": 40.06,
+          "away_win_probability": 0.3329482,
+          "home_win_probability": 0.6670518,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401921109",
+      "away": "EIU",
+      "home": "BELL",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.01,
+          "home_points": 41.4,
+          "away_win_probability": 0.1099677,
+          "home_win_probability": 0.8900323,
+          "sample_games": 10
         },
         "2nd Half": {
           "away_points": 34.65,
-          "home_points": 41.3,
-          "away_win_probability": 0.2558277,
-          "home_win_probability": 0.7441723,
+          "home_points": 43.44,
+          "away_win_probability": 0.1941656,
+          "home_win_probability": 0.8058344,
+          "sample_games": 10
+        }
+      }
+    },
+    {
+      "game_id": "401921089",
+      "away": "UMBC",
+      "home": "DSU",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.22,
+          "home_points": 40.12,
+          "away_win_probability": 0.1380057,
+          "home_win_probability": 0.8619943000000001,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 33.49,
+          "home_points": 43.0,
+          "away_win_probability": 0.1753068,
+          "home_win_probability": 0.8246932,
           "sample_games": 9
         }
       }
     },
     {
-      "game_id": "401911314",
-      "away": "BRWN",
-      "home": "BRY",
+      "game_id": "401920979",
+      "away": "BRES",
+      "home": "UTC",
+      "periods": {}
+    },
+    {
+      "game_id": "401920967",
+      "away": "PRES",
+      "home": "MORE",
       "periods": {
         "1st Half": {
-          "away_points": 29.64,
-          "home_points": 38.41,
-          "away_win_probability": 0.2085425,
-          "home_win_probability": 0.7914575,
+          "away_points": 30.93,
+          "home_points": 43.06,
+          "away_win_probability": 0.1330679,
+          "home_win_probability": 0.8669321,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 37.51,
+          "home_points": 43.65,
+          "away_win_probability": 0.2734544,
+          "home_win_probability": 0.7265456,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401920908",
+      "away": "YALE",
+      "home": "DEL",
+      "periods": {
+        "1st Half": {
+          "away_points": 27.86,
+          "home_points": 39.54,
+          "away_win_probability": 0.1423294,
+          "home_win_probability": 0.8576706000000001,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 32.77,
+          "home_points": 42.59,
+          "away_win_probability": 0.167691,
+          "home_win_probability": 0.8323090000000001,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401920851",
+      "away": "STMN",
+      "home": "BUCK",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.28,
+          "home_points": 38.86,
+          "away_win_probability": 0.2733797,
+          "home_win_probability": 0.7266203,
           "sample_games": 10
+        },
+        "2nd Half": {
+          "away_points": 38.28,
+          "home_points": 41.18,
+          "away_win_probability": 0.3882508,
+          "home_win_probability": 0.6117492,
+          "sample_games": 10
+        }
+      }
+    },
+    {
+      "game_id": "401920820",
+      "away": "UIW",
+      "home": "SELA",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.92,
+          "home_points": 41.57,
+          "away_win_probability": 0.1647624,
+          "home_win_probability": 0.8352375999999999,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.36,
+          "home_points": 41.29,
+          "away_win_probability": 0.2802762,
+          "home_win_probability": 0.7197238,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401920777",
+      "away": "COR",
+      "home": "COLG",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.59,
+          "home_points": 41.41,
+          "away_win_probability": 0.1607995,
+          "home_win_probability": 0.8392005,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 34.17,
+          "home_points": 42.04,
+          "away_win_probability": 0.2201232,
+          "home_win_probability": 0.7798767999999999,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401920744",
+      "away": "NORF",
+      "home": "CAM",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.2,
+          "home_points": 40.65,
+          "away_win_probability": 0.1270055,
+          "home_win_probability": 0.8729944999999999,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 34.09,
+          "home_points": 44.56,
+          "away_win_probability": 0.1522579,
+          "home_win_probability": 0.8477420999999999,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401919831",
+      "away": "MERC",
+      "home": "MORG",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.62,
+          "home_points": 40.79,
+          "away_win_probability": 0.1325528,
+          "home_win_probability": 0.8674472,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 32.48,
+          "home_points": 41.88,
+          "away_win_probability": 0.17832979999999998,
+          "home_win_probability": 0.8216701999999999,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401919811",
+      "away": "LIU",
+      "home": "GW",
+      "periods": {
+        "1st Half": {
+          "away_points": 27.84,
+          "home_points": 42.12,
+          "away_win_probability": 0.0953493,
+          "home_win_probability": 0.9046506999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 30.85,
+          "home_points": 45.97,
+          "away_win_probability": 0.069025,
+          "home_win_probability": 0.930975,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401919739",
+      "away": "ILST",
+      "home": "CHST",
+      "periods": {
+        "1st Half": {
+          "away_points": 34.04,
+          "home_points": 37.52,
+          "away_win_probability": 0.375219,
+          "home_win_probability": 0.624781,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 35.63,
+          "home_points": 40.59,
+          "away_win_probability": 0.3132574,
+          "home_win_probability": 0.6867426000000001,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401919212",
+      "away": "CLE",
+      "home": "PFW",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.37,
+          "home_points": 43.26,
+          "away_win_probability": 0.1015927,
+          "home_win_probability": 0.8984072999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 34.24,
+          "home_points": 43.79,
+          "away_win_probability": 0.1745167,
+          "home_win_probability": 0.8254833,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401919211",
+      "away": "OAK",
+      "home": "IUIN",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.1,
+          "home_points": 44.0,
+          "away_win_probability": 0.08605750000000001,
+          "home_win_probability": 0.9139425,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 33.77,
+          "home_points": 45.79,
+          "away_win_probability": 0.1191638,
+          "home_win_probability": 0.8808362,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401919209",
+      "away": "WRST",
+      "home": "GB",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.99,
+          "home_points": 38.56,
+          "away_win_probability": 0.2438025,
+          "home_win_probability": 0.7561975,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 35.47,
+          "home_points": 42.34,
+          "away_win_probability": 0.25003949999999997,
+          "home_win_probability": 0.7499604999999999,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401919051",
+      "away": "TCU",
+      "home": "ND",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.46,
+          "home_points": 42.81,
+          "away_win_probability": 0.17166889999999999,
+          "home_win_probability": 0.8283311000000001,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.7,
+          "home_points": 43.32,
+          "away_win_probability": 0.22736450000000002,
+          "home_win_probability": 0.7726354999999999,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401918981",
+      "away": "RAD",
+      "home": "ECU",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.12,
+          "home_points": 41.54,
+          "away_win_probability": 0.19426690000000002,
+          "home_win_probability": 0.8057331000000001,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 32.84,
+          "home_points": 41.04,
+          "away_win_probability": 0.2106944,
+          "home_win_probability": 0.7893056,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401917922",
+      "away": "KCC",
+      "home": "CARK",
+      "periods": {}
+    },
+    {
+      "game_id": "401911944",
+      "away": "GAST",
+      "home": "ULM",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.47,
+          "home_points": 40.45,
+          "away_win_probability": 0.23248660000000002,
+          "home_win_probability": 0.7675134,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 37.83,
+          "home_points": 43.48,
+          "away_win_probability": 0.28975850000000003,
+          "home_win_probability": 0.7102415000000001,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911822",
+      "away": "FUR",
+      "home": "UNCG",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.35,
+          "home_points": 39.85,
+          "away_win_probability": 0.2457899,
+          "home_win_probability": 0.7542101,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 36.24,
+          "home_points": 43.26,
+          "away_win_probability": 0.24553270000000002,
+          "home_win_probability": 0.7544673000000001,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911244",
+      "away": "RICH",
+      "home": "ODU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.99,
+          "home_points": 39.72,
+          "away_win_probability": 0.18638760000000001,
+          "home_win_probability": 0.8136123999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 33.88,
+          "home_points": 43.47,
+          "away_win_probability": 0.173377,
+          "home_win_probability": 0.826623,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911040",
+      "away": "WMU",
+      "home": "BGSU",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.39,
+          "home_points": 37.88,
+          "away_win_probability": 0.24630269999999999,
+          "home_win_probability": 0.7536973,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 38.05,
+          "home_points": 43.06,
+          "away_win_probability": 0.311552,
+          "home_win_probability": 0.6884480000000001,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401909529",
+      "away": "WIS",
+      "home": "MARQ",
+      "periods": {
+        "1st Half": {
+          "away_points": 27.78,
+          "home_points": 40.96,
+          "away_win_probability": 0.1136972,
+          "home_win_probability": 0.8863028,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 33.61,
+          "home_points": 41.36,
+          "away_win_probability": 0.2235714,
+          "home_win_probability": 0.7764286,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401924899",
+      "away": "NMSU",
+      "home": "UNM",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.95,
+          "home_points": 41.68,
+          "away_win_probability": 0.1218254,
+          "home_win_probability": 0.8781745999999999,
+          "sample_games": 7
+        },
+        "2nd Half": {
+          "away_points": 33.54,
+          "home_points": 45.84,
+          "away_win_probability": 0.1137433,
+          "home_win_probability": 0.8862567,
+          "sample_games": 7
+        }
+      }
+    },
+    {
+      "game_id": "401925758",
+      "away": "DRKE",
+      "home": "MSU",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.04,
+          "home_points": 40.46,
+          "away_win_probability": 0.1276352,
+          "home_win_probability": 0.8723648,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.09,
+          "home_points": 44.68,
+          "away_win_probability": 0.1734092,
+          "home_win_probability": 0.8265908000000001,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401928362",
+      "away": "SOU",
+      "home": "FRES",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.3,
+          "home_points": 44.12,
+          "away_win_probability": 0.0872972,
+          "home_win_probability": 0.9127028,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 36.39,
+          "home_points": 45.47,
+          "away_win_probability": 0.18648779999999998,
+          "home_win_probability": 0.8135122,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401909711",
+      "away": "TAR",
+      "home": "PITT",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.48,
+          "home_points": 41.73,
+          "away_win_probability": 0.1514028,
+          "home_win_probability": 0.8485971999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 32.74,
+          "home_points": 43.29,
+          "away_win_probability": 0.150433,
+          "home_win_probability": 0.849567,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401929621",
+      "away": "UTSA",
+      "home": "USA",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.95,
+          "home_points": 41.01,
+          "away_win_probability": 0.1555431,
+          "home_win_probability": 0.8444569,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.22,
+          "home_points": 44.21,
+          "away_win_probability": 0.1888196,
+          "home_win_probability": 0.8111803999999999,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401925712",
+      "away": "WIN",
+      "home": "CCU",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.55,
+          "home_points": 42.55,
+          "away_win_probability": 0.1568389,
+          "home_win_probability": 0.8431611,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 37.39,
+          "home_points": 44.9,
+          "away_win_probability": 0.2306412,
+          "home_win_probability": 0.7693588,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401921760",
+      "away": "WASH",
+      "home": "UTAH",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.64,
+          "home_points": 37.27,
+          "away_win_probability": 0.2720006,
+          "home_win_probability": 0.7279994000000001,
+          "sample_games": 7
+        },
+        "2nd Half": {
+          "away_points": 33.63,
+          "home_points": 43.22,
+          "away_win_probability": 0.17316759999999998,
+          "home_win_probability": 0.8268324,
+          "sample_games": 7
+        }
+      }
+    },
+    {
+      "game_id": "401920881",
+      "away": "FIU",
+      "home": "JAX",
+      "periods": {
+        "1st Half": {
+          "away_points": 33.85,
+          "home_points": 41.33,
+          "away_win_probability": 0.24685839999999998,
+          "home_win_probability": 0.7531416,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 36.4,
+          "home_points": 44.58,
+          "away_win_probability": 0.2110526,
+          "home_win_probability": 0.7889474,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401919208",
+      "away": "MILW",
+      "home": "NIU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.83,
+          "home_points": 41.33,
+          "away_win_probability": 0.1459935,
+          "home_win_probability": 0.8540065,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 33.26,
+          "home_points": 44.35,
+          "away_win_probability": 0.1381784,
+          "home_win_probability": 0.8618216,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911043",
+      "away": "OHIO",
+      "home": "CMU",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.08,
+          "home_points": 41.23,
+          "away_win_probability": 0.17629850000000002,
+          "home_win_probability": 0.8237015,
+          "sample_games": 7
+        },
+        "2nd Half": {
+          "away_points": 36.49,
+          "home_points": 45.14,
+          "away_win_probability": 0.1982032,
+          "home_win_probability": 0.8017968000000001,
+          "sample_games": 7
+        }
+      }
+    },
+    {
+      "game_id": "401917558",
+      "away": "SMC",
+      "home": "OKST",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.94,
+          "home_points": 43.15,
+          "away_win_probability": 0.1316664,
+          "home_win_probability": 0.8683336,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 36.9,
+          "home_points": 45.52,
+          "away_win_probability": 0.19888940000000002,
+          "home_win_probability": 0.8011105999999999,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911282",
+      "away": "AFST",
+      "home": "BING",
+      "periods": {}
+    },
+    {
+      "game_id": "401920738",
+      "away": "NU",
+      "home": "BYU",
+      "periods": {
+        "1st Half": {
+          "away_points": 34.59,
+          "home_points": 36.8,
+          "away_win_probability": 0.4201241,
+          "home_win_probability": 0.5798759,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 38.08,
+          "home_points": 40.16,
+          "away_win_probability": 0.4193712,
+          "home_win_probability": 0.5806288,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401921880",
+      "away": "USC",
+      "home": "ORE",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.84,
+          "home_points": 40.39,
+          "away_win_probability": 0.2444025,
+          "home_win_probability": 0.7555974999999999,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 36.6,
+          "home_points": 43.06,
+          "away_win_probability": 0.2632025,
+          "home_win_probability": 0.7367975,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401929374",
+      "away": "ORU",
+      "home": "ARK",
+      "periods": {
+        "1st Half": {
+          "away_points": 35.69,
+          "home_points": 35.57,
+          "away_win_probability": 0.5042166,
+          "home_win_probability": 0.4957834,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 37.73,
+          "home_points": 39.0,
+          "away_win_probability": 0.45044890000000004,
+          "home_win_probability": 0.5495511,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401926147",
+      "away": "DEN",
+      "home": "SIUE",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.88,
+          "home_points": 38.72,
+          "away_win_probability": 0.1837716,
+          "home_win_probability": 0.8162284,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 32.44,
+          "home_points": 42.76,
+          "away_win_probability": 0.15571970000000002,
+          "home_win_probability": 0.8442803000000001,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401925069",
+      "away": "AMCC",
+      "home": "NICH",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.68,
+          "home_points": 37.89,
+          "away_win_probability": 0.2544658,
+          "home_win_probability": 0.7455342,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 33.72,
+          "home_points": 43.19,
+          "away_win_probability": 0.1764656,
+          "home_win_probability": 0.8235344000000001,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401917560",
+      "away": "USD",
+      "home": "WYO",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.87,
+          "home_points": 41.23,
+          "away_win_probability": 0.1288481,
+          "home_win_probability": 0.8711519,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 33.21,
+          "home_points": 43.47,
+          "away_win_probability": 0.15707649999999998,
+          "home_win_probability": 0.8429234999999999,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401917382",
+      "away": "SAC",
+      "home": "UVU",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.69,
+          "home_points": 43.05,
+          "away_win_probability": 0.1490746,
+          "home_win_probability": 0.8509253999999999,
+          "sample_games": 6
+        },
+        "2nd Half": {
+          "away_points": 33.93,
+          "home_points": 43.62,
+          "away_win_probability": 0.17094,
+          "home_win_probability": 0.82906,
+          "sample_games": 6
+        }
+      }
+    },
+    {
+      "game_id": "401913421",
+      "away": "EWU",
+      "home": "UNCO",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.07,
+          "home_points": 41.41,
+          "away_win_probability": 0.1291235,
+          "home_win_probability": 0.8708764999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 35.02,
+          "home_points": 45.89,
+          "away_win_probability": 0.1431332,
+          "home_win_probability": 0.8568667999999999,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911823",
+      "away": "WOF",
+      "home": "MER",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.13,
+          "home_points": 40.9,
+          "away_win_probability": 0.2108111,
+          "home_win_probability": 0.7891889000000001,
+          "sample_games": 10
+        },
+        "2nd Half": {
+          "away_points": 37.28,
+          "home_points": 47.82,
+          "away_win_probability": 0.1504876,
+          "home_win_probability": 0.8495124,
+          "sample_games": 10
+        }
+      }
+    },
+    {
+      "game_id": "401911536",
+      "away": "UND",
+      "home": "UTEP",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.94,
+          "home_points": 41.17,
+          "away_win_probability": 0.17437380000000002,
+          "home_win_probability": 0.8256262,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 32.83,
+          "home_points": 43.31,
+          "away_win_probability": 0.1518436,
+          "home_win_probability": 0.8481564,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401924914",
+      "away": "UNLV",
+      "home": "SDSU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.8,
+          "home_points": 43.04,
+          "away_win_probability": 0.11249050000000001,
+          "home_win_probability": 0.8875095000000001,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.96,
+          "home_points": 44.34,
+          "away_win_probability": 0.2055636,
+          "home_win_probability": 0.7944364,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401923403",
+      "away": "UNH",
+      "home": "BU",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.41,
+          "home_points": 38.44,
+          "away_win_probability": 0.17893740000000002,
+          "home_win_probability": 0.8210626000000001,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 32.36,
+          "home_points": 41.37,
+          "away_win_probability": 0.1883736,
+          "home_win_probability": 0.8116264,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401920384",
+      "away": "VT",
+      "home": "WVU",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.81,
+          "home_points": 40.03,
+          "away_win_probability": 0.1989948,
+          "home_win_probability": 0.8010052000000001,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 33.05,
+          "home_points": 44.97,
+          "away_win_probability": 0.121186,
+          "home_win_probability": 0.878814,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401929279",
+      "away": "TEM",
+      "home": "PENN",
+      "periods": {
+        "1st Half": {
+          "away_points": 34.62,
+          "home_points": 36.98,
+          "away_win_probability": 0.41445950000000004,
+          "home_win_probability": 0.5855405,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 40.2,
+          "home_points": 40.27,
+          "away_win_probability": 0.49718989999999996,
+          "home_win_probability": 0.5028101,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401921724",
+      "away": "STET",
+      "home": "MIA",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.33,
+          "home_points": 45.45,
+          "away_win_probability": 0.0698526,
+          "home_win_probability": 0.9301474000000001,
+          "sample_games": 9
         },
         "2nd Half": {
           "away_points": 32.22,
-          "home_points": 42.36,
-          "away_win_probability": 0.1584061,
-          "home_win_probability": 0.8415939,
+          "home_points": 43.63,
+          "away_win_probability": 0.1316395,
+          "home_win_probability": 0.8683605,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401924956",
+      "away": "HCU",
+      "home": "MCN",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.27,
+          "home_points": 40.62,
+          "away_win_probability": 0.22214710000000001,
+          "home_win_probability": 0.7778529000000001,
+          "sample_games": 6
+        },
+        "2nd Half": {
+          "away_points": 36.51,
+          "home_points": 44.04,
+          "away_win_probability": 0.23001570000000002,
+          "home_win_probability": 0.7699843,
+          "sample_games": 6
+        }
+      }
+    },
+    {
+      "game_id": "401920711",
+      "away": "RHDS",
+      "home": "LIP",
+      "periods": {}
+    },
+    {
+      "game_id": "401917385",
+      "away": "CSUN",
+      "home": "CSUB",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.82,
+          "home_points": 42.03,
+          "away_win_probability": 0.1747063,
+          "home_win_probability": 0.8252937,
+          "sample_games": 7
+        },
+        "2nd Half": {
+          "away_points": 35.46,
+          "home_points": 45.43,
+          "away_win_probability": 0.1639767,
+          "home_win_probability": 0.8360232999999999,
+          "sample_games": 7
+        }
+      }
+    },
+    {
+      "game_id": "401913422",
+      "away": "IDHO",
+      "home": "PRST",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.81,
+          "home_points": 41.55,
+          "away_win_probability": 0.1625627,
+          "home_win_probability": 0.8374372999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 35.99,
+          "home_points": 45.55,
+          "away_win_probability": 0.1742163,
+          "home_win_probability": 0.8257837000000001,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401911824",
+      "away": "SAM",
+      "home": "TNTC",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.48,
+          "home_points": 46.17,
+          "away_win_probability": 0.0892739,
+          "home_win_probability": 0.9107261,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 37.25,
+          "home_points": 45.64,
+          "away_win_probability": 0.20531829999999998,
+          "home_win_probability": 0.7946817,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401911042",
+      "away": "M-OH",
+      "home": "BUF",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.2,
+          "home_points": 41.49,
+          "away_win_probability": 0.1504797,
+          "home_win_probability": 0.8495202999999999,
+          "sample_games": 7
+        },
+        "2nd Half": {
+          "away_points": 36.64,
+          "home_points": 42.75,
+          "away_win_probability": 0.27458570000000004,
+          "home_win_probability": 0.7254143000000001,
+          "sample_games": 7
+        }
+      }
+    },
+    {
+      "game_id": "401919023",
+      "away": "UAB",
+      "home": "TROY",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.66,
+          "home_points": 39.48,
+          "away_win_probability": 0.2095533,
+          "home_win_probability": 0.7904467,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 37.17,
+          "home_points": 43.54,
+          "away_win_probability": 0.266114,
+          "home_win_probability": 0.7338859999999999,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401925704",
+      "away": "TXST",
+      "home": "HOU",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.78,
+          "home_points": 42.06,
+          "away_win_probability": 0.15073219999999998,
+          "home_win_probability": 0.8492677999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 34.33,
+          "home_points": 42.23,
+          "away_win_probability": 0.2190868,
+          "home_win_probability": 0.7809132,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401917956",
+      "away": "KENN",
+      "home": "APSU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.75,
+          "home_points": 40.72,
+          "away_win_probability": 0.15732279999999998,
+          "home_win_probability": 0.8426772,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 37.77,
+          "home_points": 42.22,
+          "away_win_probability": 0.3313456,
+          "home_win_probability": 0.6686544000000001,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401909508",
+      "away": "SMU",
+      "home": "DEP",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.23,
+          "home_points": 40.04,
+          "away_win_probability": 0.1844414,
+          "home_win_probability": 0.8155585999999999,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 34.0,
+          "home_points": 44.75,
+          "away_win_probability": 0.1457599,
+          "home_win_probability": 0.8542401,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401925051",
+      "away": "RGV",
+      "home": "NOLA",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.54,
+          "home_points": 38.45,
+          "away_win_probability": 0.2632613,
+          "home_win_probability": 0.7367387,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 36.59,
+          "home_points": 43.22,
+          "away_win_probability": 0.25786380000000003,
+          "home_win_probability": 0.7421362,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401911709",
+      "away": "TNST",
+      "home": "FAMU",
+      "periods": {
+        "1st Half": {
+          "away_points": 39.14,
+          "home_points": 33.81,
+          "away_win_probability": 0.6871541999999999,
+          "home_win_probability": 0.3128458,
+          "sample_games": 6
+        },
+        "2nd Half": {
+          "away_points": 43.02,
+          "home_points": 39.1,
+          "away_win_probability": 0.6495909000000001,
+          "home_win_probability": 0.3504091,
+          "sample_games": 6
+        }
+      }
+    },
+    {
+      "game_id": "401911039",
+      "away": "KENT",
+      "home": "TOL",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.08,
+          "home_points": 38.8,
+          "away_win_probability": 0.23968689999999998,
+          "home_win_probability": 0.7603131000000001,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.82,
+          "home_points": 43.79,
+          "away_win_probability": 0.21710149999999998,
+          "home_win_probability": 0.7828985,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401922033",
+      "away": "MONT",
+      "home": "USU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.19,
+          "home_points": 43.61,
+          "away_win_probability": 0.0933603,
+          "home_win_probability": 0.9066397,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 33.86,
+          "home_points": 44.75,
+          "away_win_probability": 0.1425777,
+          "home_win_probability": 0.8574223000000001,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401926865",
+      "away": "VAL",
+      "home": "UNCW",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.24,
+          "home_points": 42.4,
+          "away_win_probability": 0.11405290000000001,
+          "home_win_probability": 0.8859471000000001,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 36.12,
+          "home_points": 43.81,
+          "away_win_probability": 0.225094,
+          "home_win_probability": 0.774906,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401925015",
+      "away": "NWST",
+      "home": "LAM",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.13,
+          "home_points": 43.43,
+          "away_win_probability": 0.11157959999999999,
+          "home_win_probability": 0.8884204,
+          "sample_games": 7
+        },
+        "2nd Half": {
+          "away_points": 33.73,
+          "home_points": 46.62,
+          "away_win_probability": 0.1028732,
+          "home_win_probability": 0.8971268000000001,
+          "sample_games": 7
+        }
+      }
+    },
+    {
+      "game_id": "401921067",
+      "away": "SDAK",
+      "home": "SF",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.15,
+          "home_points": 40.31,
+          "away_win_probability": 0.175842,
+          "home_win_probability": 0.8241580000000001,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 35.64,
+          "home_points": 41.61,
+          "away_win_probability": 0.27905460000000004,
+          "home_win_probability": 0.7209454,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401921011",
+      "away": "KC",
+      "home": "DUQ",
+      "periods": {
+        "1st Half": {
+          "away_points": 35.79,
+          "home_points": 34.22,
+          "away_win_probability": 0.5575203,
+          "home_win_probability": 0.44247970000000003,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 37.29,
+          "home_points": 39.11,
+          "away_win_probability": 0.42921889999999996,
+          "home_win_probability": 0.5707811,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401920861",
+      "away": "BCU",
+      "home": "MRSH",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.87,
+          "home_points": 41.41,
+          "away_win_probability": 0.1252851,
+          "home_win_probability": 0.8747149000000001,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.25,
+          "home_points": 45.36,
+          "away_win_probability": 0.1606667,
+          "home_win_probability": 0.8393333,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401919035",
+      "away": "BOIS",
+      "home": "WICH",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.59,
+          "home_points": 43.09,
+          "away_win_probability": 0.1680917,
+          "home_win_probability": 0.8319083,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 36.99,
+          "home_points": 45.18,
+          "away_win_probability": 0.2108969,
+          "home_win_probability": 0.7891031,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401917970",
+      "away": "SDST",
+      "home": "ACU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.66,
+          "home_points": 40.87,
+          "away_win_probability": 0.1521716,
+          "home_win_probability": 0.8478283999999999,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 36.35,
+          "home_points": 45.15,
+          "away_win_probability": 0.19410129999999998,
+          "home_win_probability": 0.8058987000000001,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401917381",
+      "away": "LBSU",
+      "home": "CSUF",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.09,
+          "home_points": 44.95,
+          "away_win_probability": 0.1193502,
+          "home_win_probability": 0.8806498,
+          "sample_games": 7
+        },
+        "2nd Half": {
+          "away_points": 34.31,
+          "home_points": 44.89,
+          "away_win_probability": 0.14971,
+          "home_win_probability": 0.85029,
+          "sample_games": 7
+        }
+      }
+    },
+    {
+      "game_id": "401912234",
+      "away": "ARMY",
+      "home": "UALB",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.53,
+          "home_points": 38.77,
+          "away_win_probability": 0.1741323,
+          "home_win_probability": 0.8258677,
+          "sample_games": 10
+        },
+        "2nd Half": {
+          "away_points": 35.21,
+          "home_points": 41.49,
+          "away_win_probability": 0.2690358,
+          "home_win_probability": 0.7309642,
           "sample_games": 10
         }
       }
     },
     {
-      "game_id": "401920925",
-      "away": "MSM",
-      "home": "NIA",
+      "game_id": "401911383",
+      "away": "CHSO",
+      "home": "SCST",
       "periods": {
         "1st Half": {
-          "away_points": 28.39,
-          "home_points": 40.94,
-          "away_win_probability": 0.12277969999999999,
-          "home_win_probability": 0.8772203000000001,
-          "sample_games": 7
+          "away_points": 29.65,
+          "home_points": 41.59,
+          "away_win_probability": 0.1369987,
+          "home_win_probability": 0.8630013,
+          "sample_games": 9
         },
         "2nd Half": {
-          "away_points": 35.6,
-          "home_points": 42.32,
-          "away_win_probability": 0.2536375,
-          "home_win_probability": 0.7463625,
-          "sample_games": 7
+          "away_points": 36.31,
+          "home_points": 41.67,
+          "away_win_probability": 0.299434,
+          "home_win_probability": 0.700566,
+          "sample_games": 9
         }
       }
     },
     {
-      "game_id": "401913532",
-      "away": "CONN",
-      "home": "ILL",
+      "game_id": "401909557",
+      "away": "UML",
+      "home": "BC",
       "periods": {
         "1st Half": {
-          "away_points": 37.01,
-          "home_points": 39.61,
-          "away_win_probability": 0.40484960000000003,
-          "home_win_probability": 0.5951504,
-          "sample_games": 7
+          "away_points": 27.33,
+          "home_points": 38.71,
+          "away_win_probability": 0.1485048,
+          "home_win_probability": 0.8514952,
+          "sample_games": 9
         },
         "2nd Half": {
-          "away_points": 39.35,
-          "home_points": 42.69,
-          "away_win_probability": 0.3710695,
-          "home_win_probability": 0.6289305000000001,
-          "sample_games": 7
+          "away_points": 32.93,
+          "home_points": 41.73,
+          "away_win_probability": 0.1940371,
+          "home_win_probability": 0.8059628999999999,
+          "sample_games": 9
         }
       }
     },
     {
-      "game_id": "401909569",
-      "away": "HARV",
-      "home": "DUKE",
+      "game_id": "401929280",
+      "away": "JOES",
+      "home": "VILL",
       "periods": {
         "1st Half": {
-          "away_points": 26.89,
-          "home_points": 40.13,
-          "away_win_probability": 0.11028299999999999,
-          "home_win_probability": 0.889717,
+          "away_points": 29.85,
+          "home_points": 39.33,
+          "away_win_probability": 0.19273379999999998,
+          "home_win_probability": 0.8072661999999999,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 34.46,
+          "home_points": 43.39,
+          "away_win_probability": 0.19071069999999998,
+          "home_win_probability": 0.8092893,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401920985",
+      "away": "ETAM",
+      "home": "SFA",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.19,
+          "home_points": 42.45,
+          "away_win_probability": 0.1122503,
+          "home_win_probability": 0.8877497,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 32.13,
+          "home_points": 45.6,
+          "away_win_probability": 0.09314439999999999,
+          "home_win_probability": 0.9068556,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401920763",
+      "away": "MTSU",
+      "home": "BEL",
+      "periods": {
+        "1st Half": {
+          "away_points": 27.57,
+          "home_points": 39.84,
+          "away_win_probability": 0.1305063,
+          "home_win_probability": 0.8694937,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 36.09,
+          "home_points": 43.17,
+          "away_win_probability": 0.2436252,
+          "home_win_probability": 0.7563748,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401917559",
+      "away": "FGCU",
+      "home": "PEPP",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.25,
+          "home_points": 44.71,
+          "away_win_probability": 0.0926791,
+          "home_win_probability": 0.9073209,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 35.55,
+          "home_points": 44.85,
+          "away_win_probability": 0.1806549,
+          "home_win_probability": 0.8193451,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401913424",
+      "away": "MTST",
+      "home": "NAU",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.96,
+          "home_points": 39.34,
+          "away_win_probability": 0.2496469,
+          "home_win_probability": 0.7503531,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 36.32,
+          "home_points": 42.6,
+          "away_win_probability": 0.2689528,
+          "home_win_probability": 0.7310472,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401911350",
+      "away": "SCU",
+      "home": "GCU",
+      "periods": {
+        "1st Half": {
+          "away_points": 32.47,
+          "home_points": 42.53,
+          "away_win_probability": 0.1785736,
+          "home_win_probability": 0.8214264,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 36.02,
+          "home_points": 46.41,
+          "away_win_probability": 0.1539824,
+          "home_win_probability": 0.8460176,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401909777",
+      "away": "PUR",
+      "home": "ISU",
+      "periods": {
+        "1st Half": {
+          "away_points": 29.07,
+          "home_points": 39.52,
+          "away_win_probability": 0.1694227,
+          "home_win_probability": 0.8305773000000001,
           "sample_games": 8
         },
         "2nd Half": {
           "away_points": 32.06,
-          "home_points": 43.52,
-          "away_win_probability": 0.12905540000000001,
-          "home_win_probability": 0.8709446,
+          "home_points": 42.78,
+          "away_win_probability": 0.14631539999999998,
+          "home_win_probability": 0.8536846,
           "sample_games": 8
         }
       }
     },
     {
-      "game_id": "401924812",
-      "away": "MRMK",
-      "home": "SIE",
+      "game_id": "401909547",
+      "away": "XAV",
+      "home": "CIN",
       "periods": {
         "1st Half": {
-          "away_points": 30.1,
-          "home_points": 42.38,
-          "away_win_probability": 0.12791740000000001,
-          "home_win_probability": 0.8720825999999999,
-          "sample_games": 8
-        },
-        "2nd Half": {
-          "away_points": 34.76,
-          "home_points": 42.22,
-          "away_win_probability": 0.23062190000000002,
-          "home_win_probability": 0.7693781,
-          "sample_games": 8
-        }
-      }
-    },
-    {
-      "game_id": "401924797",
-      "away": "SHU",
-      "home": "MRST",
-      "periods": {
-        "1st Half": {
-          "away_points": 30.97,
-          "home_points": 38.51,
-          "away_win_probability": 0.2427859,
-          "home_win_probability": 0.7572141000000001,
-          "sample_games": 7
-        },
-        "2nd Half": {
-          "away_points": 34.14,
-          "home_points": 44.09,
-          "away_win_probability": 0.16281990000000002,
-          "home_win_probability": 0.8371801000000001,
-          "sample_games": 7
-        }
-      }
-    },
-    {
-      "game_id": "401924765",
-      "away": "MAN",
-      "home": "FAIR",
-      "periods": {
-        "1st Half": {
-          "away_points": 28.64,
-          "home_points": 39.61,
-          "away_win_probability": 0.154923,
-          "home_win_probability": 0.845077,
-          "sample_games": 8
-        },
-        "2nd Half": {
-          "away_points": 31.45,
-          "home_points": 43.69,
-          "away_win_probability": 0.1135049,
-          "home_win_probability": 0.8864951000000001,
-          "sample_games": 8
-        }
-      }
-    },
-    {
-      "game_id": "401921193",
-      "away": "QUIN",
-      "home": "IONA",
-      "periods": {
-        "1st Half": {
-          "away_points": 28.23,
-          "home_points": 38.86,
-          "away_win_probability": 0.16267679999999998,
-          "home_win_probability": 0.8373232,
-          "sample_games": 8
-        },
-        "2nd Half": {
-          "away_points": 32.63,
-          "home_points": 40.29,
-          "away_win_probability": 0.22497119999999998,
-          "home_win_probability": 0.7750288000000001,
-          "sample_games": 8
-        }
-      }
-    },
-    {
-      "game_id": "401920416",
-      "away": "WAG",
-      "home": "HPU",
-      "periods": {
-        "1st Half": {
-          "away_points": 27.04,
-          "home_points": 41.55,
-          "away_win_probability": 0.0898076,
-          "home_win_probability": 0.9101924,
-          "sample_games": 8
-        },
-        "2nd Half": {
-          "away_points": 31.59,
-          "home_points": 42.26,
-          "away_win_probability": 0.1461735,
-          "home_win_probability": 0.8538264999999999,
-          "sample_games": 8
-        }
-      }
-    },
-    {
-      "game_id": "401920281",
-      "away": "RID",
-      "home": "CAN",
-      "periods": {
-        "1st Half": {
-          "away_points": 27.45,
-          "home_points": 41.12,
-          "away_win_probability": 0.102996,
-          "home_win_probability": 0.897004,
+          "away_points": 29.87,
+          "home_points": 39.87,
+          "away_win_probability": 0.1798512,
+          "home_win_probability": 0.8201488,
           "sample_games": 9
         },
         "2nd Half": {
-          "away_points": 33.58,
-          "home_points": 43.11,
-          "away_win_probability": 0.1733867,
-          "home_win_probability": 0.8266133000000001,
+          "away_points": 34.32,
+          "home_points": 43.58,
+          "away_win_probability": 0.1818246,
+          "home_win_probability": 0.8181753999999999,
           "sample_games": 9
         }
       }
     },
     {
-      "game_id": "401919763",
-      "away": "LAF",
-      "home": "FDU",
+      "game_id": "401929290",
+      "away": "HAMP",
+      "home": "HOW",
       "periods": {
         "1st Half": {
-          "away_points": 31.54,
-          "home_points": 39.83,
-          "away_win_probability": 0.2215448,
-          "home_win_probability": 0.7784551999999999,
+          "away_points": 31.69,
+          "home_points": 35.29,
+          "away_win_probability": 0.370635,
+          "home_win_probability": 0.6293650000000001,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 37.55,
+          "home_points": 38.55,
+          "away_win_probability": 0.46081449999999996,
+          "home_win_probability": 0.5391855,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401929193",
+      "away": "USM",
+      "home": "ORST",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.09,
+          "home_points": 43.53,
+          "away_win_probability": 0.10914479999999999,
+          "home_win_probability": 0.8908552000000001,
           "sample_games": 9
         },
         "2nd Half": {
-          "away_points": 33.09,
-          "home_points": 42.23,
-          "away_win_probability": 0.18344249999999998,
-          "home_win_probability": 0.8165574999999999,
+          "away_points": 33.37,
+          "home_points": 45.13,
+          "away_win_probability": 0.12430859999999999,
+          "home_win_probability": 0.8756914,
           "sample_games": 9
         }
       }
     },
     {
-      "game_id": "401909801",
-      "away": "KSU",
-      "home": "HALL",
+      "game_id": "401913425",
+      "away": "WEB",
+      "home": "SUU",
       "periods": {
         "1st Half": {
-          "away_points": 28.41,
-          "home_points": 42.07,
-          "away_win_probability": 0.1030416,
-          "home_win_probability": 0.8969584,
+          "away_points": 31.9,
+          "home_points": 44.63,
+          "away_win_probability": 0.12178810000000001,
+          "home_win_probability": 0.8782119,
+          "sample_games": 9
+        },
+        "2nd Half": {
+          "away_points": 34.55,
+          "home_points": 47.6,
+          "away_win_probability": 0.10009209999999999,
+          "home_win_probability": 0.8999079000000001,
+          "sample_games": 9
+        }
+      }
+    },
+    {
+      "game_id": "401917383",
+      "away": "CBU",
+      "home": "UCR",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.81,
+          "home_points": 40.34,
+          "away_win_probability": 0.1454602,
+          "home_win_probability": 0.8545398,
           "sample_games": 8
         },
         "2nd Half": {
-          "away_points": 34.26,
-          "home_points": 44.22,
-          "away_win_probability": 0.16266429999999998,
-          "home_win_probability": 0.8373357,
+          "away_points": 32.28,
+          "home_points": 45.98,
+          "away_win_probability": 0.0894291,
+          "home_win_probability": 0.9105709000000001,
           "sample_games": 8
         }
       }
     },
     {
-      "game_id": "401927393",
-      "away": "AUGC",
-      "home": "LUC",
-      "periods": {}
-    },
-    {
-      "game_id": "401927390",
-      "away": "WTBG",
-      "home": "UNI",
-      "periods": {}
-    },
-    {
-      "game_id": "401925832",
-      "away": "BRAD",
-      "home": "UNT",
+      "game_id": "401917380",
+      "away": "CP",
+      "home": "UCSB",
       "periods": {
         "1st Half": {
-          "away_points": 27.36,
-          "home_points": 39.06,
-          "away_win_probability": 0.1393116,
-          "home_win_probability": 0.8606883999999999,
-          "sample_games": 8
-        },
-        "2nd Half": {
-          "away_points": 32.17,
-          "home_points": 40.66,
-          "away_win_probability": 0.2008778,
-          "home_win_probability": 0.7991222,
-          "sample_games": 8
-        }
-      }
-    },
-    {
-      "game_id": "401921099",
-      "away": "SHSU",
-      "home": "RICE",
-      "periods": {
-        "1st Half": {
-          "away_points": 30.14,
-          "home_points": 41.73,
-          "away_win_probability": 0.1416937,
-          "home_win_probability": 0.8583063,
-          "sample_games": 8
-        },
-        "2nd Half": {
-          "away_points": 36.95,
-          "home_points": 45.32,
-          "away_win_probability": 0.2043206,
-          "home_win_probability": 0.7956793999999999,
-          "sample_games": 8
-        }
-      }
-    },
-    {
-      "game_id": "401925899",
-      "away": "FAMU",
-      "home": "NORF",
-      "periods": {
-        "1st Half": {
-          "away_points": 32.99,
-          "home_points": 35.96,
-          "away_win_probability": 0.3920309,
-          "home_win_probability": 0.6079690999999999,
-          "sample_games": 8
-        },
-        "2nd Half": {
-          "away_points": 39.18,
-          "home_points": 38.61,
-          "away_win_probability": 0.5225043,
-          "home_win_probability": 0.47749569999999997,
-          "sample_games": 8
-        }
-      }
-    },
-    {
-      "game_id": "401917557",
-      "away": "HAW",
-      "home": "LMU",
-      "periods": {
-        "1st Half": {
-          "away_points": 29.37,
-          "home_points": 41.43,
-          "away_win_probability": 0.1323386,
-          "home_win_probability": 0.8676613999999999,
+          "away_points": 27.65,
+          "home_points": 43.39,
+          "away_win_probability": 0.0745835,
+          "home_win_probability": 0.9254165000000001,
           "sample_games": 7
         },
         "2nd Half": {
-          "away_points": 34.64,
-          "home_points": 42.77,
-          "away_win_probability": 0.21111470000000002,
-          "home_win_probability": 0.7888853,
+          "away_points": 34.6,
+          "home_points": 46.67,
+          "away_win_probability": 0.1181635,
+          "home_win_probability": 0.8818365,
           "sample_games": 7
+        }
+      }
+    },
+    {
+      "game_id": "401913423",
+      "away": "IDST",
+      "home": "UTU",
+      "periods": {
+        "1st Half": {
+          "away_points": 30.79,
+          "home_points": 43.19,
+          "away_win_probability": 0.1278456,
+          "home_win_probability": 0.8721544,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 36.7,
+          "home_points": 44.58,
+          "away_win_probability": 0.21972429999999998,
+          "home_win_probability": 0.7802757,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401911474",
+      "away": "SEA",
+      "home": "SJSU",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.53,
+          "home_points": 40.64,
+          "away_win_probability": 0.20209980000000002,
+          "home_win_probability": 0.7979002,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 35.27,
+          "home_points": 42.52,
+          "away_win_probability": 0.23833459999999998,
+          "home_win_probability": 0.7616653999999999,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401917384",
+      "away": "UCSD",
+      "home": "UCI",
+      "periods": {
+        "1st Half": {
+          "away_points": 28.16,
+          "home_points": 45.03,
+          "away_win_probability": 0.061073300000000004,
+          "home_win_probability": 0.9389267,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 37.32,
+          "home_points": 43.87,
+          "away_win_probability": 0.26030729999999996,
+          "home_win_probability": 0.7396927,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401909765",
+      "away": "CSU",
+      "home": "COLO",
+      "periods": {
+        "1st Half": {
+          "away_points": 31.21,
+          "home_points": 40.68,
+          "away_win_probability": 0.1930095,
+          "home_win_probability": 0.8069904999999999,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 33.85,
+          "home_points": 43.99,
+          "away_win_probability": 0.16001,
+          "home_win_probability": 0.8399899999999999,
+          "sample_games": 8
+        }
+      }
+    },
+    {
+      "game_id": "401926138",
+      "away": "GONZ",
+      "home": "UCLA",
+      "periods": {
+        "1st Half": {
+          "away_points": 35.11,
+          "home_points": 37.59,
+          "away_win_probability": 0.41021450000000004,
+          "home_win_probability": 0.5897855,
+          "sample_games": 8
+        },
+        "2nd Half": {
+          "away_points": 40.64,
+          "home_points": 40.33,
+          "away_win_probability": 0.512364,
+          "home_win_probability": 0.48763599999999996,
+          "sample_games": 8
         }
       }
     }
