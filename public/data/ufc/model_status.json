@@ -2,28 +2,28 @@
   "samples": 3966,
   "validated": true,
   "test_samples": 794,
-  "brier": 0.2276144849234467,
+  "brier": 0.22761449221496424,
   "model": "Chronological regularized logistic / Elo, holdout tested",
   "cohorts": {
     "established": {
       "samples": 3966,
       "validated": true,
       "test_samples": 794,
-      "brier": 0.2276144849234467,
+      "brier": 0.22761449221496424,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "limited": {
       "samples": 2630,
       "validated": true,
       "test_samples": 526,
-      "brier": 0.23555766523782382,
+      "brier": 0.23555766492897093,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "newcomer": {
       "samples": 1690,
       "validated": true,
       "test_samples": 338,
-      "brier": 0.23741591285469069,
+      "brier": 0.23741591285469063,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "debut": {
@@ -43,7 +43,7 @@
     "samples": 8673,
     "validated": true,
     "test_samples": 4337,
-    "log_loss": 0.9675568077168069,
+    "log_loss": 0.9675568077168135,
     "baseline_log_loss": 1.0140946156383055
   },
   "finish_model": {
@@ -238,7 +238,7 @@
       "Gabriel Bonfim"
     ],
     "cached_profiles": 3,
-    "attempted_profiles": 114,
+    "attempted_profiles": 111,
     "cohorts": {
       "newcomer": {
         "samples": 0,
@@ -618,11 +618,28 @@
     "matched_fights": 44,
     "explicit_market_retry_count": 0,
     "partial_market_recovery": {
-      "requested": 4,
+      "requested": 5,
       "batches": 1,
       "improved": 0,
       "errors": {},
       "events": {
+        "76673204": {
+          "before": [
+            "distance",
+            "method",
+            "moneyline",
+            "round",
+            "total"
+          ],
+          "returned": [
+            "distance",
+            "method",
+            "moneyline",
+            "round",
+            "total"
+          ],
+          "accepted": false
+        },
         "76883464": {
           "before": [
             "moneyline"
@@ -670,17 +687,19 @@
         "books": {
           "BetRivers": {
             "market_labels": [
-              "ML"
+              "Fight to Go the Distance",
+              "ML",
+              "Total Rounds"
             ],
             "numbered_home": null,
             "parsed_counts": {
               "moneyline": 2,
               "spread": 0,
-              "total": 0,
+              "total": 4,
               "ko": 0,
               "submission": 0,
               "decision": 0,
-              "distance": 0,
+              "distance": 2,
               "round": 0
             }
           },
@@ -956,22 +975,20 @@
           "bet365 NJ": {
             "market_labels": [
               "Fight to Go the Distance",
-              "ML",
               "Method of Victory",
               "Round Betting",
-              "Spread",
               "Totals"
             ],
-            "numbered_home": true,
+            "numbered_home": null,
             "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
+              "moneyline": 0,
+              "spread": 0,
               "total": 4,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
               "distance": 2,
-              "round": 9
+              "round": 3
             }
           }
         }
@@ -1146,7 +1163,7 @@
             "parsed_counts": {
               "moneyline": 2,
               "spread": 2,
-              "total": 2,
+              "total": 4,
               "ko": 2,
               "submission": 2,
               "decision": 4,
@@ -1438,7 +1455,7 @@
       }
     },
     "quoted_fights": 20,
-    "quotes": 428,
+    "quotes": 418,
     "observed_markets": [
       "Fight to Go the Distance",
       "ML",
@@ -1449,6 +1466,72 @@
       "Totals"
     ],
     "specialty_market_samples": {
+      "BetRivers | Fight to Go the Distance": [
+        {
+          "label": "No",
+          "under": "1.450",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "2.650",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.770",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "1.980",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.950",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "1.800",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "No",
+          "under": "1.200",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        },
+        {
+          "label": "Yes",
+          "under": "4.100",
+          "row_keys": [
+            "label",
+            "under"
+          ]
+        }
+      ],
       "bet365 NJ | Fight to Go the Distance": [
         {
           "label": "No",
@@ -1646,95 +1729,29 @@
             "label"
           ]
         }
-      ],
-      "BetRivers | Fight to Go the Distance": [
-        {
-          "label": "No",
-          "under": "1.770",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "1.980",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.950",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "1.800",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.200",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "4.100",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.800",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "1.950",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        }
       ]
     },
     "numbered_label_orientation": {
-      "1_home": 9,
-      "unresolved": 11
+      "1_home": 8,
+      "unresolved": 12
     },
     "status": "ok",
     "market_counts": {
-      "moneyline": 72,
-      "spread": 28,
-      "total": 96,
-      "ko": 18,
-      "submission": 18,
-      "decision": 36,
-      "distance": 52,
-      "round": 108
+      "moneyline": 70,
+      "spread": 26,
+      "total": 102,
+      "ko": 16,
+      "submission": 16,
+      "decision": 32,
+      "distance": 54,
+      "round": 102
     },
     "espn_fallback": {
-      "requested": 14,
-      "explicitly_oriented": 14,
+      "requested": 15,
+      "explicitly_oriented": 15,
       "quoted_fights": 0,
       "market_counts": {},
-      "prop_collections_requested": 9,
+      "prop_collections_requested": 10,
       "prop_types": [
         "Fight To Go The Distance"
       ],
@@ -1744,7 +1761,7 @@
       "errors": {}
     },
     "espn_card_fallback": {
-      "requested_fights": 14,
+      "requested_fights": 15,
       "quoted_fights": 0,
       "errors": {
         "600062700": "HTTPError",
@@ -1752,7 +1769,7 @@
       }
     },
     "combined_quoted_fights": 20,
-    "combined_quotes": 428,
+    "combined_quotes": 418,
     "combined_status": "ok"
   },
   "slates": [
