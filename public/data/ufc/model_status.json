@@ -2,28 +2,28 @@
   "samples": 3966,
   "validated": true,
   "test_samples": 794,
-  "brier": 0.22761449221496424,
+  "brier": 0.2276144849234467,
   "model": "Chronological regularized logistic / Elo, holdout tested",
   "cohorts": {
     "established": {
       "samples": 3966,
       "validated": true,
       "test_samples": 794,
-      "brier": 0.22761449221496424,
+      "brier": 0.2276144849234467,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "limited": {
       "samples": 2630,
       "validated": true,
       "test_samples": 526,
-      "brier": 0.23555766492897093,
+      "brier": 0.23555766523782382,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "newcomer": {
       "samples": 1690,
       "validated": true,
       "test_samples": 338,
-      "brier": 0.23741591285469063,
+      "brier": 0.23741591285469069,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "debut": {
@@ -43,7 +43,7 @@
     "samples": 8673,
     "validated": true,
     "test_samples": 4337,
-    "log_loss": 0.9675568077168135,
+    "log_loss": 0.9675568077168069,
     "baseline_log_loss": 1.0140946156383055
   },
   "finish_model": {
@@ -63,113 +63,77 @@
   "history_events": 798,
   "source_events": 798,
   "profile_coverage": {
-    "scheduled_fighters": 94,
-    "career_records": 94,
+    "scheduled_fighters": 86,
+    "career_records": 86,
     "missing_records": [],
     "missing_physical": {
       "height_in": [],
-      "reach_in": [
-        "Ivan Gnizditskiy"
-      ],
-      "stance": [
-        "Anvarbek Daniyalbekov",
-        "Ivan Gnizditskiy"
-      ]
+      "reach_in": [],
+      "stance": []
     },
     "missing_net_stats": {
       "strikes": [
-        "Anvarbek Daniyalbekov",
-        "Mehemmedeli Osmanli",
-        "Modestino Rodrigues",
-        "Ivan Gnizditskiy",
-        "Akbar Abdullaev",
         "Roque Conceição",
         "Quentin Pasley",
+        "Chris Ewert",
         "Piero Guaylupo",
         "Smilla Sundell",
         "Christopher Alvidrez",
         "Ramiro Jimenez",
         "Roman Puga",
-        "Trent Miller"
+        "Trent Miller",
+        "Sean Clancy Jr.",
+        "Cam Nelson",
+        "Louis Lee Scott"
       ],
       "takedowns": [
-        "Anvarbek Daniyalbekov",
-        "Mehemmedeli Osmanli",
-        "Modestino Rodrigues",
-        "Ivan Gnizditskiy",
-        "Akbar Abdullaev",
         "Roque Conceição",
         "Quentin Pasley",
+        "Chris Ewert",
         "Piero Guaylupo",
         "Smilla Sundell",
         "Christopher Alvidrez",
         "Ramiro Jimenez",
         "Roman Puga",
-        "Trent Miller"
+        "Trent Miller",
+        "Sean Clancy Jr.",
+        "Cam Nelson",
+        "Louis Lee Scott"
       ],
       "knockdowns": [
-        "Anvarbek Daniyalbekov",
-        "Mehemmedeli Osmanli",
-        "Modestino Rodrigues",
-        "Ivan Gnizditskiy",
-        "Akbar Abdullaev",
         "Roque Conceição",
         "Quentin Pasley",
+        "Chris Ewert",
         "Piero Guaylupo",
         "Smilla Sundell",
         "Christopher Alvidrez",
         "Ramiro Jimenez",
         "Roman Puga",
-        "Trent Miller"
+        "Trent Miller",
+        "Sean Clancy Jr.",
+        "Cam Nelson",
+        "Louis Lee Scott"
       ],
       "submission_attempts": [
-        "Anvarbek Daniyalbekov",
-        "Mehemmedeli Osmanli",
-        "Modestino Rodrigues",
-        "Ivan Gnizditskiy",
-        "Akbar Abdullaev",
         "Roque Conceição",
         "Quentin Pasley",
+        "Chris Ewert",
         "Piero Guaylupo",
         "Smilla Sundell",
         "Christopher Alvidrez",
         "Ramiro Jimenez",
         "Roman Puga",
-        "Trent Miller"
+        "Trent Miller",
+        "Sean Clancy Jr.",
+        "Cam Nelson",
+        "Louis Lee Scott"
       ]
     }
   },
   "professional_mma": {
-    "scheduled": 94,
-    "complete_career_histories": 1,
+    "scheduled": 86,
+    "complete_career_histories": 0,
     "missing_career_histories": [
-      "Robert Bryczek",
-      "JunYong Park",
-      "Marco Tulio",
-      "Mehemmedeli Osmanli",
-      "Pavel Andrusca",
-      "Bruno Silva",
-      "Jafel Filho",
-      "Matthieu Letho Duclos",
-      "Modestino Rodrigues",
-      "Mateusz Rębecki",
-      "Elves Brener",
-      "Abdul Hussein",
-      "Hecher Sosa",
-      "Uran Satybaldiev",
-      "Ivan Gnizditskiy",
-      "Ion Cutelaba",
-      "Magomed Tuchalov",
-      "Mairon Santos",
-      "Akbar Abdullaev",
-      "Levan Chokheli",
-      "Islam Dulatov",
-      "Gabriel Santos",
-      "Luke Riley",
-      "Yaroslav Amosov",
-      "Ian Machado Garry",
-      "Israel Adesanya",
-      "Roman Kopylov",
       "Roque Conceição",
       "Nilson Rojas",
       "Jacqueline Cavalcanti",
@@ -182,6 +146,8 @@
       "Chase Hooper",
       "Kyler Phillips",
       "Ethyn Ewing",
+      "Chris Ewert",
+      "Damian Pinas",
       "Brandon Moreno",
       "Charles Johnson",
       "Sergei Pavlovich",
@@ -235,10 +201,28 @@
       "Pat Sabatini",
       "Vinicius Oliveira",
       "Sean Brady",
-      "Gabriel Bonfim"
+      "Gabriel Bonfim",
+      "Julien LeBlanc",
+      "Vlasto Čepo",
+      "Gable Steveson",
+      "Terrance Chatman",
+      "Marc-Andre Barriault",
+      "Tresean Gore",
+      "Tanner Boser",
+      "José Montanha",
+      "Sean Clancy Jr.",
+      "Cam Nelson",
+      "Serhiy Sidey",
+      "Louis Lee Scott",
+      "Michael Johnson",
+      "Lance Gibson Jr.",
+      "Carlos Prates",
+      "Michael Morales",
+      "Manel Kape",
+      "Joshua Van"
     ],
-    "cached_profiles": 4,
-    "attempted_profiles": 111,
+    "cached_profiles": 3,
+    "attempted_profiles": 105,
     "cohorts": {
       "newcomer": {
         "samples": 0,
@@ -276,8 +260,8 @@
         "current_next_matched": 0
       },
       "BetRivers": {
-        "ufc_events": 20,
-        "current_next_matched": 16
+        "ufc_events": 18,
+        "current_next_matched": 6
       },
       "Fanatics": {
         "ufc_events": 0,
@@ -285,10 +269,10 @@
       },
       "bet365 NJ": {
         "ufc_events": 23,
-        "current_next_matched": 18
+        "current_next_matched": 10
       }
     },
-    "provider_events": 66,
+    "provider_events": 60,
     "requested_bookmakers": [
       "FanDuel",
       "DraftKings",
@@ -298,70 +282,10 @@
     ],
     "provider_event_sample": [
       {
-        "id": 77364218,
-        "home": "Daniyalbekov, Anvarbek",
-        "away": "Bryczek, Robert",
-        "date": "2026-12-05T15:00:00Z",
-        "league": {
-          "name": "UFC - UFC Fight Night: Adesanya vs. Kopylov",
-          "slug": "ufc-ufc-fight-night-adesanya-vs-kopylov"
-        }
-      },
-      {
-        "id": 76673210,
-        "home": "Tulio, Marco",
-        "away": "Park, Jun Yong",
-        "date": "2026-12-05T15:20:00Z",
-        "league": {
-          "name": "UFC - UFC Fight Night: Adesanya vs. Kopylov",
-          "slug": "ufc-ufc-fight-night-adesanya-vs-kopylov"
-        }
-      },
-      {
-        "id": 76673208,
-        "home": "Andrusca, Pavel",
-        "away": "Osmanli, Mahammadali",
-        "date": "2026-12-05T15:40:00Z",
-        "league": {
-          "name": "UFC - UFC Fight Night: Adesanya vs. Kopylov",
-          "slug": "ufc-ufc-fight-night-adesanya-vs-kopylov"
-        }
-      },
-      {
-        "id": 76673214,
-        "home": "Silva, Bruno",
-        "away": "Filho, Jafel",
-        "date": "2026-12-05T16:00:00Z",
-        "league": {
-          "name": "UFC - UFC Fight Night: Adesanya vs. Kopylov",
-          "slug": "ufc-ufc-fight-night-adesanya-vs-kopylov"
-        }
-      },
-      {
-        "id": 76673206,
-        "home": "Rodrigues, Modestino",
-        "away": "Duclos, Matthieu Letho",
-        "date": "2026-12-05T16:20:00Z",
-        "league": {
-          "name": "UFC - UFC Fight Night: Adesanya vs. Kopylov",
-          "slug": "ufc-ufc-fight-night-adesanya-vs-kopylov"
-        }
-      },
-      {
-        "id": 77119742,
-        "home": "Rebecki, Mateusz",
-        "away": "Brener, Elves",
-        "date": "2026-12-05T16:40:00Z",
-        "league": {
-          "name": "UFC - UFC Fight Night: Adesanya vs. Kopylov",
-          "slug": "ufc-ufc-fight-night-adesanya-vs-kopylov"
-        }
-      },
-      {
         "id": 76673204,
         "home": "Hussein, Abdul",
         "away": "Sosa, Hecher",
-        "date": "2026-12-05T17:00:00Z",
+        "date": "2026-12-05T17:20:00Z",
         "league": {
           "name": "UFC - UFC Fight Night: Adesanya vs. Kopylov",
           "slug": "ufc-ufc-fight-night-adesanya-vs-kopylov"
@@ -371,7 +295,7 @@
         "id": 76673212,
         "home": "Satybaldiev, Uran",
         "away": "Gnizditskiy, Ivan",
-        "date": "2026-12-05T17:20:00Z",
+        "date": "2026-12-05T17:40:00Z",
         "league": {
           "name": "UFC - UFC Fight Night: Adesanya vs. Kopylov",
           "slug": "ufc-ufc-fight-night-adesanya-vs-kopylov"
@@ -596,9 +520,74 @@
           "name": "UFC - UFC Fight Night: Rodriguez vs. Garcia",
           "slug": "ufc-ufc-fight-night-rodriguez-vs-garcia"
         }
+      },
+      {
+        "id": 76974286,
+        "home": "Urbina, Gilbert",
+        "away": "Valentin, Robert",
+        "date": "2027-01-17T03:00:00Z",
+        "league": {
+          "name": "UFC - UFC Fight Night: Rodriguez vs. Garcia",
+          "slug": "ufc-ufc-fight-night-rodriguez-vs-garcia"
+        }
+      },
+      {
+        "id": 76974284,
+        "home": "Nzechukwu, Kennedy",
+        "away": "Ellison, Elisha",
+        "date": "2027-01-17T03:20:00Z",
+        "league": {
+          "name": "UFC - UFC Fight Night: Rodriguez vs. Garcia",
+          "slug": "ufc-ufc-fight-night-rodriguez-vs-garcia"
+        }
+      },
+      {
+        "id": 76974282,
+        "home": "Spann, Ryan",
+        "away": "Sutherland, Louie",
+        "date": "2027-01-17T03:40:00Z",
+        "league": {
+          "name": "UFC - UFC Fight Night: Rodriguez vs. Garcia",
+          "slug": "ufc-ufc-fight-night-rodriguez-vs-garcia"
+        }
+      },
+      {
+        "id": 76974292,
+        "home": "Njokuani, Chidi",
+        "away": "Bahamondes, Ignacio",
+        "date": "2027-01-17T04:00:00Z",
+        "league": {
+          "name": "UFC - UFC Fight Night: Rodriguez vs. Garcia",
+          "slug": "ufc-ufc-fight-night-rodriguez-vs-garcia"
+        }
+      },
+      {
+        "id": 76974290,
+        "home": "Neal, Geoffrey",
+        "away": "Curtis, Chris",
+        "date": "2027-01-17T04:20:00Z",
+        "league": {
+          "name": "UFC - UFC Fight Night: Rodriguez vs. Garcia",
+          "slug": "ufc-ufc-fight-night-rodriguez-vs-garcia"
+        }
+      },
+      {
+        "id": 76974288,
+        "home": "Rodriguez, Daniel",
+        "away": "Soldic, Roberto",
+        "date": "2027-01-17T04:40:00Z",
+        "league": {
+          "name": "UFC - UFC Fight Night: Rodriguez vs. Garcia",
+          "slug": "ufc-ufc-fight-night-rodriguez-vs-garcia"
+        }
       }
     ],
     "unmatched_fights": [
+      {
+        "date": "2026-12-12",
+        "a": "Chris Ewert",
+        "b": "Damian Pinas"
+      },
       {
         "date": "2027-01-16",
         "a": "Chris Curtis",
@@ -613,16 +602,71 @@
         "date": "2027-01-23",
         "a": "Pat Sabatini",
         "b": "Vinicius Oliveira"
+      },
+      {
+        "date": "2027-01-30",
+        "a": "Tanner Boser",
+        "b": "José Montanha"
+      },
+      {
+        "date": "2027-01-30",
+        "a": "Sean Clancy Jr.",
+        "b": "Cam Nelson"
       }
     ],
-    "matched_fights": 44,
+    "matched_fights": 37,
     "explicit_market_retry_count": 0,
     "partial_market_recovery": {
-      "requested": 4,
+      "requested": 10,
       "batches": 1,
       "improved": 0,
       "errors": {},
       "events": {
+        "77157954": {
+          "before": [
+            "moneyline"
+          ],
+          "returned": [
+            "moneyline"
+          ],
+          "accepted": false
+        },
+        "77176980": {
+          "before": [
+            "moneyline"
+          ],
+          "returned": [
+            "moneyline"
+          ],
+          "accepted": false
+        },
+        "75642538": {
+          "before": [
+            "moneyline"
+          ],
+          "returned": [
+            "moneyline"
+          ],
+          "accepted": false
+        },
+        "77402380": {
+          "before": [
+            "moneyline"
+          ],
+          "returned": [
+            "moneyline"
+          ],
+          "accepted": false
+        },
+        "77402382": {
+          "before": [
+            "moneyline"
+          ],
+          "returned": [
+            "moneyline"
+          ],
+          "accepted": false
+        },
         "76883464": {
           "before": [
             "moneyline"
@@ -658,670 +702,183 @@
             "moneyline"
           ],
           "accepted": false
+        },
+        "76974294": {
+          "before": [
+            "moneyline"
+          ],
+          "returned": [
+            "moneyline"
+          ],
+          "accepted": false
         }
       }
     },
-    "snapshots": 44,
-    "snapshots_with_bookmakers": 20,
+    "snapshots": 37,
+    "snapshots_with_bookmakers": 13,
     "fight_market_coverage": {
-      "77364218": {
-        "fighter_a": "Robert Bryczek",
-        "fighter_b": "Anvarbek Daniyalbekov",
+      "77157954": {
+        "fighter_a": "Roque Conceição",
+        "fighter_b": "Nilson Rojas",
         "books": {
-          "BetRivers": {
+          "bet365 NJ": {
             "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
+              "ML"
             ],
             "numbered_home": null,
             "parsed_counts": {
               "moneyline": 2,
               "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": true,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 9
-            }
-          }
-        }
-      },
-      "76673210": {
-        "fighter_a": "JunYong Park",
-        "fighter_b": "Marco Tulio",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": true,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 9
-            }
-          }
-        }
-      },
-      "76673208": {
-        "fighter_a": "Mehemmedeli Osmanli",
-        "fighter_b": "Pavel Andrusca",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
+              "total": 0,
               "ko": 0,
               "submission": 0,
               "decision": 0,
               "distance": 0,
-              "round": 3
-            }
-          }
-        }
-      },
-      "76673214": {
-        "fighter_a": "Bruno Silva",
-        "fighter_b": "Jafel Filho",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
               "round": 0
             }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 3
-            }
           }
         }
-      },
-      "76673206": {
-        "fighter_a": "Matthieu Letho Duclos",
-        "fighter_b": "Modestino Rodrigues",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 3
-            }
-          }
-        }
-      },
-      "77119742": {
-        "fighter_a": "Mateusz Rębecki",
-        "fighter_b": "Elves Brener",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 3
-            }
-          }
-        }
-      },
-      "76673204": {
-        "fighter_a": "Abdul Hussein",
-        "fighter_b": "Hecher Sosa",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": true,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 4,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 9
-            }
-          }
-        }
-      },
-      "76673212": {
-        "fighter_a": "Uran Satybaldiev",
-        "fighter_b": "Ivan Gnizditskiy",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": true,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 9
-            }
-          }
-        }
-      },
-      "76673216": {
-        "fighter_a": "Ion Cutelaba",
-        "fighter_b": "Magomed Tuchalov",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": true,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 9
-            }
-          }
-        }
-      },
-      "76673218": {
-        "fighter_a": "Mairon Santos",
-        "fighter_b": "Akbar Abdullaev",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": true,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 9
-            }
-          }
-        }
-      },
-      "76673220": {
-        "fighter_a": "Levan Chokheli",
-        "fighter_b": "Islam Dulatov",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": true,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 4,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 9
-            }
-          }
-        }
-      },
-      "77119744": {
-        "fighter_a": "Gabriel Santos",
-        "fighter_b": "Luke Riley",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 4,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 3
-            }
-          }
-        }
-      },
-      "76673224": {
-        "fighter_a": "Yaroslav Amosov",
-        "fighter_b": "Ian Machado Garry",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 8,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": true,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 2,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 15
-            }
-          }
-        }
-      },
-      "77464142": {
-        "fighter_a": "Israel Adesanya",
-        "fighter_b": "Roman Kopylov",
-        "books": {
-          "BetRivers": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Total Rounds"
-            ],
-            "numbered_home": null,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 0,
-              "total": 8,
-              "ko": 0,
-              "submission": 0,
-              "decision": 0,
-              "distance": 2,
-              "round": 0
-            }
-          },
-          "bet365 NJ": {
-            "market_labels": [
-              "Fight to Go the Distance",
-              "ML",
-              "Method of Victory",
-              "Round Betting",
-              "Spread",
-              "Totals"
-            ],
-            "numbered_home": true,
-            "parsed_counts": {
-              "moneyline": 2,
-              "spread": 2,
-              "total": 8,
-              "ko": 2,
-              "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 15
-            }
-          }
-        }
-      },
-      "77157954": {
-        "fighter_a": "Roque Conceição",
-        "fighter_b": "Nilson Rojas",
-        "books": {}
       },
       "77176980": {
         "fighter_a": "Jacqueline Cavalcanti",
         "fighter_b": "Michelle Montague",
-        "books": {}
+        "books": {
+          "bet365 NJ": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          }
+        }
       },
       "75642538": {
         "fighter_a": "Junior Tafa",
         "fighter_b": "Quentin Pasley",
-        "books": {}
+        "books": {
+          "bet365 NJ": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          }
+        }
       },
       "77402380": {
         "fighter_a": "Chris Gutierrez",
         "fighter_b": "Cody Haddon",
-        "books": {}
+        "books": {
+          "BetRivers": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          },
+          "bet365 NJ": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          }
+        }
       },
       "77402382": {
         "fighter_a": "Chris Padilla",
         "fighter_b": "Chase Hooper",
-        "books": {}
+        "books": {
+          "BetRivers": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          },
+          "bet365 NJ": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          }
+        }
       },
       "76883464": {
         "fighter_a": "Kyler Phillips",
         "fighter_b": "Ethyn Ewing",
         "books": {
+          "BetRivers": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          },
           "bet365 NJ": {
             "market_labels": [
               "ML"
@@ -1344,6 +901,22 @@
         "fighter_a": "Brandon Moreno",
         "fighter_b": "Charles Johnson",
         "books": {
+          "BetRivers": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          },
           "bet365 NJ": {
             "market_labels": [
               "ML"
@@ -1437,338 +1010,135 @@
             }
           }
         }
+      },
+      "76974274": {
+        "fighter_a": "Karolina Kowalkiewicz",
+        "fighter_b": "Sam Hughes",
+        "books": {}
+      },
+      "76974272": {
+        "fighter_a": "Gokhan Saricam",
+        "fighter_b": "Steven Asplund",
+        "books": {}
+      },
+      "76974270": {
+        "fighter_a": "Toshiomi Kazama",
+        "fighter_b": "John Garza",
+        "books": {}
+      },
+      "76974280": {
+        "fighter_a": "Magomed Zaynukov",
+        "fighter_b": "Piero Guaylupo",
+        "books": {}
+      },
+      "76974278": {
+        "fighter_a": "Diego Ferreira",
+        "fighter_b": "MarQuel Mederos",
+        "books": {}
+      },
+      "76974276": {
+        "fighter_a": "Alden Coria",
+        "fighter_b": "Michael Aljarouj",
+        "books": {}
+      },
+      "76974286": {
+        "fighter_a": "Gilbert Urbina",
+        "fighter_b": "Robert Valentin",
+        "books": {}
+      },
+      "76974284": {
+        "fighter_a": "Kennedy Nzechukwu",
+        "fighter_b": "Elisha Ellison",
+        "books": {}
+      },
+      "76974282": {
+        "fighter_a": "Ryan Spann",
+        "fighter_b": "Louie Sutherland",
+        "books": {}
+      },
+      "76974292": {
+        "fighter_a": "Chidi Njokuani",
+        "fighter_b": "Ignacio Bahamondes",
+        "books": {}
+      },
+      "76974288": {
+        "fighter_a": "Roberto Soldić",
+        "fighter_b": "Daniel Rodriguez",
+        "books": {}
+      },
+      "76974294": {
+        "fighter_a": "Steve Garcia",
+        "fighter_b": "Yair Rodriguez",
+        "books": {
+          "bet365 NJ": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          }
+        }
       }
     },
-    "quoted_fights": 20,
-    "quotes": 436,
+    "quoted_fights": 13,
+    "quotes": 42,
     "observed_markets": [
-      "Fight to Go the Distance",
-      "ML",
-      "Method of Victory",
-      "Round Betting",
-      "Spread",
-      "Total Rounds",
-      "Totals"
+      "ML"
     ],
-    "specialty_market_samples": {
-      "BetRivers | Fight to Go the Distance": [
-        {
-          "label": "No",
-          "under": "1.450",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "2.650",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.770",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "1.980",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.950",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "1.800",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.200",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "4.100",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        }
-      ],
-      "bet365 NJ | Method of Victory": [
-        {
-          "label": "By Decision or Technical Decision (1)",
-          "home": "3.35",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By Decision or Technical Decision (2)",
-          "home": "8.50",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By KO, TKO or DQ (1)",
-          "home": "2.15",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By KO, TKO or DQ (2)",
-          "home": "5.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By Submission (1)",
-          "home": "15.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By Submission (2)",
-          "home": "26.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Draw",
-          "home": "81.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "By Decision or Technical Decision (1)",
-          "home": "3.40",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        }
-      ],
-      "bet365 NJ | Round Betting": [
-        {
-          "label": "Draw",
-          "home": "81.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Points (1)",
-          "home": "3.35",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Points (2)",
-          "home": "8.50",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 1 (1)",
-          "home": "3.90",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 1 (2)",
-          "home": "9.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 1 (Either)",
-          "home": "2.95",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 2 (1)",
-          "home": "5.50",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 2 (2)",
-          "home": "13.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        }
-      ],
-      "bet365 NJ | Fight to Go the Distance": [
-        {
-          "label": "No",
-          "under": "1.50",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "2.55",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.86",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "1.86",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.76",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "2.00",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "No",
-          "under": "1.25",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        },
-        {
-          "label": "Yes",
-          "under": "3.80",
-          "row_keys": [
-            "label",
-            "under"
-          ]
-        }
-      ]
-    },
+    "specialty_market_samples": {},
     "numbered_label_orientation": {
-      "1_home": 9,
-      "unresolved": 11
+      "unresolved": 13
     },
     "status": "ok",
     "market_counts": {
-      "moneyline": 72,
-      "spread": 28,
-      "total": 102,
-      "ko": 18,
-      "submission": 18,
-      "decision": 36,
-      "distance": 54,
-      "round": 108
+      "moneyline": 42,
+      "spread": 0,
+      "total": 0,
+      "ko": 0,
+      "submission": 0,
+      "decision": 0,
+      "distance": 0,
+      "round": 0
     },
     "espn_fallback": {
-      "requested": 14,
-      "explicitly_oriented": 14,
+      "requested": 23,
+      "explicitly_oriented": 23,
       "quoted_fights": 0,
       "market_counts": {},
-      "prop_collections_requested": 9,
-      "prop_types": [
-        "Fight To Go The Distance"
-      ],
+      "prop_collections_requested": 4,
+      "prop_types": [],
       "prop_errors": {
         "HTTPError": 4
       },
       "errors": {}
     },
     "espn_card_fallback": {
-      "requested_fights": 14,
+      "requested_fights": 23,
       "quoted_fights": 0,
       "errors": {
-        "600062700": "HTTPError",
-        "600061401": "HTTPError"
+        "600061401": "HTTPError",
+        "600062421": "HTTPError"
       }
     },
-    "combined_quoted_fights": 20,
-    "combined_quotes": 436,
+    "combined_quoted_fights": 13,
+    "combined_quotes": 42,
     "combined_status": "ok"
   },
   "slates": [
     {
-      "event": "UFC Fight Night: Adesanya vs Kopylov",
-      "scheduled": 14,
-      "win_projections": 14,
-      "method_projections": 14
-    },
-    {
       "event": "UFC 335: Oliveira vs. Lopes",
-      "scheduled": 9,
-      "win_projections": 9,
-      "method_projections": 9
+      "scheduled": 10,
+      "win_projections": 10,
+      "method_projections": 10
     },
     {
       "event": "UFC Fight Night: Rodriguez vs. Garcia",
@@ -1781,6 +1151,12 @@
       "scheduled": 11,
       "win_projections": 11,
       "method_projections": 11
+    },
+    {
+      "event": "UFC 336: Van vs. Kape",
+      "scheduled": 9,
+      "win_projections": 8,
+      "method_projections": 8
     }
   ]
 }

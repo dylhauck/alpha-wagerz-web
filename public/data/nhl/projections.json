@@ -1,18 +1,75 @@
 {
   "games": [
     {
-      "game_id": 2026020460,
-      "away": "SJS",
-      "home": "NYI",
-      "away_goals": 2.79,
-      "home_goals": 3.89,
+      "game_id": 2026020464,
+      "away": "DET",
+      "home": "BOS",
+      "away_goals": 3.1,
+      "home_goals": 2.87,
+      "model": "recent_goals_for_against_baseline",
+      "sample_games": 5,
+      "probabilities": {
+        "away_win_probability": 0.53723,
+        "home_win_probability": 0.46277,
+        "away_puck_line_plus_1_5_probability": 0.7664,
+        "home_puck_line_minus_1_5_probability": 0.2336,
+        "method": "independent_poisson_goals_regulation_tie_split_equally",
+        "calibrated": false,
+        "sample_games": 5,
+        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
+      }
+    },
+    {
+      "game_id": 2026020465,
+      "away": "FLA",
+      "home": "MTL",
+      "away_goals": 3.5,
+      "home_goals": 1.75,
+      "model": "recent_goals_for_against_baseline",
+      "sample_games": 6,
+      "probabilities": {
+        "away_win_probability": 0.77481,
+        "home_win_probability": 0.22519,
+        "away_puck_line_plus_1_5_probability": 0.92937,
+        "home_puck_line_minus_1_5_probability": 0.07063,
+        "method": "independent_poisson_goals_regulation_tie_split_equally",
+        "calibrated": false,
+        "sample_games": 6,
+        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
+      }
+    },
+    {
+      "game_id": 2026020466,
+      "away": "CBJ",
+      "home": "NSH",
+      "away_goals": 2.58,
+      "home_goals": 3.25,
+      "model": "recent_goals_for_against_baseline",
+      "sample_games": 6,
+      "probabilities": {
+        "away_win_probability": 0.39346,
+        "home_win_probability": 0.60654,
+        "away_puck_line_plus_1_5_probability": 0.64172,
+        "home_puck_line_minus_1_5_probability": 0.35828,
+        "method": "independent_poisson_goals_regulation_tie_split_equally",
+        "calibrated": false,
+        "sample_games": 6,
+        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
+      }
+    },
+    {
+      "game_id": 2026020467,
+      "away": "NJD",
+      "home": "PIT",
+      "away_goals": 3.71,
+      "home_goals": 2.93,
       "model": "recent_goals_for_against_baseline",
       "sample_games": 7,
       "probabilities": {
-        "away_win_probability": 0.33669,
-        "home_win_probability": 0.66331,
-        "away_puck_line_plus_1_5_probability": 0.56651,
-        "home_puck_line_minus_1_5_probability": 0.43349,
+        "away_win_probability": 0.61769,
+        "home_win_probability": 0.38231,
+        "away_puck_line_plus_1_5_probability": 0.81711,
+        "home_puck_line_minus_1_5_probability": 0.18289,
         "method": "independent_poisson_goals_regulation_tie_split_equally",
         "calibrated": false,
         "sample_games": 7,
@@ -20,59 +77,154 @@
       }
     },
     {
-      "game_id": 2026020461,
-      "away": "CHI",
-      "home": "STL",
-      "away_goals": 3.22,
-      "home_goals": 3.45,
+      "game_id": 2026020468,
+      "away": "WSH",
+      "home": "CGY",
+      "away_goals": 3.35,
+      "home_goals": 2.64,
       "model": "recent_goals_for_against_baseline",
-      "sample_games": 7,
+      "sample_games": 6,
       "probabilities": {
-        "away_win_probability": 0.46622,
-        "home_win_probability": 0.53378,
-        "away_puck_line_plus_1_5_probability": 0.69452,
-        "home_puck_line_minus_1_5_probability": 0.30548,
+        "away_win_probability": 0.61075,
+        "home_win_probability": 0.38925,
+        "away_puck_line_plus_1_5_probability": 0.82125,
+        "home_puck_line_minus_1_5_probability": 0.17875,
         "method": "independent_poisson_goals_regulation_tie_split_equally",
         "calibrated": false,
-        "sample_games": 7,
+        "sample_games": 6,
         "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
       }
     },
     {
-      "game_id": 2026020462,
-      "away": "BUF",
+      "game_id": 2026020469,
+      "away": "TBL",
+      "home": "OTT",
+      "away_goals": 2.33,
+      "home_goals": 3.2,
+      "model": "recent_goals_for_against_baseline",
+      "sample_games": 5,
+      "probabilities": {
+        "away_win_probability": 0.35832,
+        "home_win_probability": 0.64168,
+        "away_puck_line_plus_1_5_probability": 0.61311,
+        "home_puck_line_minus_1_5_probability": 0.38689,
+        "method": "independent_poisson_goals_regulation_tie_split_equally",
+        "calibrated": false,
+        "sample_games": 5,
+        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
+      }
+    },
+    {
+      "game_id": 2026020470,
+      "away": "COL",
+      "home": "NYR",
+      "away_goals": 4.27,
+      "home_goals": 2.15,
+      "model": "recent_goals_for_against_baseline",
+      "sample_games": 5,
+      "probabilities": {
+        "away_win_probability": 0.79665,
+        "home_win_probability": 0.20335,
+        "away_puck_line_plus_1_5_probability": 0.92961,
+        "home_puck_line_minus_1_5_probability": 0.07039,
+        "method": "independent_poisson_goals_regulation_tie_split_equally",
+        "calibrated": false,
+        "sample_games": 5,
+        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
+      }
+    },
+    {
+      "game_id": 2026020471,
+      "away": "TOR",
+      "home": "CAR",
+      "away_goals": 2.33,
+      "home_goals": 3.25,
+      "model": "recent_goals_for_against_baseline",
+      "sample_games": 6,
+      "probabilities": {
+        "away_win_probability": 0.35193,
+        "home_win_probability": 0.64807,
+        "away_puck_line_plus_1_5_probability": 0.60519,
+        "home_puck_line_minus_1_5_probability": 0.39481,
+        "method": "independent_poisson_goals_regulation_tie_split_equally",
+        "calibrated": false,
+        "sample_games": 6,
+        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
+      }
+    },
+    {
+      "game_id": 2026020472,
+      "away": "WPG",
+      "home": "VGK",
+      "away_goals": 3.14,
+      "home_goals": 3.67,
+      "model": "recent_goals_for_against_baseline",
+      "sample_games": 6,
+      "probabilities": {
+        "away_win_probability": 0.42189,
+        "home_win_probability": 0.57811,
+        "away_puck_line_plus_1_5_probability": 0.65107,
+        "home_puck_line_minus_1_5_probability": 0.34893,
+        "method": "independent_poisson_goals_regulation_tie_split_equally",
+        "calibrated": false,
+        "sample_games": 6,
+        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
+      }
+    },
+    {
+      "game_id": 2026020473,
+      "away": "PHI",
+      "home": "MIN",
+      "away_goals": 3.13,
+      "home_goals": 3.52,
+      "model": "recent_goals_for_against_baseline",
+      "sample_games": 6,
+      "probabilities": {
+        "away_win_probability": 0.44062,
+        "home_win_probability": 0.55938,
+        "away_puck_line_plus_1_5_probability": 0.67135,
+        "home_puck_line_minus_1_5_probability": 0.32865,
+        "method": "independent_poisson_goals_regulation_tie_split_equally",
+        "calibrated": false,
+        "sample_games": 6,
+        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
+      }
+    },
+    {
+      "game_id": 2026020474,
+      "away": "UTA",
+      "home": "LAK",
+      "away_goals": 3.35,
+      "home_goals": 3.75,
+      "model": "recent_goals_for_against_baseline",
+      "sample_games": 6,
+      "probabilities": {
+        "away_win_probability": 0.44201,
+        "home_win_probability": 0.55799,
+        "away_puck_line_plus_1_5_probability": 0.66546,
+        "home_puck_line_minus_1_5_probability": 0.33454,
+        "method": "independent_poisson_goals_regulation_tie_split_equally",
+        "calibrated": false,
+        "sample_games": 6,
+        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
+      }
+    },
+    {
+      "game_id": 2026020475,
+      "away": "DAL",
       "home": "VAN",
-      "away_goals": 4.29,
-      "home_goals": 2.36,
+      "away_goals": 3.87,
+      "home_goals": 2.71,
       "model": "recent_goals_for_against_baseline",
-      "sample_games": 7,
+      "sample_games": 6,
       "probabilities": {
-        "away_win_probability": 0.77073,
-        "home_win_probability": 0.22927,
-        "away_puck_line_plus_1_5_probability": 0.9141,
-        "home_puck_line_minus_1_5_probability": 0.0859,
+        "away_win_probability": 0.67106,
+        "home_win_probability": 0.32894,
+        "away_puck_line_plus_1_5_probability": 0.85459,
+        "home_puck_line_minus_1_5_probability": 0.14541,
         "method": "independent_poisson_goals_regulation_tie_split_equally",
         "calibrated": false,
-        "sample_games": 7,
-        "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
-      }
-    },
-    {
-      "game_id": 2026020463,
-      "away": "SEA",
-      "home": "ANA",
-      "away_goals": 3.29,
-      "home_goals": 2.95,
-      "model": "recent_goals_for_against_baseline",
-      "sample_games": 7,
-      "probabilities": {
-        "away_win_probability": 0.55296,
-        "home_win_probability": 0.44704,
-        "away_puck_line_plus_1_5_probability": 0.77442,
-        "home_puck_line_minus_1_5_probability": 0.22558,
-        "method": "independent_poisson_goals_regulation_tie_split_equally",
-        "calibrated": false,
-        "sample_games": 7,
+        "sample_games": 6,
         "limitations": "Baseline only: no verified starting goalies, injuries, OT team strengths or probability calibration."
       }
     }
