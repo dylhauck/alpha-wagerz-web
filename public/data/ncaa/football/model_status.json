@@ -1,70 +1,64 @@
 {
-  "generated_at": "2026-12-05T16:59:11.111384+00:00",
+  "generated_at": "2026-12-06T16:56:57.903977+00:00",
   "league": "NCAA Football",
   "current_season": "2026",
   "last_season": "2025",
   "model_version": "college-scoring-baseline-v1",
   "calibrated": false,
-  "history_games": 1615,
+  "history_games": 1620,
   "archive_errors": {},
   "historical_scoreboard_errors": [],
   "score_model": {
     "Q1": {
-      "residual_samples": 1214,
-      "margin_rmse": 7.682417163491389,
-      "total_rmse": 6.974352125129066
+      "residual_samples": 1219,
+      "margin_rmse": 7.6702744187141985,
+      "total_rmse": 6.961232716354912
     },
     "Q2": {
-      "residual_samples": 1214,
-      "margin_rmse": 9.208738621589667,
-      "total_rmse": 7.986080768107905
+      "residual_samples": 1219,
+      "margin_rmse": 9.195179120605795,
+      "total_rmse": 7.993039771411798
     },
     "Q3": {
-      "residual_samples": 1214,
-      "margin_rmse": 7.88735384539919,
-      "total_rmse": 6.952449575937875
+      "residual_samples": 1219,
+      "margin_rmse": 7.885078854844632,
+      "total_rmse": 6.956657781453056
     },
     "Q4": {
-      "residual_samples": 1214,
-      "margin_rmse": 8.016211963288887,
-      "total_rmse": 7.617746700636624
+      "residual_samples": 1219,
+      "margin_rmse": 8.008255563897412,
+      "total_rmse": 7.604863258153346
     },
     "1H": {
-      "residual_samples": 1214,
-      "margin_rmse": 12.46744307401439,
-      "total_rmse": 10.977142658130601
+      "residual_samples": 1219,
+      "margin_rmse": 12.448276642362146,
+      "total_rmse": 10.978544457442323
     },
     "2H": {
-      "residual_samples": 1214,
-      "margin_rmse": 11.470600226571943,
-      "total_rmse": 10.425557024800822
+      "residual_samples": 1219,
+      "margin_rmse": 11.454697117172689,
+      "total_rmse": 10.41046389078835
     },
     "Full Game": {
-      "residual_samples": 1214,
-      "margin_rmse": 17.671448486985575,
-      "total_rmse": 16.14761750400445
+      "residual_samples": 1219,
+      "margin_rmse": 17.640396119347674,
+      "total_rmse": 16.130391948303988
     }
   },
   "market_coverage": {
     "status": "ok",
-    "matched": 6,
-    "market_games": 6,
+    "matched": 1,
+    "market_games": 1,
     "event_leagues": {
-      "usa-ncaa-division-iii-playoffs": 8,
-      "usa-atlantic-coast-conference-championship": 1,
-      "usa-ncaa-division-i-fcs-playoffs": 8,
-      "usa-mid-american-conference-championship": 1,
-      "usa-ncaa-division-ii-playoffs": 4,
-      "usa-college": 3,
-      "usa-southwestern-athletic-conference-championship": 1,
-      "usa-southeastern-conference-championship": 1,
-      "usa-american-conference-championship": 1,
-      "usa-big-ten-conference-championship": 1,
       "usa-nfl": 23,
-      "usa-collegiate-bowl-games": 1
+      "usa-ncaa-division-i-fcs-playoffs": 4,
+      "usa-ncaa-division-ii-playoffs": 2,
+      "usa-ncaa-division-iii-playoffs": 4,
+      "usa-collegiate-bowl-games": 1,
+      "usa-college": 1
     }
   },
-  "injury_status": "partial",
+  "injury_status": "unavailable",
   "injury_coverage": {
     "sources": {
       "espn": {
@@ -76,20 +70,20 @@
         "error": "ValueError"
       },
       "public_availability": {
-        "status": "ok",
-        "rows": 64,
-        "matched_games": 5,
+        "status": "empty",
+        "rows": 0,
+        "matched_games": 1,
         "errors": 0
       }
     },
-    "team_requests": 12,
-    "team_errors": 12,
-    "reported_players": 58,
+    "team_requests": 2,
+    "team_errors": 2,
+    "reported_players": 0,
     "scope": "Reported availability only; missing players are not confirmed healthy."
   },
   "slate_games": [
-    5,
-    1
+    1,
+    0
   ],
   "period_history": {
     "archives": {
@@ -104,8 +98,8 @@
         "matched_games": 802
       }
     },
-    "games_with_periods": 1615,
-    "games_total": 1615
+    "games_with_periods": 1620,
+    "games_total": 1620
   },
   "ats_coverage": {
     "2025": {
@@ -122,7 +116,7 @@
       "status": "ok",
       "matched_teams": 137,
       "source_teams": 138,
-      "as_of": "2026-12-05T16:59:10.940897+00:00",
+      "as_of": "2026-12-06T16:56:57.651624+00:00",
       "unmatched": [
         "E Carolina"
       ]
@@ -141,56 +135,6 @@
   },
   "player_count": 4479,
   "matchup_history_coverage": {
-    "401858318": {
-      "away": {
-        "roster_players": 37,
-        "players_with_history": 12
-      },
-      "home": {
-        "roster_players": 42,
-        "players_with_history": 10
-      }
-    },
-    "401869536": {
-      "away": {
-        "roster_players": 29,
-        "players_with_history": 10
-      },
-      "home": {
-        "roster_players": 33,
-        "players_with_history": 8
-      }
-    },
-    "401869545": {
-      "away": {
-        "roster_players": 34,
-        "players_with_history": 4
-      },
-      "home": {
-        "roster_players": 44,
-        "players_with_history": 7
-      }
-    },
-    "401869534": {
-      "away": {
-        "roster_players": 34,
-        "players_with_history": 3
-      },
-      "home": {
-        "roster_players": 30,
-        "players_with_history": 4
-      }
-    },
-    "401869532": {
-      "away": {
-        "roster_players": 30,
-        "players_with_history": 12
-      },
-      "home": {
-        "roster_players": 36,
-        "players_with_history": 12
-      }
-    },
     "401862844": {
       "away": {
         "roster_players": 58,
@@ -203,10 +147,10 @@
     }
   },
   "touchdown_coverage": {
-    "raw_quotes": 462,
-    "rosters_requested": 12,
-    "rosters_loaded": 12,
-    "matched_quotes": 273,
-    "modeled_players": 109
+    "raw_quotes": 0,
+    "rosters_requested": 2,
+    "rosters_loaded": 2,
+    "matched_quotes": 0,
+    "modeled_players": 14
   }
 }
