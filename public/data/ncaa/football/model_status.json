@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T13:53:43.150535+00:00",
+  "generated_at": "2026-12-07T16:06:25.795914+00:00",
   "league": "NCAA Football",
   "current_season": "2026",
   "last_season": "2025",
@@ -73,13 +73,19 @@
         "status": "empty",
         "rows": 0,
         "matched_games": 1,
-        "errors": 0
+        "errors": 0,
+        "reported_teams_by_game": {}
       }
     },
     "team_requests": 6,
     "team_errors": 6,
     "reported_players": 0,
-    "scope": "Reported availability only; missing players are not confirmed healthy."
+    "scope": "Reported availability only; missing players are not confirmed healthy.",
+    "previous_reports": {
+      "requested_teams": 6,
+      "matched_teams": 4,
+      "errors": 0
+    }
   },
   "slate_games": [
     1,
@@ -93,7 +99,7 @@
         "matched_games": 808
       },
       "2026": {
-        "status": "ok",
+        "status": "cached",
         "rows": 7292,
         "matched_games": 802
       }
@@ -116,7 +122,7 @@
       "status": "ok",
       "matched_teams": 137,
       "source_teams": 138,
-      "as_of": "2026-12-07T13:53:43.021223+00:00",
+      "as_of": "2026-12-07T16:06:25.665657+00:00",
       "unmatched": [
         "E Carolina"
       ]
