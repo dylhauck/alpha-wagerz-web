@@ -1,13 +1,2 @@
-import { AppShell } from "@/components/AppShell";
-import ComingSoonPage from "@/components/ComingSoonPage";
-
-export default function MLSPage() {
-  return (
-    <AppShell>
-      <ComingSoonPage
-        title="MLS Coming Soon"
-        subtitle="Alpha Wagerz MLS analytics, projections, matchup data, and betting insights are currently being built."
-      />
-    </AppShell>
-  );
-}
+import MLSSection from "@/components/mls/MLSSection";
+export default function Page(){return <MLSSection view="slate" next={false}/>;}

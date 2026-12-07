@@ -303,7 +303,7 @@ export function AppShell({
           ? nhlNavItems
         : activeSport === "UFC"
           ? ufcNavItems
-        : placeholderNavItems;
+        : activeSport === "MLS" ? ncaaNavItems : placeholderNavItems;
 
   function handleSportChange(
     sport: { path: string },
@@ -353,6 +353,7 @@ export function AppShell({
   const isCollegeActive=Boolean(activeNcaaSport);
   const isCollegeNext=isCollegeActive && pathname.startsWith(selectedSport.path+"/next");
   const isNextSection =
+    (activeSport === "MLS" && (pathname === "/mls/next" || pathname.startsWith("/mls/next/"))) ||
     isCollegeNext ||
     isMLBTomorrowSection ||
     isNFLNextSection ||
@@ -366,6 +367,7 @@ export function AppShell({
    * we're currently viewing.
    */
   const slateBasePath =
+    activeSport === "MLS" ? (isNextSection ? "/mls/next" : "/mls") :
     isCollegeActive ? selectedSport.path+(isCollegeNext?"/next":"") :
     activeSport === "MLB"
       ? isMLBTomorrowSection
@@ -403,6 +405,7 @@ export function AppShell({
         : selectedSport.path;
 
   const nextSlateBase =
+    activeSport === "MLS" ? "/mls/next" :
     isCollegeActive ? selectedSport.path+"/next" :
     activeSport === "MLB"
       ? "/tomorrow"
@@ -669,7 +672,7 @@ export function AppShell({
             activeSport === "WNBA" ||
             activeSport === "NFL" ||
             activeSport === "NHL" ||
-            activeSport === "UFC") && (
+            activeSport === "UFC" || activeSport === "MLS") && (
             <Link
               href={nextSlateBase}
               onClick={() => {

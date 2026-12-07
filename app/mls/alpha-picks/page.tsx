@@ -1,2 +1,2 @@
-import AlphaPicks from "@/components/AlphaPicks";
-export default function Page() { return <AlphaPicks sport="mls" />; }
+import MLSSection from "@/components/mls/MLSSection";
+export default function Page(){return <MLSSection view="alpha-picks" next={false}/>;}
