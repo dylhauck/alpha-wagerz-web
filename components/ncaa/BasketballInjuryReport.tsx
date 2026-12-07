@@ -102,26 +102,26 @@ function SummaryBox({ label, value, tone = "cyan" }: { label: string; value: num
   </div>;
 }
 
-function InjuryTable({ team, abbr, rows, available, all = false, teams = [], previous = false }: { team?: Team; abbr: string; rows: Injury[]; available: boolean; all?: boolean; teams?: Team[]; previous?: boolean }) {
+function InjuryTable({ team, abbr, rows, available, previous = false }: { team?: Team; abbr: string; rows: Injury[]; available: boolean; previous?: boolean }) {
+  const reportDate=previous?rows[0]?.report_date?.slice(0,10):undefined;
   return <section className="glass overflow-hidden rounded-3xl">
     <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 p-5">
-      <div className="flex items-center gap-3">{!all&&<TeamLogo team={team} abbr={abbr}/>}<h2 className="text-xl font-black text-white">{previous ? (all?"All Teams":team?.name||abbr)+" — Previous Game Report" : all?"All Teams":team?.name||abbr}</h2></div>
+      <div className="flex items-center gap-3"><TeamLogo team={team} abbr={abbr}/><h2 className="text-xl font-black text-white">{team?.name||abbr}</h2></div>
       <div className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-black uppercase tracking-[0.14em] text-cyan-200">{available?rows.length+" "+(previous?"Previously Reported":rows.length===1?"Injury":"Injuries"):"Unavailable"}</div>
     </div>
-    {previous&&<p className="border-b border-white/10 px-5 py-3 text-xs font-bold text-amber-200">Historical availability only — not the status for the upcoming game.</p>}
+    {previous&&<p className="border-b border-white/10 px-5 py-3 text-xs font-bold text-amber-200">Previous game report{reportDate?" · "+reportDate:""} — upcoming status unconfirmed.</p>}
     {!available?<div className="p-6 text-sm text-slate-400">Injury report data is currently unavailable.</div>:!rows.length?<div className="p-6 text-sm text-slate-400">No injuries currently listed. Player availability is not confirmed.</div>:
       <div className="table-scroll overflow-x-auto"><table className="w-full min-w-[610px] text-left">
         <thead className="bg-white/[0.04]"><tr className="border-b border-white/10 text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">
-          {["Player",...(all?["Team"]:[]),"Pos","Status","Injury","Est. Return","Reported"].map(label=><th key={label} className="whitespace-nowrap px-4 py-3">{label}</th>)}
+          {["Player","Pos","Status","Injury","Est. Return","Reported"].map(label=><th key={label} className="whitespace-nowrap px-4 py-3">{label}</th>)}
         </tr></thead>
         <tbody>{rows.map((row,index)=><tr key={String(row.team_id??row.team)+"-"+String(row.player_id??row.player_name)+"-"+index} className="border-b border-white/[0.06] last:border-b-0">
           <td className="px-4 py-4 font-black text-white">{row.player_name}</td>
-          {all&&<td className="px-4 py-4 text-sm font-bold text-slate-300"><span className="flex items-center gap-2"><TeamLogo team={findTeam(teams,row.team_id,row.team)} abbr={row.team} size={28}/>{findTeam(teams,row.team_id,row.team)?.name||row.team}</span></td>}
           <td className="px-4 py-4 text-sm font-bold text-slate-300">{row.position||"—"}</td>
           <td className="px-4 py-4"><span className={"inline-flex rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.12em] "+statusClass(row.status)}>{row.status||"Unknown"}</span></td>
           <td className="px-4 py-4 text-sm font-bold text-slate-300">{row.detail||row.injury||"—"}</td>
           <td className="px-4 py-4 text-sm font-bold text-slate-300">{row.estimated_return_date||"—"}</td>
-          <td className="px-4 py-4 text-sm font-bold text-slate-300" title={row.source}>{(previous?row.previous_game_date:row.report_date)?.slice(0,10)||"—"}</td>
+          <td className="whitespace-nowrap px-4 py-4 text-sm font-bold text-slate-300" title={row.source}>{row.report_date?.slice(0,10)||"—"}</td>
         </tr>)}</tbody>
       </table></div>}
   </section>;
@@ -172,16 +172,26 @@ export default function BasketballInjuryReport({ next, sport = "basketball" }: {
   const past=sport==="football"&&Array.isArray(report?.previous_injuries)?report.previous_injuries:[];
   const awayPast=selected&&!awayRows.length&&!coveredTeams.includes(String(selected.away_team_id))?past.filter(r=>belongs(r,selected.away_team_id,away,teams)):[];
   const homePast=selected&&!homeRows.length&&!coveredTeams.includes(String(selected.home_team_id))?past.filter(r=>belongs(r,selected.home_team_id,home,teams)):[];
-  const summary=[...awayRows,...homeRows];
-  const count=(order:number)=>available?summary.filter(r=>statusOrder(r.status)===order).length:null;
-  const sources=[...new Set([...rows,...past].map(r=>r.source).filter(Boolean))].join(", ");
+  const awayPrevious=awayPast.length>0;
+  const homePrevious=homePast.length>0;
+  const awayDisplay=awayPrevious?awayPast:awayRows;
+  const homeDisplay=homePrevious?homePast:homeRows;
+  const awayAvailable=sport==="football"?awayDisplay.length>0||coveredTeams.includes(String(selected?.away_team_id)):available;
+  const homeAvailable=sport==="football"?homeDisplay.length>0||coveredTeams.includes(String(selected?.home_team_id)):available;
+  const summary=[...awayDisplay,...homeDisplay];
+  const summaryAvailable=awayAvailable||homeAvailable;
+  const historical=awayPrevious||homePrevious;
+  const partial=!awayAvailable||!homeAvailable;
+  const count=(order:number)=>summaryAvailable?summary.filter(r=>statusOrder(r.status)===order).length:null;
+  const summaryLabel=historical?"Latest reported availability — previous-game statuses are not confirmed for kickoff":partial?"Reported availability — one or both team reports are unavailable":"Current injury status for the selected matchup";
+  const sources=[...new Set(summary.map(r=>r.source).filter(Boolean))].join(", ");
 
   if(loading)return <section className="glass rounded-3xl p-8 text-center text-slate-400">Loading {name} injury reports...</section>;
 
   return <div className="space-y-5">
     <div className="flex flex-col items-center justify-center gap-3 text-center">
       <h1 className="text-3xl font-black neon-text">{name} Injury Report</h1>
-      <div className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-5 py-2 text-center text-xs font-black uppercase tracking-[0.2em] text-cyan-200">{available?rows.length+" "+name+" Injuries Loaded":"Injury Data Unavailable"}</div>
+      <div className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-5 py-2 text-center text-xs font-black uppercase tracking-[0.2em] text-cyan-200">{sport==="football"?(summaryAvailable?summary.length+(historical?" Latest Reported Players":" "+name+" Injuries Loaded"):"Injury Data Unavailable"):(available?rows.length+" "+name+" Injuries Loaded":"Injury Data Unavailable")}</div>
     </div>
     {!selected?<section className="glass rounded-3xl p-8 text-center text-slate-400">No games available for this slate.</section>:<>
     <section className="glass rounded-3xl p-4">
@@ -200,15 +210,15 @@ export default function BasketballInjuryReport({ next, sport = "basketball" }: {
       <div className="text-center">
         <div className="text-xs font-black uppercase tracking-[0.3em] text-cyan-200/70">{name} Injury Report</div>
         <h2 className="mx-auto mt-2 pb-2 text-3xl font-black leading-tight neon-text sm:text-5xl">{away+" @ "+home}</h2>
-        <p className="mt-1 text-sm font-bold text-slate-400">Current injury status for the selected matchup</p>
+        <p className="mt-1 text-sm font-bold text-slate-400">{sport==="football"?summaryLabel:"Current injury status for the selected matchup"}</p>
         <p className="mt-2 text-xs text-slate-500">Last updated: {updated(report?.generated_at)}</p>
       </div>
-      <div className="mt-5 grid gap-3 sm:grid-cols-4"><SummaryBox label="Total Injuries" value={available?summary.length:null}/><SummaryBox label="Out" value={count(0)} tone="red"/><SummaryBox label="Doubtful" value={count(1)} tone="amber"/><SummaryBox label="Questionable" value={count(2)} tone="amber"/></div>
+      <div className="mt-5 grid gap-3 sm:grid-cols-4"><SummaryBox label={historical||partial&&sport==="football"?"Total Reported":"Total Injuries"} value={summaryAvailable?summary.length:null}/><SummaryBox label="Out" value={count(0)} tone="red"/><SummaryBox label="Doubtful" value={count(1)} tone="amber"/><SummaryBox label="Questionable" value={count(2)} tone="amber"/></div>
     </section>
-    <div className="grid gap-5 2xl:grid-cols-2"><InjuryTable team={awayTeam} abbr={away} rows={awayRows} available={available}/><InjuryTable team={homeTeam} abbr={home} rows={homeRows} available={available}/></div>
-    {sport==="football"&&awayPast.length+homePast.length>0&&<div className="grid gap-5 2xl:grid-cols-2">
-      {awayPast.length>0&&<InjuryTable previous team={awayTeam} abbr={away} rows={awayPast} available/>}{homePast.length>0&&<InjuryTable previous team={homeTeam} abbr={home} rows={homePast} available/>}
-    </div>}
+    <div className="grid gap-5 2xl:grid-cols-2">
+      <InjuryTable team={awayTeam} abbr={away} rows={awayDisplay} available={awayAvailable} previous={awayPrevious}/>
+      <InjuryTable team={homeTeam} abbr={home} rows={homeDisplay} available={homeAvailable} previous={homePrevious}/>
+    </div>
     </>}
     <div className="pb-4 text-center text-xs text-slate-500">{sources?"Injury information sourced from "+sources+". ":""}Reported availability only; unlisted players are not confirmed healthy. Player availability may change before {sport==="football"?"kickoff":"tipoff"}.</div>
   </div>;
