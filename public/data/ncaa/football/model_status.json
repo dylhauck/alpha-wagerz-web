@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T16:35:46.696390+00:00",
+  "generated_at": "2026-12-07T16:44:53.489118+00:00",
   "league": "NCAA Football",
   "current_season": "2026",
   "last_season": "2025",
@@ -56,6 +56,182 @@
       "usa-ncaa-division-iii-playoffs": 4,
       "usa-collegiate-bowl-games": 4,
       "usa-college": 1
+    },
+    "single_event_retries": 1,
+    "period_market_audit": {
+      "401862844": {
+        "bulk": {
+          "BetRivers": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "DraftKings": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "3-Way Result",
+              "ML",
+              "ML 1Q",
+              "ML HT",
+              "Spread",
+              "Spread 1Q",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals 1Q",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ],
+              "Q1": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
+        "missing_before_retry": [
+          "Q2",
+          "Q3",
+          "Q4",
+          "2H"
+        ],
+        "single": {
+          "BetRivers": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "DraftKings": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "3-Way Result",
+              "ML",
+              "ML 1Q",
+              "ML HT",
+              "Spread",
+              "Spread 1Q",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals 1Q",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ],
+              "Q1": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
+        "missing_after_retry": [
+          "Q2",
+          "Q3",
+          "Q4",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      }
     }
   },
   "injury_status": "unavailable",
@@ -66,8 +242,11 @@
         "rows": 0
       },
       "action_network": {
-        "status": "unavailable",
-        "error": "ValueError"
+        "status": "empty",
+        "rows": 0,
+        "unmatched_teams": [
+          ".css-losz6z{max-height:24px;max-width:24px;border-radius:unset;}Ohio Bobcats"
+        ]
       },
       "public_availability": {
         "status": "empty",
@@ -154,7 +333,7 @@
       "status": "ok",
       "matched_teams": 137,
       "source_teams": 138,
-      "as_of": "2026-12-07T16:35:46.421094+00:00",
+      "as_of": "2026-12-07T16:44:53.364364+00:00",
       "unmatched": [
         "E Carolina"
       ]
