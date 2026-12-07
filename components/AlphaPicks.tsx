@@ -530,7 +530,7 @@ function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, m
   return selected.sort((a, b) => b.probability - a.probability);
 }
 
-function PickCard({ ticket: t, index, category, sport }: { ticket: Ticket; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport }) {
+export function PickCard({ ticket: t, index, category, sport, showGambly = true }: { ticket: Ticket; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport; showGambly?: boolean }) {
   // Multiplying leg probabilities and decimal odds is not a valid joint
   // model or confirmed sportsbook quote for a same-game parlay.
   const hasSameGameLegs = new Set(t.legs.map(leg => leg.game)).size < t.legs.length;
@@ -568,7 +568,7 @@ function PickCard({ ticket: t, index, category, sport }: { ticket: Ticket; index
       </div>
       <span className={"rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider " + accent}>{category === "lotto" ? "High Risk" : category === "straight" ? "Straight" : "Parlay"}</span>
     </div>
-    {!isCollege(sport)&&!tdTicket&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
+    {showGambly&&!isCollege(sport)&&!tdTicket&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
   </article>;
 }
 
