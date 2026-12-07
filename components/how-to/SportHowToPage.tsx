@@ -16,7 +16,7 @@ import {
   Trophy,
 } from "lucide-react";
 
-type Sport = "MLB" | "NFL" | "NCAA Baseball";
+type Sport = "MLB" | "NFL" | "NCAA Baseball" | "NCAA Football" | "NCAA Basketball";
 
 type SportHowToPageProps = {
   sport: Sport;
@@ -294,6 +294,241 @@ const quickTipsNCAABaseball = [
   "Parlay legs may be correlated; a larger payout does not imply a better chance of winning."
 ];
 
+const collegeGuides = {
+  "NCAA Football": {
+    "data": [
+      {
+        "title": "Projection & Probability",
+        "text": "Alpha's preliminary college scoring model uses NCAA game history to estimate points, margins and win probabilities. These estimates are not calibrated guarantees or sportsbook prices."
+      },
+      {
+        "title": "Moneyline, Spread & Total",
+        "text": "Moneyline refers to the game winner, spread to the scoring handicap, and total to the combined points threshold. A negative spread identifies the favorite; a positive spread gives the underdog points."
+      },
+      {
+        "title": "Margin Edge",
+        "text": "For a spread, compare the projected scoring margin with the handicap; for a total, compare projected combined points with the market line. Moneyline comparisons use probability rather than points. A gap is not a guarantee."
+      },
+      {
+        "title": "American Odds",
+        "text": "Negative odds indicate the stake needed to win $100 in profit; positive odds indicate profit on a $100 stake. The sportsbook price is separate from the Alpha model probability."
+      },
+      {
+        "title": "ATS Record & ATS%",
+        "text": "Against-the-spread wins, losses and pushes describe past results relative to recorded handicaps. ATS percentage excludes pushes. Coverage may differ from the overall season record because not every game has a recorded line."
+      },
+      {
+        "title": "Team Records & Scoring",
+        "text": "W and L count wins and losses; Win % is the share of games won. Points/G, Allowed/G and Margin/G show average scoring, points conceded and scoring differential."
+      },
+      {
+        "title": "Sample Size & Season Context",
+        "text": "Per-game statistics divide recorded production by appearances. Compare current and last season separately; opponent-specific samples can be small. Transfers and changing roles can make historical production less representative."
+      },
+      {
+        "title": "Injury Status",
+        "text": "Out, Doubtful and Questionable are reported availability designations. Missing or outdated reports do not confirm a player's availability. Review report dates and distinguish previous-game reports from current ones."
+      },
+      {
+        "title": "Anytime Touchdown Probability",
+        "text": "The touchdown graph estimates the chance of a player scoring at least one rushing or receiving touchdown using smoothed historical frequency. Passing touchdowns are not scoring touchdowns for the quarterback in this market. Check the applicable market rules."
+      },
+      {
+        "title": "TD Graph Metrics",
+        "text": "TD Chance is the preliminary estimate. Rush TD and Rec TD show the percentage of recorded appearances with each scoring type; Games and Games With TD show the supporting sample. Do not add overlapping touchdown frequencies."
+      },
+      {
+        "title": "Passing Yards, Pass TD & INT/G",
+        "text": "Average passing yards, passing touchdowns and interceptions per recorded game. A passing touchdown measures a quarterback's passing production, not an anytime touchdown scored by that quarterback."
+      },
+      {
+        "title": "Carries, Rush Yds & Rush TD/G",
+        "text": "Rushing attempts, rushing yards and rushing touchdowns per game. Carries indicate workload; rushing yards and touchdowns measure production."
+      },
+      {
+        "title": "Targets, Receptions & Receiving Yards",
+        "text": "Targets count passes intended for a receiver, receptions count completed catches, and receiving yards measure yardage gained on catches. Rec TD/G measures receiving touchdowns per game."
+      },
+      {
+        "title": "Matchup History & Season Stats",
+        "text": "Games vs Opp counts observed appearances against the selected opponent. Season Stats uses current-season production against all opponents. QB, RB, WR and TE filters isolate positions."
+      },
+      {
+        "title": "Quarter & Half Markets",
+        "text": "Q1–Q4 and first/second half views isolate scoring in the selected period. A period projection is not the full-game forecast; unsupported odds or model outputs remain unavailable."
+      },
+      {
+        "title": "Weather & Venue",
+        "text": "Wind, precipitation, temperature and venue conditions can influence football scoring and passing. Verified college stadium weather is not yet published on this page; confirm conditions independently."
+      }
+    ],
+    "pages": [
+      {
+        "name": "Current Slate / Next Slate",
+        "text": "Switch slates and select a matchup from the horizontal ticker. Game times are in Central Time. Use Touchdown Graph, Matchup History and Season Stats with ALL, QB, RB, WR or TE filters."
+      },
+      {
+        "name": "Players",
+        "text": "Search by player or team, sort the statistical columns, and switch between Current Season and Last Season. The last recorded team is historical context, not independent confirmation of an upcoming roster assignment."
+      },
+      {
+        "name": "Teams",
+        "text": "Compare Current Season and Last Season records, points scored and allowed per game, scoring margin and ATS performance. Use the centered search and column sorting to find the relevant school."
+      },
+      {
+        "name": "Weather Report",
+        "text": "Check game-day conditions independently until verified college weather data is available on the site."
+      },
+      {
+        "name": "Projections",
+        "text": "Compare full-game, quarter and half estimates with corresponding sportsbook lines when available. Review moneylines, spreads and totals; not every market has a verified price or probability."
+      },
+      {
+        "name": "Alpha Picks",
+        "text": "Browse Straight Bets, Parlays and Lottos with Moneylines, Spreads, Over / Unders, Player Props, Combos and Anytime TD Scorers. Eligible touchdown selections require verified roster and market information; unsupported categories may be empty."
+      },
+      {
+        "name": "Injury Report",
+        "text": "Select a matchup and review both team tables. When a current report is unavailable, a dated previous-game availability report may appear in the same table. Those counts describe the displayed report, not confirmed upcoming injuries."
+      },
+      {
+        "name": "How To",
+        "text": "Use this guide to interpret the data, distinguish historical results from projections, and understand which markets are supported."
+      }
+    ],
+    "tips": [
+      "Use the correct slate, opponent and market period.",
+      "A projection or positive margin edge is not a guarantee.",
+      "Check actual sportsbook lines and settlement rules.",
+      "Treat small samples and missing data carefully.",
+      "Confirm current roster roles and availability independently.",
+      "Past ATS results do not guarantee future results.",
+      "Correlated parlay legs are not independent.",
+      "Do not force a selection when data or prices are unavailable.",
+      "Previous-game injury reports are historical, not confirmed for kickoff.",
+      "Passing TDs are not anytime scoring TDs for the passer."
+    ],
+    "intro": "Alpha Wagerz combines college football scoring history, team and player records, touchdown estimates, matchup history, availability reports and sportsbook markets. The college model is preliminary; coverage differs by team and market.",
+    "slate": "Choose Current Slate or Next Slate, then select a matchup. Use the Touchdown Graph, Matchup History and Season Stats tabs and position filters to review the players on each side.",
+    "stats": "Use passing, rushing and receiving production, touchdown frequency and team scoring for the relevant market. Check workload and sample size.",
+    "example": "Compare the full-game projected margin with the spread or the projected points with the total. Review player usage and report dates before interpreting the model."
+  },
+  "NCAA Basketball": {
+    "data": [
+      {
+        "title": "Projection & Probability",
+        "text": "Alpha's preliminary college scoring model uses NCAA game history to estimate points, margins and win probabilities. These estimates are not calibrated guarantees or sportsbook prices."
+      },
+      {
+        "title": "Moneyline, Spread & Total",
+        "text": "Moneyline refers to the game winner, spread to the scoring handicap, and total to the combined points threshold. A negative spread identifies the favorite; a positive spread gives the underdog points."
+      },
+      {
+        "title": "Margin Edge",
+        "text": "For a spread, compare the projected scoring margin with the handicap; for a total, compare projected combined points with the market line. Moneyline comparisons use probability rather than points. A gap is not a guarantee."
+      },
+      {
+        "title": "American Odds",
+        "text": "Negative odds indicate the stake needed to win $100 in profit; positive odds indicate profit on a $100 stake. The sportsbook price is separate from the Alpha model probability."
+      },
+      {
+        "title": "ATS Record & ATS%",
+        "text": "Against-the-spread wins, losses and pushes describe past results relative to recorded handicaps. ATS percentage excludes pushes. Coverage may differ from the overall season record because not every game has a recorded line."
+      },
+      {
+        "title": "Team Records & Scoring",
+        "text": "W and L count wins and losses; Win % is the share of games won. Points/G, Allowed/G and Margin/G show average scoring, points conceded and scoring differential."
+      },
+      {
+        "title": "Sample Size & Season Context",
+        "text": "Per-game statistics divide recorded production by appearances. Compare current and last season separately; opponent-specific samples can be small. Transfers and changing roles can make historical production less representative."
+      },
+      {
+        "title": "Injury Status",
+        "text": "Out, Doubtful and Questionable are reported availability designations. Missing or outdated reports do not confirm a player's availability. Review report dates and distinguish previous-game reports from current ones."
+      },
+      {
+        "title": "First Basket Probability",
+        "text": "The first basket graph estimates who may score the first field goal using historical first-field-goal information and projected starters. Check sportsbook settlement rules, which may differ. The graph is not an available Alpha Picks first-basket category."
+      },
+      {
+        "title": "First Shot, Historical Hit & Starts",
+        "text": "First Shot % estimates the chance of taking the first shot in the modeled context. Historical Hit % summarizes observed first-basket performance in the underlying sample. Starts shows the sample of recorded starts; other-player probability represents players outside the displayed projected lineup."
+      },
+      {
+        "title": "Projected Starting Lineups",
+        "text": "Recent verified lineups support projected starters when available. A projected lineup is not a confirmed starting five; substitutions, injuries and lineup changes can affect estimates."
+      },
+      {
+        "title": "MIN/G & PTS/G",
+        "text": "Minutes and points per game measure recorded playing time and scoring. Compare minutes alongside scoring to understand changes in role and opportunity."
+      },
+      {
+        "title": "REB, AST, STL, BLK & TOV",
+        "text": "Rebounds, assists, steals, blocks and turnovers measure different contributions. Per-game averages use recorded appearances."
+      },
+      {
+        "title": "3PM & Shooting Percentages",
+        "text": "Three-pointers made measures volume. Field-goal, three-point and free-throw percentages measure makes divided by attempts in their respective categories when those statistics are available."
+      },
+      {
+        "title": "Matchup History & Season Averages",
+        "text": "Current Season and Last Season show recorded results against the selected opponent; Season Averages provides broader current-season production. Missing head-to-head history is not zero production."
+      },
+      {
+        "title": "Half Markets",
+        "text": "First Half and Second Half views use college half-scoring history. Compare only the relevant period projection and market; do not substitute NBA quarter markets or full-game estimates."
+      }
+    ],
+    "pages": [
+      {
+        "name": "Current Slate / Next Slate",
+        "text": "Switch slates and select a matchup from the horizontal ticker. Times are in Central Time. Review First Basket Graph and Matchup History; the history table offers Current Season, Last Season and Season Averages."
+      },
+      {
+        "name": "Players",
+        "text": "Search by player or team, sort the statistical columns, and switch between Current Season and Last Season. The last recorded team is historical context, not independent confirmation of an upcoming roster assignment."
+      },
+      {
+        "name": "Teams",
+        "text": "Compare Current Season and Last Season records, points scored and allowed per game, scoring margin and ATS performance. Use the centered search and column sorting to find the relevant school."
+      },
+      {
+        "name": "Projections",
+        "text": "Select Full Game, 1st Half or 2nd Half. Compare the appropriate college scoring estimates with moneylines, spreads and totals when quoted. Missing lines remain unavailable."
+      },
+      {
+        "name": "Alpha Picks",
+        "text": "Browse Straight Bets, Parlays and Lottos across Moneylines, Spreads, Over / Unders, Player Props and Combos. The first basket graph is separate from Alpha Picks; no first-basket category is currently offered here."
+      },
+      {
+        "name": "Injury Report",
+        "text": "Select a matchup from the ticker and review the separate away and home tables, status badges and report dates. Missing records do not mean a healthy roster."
+      },
+      {
+        "name": "How To",
+        "text": "Use this guide to interpret the data, distinguish historical results from projections, and understand which markets are supported."
+      }
+    ],
+    "tips": [
+      "Use the correct slate, opponent and market period.",
+      "A projection or positive margin edge is not a guarantee.",
+      "Check actual sportsbook lines and settlement rules.",
+      "Treat small samples and missing data carefully.",
+      "Confirm current roster roles and availability independently.",
+      "Past ATS results do not guarantee future results.",
+      "Correlated parlay legs are not independent.",
+      "Do not force a selection when data or prices are unavailable.",
+      "Projected starters are not confirmed starters.",
+      "First basket estimates are separate from the Alpha Picks categories."
+    ],
+    "intro": "Alpha Wagerz combines college basketball scoring history, player and team records, first-basket estimates, projected lineups, matchup history, injuries and available sportsbook markets. The college model is preliminary; coverage differs by team and market.",
+    "slate": "Choose Current Slate or Next Slate and select a matchup. Compare the First Basket Graph and projected lineups with Matchup History and Season Averages; confirm starting roles independently.",
+    "stats": "Use minutes, points, rebounds, assists and shooting production alongside team scoring. Consider sample size and the selected game or half.",
+    "example": "Compare projected combined points with the full-game or half total. Review current player workload, opponent history and lineup information before interpreting the gap."
+  }
+};
+
 function SectionHeading({
   eyebrow,
   title,
@@ -413,12 +648,38 @@ function ExampleMLB({ college = false }: { college?: boolean }) {
   );
 }
 
+function ExampleCollege({ basketball }: { basketball: boolean }) {
+  const line = basketball ? 145.5 : 48.5;
+  const projected = basketball ? 149 : 51;
+  return (
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/70">
+      <div className="border-b border-white/10 px-5 py-4">
+        <div className="text-xs font-black uppercase tracking-[0.2em] text-cyan-200/70">Illustrative Example — Not A Live Market</div>
+        <div className="mt-1 text-lg font-black text-white">Full Game Total</div>
+      </div>
+      <div className="grid gap-3 p-5 sm:grid-cols-3">
+        {[["Example Market Total",line.toFixed(1)],["Example Projected Total",projected.toFixed(1)],["Difference","+"+(projected-line).toFixed(1)+" points"]].map(([label,value])=>(
+          <div key={label} className="rounded-xl border border-white/10 bg-white/[0.035] p-4 text-center">
+            <div className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-500">{label}</div>
+            <div className="mt-1 text-xl font-black text-white">{value}</div>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-white/10 px-5 py-4 text-sm leading-6 text-slate-400">
+        The hypothetical projected total is above the example market line. That difference measures points, not the probability of an over. A model probability requires the estimated scoring distribution, and a real comparison requires an available sportsbook price. These are teaching numbers, not current Alpha projections.
+      </div>
+    </div>
+  );
+}
+
 export default function SportHowToPage({ sport }: SportHowToPageProps) {
   const isNFL = sport === "NFL";
   const isCollegeBaseball = sport === "NCAA Baseball";
-  const dataItems = isNFL ? nflData : isCollegeBaseball ? ncaaBaseballData : mlbData;
-  const pageGuides = isNFL ? nflPages : isCollegeBaseball ? ncaaBaseballPages : mlbPages;
-  const tips = isNFL ? quickTipsNFL : isCollegeBaseball ? quickTipsNCAABaseball : quickTipsMLB;
+  const collegeGuide = sport === "NCAA Football" || sport === "NCAA Basketball" ? collegeGuides[sport] : null;
+  const dataItems = collegeGuide?.data ?? (isNFL ? nflData : isCollegeBaseball ? ncaaBaseballData : mlbData);
+  const pageGuides = collegeGuide?.pages ?? (isNFL ? nflPages : isCollegeBaseball ? ncaaBaseballPages : mlbPages);
+  const tips = collegeGuide?.tips ?? (isNFL ? quickTipsNFL : isCollegeBaseball ? quickTipsNCAABaseball : quickTipsMLB);
+  const steps = collegeGuide ? workflow.map((step,index)=>index===3 ? (sport==="NCAA Football" ? "Review injury reports and independently confirm weather and roster availability." : "Review injury reports and independently confirm starting lineups.") : step) : workflow;
 
   return (
     <div className="space-y-5 pt-4">
@@ -449,7 +710,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
           eyebrow="Getting Started"
           title="What Alpha Wagerz Is Showing You"
           text={
-            isNFL
+            collegeGuide ? collegeGuide.intro : isNFL
               ? "Alpha Wagerz combines NFL slate information, player and team data, matchup history, weather, injuries, projections and sportsbook markets so you can research a bet from several angles instead of relying on one number."
               : isCollegeBaseball ? "Alpha Wagerz NCAA Baseball brings together historical college batting, pitching and team results, scheduled matchups, preliminary full-game projections and available sportsbook markets. Coverage varies by season; unsupported data remains unavailable." : "Alpha Wagerz combines MLB slate information, pitching, hitting, matchup context, park and weather conditions, projections and sportsbook markets so you can research the entire game environment before deciding on a play."
           }
@@ -495,7 +756,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
         />
 
         <div className="grid gap-3 md:grid-cols-2">
-          {workflow.map((step, index) => (
+          {steps.map((step, index) => (
             <div
               key={step}
               className="flex gap-4 rounded-2xl border border-white/10 bg-slate-950/55 p-4"
@@ -514,7 +775,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
           eyebrow="How To Read The Slate"
           title="The Slate Is Your Starting Point"
           text={
-            isNFL
+            collegeGuide ? collegeGuide.slate : isNFL
               ? "Use the game ticker to select a matchup. The selected game drives the context shown throughout the slate. In opponent-history tables, use the position filters and clickable column headers to isolate the data that matters."
               : isCollegeBaseball ? "Choose Current Slate or Next Slate and select a matchup from the ticker. The hitter and pitcher tables show recorded season performance, not confirmed starters. Game-specific home run and matchup history models are not yet published." : "Use the game selector to move through the day's matchups. Keep the selected game in mind as you move into pitching, hitting, weather and projection pages so every stat is being read in the correct matchup context."
           }
@@ -534,7 +795,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
             <BarChart3 className="text-cyan-200" size={22} />
             <div className="mt-3 font-black text-white">Read The Relevant Stats</div>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              {isCollegeBaseball ? "Focus on the relevant baseball statistics: run scoring for totals, run prevention for team matchups and workload for pitcher statistics." : "Focus on the statistics connected to your market. Passing yards, for example, should be researched differently than an anytime TD or an MLB home-run market."}
+              {collegeGuide ? collegeGuide.stats : isCollegeBaseball ? "Focus on the relevant baseball statistics: run scoring for totals, run prevention for team matchups and workload for pitcher statistics." : "Focus on the statistics connected to your market. Passing yards, for example, should be researched differently than an anytime TD or an MLB home-run market."}
             </p>
           </div>
 
@@ -600,15 +861,15 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
       <section className="glass rounded-3xl p-5 sm:p-6">
         <SectionHeading
           eyebrow="How To Build A Bet"
-          title={isNFL ? "Reading A Player Prop" : isCollegeBaseball ? "Building An NCAA Baseball Matchup Read" : "Building An MLB Matchup Read"}
+          title={collegeGuide ? `Building An ${sport} Matchup Read` : isNFL ? "Reading A Player Prop" : isCollegeBaseball ? "Building An NCAA Baseball Matchup Read" : "Building An MLB Matchup Read"}
           text={
-            isNFL
+            collegeGuide ? collegeGuide.example : isNFL
               ? "When a player has sportsbook markets available, click the player's name. Alpha can show the sportsbook line beside the model projection so the market disagreement is easy to understand."
               : isCollegeBaseball ? "Compare the college team scoring baseline with the actual sportsbook market. Use recorded hitter and pitcher statistics as context, and independently verify unavailable lineup and weather information." : "MLB research is strongest when the pitcher, lineup, splits, environment and market all support the same general conclusion."
           }
         />
 
-        {isNFL ? <ExampleNFL /> : <ExampleMLB college={isCollegeBaseball} />}
+        {collegeGuide ? <ExampleCollege basketball={sport==="NCAA Basketball"} /> : isNFL ? <ExampleNFL /> : <ExampleMLB college={isCollegeBaseball} />}
       </section>
 
       <section className="glass rounded-3xl p-5 sm:p-6">

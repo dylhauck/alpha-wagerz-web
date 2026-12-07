@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Search, Trophy } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import AlphaPicks from "@/components/AlphaPicks";
+import SportHowToPage from "@/components/how-to/SportHowToPage";
 import BasketballSlate from "@/components/ncaa/BasketballSlate";
 import BasketballInjuryReport from "@/components/ncaa/BasketballInjuryReport";
 import FootballSlate from "@/components/ncaa/FootballSlate";
@@ -118,8 +119,9 @@ function CollegeTable({sport,next,view}:{sport:Sport;next:boolean;view:string}){
 }
 function CollegeInfo({sport,view}:{sport:Sport;view:string}){
  const name=sport==="basketball"?"NCAA Basketball":"NCAA Football";
- return <section className="glass rounded-3xl p-6 text-white"><div className="flex justify-center text-center"><h1 className={heading}>{name} {view==="weather"?"Weather Report":"How To"}</h1></div>
- {view==="weather"?<p className="mt-6 text-center text-slate-400">Verified college stadium weather is not yet published.</p>:<div className="mx-auto mt-6 max-w-3xl space-y-4 text-slate-300"><p><strong className="text-cyan-200">Slate Summary:</strong> Browse scheduled games and choose a matchup.</p><p><strong className="text-cyan-200">Projections:</strong> Full game and {sport==="basketball"?"first and second half":"quarter and half"} estimates come from observed college scoring history, not NBA or NFL data. Market odds are separate from Alpha probabilities. Missing odds or insufficient history remain unavailable.</p><p><strong className="text-cyan-200">Alpha Picks:</strong> Only verified sportsbook prices paired with modeled probabilities qualify. College scoring estimates are preliminary and not calibrated. Player-specific markets require additional validated player models.</p></div>}
+ if(view==="how-to")return <SportHowToPage sport={name}/>;
+ return <section className="glass rounded-3xl p-6 text-white"><div className="flex justify-center text-center"><h1 className={heading}>{name} Weather Report</h1></div>
+ <p className="mt-6 text-center text-slate-400">Verified college stadium weather is not yet published.</p>
  </section>;
 }
 

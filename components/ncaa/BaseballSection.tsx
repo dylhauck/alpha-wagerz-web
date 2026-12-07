@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {AppShell} from "@/components/AppShell";
 import AlphaPicks from "@/components/AlphaPicks";
 import SportHowToPage from "@/components/how-to/SportHowToPage";
@@ -35,8 +36,232 @@ function Stats({view}:{view:string}){const {data,loading,failed}=useFeed(`${root
 function Message({children}:{children:React.ReactNode}){return <div className="p-8 text-center text-sm font-bold text-slate-400">{children}</div>}
 function gameTime(g:Row){if(g.time_tbd)return "TBD";const d=new Date(g.game_datetime_utc);return Number.isFinite(d.valueOf())?d.toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"})+" CT":"TBD"}
 function Logo({src}:{src?:string}){return src?<img src={src} alt="" className="h-11 w-11 shrink-0 object-contain"/>:<span className="h-11 w-11"/>}
-function Matchups({next,view}:{next:boolean;view:string}){const folder=root+(next?"/next":"");const slate=useFeed(`${folder}/slate.json`),projections=useFeed(`${folder}/betting_projections.json`),markets=useFeed(`${folder}/live_team_markets.json`);const [id,setId]=useState("");const games:Row[]=slate.data?.games??[];const selected=games.find(g=>g.game_id===id)??games[0];const hitters=useFeed(`${root}/hitters.json`),pitchers=useFeed(`${root}/pitchers.json`);const [mode,setMode]=useState<"hitters"|"pitchers"|"history"|"hr">("hitters");const model=projections.data?.games?.find((g:Row)=>g.game_id===selected?.game_id)?.model;const market=markets.data?.games?.find((g:Row)=>g.game_id===selected?.game_id)?.full_game;
- return <section className="glass rounded-3xl p-5"><div className="flex w-full flex-col items-center text-center"><h1 className="mx-auto max-w-full text-3xl font-black neon-text sm:text-5xl">NCAA Baseball {titles[view]}</h1><div className="mt-3 inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/10 px-5 py-2 text-xs font-black uppercase tracking-wider text-cyan-200">{games.length} Games Loaded For {next?"Next":"Current"} Slate</div></div>{slate.loading?<Message>Loading NCAA Baseball slate…</Message>:slate.failed?<Message>Verified NCAA Baseball schedule has not been published.</Message>:!selected?<Message>No games returned for this slate.{slate.data?.checked_through&&next?` Schedule checked through ${slate.data.checked_through}.`:""}</Message>:<><div className="table-scroll mt-4 overflow-x-auto"><div className="flex min-w-max gap-2">{games.map(g=><button key={g.game_id} onClick={()=>setId(g.game_id)} className={button(g.game_id===selected.game_id)+" min-w-[145px]"}><div className="flex items-center justify-center gap-2"><Logo src={g.away_logo}/>@<Logo src={g.home_logo}/></div><div className="mt-2 text-center">{gameTime(g)}</div></button>)}</div></div><div className="mt-5 rounded-3xl border border-cyan-300/15 bg-white/[0.035] p-5 text-center"><h2 className="text-2xl font-black neon-text sm:text-4xl">{selected.away_name} @ {selected.home_name}</h2><p className="mt-2 text-sm font-bold text-slate-400">{gameTime(selected)} · {selected.venue??"Venue TBD"}</p></div>
+function BaseballEmptySlate({next}:{next:boolean}) {
+  return (
+    <div className="mx-auto flex w-full max-w-[1480px] items-center justify-center px-4 pb-16 pt-8 sm:px-6">
+      <div className="relative w-full max-w-[1170px] overflow-hidden rounded-[24px] border border-cyan-400/35 bg-[#07101f]/80 px-6 py-12 shadow-[0_0_70px_rgba(34,211,238,0.06)] backdrop-blur-sm md:px-12 md:py-14">
+        {/* Background glows */}
+        <div
+          className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-pink-500/[0.07] blur-[110px]"
+          aria-hidden="true"
+        />
+
+        <div
+          className="pointer-events-none absolute -bottom-40 -left-32 h-[420px] w-[420px] rounded-full bg-cyan-400/[0.07] blur-[110px]"
+          aria-hidden="true"
+        />
+
+        {/* Top gradient accent */}
+        <div
+          className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-pink-400/70"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 flex flex-col items-center text-center">
+          {/* Baseball + calendar */}
+          <div className="relative mb-6 flex h-[92px] w-[112px] items-center justify-center">
+            <div
+              className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400/20 to-pink-400/20 blur-2xl"
+              aria-hidden="true"
+            />
+
+            <svg
+              viewBox="0 0 120 100"
+              className="relative h-[92px] w-[112px]"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              {/* Calendar */}
+              <rect
+                x="49"
+                y="16"
+                width="57"
+                height="54"
+                rx="8"
+                stroke="url(#calendarGradient)"
+                strokeWidth="4"
+              />
+
+              <path
+                d="M49 33H106"
+                stroke="url(#calendarGradient)"
+                strokeWidth="4"
+              />
+
+              <path
+                d="M63 10V23"
+                stroke="#8B8CFF"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+
+              <path
+                d="M91 10V23"
+                stroke="#FF65C7"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+
+              <rect
+                x="61"
+                y="42"
+                width="8"
+                height="8"
+                rx="1.5"
+                fill="#57DFFF"
+              />
+
+              <rect
+                x="76"
+                y="42"
+                width="8"
+                height="8"
+                rx="1.5"
+                fill="#B68CFF"
+              />
+
+              <rect
+                x="91"
+                y="42"
+                width="8"
+                height="8"
+                rx="1.5"
+                fill="#FF65C7"
+              />
+
+              {/* Baseball */}
+              <circle
+                cx="43"
+                cy="62"
+                r="27"
+                fill="#07101F"
+                stroke="url(#baseballGradient)"
+                strokeWidth="4"
+              />
+
+              <path
+                d="M29 40C36 47 39 54 39 62C39 70 36 77 29 84"
+                stroke="#57DFFF"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+
+              <path
+                d="M57 40C50 47 47 54 47 62C47 70 50 77 57 84"
+                stroke="#FF65C7"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+
+              {/* Baseball stitches */}
+              <path
+                d="M32 46L27 47M35 52L30 54M37 59L32 61M37 66L32 64M35 73L30 71M32 79L27 77"
+                stroke="#57DFFF"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+
+              <path
+                d="M54 46L59 47M51 52L56 54M49 59L54 61M49 66L54 64M51 73L56 71M54 79L59 77"
+                stroke="#FF65C7"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+
+              <defs>
+                <linearGradient
+                  id="calendarGradient"
+                  x1="49"
+                  y1="16"
+                  x2="106"
+                  y2="70"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stopColor="#49DFFF" />
+                  <stop offset="0.5" stopColor="#9B87FF" />
+                  <stop offset="1" stopColor="#FF62C5" />
+                </linearGradient>
+
+                <linearGradient
+                  id="baseballGradient"
+                  x1="16"
+                  y1="35"
+                  x2="70"
+                  y2="89"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stopColor="#42DFFF" />
+                  <stop offset="0.5" stopColor="#8B8CFF" />
+                  <stop offset="1" stopColor="#FF62C5" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          {/* Section label */}
+          <div className="mb-3 text-[12px] font-black uppercase tracking-[0.42em] text-cyan-300 md:text-[13px]">
+            NCAA Baseball {next?"Next":"Current"} Slate
+          </div>
+
+          {/* Main title */}
+          <h2 className="bg-gradient-to-r from-cyan-200 via-white to-pink-300 bg-clip-text text-[34px] font-black uppercase leading-none tracking-[-0.035em] text-transparent sm:text-[44px] md:text-[56px] lg:text-[64px]">
+            No Games Scheduled
+          </h2>
+
+          {/* Divider */}
+          <div className="my-7 flex w-full max-w-[600px] items-center gap-4">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-cyan-400/80" />
+
+            <div className="flex items-center gap-2 text-[15px]">
+              <span className="text-cyan-300">★</span>
+              <span className="text-purple-300">★</span>
+              <span className="text-pink-300">★</span>
+            </div>
+
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-pink-400/80" />
+          </div>
+
+          {/* Message */}
+          <div className="max-w-[700px] text-[15px] font-semibold leading-7 text-slate-300 md:text-[17px]">
+            <p>{next?"No upcoming games scheduled in the available schedule.":"No Games Scheduled Today."}</p>
+
+            <p className="text-slate-400">
+              Check back when the next games are scheduled.
+            </p>
+          </div>
+
+          {/* Home button */}
+          <Link
+            href="/"
+            className="group mt-9 inline-flex h-[52px] items-center justify-center gap-3 rounded-xl border border-cyan-400/40 bg-cyan-400/[0.06] px-8 text-[12px] font-black uppercase tracking-[0.28em] text-cyan-100 transition-all duration-200 hover:border-cyan-300/70 hover:bg-cyan-400/[0.12] hover:shadow-[0_0_30px_rgba(34,211,238,0.12)]"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-[18px] w-[18px] text-cyan-300"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 11.5L12 4l9 7.5" />
+              <path d="M5.5 10v10h13V10" />
+              <path d="M9.5 20v-6h5v6" />
+            </svg>
+
+            Back to Home
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Matchups({next,view}:{next:boolean;view:string}){const folder=root+(next?"/next":"");const slate=useFeed(`${folder}/slate.json`),projections=useFeed(`${folder}/betting_projections.json`),markets=useFeed(`${folder}/live_team_markets.json`);const [id,setId]=useState("");const games:Row[]=Array.isArray(slate.data?.games)?slate.data.games:[];const selected=games.find(g=>g.game_id===id)??games[0];const hitters=useFeed(`${root}/hitters.json`),pitchers=useFeed(`${root}/pitchers.json`);const [mode,setMode]=useState<"hitters"|"pitchers"|"history"|"hr">("hitters");const model=projections.data?.games?.find((g:Row)=>g.game_id===selected?.game_id)?.model;const market=markets.data?.games?.find((g:Row)=>g.game_id===selected?.game_id)?.full_game;
+ if(view==="slate"&&!slate.loading&&!slate.failed&&Array.isArray(slate.data?.games)&&games.length===0)return <BaseballEmptySlate next={next}/>;
+ return <section className="glass rounded-3xl p-5"><div className="flex w-full flex-col items-center text-center"><h1 className="mx-auto max-w-full text-3xl font-black neon-text sm:text-5xl">NCAA Baseball {titles[view]}</h1><div className="mt-3 inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/10 px-5 py-2 text-xs font-black uppercase tracking-wider text-cyan-200">{games.length} Games Loaded For {next?"Next":"Current"} Slate</div></div>{slate.loading?<Message>Loading NCAA Baseball slate…</Message>:(slate.failed||!Array.isArray(slate.data?.games))?<Message>Verified NCAA Baseball schedule has not been published.</Message>:!selected?<Message>No games returned for this slate.{slate.data?.checked_through&&next?` Schedule checked through ${slate.data.checked_through}.`:""}</Message>:<><div className="table-scroll mt-4 overflow-x-auto"><div className="flex min-w-max gap-2">{games.map(g=><button key={g.game_id} onClick={()=>setId(g.game_id)} className={button(g.game_id===selected.game_id)+" min-w-[145px]"}><div className="flex items-center justify-center gap-2"><Logo src={g.away_logo}/>@<Logo src={g.home_logo}/></div><div className="mt-2 text-center">{gameTime(g)}</div></button>)}</div></div><div className="mt-5 rounded-3xl border border-cyan-300/15 bg-white/[0.035] p-5 text-center"><h2 className="text-2xl font-black neon-text sm:text-4xl">{selected.away_name} @ {selected.home_name}</h2><p className="mt-2 text-sm font-bold text-slate-400">{gameTime(selected)} · {selected.venue??"Venue TBD"}</p></div>
  {view==="projections"?<><div className="mt-5 grid gap-4 md:grid-cols-3">{[{title:"Moneylines",a:market?.moneyline?.away,h:market?.moneyline?.home,desc:model?.away_win_probability==null?"—":`${fmt(model.away_win_probability,1)}% / ${fmt(model.home_win_probability,1)}%`},{title:"Run Lines",a:market?.spread?.away_line,h:market?.spread?.home_line,desc:model?.home_margin==null?"—":`Projected home margin ${fmt(model.home_margin,2)}`},{title:"Game Total",a:market?.total?.line,h:null,desc:`Projected runs ${fmt(model?.projected_total,2)}`}].map(x=><div key={x.title} className="rounded-2xl border border-white/10 bg-slate-950/50 p-5 text-center"><div className="font-black text-cyan-200">{x.title}</div><div className="mt-3 text-lg font-bold text-white">{fmt(x.a)}{x.h!=null?` / ${fmt(x.h)}`:""}</div><div className="mt-3 text-sm text-slate-400">{x.desc}</div></div>)}</div><p className="mt-4 text-center text-xs text-slate-400">First five innings, first inning, team totals and player markets require verified college-specific lines and models.</p></>:<><div className="mt-5 flex flex-wrap justify-center gap-2">{([["hitters","Hitters"],["pitchers","Pitchers"],["hr","Home Run Graph"],["history","Matchup History"]] as const).map(([v,l])=><button key={v} className={button(mode===v)} onClick={()=>setMode(v)}>{l}</button>)}</div>{mode==="history"||mode==="hr"?<Message>{mode==="hr"?"Verified game-specific home run projections are not yet published.":"Verified opponent and probable-pitcher matchup history is not yet published."}</Message>:String(selected.season)!==String((mode==="hitters"?hitters:pitchers).data?.current_season)?<Message>Season-matched statistics unavailable.</Message>:<>{["away","home"].map(side=><div key={side} className="mt-5 rounded-2xl border border-white/10 p-4"><h3 className="text-center text-lg font-black text-white">{selected[side+"_name"]} · Recorded Season {mode==="hitters"?"Hitters":"Pitchers"}</h3><p className="text-center text-xs text-slate-400">Historical team assignment; not a confirmed starting lineup.</p><Table rows={((mode==="hitters"?hitters:pitchers).data?.players??[]).filter((r:Row)=>r.team_id===selected[side+"_team_id"]&&String(r.season)===String(selected.season))} columns={mode==="hitters"?batting:pitching} defaultKey={mode==="hitters"?"hr":"so"}/></div>)}</>}</>}</>}</section>
 }
 function Info({view,next}:{view:string;next:boolean}){const folder=root+(next?"/next":"");const {data,loading,failed}=useFeed(`${folder}/${view==="injury-report"?"injuries":"weather"}.json`);return <section className="glass rounded-3xl p-6"><div className="flex w-full justify-center text-center"><h1 className="mx-auto max-w-full text-3xl font-black neon-text sm:text-5xl">NCAA Baseball {titles[view]}</h1></div>{loading?<Message>Loading verified data…</Message>:failed||data?.status==="unavailable"?<Message>{view==="injury-report"?"No verified college baseball injury reports are available. Player availability is unconfirmed.":"Verified college stadium weather is not yet available."}</Message>:<Message>No verified records reported.</Message>}</section>}
