@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T18:52:00.381134+00:00",
+  "generated_at": "2026-12-07T21:43:57.609544+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -40,20 +40,11 @@
     "matched": 59,
     "market_games": 59,
     "event_leagues": {
-      "israel-super-league": 1,
-      "italy-serie-a": 1,
-      "germany-bbl": 1,
-      "montenegro-i-a-mckl": 2,
-      "morocco-division-excellence": 3,
-      "iceland-urvalsdeild-women": 4,
-      "poland-basket-liga": 1,
-      "montenegro-i-a-zckl-women": 2,
-      "portugal-nacional-1division": 1,
       "portugal-nacional-2division": 1,
       "chile-liga-nacional-femenina-women": 5,
       "uruguay-lub": 4,
       "brazil-nbb": 4,
-      "usa-ncaa": 184,
+      "usa-ncaa": 185,
       "usa-ncaa-women": 85,
       "argentina-lnb": 3,
       "usa-nba": 6,
@@ -63,6 +54,7 @@
       "chinese-taipei-uba": 2,
       "republic-of-korea-kbl-d-league": 4,
       "international-the-asian-tournament": 8,
+      "fiba-asia-cup-division-b-qualification-women": 1,
       "australia-wnbl": 1,
       "republic-of-korea-kbl": 2,
       "spain-liga-acb": 5,
@@ -91,6 +83,7 @@
       "international-fiba-champions-league-group-g": 2,
       "international-aba-liga-2-group-c": 1,
       "international-eurocup-group-c": 4,
+      "montenegro-i-a-mckl": 1,
       "international-european-north-basketball-league-group-b": 1,
       "international-waba-liga-women-group-b": 2,
       "bosnia-and-herzegovina-1st-division": 1,
@@ -104,6 +97,7 @@
       "czechia-1-liga-group-west": 1,
       "international-fiba-champions-league-group-f": 2,
       "sweden-ligan": 5,
+      "iceland-urvalsdeild-women": 1,
       "international-bnxt-league": 1,
       "lebanon-first-division": 3,
       "france-lnb-elite-2": 10,
@@ -144,16 +138,19 @@
       "international-wbbl-women": 1,
       "international-fiba-champions-league-group-a": 2,
       "international-european-north-basketball-league-group-a": 2,
+      "montenegro-i-a-zckl-women": 1,
       "latvia-nbl-east": 1,
       "denmark-basketligaen": 2,
       "spain-liga-femenina-women": 8,
       "france-lfb-women": 6,
       "austria-austria-cup": 1,
       "france-u21-espoirs-elite": 1,
+      "morocco-division-excellence": 1,
       "germany-pro-a": 1,
       "italy-a1-women": 4,
       "spain-segunda-feb-group-a": 2,
       "iceland-1-deild": 2,
+      "poland-basket-liga": 1,
       "italy-serie-b-group-b": 1,
       "belgium-top-division-1": 1,
       "chile-lnb-clausura-playoffs": 2,
@@ -770,13 +767,9 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
-              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
-              "Team Total Home 2H",
-              "Team Total Home HT",
               "Totals",
-              "Totals 2H",
               "Totals HT"
             ],
             "full_game": [
@@ -794,9 +787,7 @@
               ],
               "2H": [
                 "moneyline",
-                "spread",
-                "team_totals",
-                "total"
+                "spread"
               ]
             }
           },
@@ -939,7 +930,6 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
-              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
               "Team Total Home 2H",
@@ -1816,7 +1806,6 @@
               "Winning Margin"
             ],
             "full_game": [
-              "moneyline",
               "spread",
               "team_totals",
               "total"
@@ -1954,6 +1943,7 @@
               "ML 2H",
               "ML HT",
               "Odd/Even",
+              "Player Props",
               "Spread",
               "Spread 2H",
               "Spread HT",
@@ -2081,7 +2071,44 @@
         ]
       },
       "401921012": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -2099,13 +2126,50 @@
         ]
       },
       "401921883": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2171,7 +2235,44 @@
         ]
       },
       "401927371": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -2207,7 +2308,31 @@
         ]
       },
       "401925815": {
-        "bulk": {},
+        "bulk": {
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -2225,13 +2350,50 @@
         ]
       },
       "401924707": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2315,13 +2477,50 @@
         ]
       },
       "401919024": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2333,13 +2532,50 @@
         ]
       },
       "401909733": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2369,13 +2605,50 @@
         ]
       },
       "401909539": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2387,13 +2660,48 @@
         ]
       },
       "401921135": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2459,13 +2767,50 @@
         ]
       },
       "401921884": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2495,7 +2840,44 @@
         ]
       },
       "401927359": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -2513,7 +2895,37 @@
         ]
       },
       "401926870": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -2549,13 +2961,50 @@
         ]
       },
       "401918974": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2567,13 +3016,50 @@
         ]
       },
       "401906786": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2585,13 +3071,50 @@
         ]
       },
       "401928815": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2603,7 +3126,37 @@
         ]
       },
       "401922265": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -2621,13 +3174,50 @@
         ]
       },
       "401922034": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2639,7 +3229,44 @@
         ]
       },
       "401921885": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -2711,13 +3338,50 @@
         ]
       },
       "401917563": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2729,13 +3393,50 @@
         ]
       },
       "401925924": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2765,13 +3466,50 @@
         ]
       },
       "401921736": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2783,13 +3521,50 @@
         ]
       },
       "401911475": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -2867,7 +3642,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-07T18:51:59.533289+00:00",
+      "as_of": "2026-12-07T21:43:56.744112+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
@@ -2919,7 +3694,7 @@
         "games": 6228
       },
       "2027": {
-        "status": "cached",
+        "status": "ok",
         "games": 1972
       }
     },
