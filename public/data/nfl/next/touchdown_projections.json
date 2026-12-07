@@ -1,163 +1,53 @@
 {
   "players": [
     {
-      "player_id": "00-0033077",
-      "player": "Dak Prescott",
-      "team": "DAL",
-      "opponent": "SEA",
+      "player_id": "00-0035228",
+      "player": "Kyler Murray",
+      "team": "MIN",
+      "opponent": "NE",
       "position": "QB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 20.8,
-      "touchdown_lambda": 0.2327,
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 16.5,
+      "touchdown_lambda": 0.1808,
       "scoring": {
-        "rushing_td_probability": 20.6,
-        "receiving_td_probability": 0.2,
-        "rushing_lambda": 0.2304,
-        "receiving_lambda": 0.0023
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.907
-      },
-      "matchup": {
-        "overall_factor": 1.002,
-        "rushing_factor": 1.007,
-        "passing_factor": 1.002
-      },
-      "inputs": {
-        "current_games": 12,
-        "current_rushing_td_rate": 0.25,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.23,
-        "career_receiving_td_rate": 0.01,
-        "regressed_rushing_td_rate": 0.242,
-        "regressed_receiving_td_rate": 0.004,
-        "usage_factor": 0.953,
-        "projected_rushing_tds": 0.23,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 100.0
-      },
-      "actual_data": {
-        "current_games": 12,
-        "current_rushing_tds_per_game": 0.25,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.23,
-        "career_receiving_tds_per_game": 0.01,
-        "projected_rushing_tds": 0.23,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0036997",
-      "player": "Javonte Williams",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 66.7,
-      "touchdown_lambda": 1.099,
-      "scoring": {
-        "rushing_td_probability": 58.4,
-        "receiving_td_probability": 19.9,
-        "rushing_lambda": 0.8771,
-        "receiving_lambda": 0.2219
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.936
-      },
-      "matchup": {
-        "overall_factor": 0.967,
-        "rushing_factor": 0.959,
-        "passing_factor": 1.01
-      },
-      "inputs": {
-        "current_games": 12,
-        "current_rushing_td_rate": 1.0,
-        "current_receiving_td_rate": 0.25,
-        "career_rushing_td_rate": 0.41,
-        "career_receiving_td_rate": 0.12,
-        "regressed_rushing_td_rate": 0.764,
-        "regressed_receiving_td_rate": 0.198,
-        "usage_factor": 1.093,
-        "projected_rushing_tds": 0.94,
-        "projected_receiving_tds": 0.23,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 22.7
-      },
-      "actual_data": {
-        "current_games": 12,
-        "current_rushing_tds_per_game": 1.0,
-        "current_receiving_tds_per_game": 0.25,
-        "career_rushing_tds_per_game": 0.41,
-        "career_receiving_tds_per_game": 0.12,
-        "projected_rushing_tds": 0.94,
-        "projected_receiving_tds": 0.23,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0038551",
-      "player": "Kendre Miller",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 25.4,
-      "touchdown_lambda": 0.2936,
-      "scoring": {
-        "rushing_td_probability": 25.4,
+        "rushing_td_probability": 16.5,
         "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.2936,
+        "rushing_lambda": 0.1808,
         "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.939
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.916
       },
       "matchup": {
-        "overall_factor": 0.967,
-        "rushing_factor": 0.958,
-        "passing_factor": 1.005
+        "overall_factor": 0.959,
+        "rushing_factor": 0.985,
+        "passing_factor": 0.955
       },
       "inputs": {
         "current_games": 6,
-        "current_rushing_td_rate": 0.33,
+        "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.19,
+        "career_rushing_td_rate": 0.34,
         "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.25,
+        "regressed_rushing_td_rate": 0.194,
         "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.131,
-        "projected_rushing_tds": 0.31,
+        "usage_factor": 0.93,
+        "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 12.6
+        "usage_percentage": 30.2
       },
       "actual_data": {
         "current_games": 6,
-        "current_rushing_tds_per_game": 0.33,
+        "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.19,
+        "career_rushing_tds_per_game": 0.34,
         "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.31,
+        "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
+        "projected_team_points": 21.1,
         "injury_status": ""
       },
       "model": {
@@ -166,53 +56,53 @@
       }
     },
     {
-      "player_id": "00-0037120",
-      "player": "Tyler Goodson",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 4.4,
-      "touchdown_lambda": 0.0446,
+      "player_id": "00-0029604",
+      "player": "Kirk Cousins",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "QB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 8.8,
+      "touchdown_lambda": 0.0922,
       "scoring": {
-        "rushing_td_probability": 2.2,
-        "receiving_td_probability": 2.2,
-        "rushing_lambda": 0.0223,
-        "receiving_lambda": 0.0223
+        "rushing_td_probability": 8.8,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0922,
+        "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.912
       },
       "matchup": {
-        "overall_factor": 0.965,
-        "rushing_factor": 0.957,
-        "passing_factor": 1.018
+        "overall_factor": 0.955,
+        "rushing_factor": 0.985,
+        "passing_factor": 0.954
       },
       "inputs": {
-        "current_games": 6,
+        "current_games": 4,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.03,
-        "career_receiving_td_rate": 0.03,
-        "regressed_rushing_td_rate": 0.017,
-        "regressed_receiving_td_rate": 0.017,
-        "usage_factor": 1.3,
+        "career_rushing_td_rate": 0.11,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.073,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.258,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 8.7
+        "usage_percentage": 41.2
       },
       "actual_data": {
-        "current_games": 6,
+        "current_games": 4,
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.03,
-        "career_receiving_tds_per_game": 0.03,
+        "career_rushing_tds_per_game": 0.11,
+        "career_receiving_tds_per_game": 0.0,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
+        "projected_team_points": 21.1,
         "injury_status": ""
       },
       "model": {
@@ -221,53 +111,53 @@
       }
     },
     {
-      "player_id": "00-0038738",
-      "player": "Hunter Luepke",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 1.6,
-      "touchdown_lambda": 0.0157,
+      "player_id": "00-0032950",
+      "player": "Carson Wentz",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "QB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 5.6,
+      "touchdown_lambda": 0.0579,
       "scoring": {
-        "rushing_td_probability": 0.8,
-        "receiving_td_probability": 0.8,
-        "rushing_lambda": 0.0078,
-        "receiving_lambda": 0.0078
+        "rushing_td_probability": 5.6,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0579,
+        "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.907
       },
       "matchup": {
-        "overall_factor": 0.978,
+        "overall_factor": 0.954,
         "rushing_factor": 0.96,
-        "passing_factor": 1.0
+        "passing_factor": 0.954
       },
       "inputs": {
-        "current_games": 10,
+        "current_games": 4,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.02,
-        "career_receiving_td_rate": 0.02,
-        "regressed_rushing_td_rate": 0.009,
-        "regressed_receiving_td_rate": 0.009,
-        "usage_factor": 0.882,
+        "career_rushing_td_rate": 0.1,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.067,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 0.868,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 1.2
+        "usage_percentage": 20.3
       },
       "actual_data": {
-        "current_games": 10,
+        "current_games": 4,
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.02,
-        "career_receiving_tds_per_game": 0.02,
+        "career_rushing_tds_per_game": 0.1,
+        "career_receiving_tds_per_game": 0.0,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
+        "projected_team_points": 21.1,
         "injury_status": ""
       },
       "model": {
@@ -276,12 +166,12 @@
       }
     },
     {
-      "player_id": "00-0038389",
-      "player": "Israel Abanikanda",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
+      "player_id": "00-0040494",
+      "player": "Max Brosmer",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "QB",
+      "game_id": "2026_14_MIN_NE",
       "touchdown_probability": 0.0,
       "touchdown_lambda": 0.0,
       "scoring": {
@@ -291,13 +181,13 @@
         "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
       },
       "matchup": {
-        "overall_factor": 0.97,
-        "rushing_factor": 0.963,
-        "passing_factor": 1.0
+        "overall_factor": 0.955,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.955
       },
       "inputs": {
         "current_games": 1,
@@ -307,7 +197,777 @@
         "career_receiving_td_rate": 0.0,
         "regressed_rushing_td_rate": 0.0,
         "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 0.854,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 8.3
+      },
+      "actual_data": {
+        "current_games": 1,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0033293",
+      "player": "Aaron Jones",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 39.1,
+      "touchdown_lambda": 0.4967,
+      "scoring": {
+        "rushing_td_probability": 33.2,
+        "receiving_td_probability": 9.0,
+        "rushing_lambda": 0.4029,
+        "receiving_lambda": 0.0938
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.92
+      },
+      "matchup": {
+        "overall_factor": 0.969,
+        "rushing_factor": 0.964,
+        "passing_factor": 0.987
+      },
+      "inputs": {
+        "current_games": 12,
+        "current_rushing_td_rate": 0.42,
+        "current_receiving_td_rate": 0.08,
+        "career_rushing_td_rate": 0.42,
+        "career_receiving_td_rate": 0.16,
+        "regressed_rushing_td_rate": 0.42,
+        "regressed_receiving_td_rate": 0.112,
+        "usage_factor": 0.98,
+        "projected_rushing_tds": 0.39,
+        "projected_receiving_tds": 0.07,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 23.0
+      },
+      "actual_data": {
+        "current_games": 12,
+        "current_rushing_tds_per_game": 0.42,
+        "current_receiving_tds_per_game": 0.08,
+        "career_rushing_tds_per_game": 0.42,
+        "career_receiving_tds_per_game": 0.16,
+        "projected_rushing_tds": 0.39,
+        "projected_receiving_tds": 0.07,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0037525",
+      "player": "Jordan Mason",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 30.8,
+      "touchdown_lambda": 0.3685,
+      "scoring": {
+        "rushing_td_probability": 30.8,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.3685,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.921
+      },
+      "matchup": {
+        "overall_factor": 0.964,
+        "rushing_factor": 0.963,
+        "passing_factor": 0.988
+      },
+      "inputs": {
+        "current_games": 8,
+        "current_rushing_td_rate": 0.38,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.25,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.315,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.209,
+        "projected_rushing_tds": 0.35,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 20.1
+      },
+      "actual_data": {
+        "current_games": 8,
+        "current_rushing_tds_per_game": 0.38,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.25,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.35,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0036425",
+      "player": "DeeJay Dallas",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 1.9,
+      "touchdown_lambda": 0.0189,
+      "scoring": {
+        "rushing_td_probability": 1.3,
+        "receiving_td_probability": 0.6,
+        "rushing_lambda": 0.0126,
+        "receiving_lambda": 0.0063
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
+      },
+      "matchup": {
+        "overall_factor": 0.974,
+        "rushing_factor": 0.94,
+        "passing_factor": 0.983
+      },
+      "inputs": {
+        "current_games": 12,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.04,
+        "career_receiving_td_rate": 0.02,
+        "regressed_rushing_td_rate": 0.016,
+        "regressed_receiving_td_rate": 0.008,
+        "usage_factor": 0.789,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 1.4
+      },
+      "actual_data": {
+        "current_games": 12,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.04,
+        "career_receiving_tds_per_game": 0.02,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0041104",
+      "player": "Demond Claiborne",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
+      },
+      "matchup": {
+        "overall_factor": 0.971,
+        "rushing_factor": 0.954,
+        "passing_factor": 1.0
+      },
+      "inputs": {
+        "current_games": 4,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 3.0
+      },
+      "actual_data": {
+        "current_games": 4,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0041081",
+      "player": "Max Bredeson",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
+      },
+      "matchup": {
+        "overall_factor": 0.991,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.972
+      },
+      "inputs": {
+        "current_games": 4,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 0.8
+      },
+      "actual_data": {
+        "current_games": 4,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0035229",
+      "player": "T.J. Hockenson",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "TE",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 27.3,
+      "touchdown_lambda": 0.3187,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 27.3,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.3187
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.917
+      },
+      "matchup": {
+        "overall_factor": 0.955,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.955
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.36,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.28,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.326,
+        "usage_factor": 0.954,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.33,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 8.4
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.36,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.28,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.33,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040215",
+      "player": "Gavin Bartholomew",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "TE",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 15.0,
+      "touchdown_lambda": 0.162,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 15.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.162
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.882
+      },
+      "matchup": {
+        "overall_factor": 0.954,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.954
+      },
+      "inputs": {
+        "current_games": 6,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.17,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.17,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.17,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.15,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 4.3
+      },
+      "actual_data": {
+        "current_games": 6,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.17,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.17,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.15,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0035249",
+      "player": "Josh Oliver",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "TE",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 11.1,
+      "touchdown_lambda": 0.1182,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 11.1,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.1182
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
+      },
+      "matchup": {
+        "overall_factor": 0.952,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.952
+      },
+      "inputs": {
+        "current_games": 3,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.17,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.124,
+        "usage_factor": 0.956,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 2.4
+      },
+      "actual_data": {
+        "current_games": 3,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.17,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040509",
+      "player": "Ben Yurosek",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "TE",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
+      },
+      "matchup": {
+        "overall_factor": 0.953,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.953
+      },
+      "inputs": {
+        "current_games": 5,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.129,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 1.5
+      },
+      "actual_data": {
+        "current_games": 5,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0036322",
+      "player": "Justin Jefferson",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "WR",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 35.5,
+      "touchdown_lambda": 0.4392,
+      "scoring": {
+        "rushing_td_probability": 0.3,
+        "receiving_td_probability": 35.4,
+        "rushing_lambda": 0.0026,
+        "receiving_lambda": 0.4367
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.911
+      },
+      "matchup": {
+        "overall_factor": 0.954,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.954
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.45,
+        "career_rushing_td_rate": 0.01,
+        "career_receiving_td_rate": 0.45,
+        "regressed_rushing_td_rate": 0.004,
+        "regressed_receiving_td_rate": 0.45,
+        "usage_factor": 1.01,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.41,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 14.3
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.45,
+        "career_rushing_tds_per_game": 0.01,
+        "career_receiving_tds_per_game": 0.45,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.41,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0031235",
+      "player": "Odell Beckham Jr.",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "WR",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 22.4,
+      "touchdown_lambda": 0.2533,
+      "scoring": {
+        "rushing_td_probability": 0.7,
+        "receiving_td_probability": 21.9,
+        "rushing_lambda": 0.0067,
+        "receiving_lambda": 0.2467
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
+      },
+      "matchup": {
+        "overall_factor": 0.991,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.972
+      },
+      "inputs": {
+        "current_games": 1,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.01,
+        "career_receiving_td_rate": 0.37,
+        "regressed_rushing_td_rate": 0.009,
+        "regressed_receiving_td_rate": 0.329,
+        "usage_factor": 0.75,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 1.5
+      },
+      "actual_data": {
+        "current_games": 1,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.01,
+        "career_receiving_tds_per_game": 0.37,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0038994",
+      "player": "Jordan Addison",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "WR",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 19.2,
+      "touchdown_lambda": 0.2127,
+      "scoring": {
+        "rushing_td_probability": 1.1,
+        "receiving_td_probability": 18.2,
+        "rushing_lambda": 0.0114,
+        "receiving_lambda": 0.2013
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.917
+      },
+      "matchup": {
+        "overall_factor": 0.949,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.956
+      },
+      "inputs": {
+        "current_games": 8,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.12,
+        "career_rushing_td_rate": 0.04,
+        "career_receiving_td_rate": 0.43,
+        "regressed_rushing_td_rate": 0.02,
+        "regressed_receiving_td_rate": 0.275,
+        "usage_factor": 0.953,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.11,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 7.6
+      },
+      "actual_data": {
+        "current_games": 8,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.12,
+        "career_rushing_tds_per_game": 0.04,
+        "career_receiving_tds_per_game": 0.43,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.11,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0035891",
+      "player": "Cody White",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "WR",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 12.5,
+      "touchdown_lambda": 0.1333,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 12.5,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.1333
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
+      },
+      "matchup": {
+        "overall_factor": 0.991,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.972
+      },
+      "inputs": {
+        "current_games": 1,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.15,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.133,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 0.0
+      },
+      "actual_data": {
+        "current_games": 1,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.15,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0036259",
+      "player": "Jauan Jennings",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "WR",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 10.9,
+      "touchdown_lambda": 0.1149,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 10.9,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.1149
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
+      },
+      "matchup": {
+        "overall_factor": 0.952,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.952
+      },
+      "inputs": {
+        "current_games": 8,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.28,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.14,
+        "usage_factor": 0.821,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
@@ -315,14 +975,14 @@
         "usage_percentage": 3.2
       },
       "actual_data": {
-        "current_games": 1,
+        "current_games": 8,
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.0,
         "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.28,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
+        "projected_team_points": 21.1,
         "injury_status": ""
       },
       "model": {
@@ -331,12 +991,67 @@
       }
     },
     {
-      "player_id": "00-0037410",
-      "player": "Jashaun Corbin",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
+      "player_id": "00-0040506",
+      "player": "Myles Price",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "WR",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 8.2,
+      "touchdown_lambda": 0.0858,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 8.2,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0858
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.889
+      },
+      "matchup": {
+        "overall_factor": 0.845,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.956
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.09,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.04,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.069,
+        "usage_factor": 1.3,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.08,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 2.6
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.09,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.04,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.08,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0039710",
+      "player": "Jeshaun Jones",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "WR",
+      "game_id": "2026_14_MIN_NE",
       "touchdown_probability": 0.0,
       "touchdown_lambda": 0.0,
       "scoring": {
@@ -346,13 +1061,728 @@
         "receiving_lambda": 0.0
       },
       "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
       },
       "matchup": {
-        "overall_factor": 0.962,
-        "rushing_factor": 0.958,
-        "passing_factor": 1.0
+        "overall_factor": 0.95,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.95
+      },
+      "inputs": {
+        "current_games": 4,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.087,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 0.8
+      },
+      "actual_data": {
+        "current_games": 4,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040154",
+      "player": "Tai Felton",
+      "team": "MIN",
+      "opponent": "NE",
+      "position": "WR",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 21.1,
+        "scoring_factor": 0.938
+      },
+      "matchup": {
+        "overall_factor": 0.783,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.956
+      },
+      "inputs": {
+        "current_games": 8,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.3,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 5.2
+      },
+      "actual_data": {
+        "current_games": 8,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 21.1,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0039851",
+      "player": "Drake Maye",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "QB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 24.2,
+      "touchdown_lambda": 0.2775,
+      "scoring": {
+        "rushing_td_probability": 24.2,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.2775,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.95
+      },
+      "matchup": {
+        "overall_factor": 0.919,
+        "rushing_factor": 1.013,
+        "passing_factor": 0.91
+      },
+      "inputs": {
+        "current_games": 10,
+        "current_rushing_td_rate": 0.3,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.23,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.269,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 0.976,
+        "projected_rushing_tds": 0.3,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 63.6
+      },
+      "actual_data": {
+        "current_games": 10,
+        "current_rushing_tds_per_game": 0.3,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.23,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.3,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0038476",
+      "player": "Tommy DeVito",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "QB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 3.3,
+      "touchdown_lambda": 0.0334,
+      "scoring": {
+        "rushing_td_probability": 3.3,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0334,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.95
+      },
+      "matchup": {
+        "overall_factor": 0.92,
+        "rushing_factor": 1.008,
+        "passing_factor": 0.91
+      },
+      "inputs": {
+        "current_games": 5,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.06,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.037,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 0.906,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 36.4
+      },
+      "actual_data": {
+        "current_games": 5,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.06,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0041123",
+      "player": "Behren Morton",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "QB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 0.988,
+        "rushing_factor": 1.003,
+        "passing_factor": 0.952
+      },
+      "inputs": {
+        "current_games": 1,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 0.0
+      },
+      "actual_data": {
+        "current_games": 1,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0036875",
+      "player": "Rhamondre Stevenson",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 46.4,
+      "touchdown_lambda": 0.6236,
+      "scoring": {
+        "rushing_td_probability": 34.0,
+        "receiving_td_probability": 18.8,
+        "rushing_lambda": 0.4158,
+        "receiving_lambda": 0.2079
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.985
+      },
+      "matchup": {
+        "overall_factor": 1.0,
+        "rushing_factor": 1.033,
+        "passing_factor": 0.936
+      },
+      "inputs": {
+        "current_games": 12,
+        "current_rushing_td_rate": 0.42,
+        "current_receiving_td_rate": 0.25,
+        "career_rushing_td_rate": 0.4,
+        "career_receiving_td_rate": 0.09,
+        "regressed_rushing_td_rate": 0.412,
+        "regressed_receiving_td_rate": 0.186,
+        "usage_factor": 1.002,
+        "projected_rushing_tds": 0.42,
+        "projected_receiving_tds": 0.24,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 23.3
+      },
+      "actual_data": {
+        "current_games": 12,
+        "current_rushing_tds_per_game": 0.42,
+        "current_receiving_tds_per_game": 0.25,
+        "career_rushing_tds_per_game": 0.4,
+        "career_receiving_tds_per_game": 0.09,
+        "projected_rushing_tds": 0.42,
+        "projected_receiving_tds": 0.24,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040734",
+      "player": "TreVeyon Henderson",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 22.8,
+      "touchdown_lambda": 0.2588,
+      "scoring": {
+        "rushing_td_probability": 21.8,
+        "receiving_td_probability": 1.3,
+        "rushing_lambda": 0.2461,
+        "receiving_lambda": 0.0128
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 1.014,
+        "rushing_factor": 1.032,
+        "passing_factor": 0.933
+      },
+      "inputs": {
+        "current_games": 6,
+        "current_rushing_td_rate": 0.17,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.43,
+        "career_receiving_td_rate": 0.04,
+        "regressed_rushing_td_rate": 0.319,
+        "regressed_receiving_td_rate": 0.023,
+        "usage_factor": 0.932,
+        "projected_rushing_tds": 0.17,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 15.1
+      },
+      "actual_data": {
+        "current_games": 6,
+        "current_rushing_tds_per_game": 0.17,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.43,
+        "career_receiving_tds_per_game": 0.04,
+        "projected_rushing_tds": 0.17,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040568",
+      "player": "Lan Larison",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 15.3,
+      "touchdown_lambda": 0.166,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 15.3,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.166
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.941
+      },
+      "matchup": {
+        "overall_factor": 0.975,
+        "rushing_factor": 1.049,
+        "passing_factor": 0.925
+      },
+      "inputs": {
+        "current_games": 6,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.17,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.17,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.17,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.16,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 3.0
+      },
+      "actual_data": {
+        "current_games": 6,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.17,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.17,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.16,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0040556",
+      "player": "Corey Kiner",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 7.4,
+      "touchdown_lambda": 0.0769,
+      "scoring": {
+        "rushing_td_probability": 7.4,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0769,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 1.025,
+        "rushing_factor": 1.031,
+        "passing_factor": 0.902
+      },
+      "inputs": {
+        "current_games": 12,
+        "current_rushing_td_rate": 0.08,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.06,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.072,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.039,
+        "projected_rushing_tds": 0.08,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 9.6
+      },
+      "actual_data": {
+        "current_games": 12,
+        "current_rushing_tds_per_game": 0.08,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.06,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.08,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0036187",
+      "player": "Reggie Gilliam",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "RB",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 5.1,
+      "touchdown_lambda": 0.052,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 5.1,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.052
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 0.94,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.94
+      },
+      "inputs": {
+        "current_games": 2,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.05,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.04,
+        "usage_factor": 1.3,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 2.2
+      },
+      "actual_data": {
+        "current_games": 2,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.05,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0041395",
+      "player": "Eli Raridon",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "TE",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 23.4,
+      "touchdown_lambda": 0.266,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 23.4,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.266
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.963
+      },
+      "matchup": {
+        "overall_factor": 0.911,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.911
+      },
+      "inputs": {
+        "current_games": 11,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.27,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.27,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.27,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.26,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 4.3
+      },
+      "actual_data": {
+        "current_games": 11,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.27,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.27,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.26,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0033090",
+      "player": "Hunter Henry",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "TE",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 22.6,
+      "touchdown_lambda": 0.2565,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 22.6,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.2565
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.96
+      },
+      "matchup": {
+        "overall_factor": 0.909,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.909
+      },
+      "inputs": {
+        "current_games": 12,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.25,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.35,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.29,
+        "usage_factor": 0.922,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.24,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 5.5
+      },
+      "actual_data": {
+        "current_games": 12,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.25,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.35,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.24,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0038564",
+      "player": "Cameron Latu",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "TE",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 0.988,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.952
+      },
+      "inputs": {
+        "current_games": 6,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.0,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.0,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 0.0
+      },
+      "actual_data": {
+        "current_games": 6,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0041314",
+      "player": "Tanner Arkin",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "TE",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 0.0,
+      "touchdown_lambda": 0.0,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 0.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.0
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 1.0
+      },
+      "matchup": {
+        "overall_factor": 0.988,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.952
       },
       "inputs": {
         "current_games": 2,
@@ -362,12 +1792,12 @@
         "career_receiving_td_rate": 0.0,
         "regressed_rushing_td_rate": 0.0,
         "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.292,
+        "usage_factor": 1.0,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 5.9
+        "usage_percentage": 0.0
       },
       "actual_data": {
         "current_games": 2,
@@ -377,7 +1807,7 @@
         "career_receiving_tds_per_game": 0.0,
         "projected_rushing_tds": 0.0,
         "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
+        "projected_team_points": 22.5,
         "injury_status": ""
       },
       "model": {
@@ -386,328 +1816,53 @@
       }
     },
     {
-      "player_id": "00-0038041",
-      "player": "Jake Ferguson",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "TE",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 32.1,
-      "touchdown_lambda": 0.3867,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 32.1,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.3867
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.9
-      },
-      "matchup": {
-        "overall_factor": 1.0,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.0
-      },
-      "inputs": {
-        "current_games": 8,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.5,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.28,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.39,
-        "usage_factor": 0.883,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.45,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 3.9
-      },
-      "actual_data": {
-        "current_games": 8,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.5,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.28,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.45,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039530",
-      "player": "Brevyn Spann-Ford",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "TE",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 7.5,
-      "touchdown_lambda": 0.0778,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 7.5,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0778
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.875
-      },
-      "matchup": {
-        "overall_factor": 1.002,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.002
-      },
-      "inputs": {
-        "current_games": 12,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.08,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.05,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.068,
-        "usage_factor": 1.221,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.07,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 2.6
-      },
-      "actual_data": {
-        "current_games": 12,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.08,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.05,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.07,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0037282",
-      "player": "James Mitchell",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "TE",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 5.0,
-      "touchdown_lambda": 0.0516,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 5.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0516
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
-      },
-      "matchup": {
-        "overall_factor": 1.0,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.0
-      },
-      "inputs": {
-        "current_games": 2,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.07,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.056,
-        "usage_factor": 0.921,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 1.1
-      },
-      "actual_data": {
-        "current_games": 2,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.07,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0038547",
-      "player": "Luke Schoonmaker",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "TE",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 3.7,
-      "touchdown_lambda": 0.0377,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 3.7,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0377
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
-      },
-      "matchup": {
-        "overall_factor": 1.0,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.0
-      },
-      "inputs": {
-        "current_games": 5,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.07,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.043,
-        "usage_factor": 0.876,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 1.3
-      },
-      "actual_data": {
-        "current_games": 5,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.07,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0036358",
-      "player": "CeeDee Lamb",
-      "team": "DAL",
-      "opponent": "SEA",
+      "player_id": "00-0037816",
+      "player": "Romeo Doubs",
+      "team": "NE",
+      "opponent": "MIN",
       "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 50.0,
-      "touchdown_lambda": 0.6934,
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 31.3,
+      "touchdown_lambda": 0.3753,
       "scoring": {
-        "rushing_td_probability": 0.8,
-        "receiving_td_probability": 49.6,
-        "rushing_lambda": 0.0078,
-        "receiving_lambda": 0.6856
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 31.3,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.3753
       },
       "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.907
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.953
       },
       "matchup": {
-        "overall_factor": 1.002,
+        "overall_factor": 0.91,
         "rushing_factor": 1.0,
-        "passing_factor": 1.002
+        "passing_factor": 0.91
       },
       "inputs": {
-        "current_games": 12,
+        "current_games": 7,
         "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.75,
-        "career_rushing_td_rate": 0.03,
-        "career_receiving_td_rate": 0.47,
-        "regressed_rushing_td_rate": 0.012,
-        "regressed_receiving_td_rate": 0.638,
-        "usage_factor": 1.081,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.68,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 13.7
-      },
-      "actual_data": {
-        "current_games": 12,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.75,
-        "career_rushing_tds_per_game": 0.03,
-        "career_receiving_tds_per_game": 0.47,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.68,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0037247",
-      "player": "George Pickens",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 40.1,
-      "touchdown_lambda": 0.5128,
-      "scoring": {
-        "rushing_td_probability": 0.3,
-        "receiving_td_probability": 40.0,
-        "rushing_lambda": 0.0028,
-        "receiving_lambda": 0.51
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.909
-      },
-      "matchup": {
-        "overall_factor": 0.994,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.001
-      },
-      "inputs": {
-        "current_games": 11,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.55,
-        "career_rushing_td_rate": 0.01,
+        "current_receiving_td_rate": 0.43,
+        "career_rushing_td_rate": 0.0,
         "career_receiving_td_rate": 0.36,
-        "regressed_rushing_td_rate": 0.004,
-        "regressed_receiving_td_rate": 0.47,
-        "usage_factor": 1.099,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.393,
+        "usage_factor": 0.897,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.5,
+        "projected_receiving_tds": 0.41,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 10.4
+        "usage_percentage": 5.2
       },
       "actual_data": {
-        "current_games": 11,
+        "current_games": 7,
         "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.55,
-        "career_rushing_tds_per_game": 0.01,
+        "current_receiving_tds_per_game": 0.43,
+        "career_rushing_tds_per_game": 0.0,
         "career_receiving_tds_per_game": 0.36,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.5,
-        "projected_team_points": 21.0,
+        "projected_receiving_tds": 0.41,
+        "projected_team_points": 22.5,
         "injury_status": ""
       },
       "model": {
@@ -716,53 +1871,53 @@
       }
     },
     {
-      "player_id": "00-0039410",
-      "player": "Ryan Flournoy",
-      "team": "DAL",
-      "opponent": "SEA",
+      "player_id": "00-0035676",
+      "player": "A.J. Brown",
+      "team": "NE",
+      "opponent": "MIN",
       "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 23.1,
-      "touchdown_lambda": 0.2631,
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 27.9,
+      "touchdown_lambda": 0.3268,
       "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 23.1,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.2631
+        "rushing_td_probability": 0.6,
+        "receiving_td_probability": 27.4,
+        "rushing_lambda": 0.0063,
+        "receiving_lambda": 0.3205
       },
       "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.926
+        "projected_team_points": 22.5,
+        "scoring_factor": 1.0
       },
       "matchup": {
-        "overall_factor": 0.995,
+        "overall_factor": 0.909,
         "rushing_factor": 1.0,
-        "passing_factor": 1.001
+        "passing_factor": 0.909
       },
       "inputs": {
-        "current_games": 11,
+        "current_games": 4,
         "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.27,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.2,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.241,
-        "usage_factor": 1.13,
+        "current_receiving_td_rate": 0.0,
+        "career_rushing_td_rate": 0.01,
+        "career_receiving_td_rate": 0.51,
+        "regressed_rushing_td_rate": 0.007,
+        "regressed_receiving_td_rate": 0.34,
+        "usage_factor": 0.943,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.25,
+        "projected_receiving_tds": 0.0,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 5.7
+        "usage_percentage": 9.3
       },
       "actual_data": {
-        "current_games": 11,
+        "current_games": 4,
         "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.27,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.2,
+        "current_receiving_tds_per_game": 0.0,
+        "career_rushing_tds_per_game": 0.01,
+        "career_receiving_tds_per_game": 0.51,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.25,
-        "projected_team_points": 21.0,
+        "projected_receiving_tds": 0.0,
+        "projected_team_points": 22.5,
         "injury_status": ""
       },
       "model": {
@@ -771,95 +1926,95 @@
       }
     },
     {
-      "player_id": "00-0037801",
-      "player": "KaVontae Turpin",
-      "team": "DAL",
-      "opponent": "SEA",
+      "player_id": "00-0038621",
+      "player": "DeMario Douglas",
+      "team": "NE",
+      "opponent": "MIN",
       "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 16.7,
-      "touchdown_lambda": 0.1833,
-      "scoring": {
-        "rushing_td_probability": 7.6,
-        "receiving_td_probability": 9.9,
-        "rushing_lambda": 0.079,
-        "receiving_lambda": 0.1043
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.7
-      },
-      "matchup": {
-        "overall_factor": 0.7,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.001
-      },
-      "inputs": {
-        "current_games": 9,
-        "current_rushing_td_rate": 0.22,
-        "current_receiving_td_rate": 0.11,
-        "career_rushing_td_rate": 0.04,
-        "career_receiving_td_rate": 0.11,
-        "regressed_rushing_td_rate": 0.135,
-        "regressed_receiving_td_rate": 0.11,
-        "usage_factor": 0.974,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.1,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 1.8
-      },
-      "actual_data": {
-        "current_games": 9,
-        "current_rushing_tds_per_game": 0.22,
-        "current_receiving_tds_per_game": 0.11,
-        "career_rushing_tds_per_game": 0.04,
-        "career_receiving_tds_per_game": 0.11,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.1,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0034272",
-      "player": "Marquez Valdes-Scantling",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 9.9,
-      "touchdown_lambda": 0.1041,
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 24.7,
+      "touchdown_lambda": 0.2836,
       "scoring": {
         "rushing_td_probability": 0.0,
-        "receiving_td_probability": 9.9,
+        "receiving_td_probability": 24.7,
         "rushing_lambda": 0.0,
-        "receiving_lambda": 0.1041
+        "receiving_lambda": 0.2836
       },
       "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.939
       },
       "matchup": {
-        "overall_factor": 0.996,
+        "overall_factor": 0.906,
         "rushing_factor": 1.0,
-        "passing_factor": 0.996
+        "passing_factor": 0.909
+      },
+      "inputs": {
+        "current_games": 12,
+        "current_rushing_td_rate": 0.0,
+        "current_receiving_td_rate": 0.33,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.17,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.266,
+        "usage_factor": 1.0,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.31,
+        "availability_factor": 1.0,
+        "injury_status": "",
+        "usage_percentage": 7.0
+      },
+      "actual_data": {
+        "current_games": 12,
+        "current_rushing_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.33,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.17,
+        "projected_rushing_tds": 0.0,
+        "projected_receiving_tds": 0.31,
+        "projected_team_points": 22.5,
+        "injury_status": ""
+      },
+      "model": {
+        "method": "blended_poisson",
+        "passing_touchdowns_count": false
+      }
+    },
+    {
+      "player_id": "00-0038824",
+      "player": "Ryan Miller",
+      "team": "NE",
+      "opponent": "MIN",
+      "position": "WR",
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 23.0,
+      "touchdown_lambda": 0.2609,
+      "scoring": {
+        "rushing_td_probability": 0.0,
+        "receiving_td_probability": 23.0,
+        "rushing_lambda": 0.0,
+        "receiving_lambda": 0.2609
+      },
+      "environment": {
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.939
+      },
+      "matchup": {
+        "overall_factor": 0.91,
+        "rushing_factor": 1.0,
+        "passing_factor": 0.91
       },
       "inputs": {
         "current_games": 3,
         "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
+        "current_receiving_td_rate": 0.33,
         "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.18,
+        "career_receiving_td_rate": 0.19,
         "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.131,
-        "usage_factor": 0.795,
+        "regressed_receiving_td_rate": 0.228,
+        "usage_factor": 1.0,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
+        "projected_receiving_tds": 0.31,
         "availability_factor": 1.0,
         "injury_status": "",
         "usage_percentage": 1.9
@@ -867,12 +2022,12 @@
       "actual_data": {
         "current_games": 3,
         "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.33,
         "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.18,
+        "career_receiving_tds_per_game": 0.19,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
+        "projected_receiving_tds": 0.31,
+        "projected_team_points": 22.5,
         "injury_status": ""
       },
       "model": {
@@ -881,328 +2036,53 @@
       }
     },
     {
-      "player_id": "00-0040930",
-      "player": "Camden Brown",
-      "team": "DAL",
-      "opponent": "SEA",
+      "player_id": "00-0033555",
+      "player": "Mack Hollins",
+      "team": "NE",
+      "opponent": "MIN",
       "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 21.5,
+      "touchdown_lambda": 0.2426,
       "scoring": {
         "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
+        "receiving_td_probability": 21.5,
         "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
+        "receiving_lambda": 0.2426
       },
       "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.96
       },
       "matchup": {
-        "overall_factor": 0.995,
+        "overall_factor": 0.911,
         "rushing_factor": 1.0,
-        "passing_factor": 0.995
-      },
-      "inputs": {
-        "current_games": 3,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.3
-      },
-      "actual_data": {
-        "current_games": 3,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039062",
-      "player": "Jonathan Mingo",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
-      },
-      "matchup": {
-        "overall_factor": 1.004,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.004
-      },
-      "inputs": {
-        "current_games": 7,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 0.805,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 1.8
-      },
-      "actual_data": {
-        "current_games": 7,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040934",
-      "player": "Jordan Hudson",
-      "team": "DAL",
-      "opponent": "SEA",
-      "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 21.0,
-        "scoring_factor": 0.933
-      },
-      "matchup": {
-        "overall_factor": 1.0,
-        "rushing_factor": 1.0,
-        "passing_factor": 0.974
-      },
-      "inputs": {
-        "current_games": 1,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 1.1
-      },
-      "actual_data": {
-        "current_games": 1,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 21.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0035704",
-      "player": "Drew Lock",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "QB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 11.4,
-      "touchdown_lambda": 0.1209,
-      "scoring": {
-        "rushing_td_probability": 11.4,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.1209,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.114
-      },
-      "matchup": {
-        "overall_factor": 1.014,
-        "rushing_factor": 0.996,
-        "passing_factor": 1.015
-      },
-      "inputs": {
-        "current_games": 4,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.17,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.113,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.067,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 43.9
-      },
-      "actual_data": {
-        "current_games": 4,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.17,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0034869",
-      "player": "Sam Darnold",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "QB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 5.3,
-      "touchdown_lambda": 0.0546,
-      "scoring": {
-        "rushing_td_probability": 5.3,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0546,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.113
-      },
-      "matchup": {
-        "overall_factor": 1.014,
-        "rushing_factor": 0.996,
-        "passing_factor": 1.015
+        "passing_factor": 0.911
       },
       "inputs": {
         "current_games": 8,
         "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.13,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.065,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 0.84,
+        "current_receiving_td_rate": 0.25,
+        "career_rushing_td_rate": 0.0,
+        "career_receiving_td_rate": 0.16,
+        "regressed_rushing_td_rate": 0.0,
+        "regressed_receiving_td_rate": 0.205,
+        "usage_factor": 1.192,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
+        "projected_receiving_tds": 0.24,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 56.1
+        "usage_percentage": 7.2
       },
       "actual_data": {
         "current_games": 8,
         "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.13,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0033319",
-      "player": "Nick Mullens",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "QB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.067
-      },
-      "matchup": {
-        "overall_factor": 1.029,
-        "rushing_factor": 0.999,
-        "passing_factor": 1.044
-      },
-      "inputs": {
-        "current_games": 1,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.294,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.0
-      },
-      "actual_data": {
-        "current_games": 1,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
+        "current_receiving_tds_per_game": 0.25,
         "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.16,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
+        "projected_receiving_tds": 0.24,
+        "projected_team_points": 22.5,
         "injury_status": ""
       },
       "model": {
@@ -1211,603 +2091,53 @@
       }
     },
     {
-      "player_id": "00-0038797",
-      "player": "Emanuel Wilson",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 43.1,
-      "touchdown_lambda": 0.5636,
-      "scoring": {
-        "rushing_td_probability": 35.1,
-        "receiving_td_probability": 12.3,
-        "rushing_lambda": 0.432,
-        "receiving_lambda": 0.1316
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.088
-      },
-      "matchup": {
-        "overall_factor": 1.038,
-        "rushing_factor": 1.042,
-        "passing_factor": 1.012
-      },
-      "inputs": {
-        "current_games": 7,
-        "current_rushing_td_rate": 0.43,
-        "current_receiving_td_rate": 0.14,
-        "career_rushing_td_rate": 0.22,
-        "career_receiving_td_rate": 0.04,
-        "regressed_rushing_td_rate": 0.318,
-        "regressed_receiving_td_rate": 0.087,
-        "usage_factor": 1.3,
-        "projected_rushing_tds": 0.46,
-        "projected_receiving_tds": 0.16,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 21.5
-      },
-      "actual_data": {
-        "current_games": 7,
-        "current_rushing_tds_per_game": 0.43,
-        "current_receiving_tds_per_game": 0.14,
-        "career_rushing_tds_per_game": 0.22,
-        "career_receiving_tds_per_game": 0.04,
-        "projected_rushing_tds": 0.46,
-        "projected_receiving_tds": 0.16,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039165",
-      "player": "Zach Charbonnet",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 27.6,
-      "touchdown_lambda": 0.3227,
-      "scoring": {
-        "rushing_td_probability": 26.5,
-        "receiving_td_probability": 1.5,
-        "rushing_lambda": 0.3074,
-        "receiving_lambda": 0.0154
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.067
-      },
-      "matchup": {
-        "overall_factor": 1.039,
-        "rushing_factor": 1.043,
-        "passing_factor": 1.007
-      },
-      "inputs": {
-        "current_games": 4,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.4,
-        "career_receiving_td_rate": 0.02,
-        "regressed_rushing_td_rate": 0.267,
-        "regressed_receiving_td_rate": 0.013,
-        "usage_factor": 1.153,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 20.7
-      },
-      "actual_data": {
-        "current_games": 4,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.4,
-        "career_receiving_tds_per_game": 0.02,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0041512",
-      "player": "Jadarian Price",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 13.4,
-      "touchdown_lambda": 0.144,
-      "scoring": {
-        "rushing_td_probability": 13.4,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.144,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.071
-      },
-      "matchup": {
-        "overall_factor": 1.032,
-        "rushing_factor": 1.043,
-        "passing_factor": 1.007
-      },
-      "inputs": {
-        "current_games": 7,
-        "current_rushing_td_rate": 0.14,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.14,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.14,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.15,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 14.4
-      },
-      "actual_data": {
-        "current_games": 7,
-        "current_rushing_tds_per_game": 0.14,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.14,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.15,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039299",
-      "player": "George Holani",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 11.4,
-      "touchdown_lambda": 0.1208,
-      "scoring": {
-        "rushing_td_probability": 11.4,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.1208,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.091
-      },
-      "matchup": {
-        "overall_factor": 1.027,
-        "rushing_factor": 1.038,
-        "passing_factor": 1.012
-      },
-      "inputs": {
-        "current_games": 9,
-        "current_rushing_td_rate": 0.11,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.09,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.101,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.206,
-        "projected_rushing_tds": 0.12,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 7.1
-      },
-      "actual_data": {
-        "current_games": 9,
-        "current_rushing_tds_per_game": 0.11,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.09,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.12,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0037745",
-      "player": "Velus Jones Jr.",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 5.5,
-      "touchdown_lambda": 0.0567,
-      "scoring": {
-        "rushing_td_probability": 2.8,
-        "receiving_td_probability": 2.8,
-        "rushing_lambda": 0.0284,
-        "receiving_lambda": 0.0284
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.067
-      },
-      "matchup": {
-        "overall_factor": 1.04,
-        "rushing_factor": 1.04,
-        "passing_factor": 1.044
-      },
-      "inputs": {
-        "current_games": 3,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.03,
-        "career_receiving_td_rate": 0.03,
-        "regressed_rushing_td_rate": 0.022,
-        "regressed_receiving_td_rate": 0.022,
-        "usage_factor": 1.3,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 4.1
-      },
-      "actual_data": {
-        "current_games": 3,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.03,
-        "career_receiving_tds_per_game": 0.03,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0038488",
-      "player": "Brady Russell",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "RB",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.067
-      },
-      "matchup": {
-        "overall_factor": 1.016,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.016
-      },
-      "inputs": {
-        "current_games": 7,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.3,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.5
-      },
-      "actual_data": {
-        "current_games": 7,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0039793",
-      "player": "AJ Barner",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "TE",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 20.7,
-      "touchdown_lambda": 0.232,
-      "scoring": {
-        "rushing_td_probability": 8.3,
-        "receiving_td_probability": 13.5,
-        "rushing_lambda": 0.0869,
-        "receiving_lambda": 0.1451
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 0.7
-      },
-      "matchup": {
-        "overall_factor": 0.983,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.015
-      },
-      "inputs": {
-        "current_games": 11,
-        "current_rushing_td_rate": 0.18,
-        "current_receiving_td_rate": 0.09,
-        "career_rushing_td_rate": 0.07,
-        "career_receiving_td_rate": 0.26,
-        "regressed_rushing_td_rate": 0.134,
-        "regressed_receiving_td_rate": 0.162,
-        "usage_factor": 1.084,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.1,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 5.0
-      },
-      "actual_data": {
-        "current_games": 11,
-        "current_rushing_tds_per_game": 0.18,
-        "current_receiving_tds_per_game": 0.09,
-        "career_rushing_tds_per_game": 0.07,
-        "career_receiving_tds_per_game": 0.26,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.1,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0033576",
-      "player": "Eric Saubert",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "TE",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 8.6,
-      "touchdown_lambda": 0.0904,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 8.6,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0904
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.091
-      },
-      "matchup": {
-        "overall_factor": 1.036,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.036
-      },
-      "inputs": {
-        "current_games": 9,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.11,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.05,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.082,
-        "usage_factor": 0.865,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.12,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.8
-      },
-      "actual_data": {
-        "current_games": 9,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.11,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.05,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.12,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040739",
-      "player": "Elijah Arroyo",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "TE",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 4.6,
-      "touchdown_lambda": 0.0469,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 4.6,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0469
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.067
-      },
-      "matchup": {
-        "overall_factor": 1.012,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.012
-      },
-      "inputs": {
-        "current_games": 2,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.07,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.056,
-        "usage_factor": 0.837,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 1.2
-      },
-      "actual_data": {
-        "current_games": 2,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.07,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0038543",
-      "player": "Jaxon Smith-Njigba",
-      "team": "SEA",
-      "opponent": "DAL",
+      "player_id": "00-0040563",
+      "player": "Efton Chism III",
+      "team": "NE",
+      "opponent": "MIN",
       "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 61.9,
-      "touchdown_lambda": 0.9654,
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 20.9,
+      "touchdown_lambda": 0.2341,
       "scoring": {
         "rushing_td_probability": 0.0,
-        "receiving_td_probability": 61.9,
+        "receiving_td_probability": 20.9,
         "rushing_lambda": 0.0,
-        "receiving_lambda": 0.9654
+        "receiving_lambda": 0.2341
       },
       "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.11
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.955
       },
       "matchup": {
-        "overall_factor": 0.983,
+        "overall_factor": 0.834,
         "rushing_factor": 1.0,
-        "passing_factor": 1.014
+        "passing_factor": 0.909
       },
       "inputs": {
-        "current_games": 11,
+        "current_games": 9,
         "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 1.0,
+        "current_receiving_td_rate": 0.22,
         "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.5,
+        "career_receiving_td_rate": 0.18,
         "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.789,
-        "usage_factor": 1.101,
+        "regressed_receiving_td_rate": 0.201,
+        "usage_factor": 1.243,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 1.11,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 12.4
-      },
-      "actual_data": {
-        "current_games": 11,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 1.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.5,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 1.11,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0033908",
-      "player": "Cooper Kupp",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 30.4,
-      "touchdown_lambda": 0.3622,
-      "scoring": {
-        "rushing_td_probability": 0.2,
-        "receiving_td_probability": 30.2,
-        "rushing_lambda": 0.0021,
-        "receiving_lambda": 0.3601
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.111
-      },
-      "matchup": {
-        "overall_factor": 1.015,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.015
-      },
-      "inputs": {
-        "current_games": 11,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.36,
-        "career_rushing_td_rate": 0.01,
-        "career_receiving_td_rate": 0.48,
-        "regressed_rushing_td_rate": 0.004,
-        "regressed_receiving_td_rate": 0.411,
-        "usage_factor": 0.812,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.4,
+        "projected_receiving_tds": 0.21,
         "availability_factor": 1.0,
         "injury_status": "",
         "usage_percentage": 4.2
       },
       "actual_data": {
-        "current_games": 11,
+        "current_games": 9,
         "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.36,
-        "career_rushing_tds_per_game": 0.01,
-        "career_receiving_tds_per_game": 0.48,
+        "current_receiving_tds_per_game": 0.22,
+        "career_rushing_tds_per_game": 0.0,
+        "career_receiving_tds_per_game": 0.18,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.4,
-        "projected_team_points": 24.0,
+        "projected_receiving_tds": 0.21,
+        "projected_team_points": 22.5,
         "injury_status": ""
       },
       "model": {
@@ -1816,273 +2146,53 @@
       }
     },
     {
-      "player_id": "00-0040648",
-      "player": "Tory Horton",
-      "team": "SEA",
-      "opponent": "DAL",
+      "player_id": "00-0040131",
+      "player": "Kyle Williams",
+      "team": "NE",
+      "opponent": "MIN",
       "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 23.9,
-      "touchdown_lambda": 0.2726,
+      "game_id": "2026_14_MIN_NE",
+      "touchdown_probability": 15.5,
+      "touchdown_lambda": 0.1689,
       "scoring": {
         "rushing_td_probability": 0.0,
-        "receiving_td_probability": 23.9,
+        "receiving_td_probability": 15.5,
         "rushing_lambda": 0.0,
-        "receiving_lambda": 0.2726
+        "receiving_lambda": 0.1689
       },
       "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.118
+        "projected_team_points": 22.5,
+        "scoring_factor": 0.941
       },
       "matchup": {
-        "overall_factor": 1.012,
+        "overall_factor": 0.91,
         "rushing_factor": 1.0,
-        "passing_factor": 1.012
+        "passing_factor": 0.91
       },
       "inputs": {
-        "current_games": 6,
+        "current_games": 12,
         "current_rushing_td_rate": 0.0,
         "current_receiving_td_rate": 0.17,
         "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.43,
+        "career_receiving_td_rate": 0.19,
         "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.319,
-        "usage_factor": 1.029,
+        "regressed_receiving_td_rate": 0.178,
+        "usage_factor": 0.982,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.19,
+        "projected_receiving_tds": 0.16,
         "availability_factor": 1.0,
         "injury_status": "",
-        "usage_percentage": 3.7
+        "usage_percentage": 2.1
       },
       "actual_data": {
-        "current_games": 6,
+        "current_games": 12,
         "current_rushing_tds_per_game": 0.0,
         "current_receiving_tds_per_game": 0.17,
         "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.43,
+        "career_receiving_tds_per_game": 0.19,
         "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.19,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0037545",
-      "player": "Rashid Shaheed",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 14.4,
-      "touchdown_lambda": 0.1553,
-      "scoring": {
-        "rushing_td_probability": 6.5,
-        "receiving_td_probability": 8.4,
-        "rushing_lambda": 0.0675,
-        "receiving_lambda": 0.0878
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.067
-      },
-      "matchup": {
-        "overall_factor": 0.827,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.016
-      },
-      "inputs": {
-        "current_games": 9,
-        "current_rushing_td_rate": 0.11,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.03,
-        "career_receiving_td_rate": 0.2,
-        "regressed_rushing_td_rate": 0.072,
-        "regressed_receiving_td_rate": 0.094,
-        "usage_factor": 0.933,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 4.3
-      },
-      "actual_data": {
-        "current_games": 9,
-        "current_rushing_tds_per_game": 0.11,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.03,
-        "career_receiving_tds_per_game": 0.2,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0037156",
-      "player": "Irvin Charles",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.067
-      },
-      "matchup": {
-        "overall_factor": 1.029,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.044
-      },
-      "inputs": {
-        "current_games": 5,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.0
-      },
-      "actual_data": {
-        "current_games": 5,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040967",
-      "player": "Jacob De Jesus",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.067
-      },
-      "matchup": {
-        "overall_factor": 1.029,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.044
-      },
-      "inputs": {
-        "current_games": 1,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.0
-      },
-      "actual_data": {
-        "current_games": 1,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
-        "injury_status": ""
-      },
-      "model": {
-        "method": "blended_poisson",
-        "passing_touchdowns_count": false
-      }
-    },
-    {
-      "player_id": "00-0040621",
-      "player": "Montorie Foster Jr",
-      "team": "SEA",
-      "opponent": "DAL",
-      "position": "WR",
-      "game_id": "2026_13_DAL_SEA",
-      "touchdown_probability": 0.0,
-      "touchdown_lambda": 0.0,
-      "scoring": {
-        "rushing_td_probability": 0.0,
-        "receiving_td_probability": 0.0,
-        "rushing_lambda": 0.0,
-        "receiving_lambda": 0.0
-      },
-      "environment": {
-        "projected_team_points": 24.0,
-        "scoring_factor": 1.067
-      },
-      "matchup": {
-        "overall_factor": 1.029,
-        "rushing_factor": 1.0,
-        "passing_factor": 1.044
-      },
-      "inputs": {
-        "current_games": 1,
-        "current_rushing_td_rate": 0.0,
-        "current_receiving_td_rate": 0.0,
-        "career_rushing_td_rate": 0.0,
-        "career_receiving_td_rate": 0.0,
-        "regressed_rushing_td_rate": 0.0,
-        "regressed_receiving_td_rate": 0.0,
-        "usage_factor": 1.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "availability_factor": 1.0,
-        "injury_status": "",
-        "usage_percentage": 0.0
-      },
-      "actual_data": {
-        "current_games": 1,
-        "current_rushing_tds_per_game": 0.0,
-        "current_receiving_tds_per_game": 0.0,
-        "career_rushing_tds_per_game": 0.0,
-        "career_receiving_tds_per_game": 0.0,
-        "projected_rushing_tds": 0.0,
-        "projected_receiving_tds": 0.0,
-        "projected_team_points": 24.0,
+        "projected_receiving_tds": 0.16,
+        "projected_team_points": 22.5,
         "injury_status": ""
       },
       "model": {
@@ -2092,11 +2202,11 @@
     }
   ],
   "counts": {
-    "total": 38,
-    "QB": 4,
-    "RB": 12,
+    "total": 40,
+    "QB": 7,
+    "RB": 10,
     "WR": 15,
-    "TE": 7
+    "TE": 8
   },
   "diagnostics": {
     "missing_player_metrics": 0

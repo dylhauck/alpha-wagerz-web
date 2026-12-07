@@ -222,7 +222,7 @@
       "Joshua Van"
     ],
     "cached_profiles": 3,
-    "attempted_profiles": 106,
+    "attempted_profiles": 105,
     "cohorts": {
       "newcomer": {
         "samples": 0,
@@ -260,8 +260,8 @@
         "current_next_matched": 0
       },
       "BetRivers": {
-        "ufc_events": 14,
-        "current_next_matched": 7
+        "ufc_events": 16,
+        "current_next_matched": 8
       },
       "Fanatics": {
         "ufc_events": 0,
@@ -696,10 +696,14 @@
         },
         "75445096": {
           "before": [
-            "moneyline"
+            "moneyline",
+            "round",
+            "total"
           ],
           "returned": [
-            "moneyline"
+            "moneyline",
+            "round",
+            "total"
           ],
           "accepted": false
         },
@@ -743,6 +747,22 @@
         "fighter_a": "Jacqueline Cavalcanti",
         "fighter_b": "Michelle Montague",
         "books": {
+          "BetRivers": {
+            "market_labels": [
+              "ML"
+            ],
+            "numbered_home": null,
+            "parsed_counts": {
+              "moneyline": 2,
+              "spread": 0,
+              "total": 0,
+              "ko": 0,
+              "submission": 0,
+              "decision": 0,
+              "distance": 0,
+              "round": 0
+            }
+          },
           "bet365 NJ": {
             "market_labels": [
               "ML"
@@ -1011,18 +1031,20 @@
           },
           "bet365 NJ": {
             "market_labels": [
-              "ML"
+              "ML",
+              "Round Betting",
+              "Totals"
             ],
             "numbered_home": null,
             "parsed_counts": {
               "moneyline": 2,
               "spread": 0,
-              "total": 0,
+              "total": 2,
               "ko": 0,
               "submission": 0,
               "decision": 0,
               "distance": 0,
-              "round": 0
+              "round": 5
             }
           }
         }
@@ -1106,24 +1128,93 @@
       }
     },
     "quoted_fights": 13,
-    "quotes": 44,
+    "quotes": 53,
     "observed_markets": [
-      "ML"
+      "ML",
+      "Round Betting",
+      "Totals"
     ],
-    "specialty_market_samples": {},
+    "specialty_market_samples": {
+      "bet365 NJ | Round Betting": [
+        {
+          "label": "Draw",
+          "home": "81.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Points (1)",
+          "home": "4.90",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Points (2)",
+          "home": "7.25",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (1)",
+          "home": "5.25",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (2)",
+          "home": "6.75",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (Either)",
+          "home": "3.20",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 2 (1)",
+          "home": "7.25",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 2 (2)",
+          "home": "9.50",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        }
+      ]
+    },
     "numbered_label_orientation": {
       "unresolved": 13
     },
     "status": "ok",
     "market_counts": {
-      "moneyline": 44,
+      "moneyline": 46,
       "spread": 0,
-      "total": 0,
+      "total": 2,
       "ko": 0,
       "submission": 0,
       "decision": 0,
       "distance": 0,
-      "round": 0
+      "round": 5
     },
     "espn_fallback": {
       "requested": 23,
@@ -1148,7 +1239,7 @@
       }
     },
     "combined_quoted_fights": 13,
-    "combined_quotes": 52,
+    "combined_quotes": 61,
     "combined_status": "ok"
   },
   "slates": [

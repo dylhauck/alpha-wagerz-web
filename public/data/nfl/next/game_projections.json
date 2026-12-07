@@ -1,22 +1,22 @@
 {
   "games": [
     {
-      "game_id": "2026_13_DAL_SEA",
-      "away_team": "DAL",
-      "home_team": "SEA",
+      "game_id": "2026_14_MIN_NE",
+      "away_team": "MIN",
+      "home_team": "NE",
       "away_projection": {
-        "projected_points": 21.0,
+        "projected_points": 21.1,
         "components": {
           "base_scoring": 22.5,
-          "efficiency_adjustment": -0.23,
-          "matchup_adjustment": 0.03,
+          "efficiency_adjustment": -0.14,
+          "matchup_adjustment": -0.24,
           "home_field_adjustment": -0.75,
-          "pre_injury_projection": 21.55,
+          "pre_injury_projection": 21.37,
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
-          "post_injury_projection": 21.55,
-          "weather_scoring_factor": 0.974,
-          "weather_adjustment_points": -0.56
+          "post_injury_projection": 21.37,
+          "weather_scoring_factor": 0.987,
+          "weather_adjustment_points": -0.28
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -27,50 +27,50 @@
         "weather_context": {
           "available": true,
           "roof": "outdoor",
-          "stadium": "Lumen Field",
+          "stadium": "Gillette Stadium",
           "weather": {
-            "forecast_time": "2026-12-07T20:00",
-            "temperature_f": 48.0,
-            "feels_like_f": 41.6,
-            "humidity_pct": 82.0,
-            "precip_probability_pct": 25.0,
-            "precipitation_in": 0.0,
-            "wind_mph": 10.9,
-            "wind_gust_mph": 28.0,
-            "weather_code": 3,
-            "conditions": "Overcast"
+            "forecast_time": "2026-12-10T20:00",
+            "temperature_f": 40.4,
+            "feels_like_f": 34.5,
+            "humidity_pct": 91.0,
+            "precip_probability_pct": 33.0,
+            "precipitation_in": 0.028,
+            "wind_mph": 7.2,
+            "wind_gust_mph": 17.0,
+            "weather_code": 53,
+            "conditions": "Drizzle"
           },
-          "classification": "MODERATE",
-          "severity_score": 2.0,
-          "scoring_factor": 0.974,
-          "passing_factor": 0.964,
-          "rushing_factor": 1.01,
-          "kicking_factor": 0.96
+          "classification": "MINOR",
+          "severity_score": 1.0,
+          "scoring_factor": 0.987,
+          "passing_factor": 0.982,
+          "rushing_factor": 1.005,
+          "kicking_factor": 0.98
         },
-        "matchup_rating": 0.1,
+        "matchup_rating": -3.0,
         "matchup_label": "Neutral",
         "passing_matchup": {
-          "rating": 2.4,
+          "rating": -2.4,
           "label": "Neutral"
         },
         "rushing_matchup": {
-          "rating": -1.6,
+          "rating": -4.9,
           "label": "Neutral"
         }
       },
       "home_projection": {
-        "projected_points": 24.0,
+        "projected_points": 22.5,
         "components": {
           "base_scoring": 22.5,
-          "efficiency_adjustment": 0.53,
-          "matchup_adjustment": 0.82,
+          "efficiency_adjustment": -0.18,
+          "matchup_adjustment": -0.31,
           "home_field_adjustment": 0.75,
-          "pre_injury_projection": 24.6,
+          "pre_injury_projection": 22.76,
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
-          "post_injury_projection": 24.6,
-          "weather_scoring_factor": 0.974,
-          "weather_adjustment_points": -0.64
+          "post_injury_projection": 22.76,
+          "weather_scoring_factor": 0.987,
+          "weather_adjustment_points": -0.3
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -81,53 +81,53 @@
         "weather_context": {
           "available": true,
           "roof": "outdoor",
-          "stadium": "Lumen Field",
+          "stadium": "Gillette Stadium",
           "weather": {
-            "forecast_time": "2026-12-07T20:00",
-            "temperature_f": 48.0,
-            "feels_like_f": 41.6,
-            "humidity_pct": 82.0,
-            "precip_probability_pct": 25.0,
-            "precipitation_in": 0.0,
-            "wind_mph": 10.9,
-            "wind_gust_mph": 28.0,
-            "weather_code": 3,
-            "conditions": "Overcast"
+            "forecast_time": "2026-12-10T20:00",
+            "temperature_f": 40.4,
+            "feels_like_f": 34.5,
+            "humidity_pct": 91.0,
+            "precip_probability_pct": 33.0,
+            "precipitation_in": 0.028,
+            "wind_mph": 7.2,
+            "wind_gust_mph": 17.0,
+            "weather_code": 53,
+            "conditions": "Drizzle"
           },
-          "classification": "MODERATE",
-          "severity_score": 2.0,
-          "scoring_factor": 0.974,
-          "passing_factor": 0.964,
-          "rushing_factor": 1.01,
-          "kicking_factor": 0.96
+          "classification": "MINOR",
+          "severity_score": 1.0,
+          "scoring_factor": 0.987,
+          "passing_factor": 0.982,
+          "rushing_factor": 1.005,
+          "kicking_factor": 0.98
         },
-        "matchup_rating": 9.8,
-        "matchup_label": "Favorable",
+        "matchup_rating": -4.0,
+        "matchup_label": "Neutral",
         "passing_matchup": {
-          "rating": 20.7,
-          "label": "Strong"
+          "rating": -7.7,
+          "label": "Difficult"
         },
         "rushing_matchup": {
-          "rating": -3.2,
+          "rating": 1.6,
           "label": "Neutral"
         }
       },
       "projected_score": {
-        "away": 21.0,
-        "home": 24.0
+        "away": 21.1,
+        "home": 22.5
       },
-      "projected_total": 45.0,
-      "expected_margin": 3.0,
-      "projected_winner": "SEA",
+      "projected_total": 43.6,
+      "expected_margin": 1.4,
+      "projected_winner": "NE",
       "win_probability": {
-        "away": 38.7,
-        "home": 61.3
+        "away": 44.6,
+        "home": 55.4
       },
-      "projection_confidence": 51.7,
+      "projection_confidence": 51.2,
       "injury_context": {
         "away": {
           "team_context": {
-            "team": "DAL",
+            "team": "MIN",
             "injuries": [],
             "offense": {
               "impact": 0,
@@ -153,7 +153,7 @@
         },
         "home": {
           "team_context": {
-            "team": "SEA",
+            "team": "NE",
             "injuries": [],
             "offense": {
               "impact": 0,
@@ -179,34 +179,34 @@
         }
       },
       "weather_context": {
-        "game_id": "2026_13_DAL_SEA",
-        "away_team": "DAL",
-        "home_team": "SEA",
-        "stadium": "Lumen Field",
-        "latitude": 47.5952,
-        "longitude": -122.3316,
+        "game_id": "2026_14_MIN_NE",
+        "away_team": "MIN",
+        "home_team": "NE",
+        "stadium": "Gillette Stadium",
+        "latitude": 42.0909,
+        "longitude": -71.2643,
         "roof": "outdoor",
-        "kickoff": "2026-12-07T20:15",
+        "kickoff": "2026-12-10T20:15",
         "available": true,
         "weather": {
-          "forecast_time": "2026-12-07T20:00",
-          "temperature_f": 48.0,
-          "feels_like_f": 41.6,
-          "humidity_pct": 82.0,
-          "precip_probability_pct": 25.0,
-          "precipitation_in": 0.0,
-          "wind_mph": 10.9,
-          "wind_gust_mph": 28.0,
-          "weather_code": 3,
-          "conditions": "Overcast"
+          "forecast_time": "2026-12-10T20:00",
+          "temperature_f": 40.4,
+          "feels_like_f": 34.5,
+          "humidity_pct": 91.0,
+          "precip_probability_pct": 33.0,
+          "precipitation_in": 0.028,
+          "wind_mph": 7.2,
+          "wind_gust_mph": 17.0,
+          "weather_code": 53,
+          "conditions": "Drizzle"
         },
         "context": {
-          "severity_score": 2.0,
-          "passing_factor": 0.964,
-          "rushing_factor": 1.01,
-          "scoring_factor": 0.974,
-          "kicking_factor": 0.96,
-          "classification": "MODERATE"
+          "severity_score": 1.0,
+          "passing_factor": 0.982,
+          "rushing_factor": 1.005,
+          "scoring_factor": 0.987,
+          "kicking_factor": 0.98,
+          "classification": "MINOR"
         }
       },
       "model": {
@@ -218,20 +218,20 @@
   "league_baselines": {
     "points_per_game": 22.5,
     "points_allowed_per_game": 22.5,
-    "offensive_epa": 0.00853125,
-    "defensive_epa": 0.00834375,
-    "offensive_success": 44.0875,
-    "defensive_success": 44.121875,
-    "offensive_ypp": 5.409375,
-    "defensive_ypp": 5.4103125,
-    "offensive_explosive": 9.3,
-    "defensive_explosive": 9.278125,
-    "offensive_third_down": 39.521875,
-    "defensive_third_down": 39.375,
-    "offensive_red_zone": 19.615625,
-    "defensive_red_zone": 19.484375,
-    "offensive_turnovers": 1.19375,
-    "defensive_takeaways": 1.195
+    "offensive_epa": 0.0103125,
+    "defensive_epa": 0.00990625,
+    "offensive_success": 44.078125,
+    "defensive_success": 44.075,
+    "offensive_ypp": 5.428125,
+    "defensive_ypp": 5.425,
+    "offensive_explosive": 9.35625,
+    "defensive_explosive": 9.321875,
+    "offensive_third_down": 39.5125,
+    "defensive_third_down": 39.403125,
+    "offensive_red_zone": 19.478125,
+    "defensive_red_zone": 19.365625,
+    "offensive_turnovers": 1.1884375,
+    "defensive_takeaways": 1.1884375
   },
   "model": {
     "name": "Alpha Wagerz NFL Projection Model",
