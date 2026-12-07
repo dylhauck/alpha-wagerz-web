@@ -134,8 +134,6 @@ export default function BasketballInjuryReport({ next, sport = "basketball" }: {
   const [games,setGames] = useState<Game[]>([]);
   const [teams,setTeams] = useState<Team[]>([]);
   const [selectedId,setSelectedId] = useState("");
-  const [all,setAll] = useState(false);
-  const [search,setSearch] = useState("");
   const [loading,setLoading] = useState(true);
 
   useEffect(()=>{
@@ -147,7 +145,7 @@ export default function BasketballInjuryReport({ next, sport = "basketball" }: {
         return res.ok?await res.json():null;
       } catch { return null; }
     };
-    setLoading(true);setSelectedId("");setAll(false);setSearch("");
+    setLoading(true);setSelectedId("");
     Promise.all([load(folder+"/injuries.json"),load(folder+"/slate.json"),load(root+"/teams.json")]).then(([inj,slate,teamData])=>{
       if(!active)return;
       const list:Game[]=Array.isArray(slate?.games)?slate.games:[];
@@ -155,7 +153,6 @@ export default function BasketballInjuryReport({ next, sport = "basketball" }: {
       setGames(list);
       setTeams(Array.isArray(teamData)?teamData:Array.isArray(teamData?.teams)?teamData.teams:[]);
       setSelectedId(list.length?String(list[0].game_id):"");
-      setAll(!list.length);
       setLoading(false);
     });
     return()=>{active=false};
@@ -175,9 +172,7 @@ export default function BasketballInjuryReport({ next, sport = "basketball" }: {
   const past=sport==="football"&&Array.isArray(report?.previous_injuries)?report.previous_injuries:[];
   const awayPast=selected&&!awayRows.length&&!coveredTeams.includes(String(selected.away_team_id))?past.filter(r=>belongs(r,selected.away_team_id,away,teams)):[];
   const homePast=selected&&!homeRows.length&&!coveredTeams.includes(String(selected.home_team_id))?past.filter(r=>belongs(r,selected.home_team_id,home,teams)):[];
-  const allMode=all||!selected;
-  const summary=allMode?rows:[...awayRows,...homeRows];
-  const filtered=rows.filter(r=>[r.player_name,r.team,findTeam(teams,r.team_id,r.team)?.name,r.status,r.detail].some(v=>norm(v).includes(norm(search))));
+  const summary=[...awayRows,...homeRows];
   const count=(order:number)=>available?summary.filter(r=>statusOrder(r.status)===order).length:null;
   const sources=[...new Set([...rows,...past].map(r=>r.source).filter(Boolean))].join(", ");
 
@@ -188,34 +183,33 @@ export default function BasketballInjuryReport({ next, sport = "basketball" }: {
       <h1 className="text-3xl font-black neon-text">{name} Injury Report</h1>
       <div className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-5 py-2 text-center text-xs font-black uppercase tracking-[0.2em] text-cyan-200">{available?rows.length+" "+name+" Injuries Loaded":"Injury Data Unavailable"}</div>
     </div>
+    {!selected?<section className="glass rounded-3xl p-8 text-center text-slate-400">No games available for this slate.</section>:<>
     <section className="glass rounded-3xl p-4">
       <div className="table-scroll mt-2 pb-2 overflow-x-auto"><div className="flex min-w-max gap-2">
         {games.map(g=>{
           const a=g.away_abbr||g.away_team,h=g.home_abbr||g.home_team;
-          const active=!allMode&&String(g.game_id)===String(selected?.game_id);
-          return <button key={String(g.game_id)} type="button" aria-pressed={active} onClick={()=>{setSelectedId(String(g.game_id));setAll(false)}} className={"min-w-[150px] rounded-xl border px-3 py-2 transition "+(active?"border-cyan-300/70 bg-cyan-300/15 shadow-[0_0_20px_rgba(35,216,255,0.25)]":"border-white/10 bg-slate-950/80 hover:border-pink-300/40")}>
+          const active=String(g.game_id)===String(selected?.game_id);
+          return <button key={String(g.game_id)} type="button" aria-pressed={active} onClick={()=>setSelectedId(String(g.game_id))} className={"min-w-[150px] rounded-xl border px-3 py-2 transition "+(active?"border-cyan-300/70 bg-cyan-300/15 shadow-[0_0_20px_rgba(35,216,255,0.25)]":"border-white/10 bg-slate-950/80 hover:border-pink-300/40")}>
             <div className="flex items-center justify-center gap-2"><GlowLogo team={findTeam(teams,g.away_team_id,a)} abbr={a}/><span className="text-xs font-black text-slate-400">@</span><GlowLogo team={findTeam(teams,g.home_team_id,h)} abbr={h}/></div>
             <div className="mt-2 text-center text-sm font-black text-white">{gameTime(g)}</div>
           </button>;
         })}
-        <button type="button" aria-pressed={allMode} onClick={()=>setAll(true)} className={"min-w-[150px] rounded-xl border px-4 py-2 text-sm font-black uppercase transition "+(allMode?"border-cyan-300/70 bg-cyan-300/15 text-cyan-100":"border-white/10 bg-slate-950/80 text-slate-400 hover:border-pink-300/40")}>All Teams</button>
       </div></div>
     </section>
     <section className="glass rounded-3xl p-5">
       <div className="text-center">
         <div className="text-xs font-black uppercase tracking-[0.3em] text-cyan-200/70">{name} Injury Report</div>
-        <h2 className="mx-auto mt-2 pb-2 text-3xl font-black leading-tight neon-text sm:text-5xl">{allMode?"All Teams":away+" @ "+home}</h2>
-        <p className="mt-1 text-sm font-bold text-slate-400">{allMode?"Reported injuries across all teams":"Current injury status for the selected matchup"}</p>
+        <h2 className="mx-auto mt-2 pb-2 text-3xl font-black leading-tight neon-text sm:text-5xl">{away+" @ "+home}</h2>
+        <p className="mt-1 text-sm font-bold text-slate-400">Current injury status for the selected matchup</p>
         <p className="mt-2 text-xs text-slate-500">Last updated: {updated(report?.generated_at)}</p>
       </div>
       <div className="mt-5 grid gap-3 sm:grid-cols-4"><SummaryBox label="Total Injuries" value={available?summary.length:null}/><SummaryBox label="Out" value={count(0)} tone="red"/><SummaryBox label="Doubtful" value={count(1)} tone="amber"/><SummaryBox label="Questionable" value={count(2)} tone="amber"/></div>
     </section>
-    {allMode?<><div className="flex justify-center"><input type="search" aria-label="Search injuries" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search player or team..." className="w-full max-w-sm rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none focus:border-cyan-300/50"/></div><InjuryTable all abbr="" rows={filtered} available={available} teams={teams}/></>:
-      <div className="grid gap-5 2xl:grid-cols-2"><InjuryTable team={awayTeam} abbr={away} rows={awayRows} available={available}/><InjuryTable team={homeTeam} abbr={home} rows={homeRows} available={available}/></div>}
-    {sport==="football"&&(allMode?past.length>0:awayPast.length+homePast.length>0)&&<div className={allMode?"space-y-5":"grid gap-5 2xl:grid-cols-2"}>
-      {allMode?<InjuryTable all previous abbr="" rows={past.filter(r=>[r.player_name,r.team,findTeam(teams,r.team_id,r.team)?.name,r.status,r.detail].some(v=>norm(v).includes(norm(search))))} available teams={teams}/>:
-        <>{awayPast.length>0&&<InjuryTable previous team={awayTeam} abbr={away} rows={awayPast} available/>}{homePast.length>0&&<InjuryTable previous team={homeTeam} abbr={home} rows={homePast} available/>}</>}
+    <div className="grid gap-5 2xl:grid-cols-2"><InjuryTable team={awayTeam} abbr={away} rows={awayRows} available={available}/><InjuryTable team={homeTeam} abbr={home} rows={homeRows} available={available}/></div>
+    {sport==="football"&&awayPast.length+homePast.length>0&&<div className="grid gap-5 2xl:grid-cols-2">
+      {awayPast.length>0&&<InjuryTable previous team={awayTeam} abbr={away} rows={awayPast} available/>}{homePast.length>0&&<InjuryTable previous team={homeTeam} abbr={home} rows={homePast} available/>}
     </div>}
+    </>}
     <div className="pb-4 text-center text-xs text-slate-500">{sources?"Injury information sourced from "+sources+". ":""}Reported availability only; unlisted players are not confirmed healthy. Player availability may change before {sport==="football"?"kickoff":"tipoff"}.</div>
   </div>;
 }
