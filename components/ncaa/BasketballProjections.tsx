@@ -39,6 +39,9 @@ type Projection = {
   confidence?: number;
   margin_sd?: number;
   total_sd?: number;
+  method?: string;
+  sample_games?: number;
+  half_share_samples?: number;
 };
 
 type ProjectionGame = SlateGame & {
@@ -726,12 +729,14 @@ export default function CollegeBasketballProjectionsPage() {
   // Full Game uses betting_projections.json.
   // All other periods use team_projections.json.
 
-  const model =
+  const rawModel =
     period === "Full Game"
       ? projectionGame?.model
-      : periodGame?.periods?.[
-          periodKey
-        ];
+      : periodGame?.periods?.[periodKey] ?? projectionGame?.periods?.[periodKey];
+  const model = rawModel &&
+    typeof rawModel.away_score === "number" && Number.isFinite(rawModel.away_score) &&
+    typeof rawModel.home_score === "number" && Number.isFinite(rawModel.home_score)
+    ? rawModel : undefined;
 
   // ==========================================================
   // SPORTSBOOK MARKET
@@ -1004,6 +1009,12 @@ export default function CollegeBasketballProjectionsPage() {
                 </Card>
               </div>
 
+              {model.method === "full_game_half_share" && (
+                <p className="mt-3 text-center text-xs font-bold text-slate-400">
+                  Estimated half projection · Based on team full-game history and observed college half-scoring shares.
+                </p>
+              )}
+
               {/* SPORTSBOOK COMPARISON */}
 
               <MarketPanel
@@ -1023,7 +1034,7 @@ export default function CollegeBasketballProjectionsPage() {
               {period === "Full Game"
                 ? projectionError ||
                   "Full-game projection unavailable for this matchup. The game ticker is still available."
-                : `${period} projection unavailable. Run the quarter/half projection builder after generating the full-game model.`}
+                : `${period} projection unavailable for this matchup. Insufficient verified scoring history or model validation data.`}
             </div>
           )}
         </section>
