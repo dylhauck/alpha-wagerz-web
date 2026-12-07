@@ -16,7 +16,7 @@ import {
   Trophy,
 } from "lucide-react";
 
-type Sport = "MLB" | "NFL" | "NCAA Baseball" | "NCAA Football" | "NCAA Basketball";
+type Sport = "MLB" | "NFL" | "NCAA Baseball" | "NCAA Football" | "NCAA Basketball" | "MLS";
 
 type SportHowToPageProps = {
   sport: Sport;
@@ -529,6 +529,128 @@ const collegeGuides = {
   }
 };
 
+const mlsGuide = {
+  "data": [
+    {
+      "title": "Alpha Projection",
+      "text": "The model estimates regulation goals and outcome probabilities from observed MLS scoring history. Its independent Poisson scoring baseline is preliminary, not a guarantee."
+    },
+    {
+      "title": "Projected Score & Total",
+      "text": "Projected away and home goals are expected values, so decimals are normal. Their sum is the projected total."
+    },
+    {
+      "title": "Three-Way Moneyline (1X2)",
+      "text": "Soccer regulation moneylines include a home win, draw and away win. The three model probabilities sum to 100%. Playoff advancement is a separate outcome."
+    },
+    {
+      "title": "Market Probability & Margin Edge",
+      "text": "For a quoted three-way moneyline, market probability normalizes all three implied probabilities to remove the sportsbook margin. Moneyline edge is the Alpha probability minus that market probability, measured in percentage points."
+    },
+    {
+      "title": "Spread (Goal Handicap)",
+      "text": "A handicap adjusts the score for settlement. Home -0.5 requires a home win; home +0.5 also covers a draw. The spread margin edge measures the projected goal margin relative to the market handicap."
+    },
+    {
+      "title": "Over / Under & Team Totals",
+      "text": "A game total concerns combined regulation goals. A team total concerns one club's goals. Integer and quarter-goal lines have push or split settlement and are not modeled for MLS selections."
+    },
+    {
+      "title": "Both Teams To Score (BTTS)",
+      "text": "Yes means both clubs score at least one goal within the selected period. This comparison remains on Projections, not in the Alpha Picks categories."
+    },
+    {
+      "title": "Full Game & Halves",
+      "text": "Full Game means regulation including stoppage time. First Half and Second Half use their own observed scoring history. Extra time and shootouts are excluded."
+    },
+    {
+      "title": "Anytime Goal Graph",
+      "text": "Shows smoothed observed scoring frequency for players meeting historical sample and roster/availability checks. It is not a confirmed starting XI or a calibrated match-specific scorer probability."
+    },
+    {
+      "title": "Matchup History & Season Stats",
+      "text": "Matchup History lists recorded regulation head-to-head results. Season Stats shows observed player production for the selected clubs. Small samples and missing observations limit interpretation."
+    },
+    {
+      "title": "GP, Starts & MIN",
+      "text": "GP counts recorded appearances, Starts counts recorded starting appearances and MIN measures observed minutes played. Check coverage before comparing totals."
+    },
+    {
+      "title": "G, AST, SH & SOT",
+      "text": "Goals, assists, shots and shots on target measure attacking production. G/G is goals per observed game for that metric."
+    },
+    {
+      "title": "SV, YC & RC",
+      "text": "Saves, yellow cards and red cards measure goalkeeping or disciplinary events when reported."
+    },
+    {
+      "title": "W, D, L, GF, GA, GD & CS",
+      "text": "Regulation wins, draws, losses, goals for, goals against, goal difference and clean sheets. Team statistics include recorded playoff matches and are not official league standings."
+    },
+    {
+      "title": "Totals vs Per Game",
+      "text": "Totals accumulate observed production; per-game averages use the available observations. Missing individual metrics are not treated as zero."
+    },
+    {
+      "title": "Injury Report",
+      "text": "Out, Doubtful and Questionable describe reported availability. Official previous-round reports may appear with their round label; these do not confirm availability for the upcoming match."
+    },
+    {
+      "title": "Most Confident Bet",
+      "text": "On the full-game view, the highest modeled probability among available quoted selections is shown. It is not a guarantee, and an unavailable market does not qualify."
+    }
+  ],
+  "pages": [
+    {
+      "name": "Next Slate / Future Slate",
+      "text": "Select the earliest upcoming match date or the following scheduled date. Use the horizontal ticker to select a matchup; kickoff times are displayed in Central Time."
+    },
+    {
+      "name": "Slate Summary",
+      "text": "Review the Anytime Goal Graph, Matchup History and Season Stats. Position filters narrow the scorer graph; verify lineups independently."
+    },
+    {
+      "name": "Players",
+      "text": "Switch seasons, choose Per Game or Totals, filter positions, search players or teams and sort the columns. Player statistics cover observed matches rather than necessarily every season appearance."
+    },
+    {
+      "name": "Teams",
+      "text": "Compare clubs using regulation wins, draws, losses, scoring, goals conceded and clean sheets. Use season and totals/per-game filters, search and sorting."
+    },
+    {
+      "name": "Projections",
+      "text": "Switch Full Game, 1st Half or 2nd Half. Review predicted goals, three-way win/draw probabilities, quoted handicaps, totals, BTTS and team totals where available."
+    },
+    {
+      "name": "Alpha Picks",
+      "text": "Browse Straight Bets, Parlays and Lottos across Moneylines, Spreads, Over / Unders, Player Props, Combos and Anytime Goal Scorer. Player props and scorer selections require validated match-specific probabilities. Empty categories indicate insufficient qualifying data."
+    },
+    {
+      "name": "Injury Report",
+      "text": "Select the match and review both club tables, status badges and report dates or round labels. Previous-round official reports are historical; confirm availability and lineups before kickoff."
+    },
+    {
+      "name": "How To",
+      "text": "Use this guide to interpret the statistics, probabilities, market comparisons and limitations."
+    }
+  ],
+  "tips": [
+    "Confirm the match date and Central Time kickoff.",
+    "Compare regulation markets with regulation projections, not playoff advancement.",
+    "Match the sportsbook market period to the selected projection period.",
+    "Check all three moneyline outcomes, including the draw.",
+    "Verify lineups and availability before kickoff.",
+    "Do not interpret missing player statistics as zero or complete season totals.",
+    "A model probability or margin edge is not a guaranteed outcome.",
+    "Combined parlay probabilities assume independence; no same-match duplicate legs are used.",
+    "Do not force a selection when quoted markets or validated data are unavailable."
+  ],
+  "intro": "Alpha Wagerz combines MLS matchup information, observed player and team statistics, goal estimates, regulation outcome probabilities, availability reports and available sportsbook comparisons. Use the whole matchup rather than a single number.",
+  "slate": "Choose Next Slate or Future Slate, select a match from the ticker and review both clubs. Compare the Anytime Goal Graph, Matchup History and Season Stats before moving to Projections.",
+  "stats": "Review goals for and against, shots, shots on target, playing time and clean sheets. Use observed sample sizes and match context to interpret production.",
+  "example": "Compare projected regulation goals with the quoted goal total, and compare the three-way outcome probabilities with the corresponding market probabilities. Check the selected period and settlement rules."
+};
+
 function SectionHeading({
   eyebrow,
   title,
@@ -672,14 +794,39 @@ function ExampleCollege({ basketball }: { basketball: boolean }) {
   );
 }
 
+function ExampleMLS() {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/70">
+      <div className="border-b border-white/10 px-5 py-4">
+        <div className="text-xs font-black uppercase tracking-[0.2em] text-cyan-200/70">Example — Hypothetical Numbers</div>
+        <div className="mt-1 text-lg font-black text-white">Reading A Regulation Goal Total</div>
+      </div>
+      <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
+        {[["Away Goals","1.1"],["Home Goals","1.7"],["Projected Total","2.8"],["Market Total","2.5"]].map(([label,value])=>(
+          <div key={label} className="rounded-xl border border-white/10 bg-white/[0.035] p-4 text-center">
+            <div className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-500">{label}</div>
+            <div className="mt-2 text-xl font-black text-white">{value}</div>
+          </div>
+        ))}
+      </div>
+      <div className="mx-5 mb-5 rounded-xl border border-cyan-300/20 bg-cyan-300/[0.07] p-4 text-center">
+        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-cyan-200/70">Projected Total Minus Market</div>
+        <div className="mt-1 text-2xl font-black text-cyan-200">+0.3 goals</div>
+      </div>
+      <div className="border-t border-white/10 px-5 py-4 text-sm leading-6 text-slate-400">The projected total is 0.3 goals above the example market. That is a difference in expected goals, not a 30% win probability. Outcome probabilities require the scoring distribution, and real market comparisons require verified prices. These figures are illustrative, not live projections.</div>
+    </div>
+  );
+}
+
 export default function SportHowToPage({ sport }: SportHowToPageProps) {
   const isNFL = sport === "NFL";
   const isCollegeBaseball = sport === "NCAA Baseball";
   const collegeGuide = sport === "NCAA Football" || sport === "NCAA Basketball" ? collegeGuides[sport] : null;
-  const dataItems = collegeGuide?.data ?? (isNFL ? nflData : isCollegeBaseball ? ncaaBaseballData : mlbData);
-  const pageGuides = collegeGuide?.pages ?? (isNFL ? nflPages : isCollegeBaseball ? ncaaBaseballPages : mlbPages);
-  const tips = collegeGuide?.tips ?? (isNFL ? quickTipsNFL : isCollegeBaseball ? quickTipsNCAABaseball : quickTipsMLB);
-  const steps = collegeGuide ? workflow.map((step,index)=>index===3 ? (sport==="NCAA Football" ? "Review injury reports and independently confirm weather and roster availability." : "Review injury reports and independently confirm starting lineups.") : step) : workflow;
+  const guide = sport === "MLS" ? mlsGuide : collegeGuide;
+  const dataItems = guide?.data ?? (isNFL ? nflData : isCollegeBaseball ? ncaaBaseballData : mlbData);
+  const pageGuides = guide?.pages ?? (isNFL ? nflPages : isCollegeBaseball ? ncaaBaseballPages : mlbPages);
+  const tips = guide?.tips ?? (isNFL ? quickTipsNFL : isCollegeBaseball ? quickTipsNCAABaseball : quickTipsMLB);
+  const steps = guide ? workflow.map((step,index)=>index===3 ? (sport==="NCAA Football" ? "Review injury reports and independently confirm weather and roster availability." : "Review injury reports and independently confirm starting lineups.") : step) : workflow;
 
   return (
     <div className="space-y-5 pt-4">
@@ -710,7 +857,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
           eyebrow="Getting Started"
           title="What Alpha Wagerz Is Showing You"
           text={
-            collegeGuide ? collegeGuide.intro : isNFL
+            guide ? guide.intro : isNFL
               ? "Alpha Wagerz combines NFL slate information, player and team data, matchup history, weather, injuries, projections and sportsbook markets so you can research a bet from several angles instead of relying on one number."
               : isCollegeBaseball ? "Alpha Wagerz NCAA Baseball brings together historical college batting, pitching and team results, scheduled matchups, preliminary full-game projections and available sportsbook markets. Coverage varies by season; unsupported data remains unavailable." : "Alpha Wagerz combines MLB slate information, pitching, hitting, matchup context, park and weather conditions, projections and sportsbook markets so you can research the entire game environment before deciding on a play."
           }
@@ -775,7 +922,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
           eyebrow="How To Read The Slate"
           title="The Slate Is Your Starting Point"
           text={
-            collegeGuide ? collegeGuide.slate : isNFL
+            guide ? guide.slate : isNFL
               ? "Use the game ticker to select a matchup. The selected game drives the context shown throughout the slate. In opponent-history tables, use the position filters and clickable column headers to isolate the data that matters."
               : isCollegeBaseball ? "Choose Current Slate or Next Slate and select a matchup from the ticker. The hitter and pitcher tables show recorded season performance, not confirmed starters. Game-specific home run and matchup history models are not yet published." : "Use the game selector to move through the day's matchups. Keep the selected game in mind as you move into pitching, hitting, weather and projection pages so every stat is being read in the correct matchup context."
           }
@@ -795,7 +942,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
             <BarChart3 className="text-cyan-200" size={22} />
             <div className="mt-3 font-black text-white">Read The Relevant Stats</div>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              {collegeGuide ? collegeGuide.stats : isCollegeBaseball ? "Focus on the relevant baseball statistics: run scoring for totals, run prevention for team matchups and workload for pitcher statistics." : "Focus on the statistics connected to your market. Passing yards, for example, should be researched differently than an anytime TD or an MLB home-run market."}
+              {guide ? guide.stats : isCollegeBaseball ? "Focus on the relevant baseball statistics: run scoring for totals, run prevention for team matchups and workload for pitcher statistics." : "Focus on the statistics connected to your market. Passing yards, for example, should be researched differently than an anytime TD or an MLB home-run market."}
             </p>
           </div>
 
@@ -861,15 +1008,15 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
       <section className="glass rounded-3xl p-5 sm:p-6">
         <SectionHeading
           eyebrow="How To Build A Bet"
-          title={collegeGuide ? `Building An ${sport} Matchup Read` : isNFL ? "Reading A Player Prop" : isCollegeBaseball ? "Building An NCAA Baseball Matchup Read" : "Building An MLB Matchup Read"}
+          title={sport === "MLS" ? "Building An MLS Matchup Read" : collegeGuide ? `Building An ${sport} Matchup Read` : isNFL ? "Reading A Player Prop" : isCollegeBaseball ? "Building An NCAA Baseball Matchup Read" : "Building An MLB Matchup Read"}
           text={
-            collegeGuide ? collegeGuide.example : isNFL
+            guide ? guide.example : isNFL
               ? "When a player has sportsbook markets available, click the player's name. Alpha can show the sportsbook line beside the model projection so the market disagreement is easy to understand."
               : isCollegeBaseball ? "Compare the college team scoring baseline with the actual sportsbook market. Use recorded hitter and pitcher statistics as context, and independently verify unavailable lineup and weather information." : "MLB research is strongest when the pitcher, lineup, splits, environment and market all support the same general conclusion."
           }
         />
 
-        {collegeGuide ? <ExampleCollege basketball={sport==="NCAA Basketball"} /> : isNFL ? <ExampleNFL /> : <ExampleMLB college={isCollegeBaseball} />}
+        {sport === "MLS" ? <ExampleMLS /> : collegeGuide ? <ExampleCollege basketball={sport==="NCAA Basketball"} /> : isNFL ? <ExampleNFL /> : <ExampleMLB college={isCollegeBaseball} />}
       </section>
 
       <section className="glass rounded-3xl p-5 sm:p-6">
