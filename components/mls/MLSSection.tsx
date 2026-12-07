@@ -87,7 +87,6 @@ function InjuryReport({g,feed}:{g:Game;feed:Feed}){
   return <>
     <section className={card}>
       <div className="text-center"><p className="text-xs font-black uppercase tracking-[0.3em] text-cyan-200/70">MLS Injury Report</p><Title>{g.away_team} @ {g.home_team}</Title>
-      <p className="mt-2 text-sm font-bold text-slate-400">{historical?"Latest reported availability — not confirmed for the upcoming match":partial?"Reported availability — incomplete team coverage":"Latest reported injuries for the selected matchup"}</p>
       <p className="mt-2 text-xs text-slate-500">Feed updated: {new Date(feed.generated_at).toLocaleString("en-US",{timeZone:"America/Chicago"})} CT</p></div>
       <div className="mt-5 grid gap-3 sm:grid-cols-4">{names.map((name,i)=><div key={name} className="rounded-2xl border border-white/10 bg-white/[0.035] p-4"><div className={label}>{name}</div><div className={"mt-2 text-2xl font-black "+tones[i]}>{available?counts[i]:"—"}</div></div>)}</div>
     </section>
