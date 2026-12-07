@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T16:06:27.156718+00:00",
+  "generated_at": "2026-12-07T16:35:48.307079+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
-  "model_version": "college-scoring-baseline-v1",
+  "model_version": "college-scoring-baseline-v2",
   "calibrated": false,
   "slate_date": "2026-12-08",
   "game_count": 56,
@@ -244,7 +244,38 @@
         "sample_games": 6,
         "projected_winner": "WIN"
       },
-      "periods": {}
+      "periods": {
+        "1H": {
+          "away_score": 31.79,
+          "home_score": 43.88,
+          "projected_total": 75.67,
+          "home_margin": 12.09,
+          "away_margin": -12.09,
+          "home_win_probability": 85.33208,
+          "away_win_probability": 14.66792,
+          "margin_sd": 11.506477892205142,
+          "total_sd": 10.890658153917204,
+          "validation_samples": 1531,
+          "sample_games": 6,
+          "method": "full_game_half_share",
+          "half_share_samples": 1991
+        },
+        "2H": {
+          "away_score": 34.92,
+          "home_score": 48.2,
+          "projected_total": 83.12,
+          "home_margin": 13.28,
+          "away_margin": -13.28,
+          "home_win_probability": 89.93581,
+          "away_win_probability": 10.06419,
+          "margin_sd": 10.393547172514749,
+          "total_sd": 11.546022261349163,
+          "validation_samples": 1531,
+          "sample_games": 6,
+          "method": "full_game_half_share",
+          "half_share_samples": 1991
+        }
+      }
     },
     {
       "game_id": "401921012",

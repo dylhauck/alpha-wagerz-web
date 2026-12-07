@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T16:06:27.156718+00:00",
+  "generated_at": "2026-12-07T16:35:48.307079+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
-  "model_version": "college-scoring-baseline-v1",
+  "model_version": "college-scoring-baseline-v2",
   "calibrated": false,
   "history_games": 8293,
   "archive_errors": {},
@@ -13,6 +13,16 @@
       "residual_samples": 6573,
       "margin_rmse": 16.109276369131955,
       "total_rmse": 17.81633323715131
+    },
+    "fallback_1H": {
+      "residual_samples": 1531,
+      "margin_rmse": 11.506477892205142,
+      "total_rmse": 10.890658153917204
+    },
+    "fallback_2H": {
+      "residual_samples": 1531,
+      "margin_rmse": 10.393547172514749,
+      "total_rmse": 11.546022261349163
     },
     "1H": {
       "residual_samples": 762,
@@ -30,11 +40,9 @@
     "matched": 59,
     "market_games": 59,
     "event_leagues": {
-      "russia-premier-league-women": 2,
-      "israel-super-league": 3,
-      "italy-a1-women": 5,
       "israel-wbl-women": 4,
       "usa-ncaa-women": 87,
+      "israel-super-league": 2,
       "poland-basket-liga": 2,
       "romania-liga-nationala": 1,
       "international-estonian-latvian-basketball-league": 3,
@@ -150,6 +158,7 @@
       "austria-austria-cup": 1,
       "france-u21-espoirs-elite": 1,
       "germany-pro-a": 1,
+      "italy-a1-women": 4,
       "spain-segunda-feb-group-a": 2,
       "iceland-1-deild": 2,
       "italy-serie-b-group-b": 1,
@@ -225,7 +234,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-07T16:06:26.410998+00:00",
+      "as_of": "2026-12-07T16:35:47.150492+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",

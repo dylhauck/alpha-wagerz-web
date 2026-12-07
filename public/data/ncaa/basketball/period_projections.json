@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T16:06:27.156718+00:00",
+  "generated_at": "2026-12-07T16:35:48.307079+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
-  "model_version": "college-scoring-baseline-v1",
+  "model_version": "college-scoring-baseline-v2",
   "calibrated": false,
   "slate_date": "2026-12-07",
   "game_count": 19,
@@ -309,7 +309,26 @@
       "game_id": "401925882",
       "away": "WCBC",
       "home": "MTST",
-      "periods": {}
+      "periods": {
+        "1st Half": {
+          "away_points": 29.38,
+          "home_points": 45.61,
+          "away_win_probability": 0.0791657,
+          "home_win_probability": 0.9208343000000001,
+          "sample_games": 6,
+          "method": "full_game_half_share",
+          "half_share_samples": 1991
+        },
+        "2nd Half": {
+          "away_points": 32.27,
+          "home_points": 50.1,
+          "away_win_probability": 0.0431157,
+          "home_win_probability": 0.9568843,
+          "sample_games": 6,
+          "method": "full_game_half_share",
+          "half_share_samples": 1991
+        }
+      }
     },
     {
       "game_id": "401906810",
