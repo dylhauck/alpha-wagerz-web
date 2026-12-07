@@ -6,6 +6,7 @@ import { Search, Trophy } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import AlphaPicks from "@/components/AlphaPicks";
 import BasketballSlate from "@/components/ncaa/BasketballSlate";
+import BasketballInjuryReport from "@/components/ncaa/BasketballInjuryReport";
 import FootballSlate from "@/components/ncaa/FootballSlate";
 import BasketballProjections from "@/components/ncaa/BasketballProjections";
 import FootballProjections from "@/components/ncaa/FootballProjections";
@@ -134,6 +135,6 @@ export default function CollegeSection({sport,next,view}:Props){
   return()=>{alive=false};
  },[sport,next]);
  return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{day}</div></div>
- {view==="slate"?(sport==="basketball"?<BasketballSlate/>:<FootballSlate/>):view==="projections"?(sport==="basketball"?<BasketballProjections/>:<FootballProjections/>):view==="alpha-picks"?<AlphaPicks sport={sport==="basketball"?"ncaa/basketball":"ncaa/football"} next={next}/>:view==="teams"||view==="players"||view==="injuries"?<CollegeTable sport={sport} next={next} view={view}/>:<CollegeInfo sport={sport} view={view}/>}
+ {view==="slate"?(sport==="basketball"?<BasketballSlate/>:<FootballSlate/>):view==="projections"?(sport==="basketball"?<BasketballProjections/>:<FootballProjections/>):view==="alpha-picks"?<AlphaPicks sport={sport==="basketball"?"ncaa/basketball":"ncaa/football"} next={next}/>:view==="injuries"&&sport==="basketball"?<BasketballInjuryReport key={next?"next":"current"} next={next}/>:view==="teams"||view==="players"||view==="injuries"?<CollegeTable sport={sport} next={next} view={view}/>:<CollegeInfo sport={sport} view={view}/>}
  </AppShell>;
 }
