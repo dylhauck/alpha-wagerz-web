@@ -1,4932 +1,2219 @@
 {
-  "generated_at": "2026-12-06T16:57:01.184218+00:00",
+  "generated_at": "2026-12-07T13:53:44.464508+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
   "model_version": "college-scoring-baseline-v1",
   "calibrated": false,
-  "slate_date": "2026-12-06",
-  "game_count": 41,
+  "slate_date": "2026-12-07",
+  "game_count": 20,
   "games": [
     {
-      "game_id": "401906776",
-      "game_date": "2026-12-06",
-      "away_team": "UVM",
-      "home_team": "FLA",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5457872,
-          "player_name": "Will Davies",
-          "team": "UVM",
-          "side": "away",
-          "first_shot_rate": 9.090909090909092,
-          "first_basket_rate": 27.272727272727273,
-          "starts_sample": 11,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 18.00632
-        },
-        {
-          "player_id": 5174657,
-          "player_name": "Alex Condon",
-          "team": "FLA",
-          "side": "home",
-          "first_shot_rate": 19.047619047619047,
-          "first_basket_rate": 16.666666666666668,
-          "starts_sample": 42,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 14.54356
-        },
-        {
-          "player_id": 5174971,
-          "player_name": "Rueben Chinyelu",
-          "team": "FLA",
-          "side": "home",
-          "first_shot_rate": 13.953488372093023,
-          "first_basket_rate": 16.27906976744186,
-          "starts_sample": 43,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 14.26916
-        },
-        {
-          "player_id": 5457874,
-          "player_name": "Hayden Johns",
-          "team": "UVM",
-          "side": "away",
-          "first_shot_rate": 20.0,
-          "first_basket_rate": 20.0,
-          "starts_sample": 5,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 12.60442
-        },
-        {
-          "player_id": 5080489,
-          "player_name": "Thomas Haugh",
-          "team": "FLA",
-          "side": "home",
-          "first_shot_rate": 7.142857142857143,
-          "first_basket_rate": 11.904761904761905,
-          "starts_sample": 42,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.90767
-        },
-        {
-          "player_id": 5238200,
-          "player_name": "Urban Klavzar",
-          "team": "FLA",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 3,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 7.27178
-        },
-        {
-          "player_id": 4895789,
-          "player_name": "Noah Barnett",
-          "team": "UVM",
-          "side": "away",
-          "first_shot_rate": 5.714285714285714,
-          "first_basket_rate": 5.714285714285714,
-          "starts_sample": 35,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.30221
-        },
-        {
-          "player_id": 5457875,
-          "player_name": "Sublime Gbiegba",
-          "team": "UVM",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 5,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.30221
-        },
-        {
-          "player_id": 5105527,
-          "player_name": "Denzel Aberdeen",
-          "team": "FLA",
-          "side": "home",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.97543
-        },
-        {
-          "player_id": 5176682,
-          "player_name": "John Broom",
-          "team": "UVM",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 11,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.50158
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 4895789,
-          "player_name": "Noah Barnett",
-          "team": "UVM",
-          "side": "away"
-        },
-        {
-          "player_id": 5176682,
-          "player_name": "John Broom",
-          "team": "UVM",
-          "side": "away"
-        },
-        {
-          "player_id": 5457872,
-          "player_name": "Will Davies",
-          "team": "UVM",
-          "side": "away"
-        },
-        {
-          "player_id": 5457874,
-          "player_name": "Hayden Johns",
-          "team": "UVM",
-          "side": "away"
-        },
-        {
-          "player_id": 5457875,
-          "player_name": "Sublime Gbiegba",
-          "team": "UVM",
-          "side": "away"
-        },
-        {
-          "player_id": 5080489,
-          "player_name": "Thomas Haugh",
-          "team": "FLA",
-          "side": "home"
-        },
-        {
-          "player_id": 5105527,
-          "player_name": "Denzel Aberdeen",
-          "team": "FLA",
-          "side": "home"
-        },
-        {
-          "player_id": 5174657,
-          "player_name": "Alex Condon",
-          "team": "FLA",
-          "side": "home"
-        },
-        {
-          "player_id": 5174971,
-          "player_name": "Rueben Chinyelu",
-          "team": "FLA",
-          "side": "home"
-        },
-        {
-          "player_id": 5238200,
-          "player_name": "Urban Klavzar",
-          "team": "FLA",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-03",
-        "home": "2026-12-01"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401921881",
-      "game_date": "2026-12-06",
-      "away_team": "MD",
-      "home_team": "OSU",
+      "game_id": "401926209",
+      "game_date": "2026-12-07",
+      "away_team": "SOVA",
+      "home_team": "WCU",
       "status": "unavailable",
       "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 4683777,
-          "player_name": "DJ Wagner",
-          "team": "MD",
-          "side": "away"
-        },
-        {
-          "player_id": 5105823,
-          "player_name": "Pharrel Payne",
-          "team": "MD",
-          "side": "away"
-        },
-        {
-          "player_id": 5142725,
-          "player_name": "Kaden House",
-          "team": "MD",
-          "side": "away"
-        },
-        {
-          "player_id": 5176039,
-          "player_name": "Mike McNair Jr.",
-          "team": "MD",
-          "side": "away"
-        },
-        {
-          "player_id": 5315585,
-          "player_name": "Tomislav Buljan",
-          "team": "MD",
-          "side": "away"
-        },
-        {
-          "player_id": 5060708,
-          "player_name": "John Mobley Jr.",
-          "team": "OSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5196370,
-          "player_name": "Justin Pippen",
-          "team": "OSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5196946,
-          "player_name": "Amare Bynum",
-          "team": "OSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5210824,
-          "player_name": "Anthony Thompson",
-          "team": "OSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5281347,
-          "player_name": "Andrija Jelavic",
-          "team": "OSU",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-02"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401921822",
-      "game_date": "2026-12-06",
-      "away_team": "UTM",
-      "home_team": "SC",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5462456,
-          "player_name": "Sasha Savkov",
-          "team": "UTM",
-          "side": "away",
-          "first_shot_rate": 30.0,
-          "first_basket_rate": 20.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 15.71666
-        },
-        {
-          "player_id": 5462462,
-          "player_name": "Arminas Vilkas",
-          "team": "UTM",
-          "side": "away",
-          "first_shot_rate": 20.0,
-          "first_basket_rate": 20.0,
-          "starts_sample": 5,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.97036
-        },
-        {
-          "player_id": 5462459,
-          "player_name": "Nikola Janicic",
-          "team": "UTM",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 16.666666666666668,
-          "starts_sample": 6,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.09721
-        },
-        {
-          "player_id": 5142726,
-          "player_name": "Marcus Johnson",
-          "team": "SC",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 16.666666666666668,
-          "starts_sample": 6,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.09721
-        },
-        {
-          "player_id": 5311960,
-          "player_name": "Davi Remagen",
-          "team": "UTM",
-          "side": "away",
-          "first_shot_rate": 12.5,
-          "first_basket_rate": 12.5,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 11.64197
-        },
-        {
-          "player_id": 5175671,
-          "player_name": "Kory Mincy",
-          "team": "SC",
-          "side": "home",
-          "first_shot_rate": 12.5,
-          "first_basket_rate": 12.5,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 11.64197
-        },
-        {
-          "player_id": 5105855,
-          "player_name": "Camden Heide",
-          "team": "SC",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.54861
-        },
-        {
-          "player_id": 5312048,
-          "player_name": "Aleksas Bieliauskas",
-          "team": "SC",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.82098
-        },
-        {
-          "player_id": 5455519,
-          "player_name": "Juan Fernandez",
-          "team": "SC",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.82098
-        },
-        {
-          "player_id": 5314376,
-          "player_name": "Filip Petkovski",
-          "team": "UTM",
-          "side": "away",
-          "first_shot_rate": 5.714285714285714,
-          "first_basket_rate": 0.0,
-          "starts_sample": 35,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 2.32839
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5311960,
-          "player_name": "Davi Remagen",
-          "team": "UTM",
-          "side": "away"
-        },
-        {
-          "player_id": 5314376,
-          "player_name": "Filip Petkovski",
-          "team": "UTM",
-          "side": "away"
-        },
-        {
-          "player_id": 5462456,
-          "player_name": "Sasha Savkov",
-          "team": "UTM",
-          "side": "away"
-        },
-        {
-          "player_id": 5462459,
-          "player_name": "Nikola Janicic",
-          "team": "UTM",
-          "side": "away"
-        },
-        {
-          "player_id": 5462462,
-          "player_name": "Arminas Vilkas",
-          "team": "UTM",
-          "side": "away"
-        },
-        {
-          "player_id": 5105855,
-          "player_name": "Camden Heide",
-          "team": "SC",
-          "side": "home"
-        },
-        {
-          "player_id": 5142726,
-          "player_name": "Marcus Johnson",
-          "team": "SC",
-          "side": "home"
-        },
-        {
-          "player_id": 5175671,
-          "player_name": "Kory Mincy",
-          "team": "SC",
-          "side": "home"
-        },
-        {
-          "player_id": 5312048,
-          "player_name": "Aleksas Bieliauskas",
-          "team": "SC",
-          "side": "home"
-        },
-        {
-          "player_id": 5455519,
-          "player_name": "Juan Fernandez",
-          "team": "SC",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-01"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401924766",
-      "game_date": "2026-12-06",
-      "away_team": "FAIR",
-      "home_team": "MRMK",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [],
       "projected_starters": [],
       "lineup_sources": {
-        "home": "2026-12-04"
+        "home": "2026-12-05"
       },
       "reason": "No complete recent starting lineup could be verified against current rosters and reported injuries."
     },
     {
-      "game_id": "401923396",
-      "game_date": "2026-12-06",
-      "away_team": "USI",
-      "home_team": "INST",
+      "game_id": "401926204",
+      "game_date": "2026-12-07",
+      "away_team": "CTDM",
+      "home_team": "VMI",
       "status": "unavailable",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [],
       "projected_starters": [
         {
-          "player_id": 5243002,
-          "player_name": "Afan Trnka",
-          "team": "USI",
+          "player_id": 5182686,
+          "player_name": "Charlie Evich",
+          "team": "CTDM",
           "side": "away"
         },
         {
-          "player_id": 5312391,
-          "player_name": "Fredy-Salam Sylla",
-          "team": "USI",
+          "player_id": 5182687,
+          "player_name": "John Fowler",
+          "team": "CTDM",
           "side": "away"
         },
         {
-          "player_id": 5462447,
-          "player_name": "Josh Smith",
-          "team": "USI",
+          "player_id": 5182693,
+          "player_name": "Joe Ethridge",
+          "team": "CTDM",
           "side": "away"
         },
         {
-          "player_id": 5462449,
-          "player_name": "Malachi Knight",
-          "team": "USI",
+          "player_id": 5182697,
+          "player_name": "Daniel Schultz",
+          "team": "CTDM",
           "side": "away"
         },
         {
-          "player_id": 5462450,
-          "player_name": "Johann Pautsch",
-          "team": "USI",
+          "player_id": 5325097,
+          "player_name": "Luke Vander Woude",
+          "team": "CTDM",
           "side": "away"
         },
         {
-          "player_id": 5118224,
-          "player_name": "Jackson Cooper",
-          "team": "INST",
+          "player_id": 5107076,
+          "player_name": "TJ Johnson",
+          "team": "VMI",
           "side": "home"
         },
         {
-          "player_id": 5241748,
-          "player_name": "Karmani Gregory",
-          "team": "INST",
+          "player_id": 5107351,
+          "player_name": "Rickey Bradley Jr.",
+          "team": "VMI",
           "side": "home"
         },
         {
-          "player_id": 5313213,
-          "player_name": "Maguire Mitchell",
-          "team": "INST",
+          "player_id": 5241292,
+          "player_name": "Trap Johnson",
+          "team": "VMI",
           "side": "home"
         },
         {
-          "player_id": 5313294,
-          "player_name": "Duce Paschal",
-          "team": "INST",
+          "player_id": 5314582,
+          "player_name": "Alexander Daushvili",
+          "team": "VMI",
           "side": "home"
         },
         {
-          "player_id": 5460751,
-          "player_name": "Alessio Calamita",
-          "team": "INST",
+          "player_id": 5462495,
+          "player_name": "Paulius Narvilas",
+          "team": "VMI",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-12-01",
-        "home": "2026-12-02"
+        "away": "2026-12-05",
+        "home": "2026-12-05"
       },
       "reason": "Projected lineups available; insufficient verified opening-field-goal history."
     },
     {
-      "game_id": "401921194",
-      "game_date": "2026-12-06",
-      "away_team": "MRST",
-      "home_team": "IONA",
+      "game_id": "401912235",
+      "game_date": "2026-12-07",
+      "away_team": "YUNY",
+      "home_team": "ARMY",
       "status": "unavailable",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
+      "players": [],
+      "projected_starters": [],
+      "lineup_sources": {
+        "home": "2026-12-05"
+      },
+      "reason": "No complete recent starting lineup could be verified against current rosters and reported injuries."
+    },
+    {
+      "game_id": "401921882",
+      "game_date": "2026-12-07",
+      "away_team": "IU",
+      "home_team": "IOWA",
+      "status": "unavailable",
+      "lineup_status": "projected",
+      "history_games": 7963,
       "players": [],
       "projected_starters": [
         {
-          "player_id": 5174630,
-          "player_name": "Jack Graham",
-          "team": "MRST",
+          "player_id": 4873107,
+          "player_name": "Darren Harris",
+          "team": "IU",
           "side": "away"
         },
         {
-          "player_id": 5242619,
-          "player_name": "Jadin Collins-Roberts",
-          "team": "MRST",
+          "player_id": 4873184,
+          "player_name": "Aiden Sherrell",
+          "team": "IU",
           "side": "away"
         },
         {
-          "player_id": 5314854,
-          "player_name": "Jordan Gabriel",
-          "team": "MRST",
+          "player_id": 5060730,
+          "player_name": "Jaeden Mustaf",
+          "team": "IU",
           "side": "away"
         },
         {
-          "player_id": 5455027,
-          "player_name": "Edward Onyia",
-          "team": "MRST",
+          "player_id": 5101623,
+          "player_name": "Markus Burton",
+          "team": "IU",
           "side": "away"
         },
         {
-          "player_id": 5455029,
-          "player_name": "Dywane Chess",
-          "team": "MRST",
+          "player_id": 5238184,
+          "player_name": "Samet Yigitoglu",
+          "team": "IU",
           "side": "away"
         },
         {
-          "player_id": 5174851,
-          "player_name": "Keyshawn Mitchell",
-          "team": "IONA",
+          "player_id": 4873203,
+          "player_name": "Cooper Koch",
+          "team": "IOWA",
           "side": "home"
         },
         {
-          "player_id": 5239624,
-          "player_name": "Kevon Vanderhorst",
-          "team": "IONA",
+          "player_id": 5176280,
+          "player_name": "Kael Combs",
+          "team": "IOWA",
           "side": "home"
         },
         {
-          "player_id": 5311751,
-          "player_name": "Ore Odutayo",
-          "team": "IONA",
+          "player_id": 5176481,
+          "player_name": "Andrew McKeever",
+          "team": "IOWA",
           "side": "home"
         },
         {
-          "player_id": 5313170,
-          "player_name": "Martin Kheil",
-          "team": "IONA",
+          "player_id": 5241366,
+          "player_name": "Isaia Howard",
+          "team": "IOWA",
           "side": "home"
         },
         {
-          "player_id": 5314484,
-          "player_name": "Aiden Disu",
-          "team": "IONA",
+          "player_id": 5311842,
+          "player_name": "Tate Sage",
+          "team": "IOWA",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-12-04",
+        "away": "2026-12-03",
+        "home": "2026-11-20"
+      },
+      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
+    },
+    {
+      "game_id": "401921188",
+      "game_date": "2026-12-07",
+      "away_team": "PENN",
+      "home_team": "LAF",
+      "status": "estimated",
+      "lineup_status": "projected",
+      "history_games": 7963,
+      "players": [
+        {
+          "player_id": 5323981,
+          "player_name": "Shareef Jackson",
+          "team": "LAF",
+          "side": "home",
+          "first_shot_rate": 35.0,
+          "first_basket_rate": 35.0,
+          "starts_sample": 40,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 32.36413
+        },
+        {
+          "player_id": 5108877,
+          "player_name": "Michael Zanoni",
+          "team": "PENN",
+          "side": "away",
+          "first_shot_rate": 4.878048780487805,
+          "first_basket_rate": 14.634146341463415,
+          "starts_sample": 41,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 14.80712
+        },
+        {
+          "player_id": 5314648,
+          "player_name": "Lucas Lueth",
+          "team": "PENN",
+          "side": "away",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 11.11111111111111,
+          "starts_sample": 9,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 11.35583
+        },
+        {
+          "player_id": 5459540,
+          "player_name": "Jasraj Gill",
+          "team": "LAF",
+          "side": "home",
+          "first_shot_rate": 9.090909090909092,
+          "first_basket_rate": 9.090909090909092,
+          "starts_sample": 11,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 10.27433
+        },
+        {
+          "player_id": 5459462,
+          "player_name": "Ethan Lin",
+          "team": "PENN",
+          "side": "away",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 6.74253
+        },
+        {
+          "player_id": 4684843,
+          "player_name": "TJ Power",
+          "team": "PENN",
+          "side": "away",
+          "first_shot_rate": 7.317073170731708,
+          "first_basket_rate": 4.878048780487805,
+          "starts_sample": 41,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 6.34591
+        },
+        {
+          "player_id": 5459541,
+          "player_name": "Owen Kelly",
+          "team": "LAF",
+          "side": "home",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 10,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 5.39402
+        },
+        {
+          "player_id": 5323980,
+          "player_name": "Beckett Currie",
+          "team": "LAF",
+          "side": "home",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 11,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 5.13716
+        },
+        {
+          "player_id": 5459537,
+          "player_name": "Cooper Kesler",
+          "team": "LAF",
+          "side": "home",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 11,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 5.13716
+        },
+        {
+          "player_id": 5182415,
+          "player_name": "Augustus Gerhart",
+          "team": "PENN",
+          "side": "away",
+          "first_shot_rate": 2.4390243902439024,
+          "first_basket_rate": 0.0,
+          "starts_sample": 41,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 2.1153
+        }
+      ],
+      "projected_starters": [
+        {
+          "player_id": 4684843,
+          "player_name": "TJ Power",
+          "team": "PENN",
+          "side": "away"
+        },
+        {
+          "player_id": 5108877,
+          "player_name": "Michael Zanoni",
+          "team": "PENN",
+          "side": "away"
+        },
+        {
+          "player_id": 5182415,
+          "player_name": "Augustus Gerhart",
+          "team": "PENN",
+          "side": "away"
+        },
+        {
+          "player_id": 5314648,
+          "player_name": "Lucas Lueth",
+          "team": "PENN",
+          "side": "away"
+        },
+        {
+          "player_id": 5459462,
+          "player_name": "Ethan Lin",
+          "team": "PENN",
+          "side": "away"
+        },
+        {
+          "player_id": 5323980,
+          "player_name": "Beckett Currie",
+          "team": "LAF",
+          "side": "home"
+        },
+        {
+          "player_id": 5323981,
+          "player_name": "Shareef Jackson",
+          "team": "LAF",
+          "side": "home"
+        },
+        {
+          "player_id": 5459537,
+          "player_name": "Cooper Kesler",
+          "team": "LAF",
+          "side": "home"
+        },
+        {
+          "player_id": 5459540,
+          "player_name": "Jasraj Gill",
+          "team": "LAF",
+          "side": "home"
+        },
+        {
+          "player_id": 5459541,
+          "player_name": "Owen Kelly",
+          "team": "LAF",
+          "side": "home"
+        }
+      ],
+      "lineup_sources": {
+        "away": "2026-12-05",
+        "home": "2026-12-04"
+      },
+      "other_player_probability": 0.32651,
+      "reason": null
+    },
+    {
+      "game_id": "401920986",
+      "game_date": "2026-12-07",
+      "away_team": "ETAM",
+      "home_team": "LAM",
+      "status": "unavailable",
+      "lineup_status": "projected",
+      "history_games": 7963,
+      "players": [],
+      "projected_starters": [
+        {
+          "player_id": 5108925,
+          "player_name": "Alonzo Dodd",
+          "team": "ETAM",
+          "side": "away"
+        },
+        {
+          "player_id": 5242606,
+          "player_name": "Jaxson Ford",
+          "team": "ETAM",
+          "side": "away"
+        },
+        {
+          "player_id": 5460717,
+          "player_name": "Bo Aldridge",
+          "team": "ETAM",
+          "side": "away"
+        },
+        {
+          "player_id": 5460719,
+          "player_name": "Gasper Skorjanc",
+          "team": "ETAM",
+          "side": "away"
+        },
+        {
+          "player_id": 5460720,
+          "player_name": "Mohamed Diakite",
+          "team": "ETAM",
+          "side": "away"
+        },
+        {
+          "player_id": 5105618,
+          "player_name": "Quante Berry",
+          "team": "LAM",
+          "side": "home"
+        },
+        {
+          "player_id": 5126036,
+          "player_name": "Niccolo Moretti",
+          "team": "LAM",
+          "side": "home"
+        },
+        {
+          "player_id": 5460771,
+          "player_name": "Caden Hinker",
+          "team": "LAM",
+          "side": "home"
+        },
+        {
+          "player_id": 5460773,
+          "player_name": "Abeeng Agot",
+          "team": "LAM",
+          "side": "home"
+        },
+        {
+          "player_id": 5460776,
+          "player_name": "Jeremiah Jones",
+          "team": "LAM",
+          "side": "home"
+        }
+      ],
+      "lineup_sources": {
+        "away": "2026-12-05",
+        "home": "2026-12-05"
+      },
+      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
+    },
+    {
+      "game_id": "401920871",
+      "game_date": "2026-12-07",
+      "away_team": "NJIT",
+      "home_team": "HALL",
+      "status": "unavailable",
+      "lineup_status": "projected",
+      "history_games": 7963,
+      "players": [],
+      "projected_starters": [
+        {
+          "player_id": 5239757,
+          "player_name": "Quentin Duncan",
+          "team": "NJIT",
+          "side": "away"
+        },
+        {
+          "player_id": 5313131,
+          "player_name": "David Bolden",
+          "team": "NJIT",
+          "side": "away"
+        },
+        {
+          "player_id": 5313655,
+          "player_name": "Matheo Coffi",
+          "team": "NJIT",
+          "side": "away"
+        },
+        {
+          "player_id": 5314580,
+          "player_name": "Mario Tatum Jr.",
+          "team": "NJIT",
+          "side": "away"
+        },
+        {
+          "player_id": 5457798,
+          "player_name": "Victor Vanderstraeten",
+          "team": "NJIT",
+          "side": "away"
+        },
+        {
+          "player_id": 4685685,
+          "player_name": "Devin Williams",
+          "team": "HALL",
+          "side": "home"
+        },
+        {
+          "player_id": 5037870,
+          "player_name": "Rodney Brown Jr.",
+          "team": "HALL",
+          "side": "home"
+        },
+        {
+          "player_id": 5106288,
+          "player_name": "Elijah Fisher",
+          "team": "HALL",
+          "side": "home"
+        },
+        {
+          "player_id": 5107148,
+          "player_name": "Roddie Anderson",
+          "team": "HALL",
+          "side": "home"
+        },
+        {
+          "player_id": 5311835,
+          "player_name": "Mihailo Petrovic",
+          "team": "HALL",
+          "side": "home"
+        }
+      ],
+      "lineup_sources": {
+        "away": "2026-12-02",
         "home": "2026-12-04"
       },
       "reason": "Projected lineups available; insufficient verified opening-field-goal history."
     },
     {
-      "game_id": "401920749",
-      "game_date": "2026-12-06",
-      "away_team": "PRIN",
-      "home_team": "NE",
+      "game_id": "401920821",
+      "game_date": "2026-12-07",
+      "away_team": "HCU",
+      "home_team": "SELA",
       "status": "estimated",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [
         {
-          "player_id": 5239630,
-          "player_name": "Brayden Young",
-          "team": "NE",
+          "player_id": 5314567,
+          "player_name": "Garrett Shoemaker",
+          "team": "SELA",
           "side": "home",
-          "first_shot_rate": 25.0,
-          "first_basket_rate": 37.5,
-          "starts_sample": 8,
+          "first_shot_rate": 11.11111111111111,
+          "first_basket_rate": 33.333333333333336,
+          "starts_sample": 9,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 21.25112
+          "probability": 22.99001
         },
         {
-          "player_id": 5459451,
-          "player_name": "Christopher Kirkpatrick",
-          "team": "PRIN",
+          "player_id": 5176672,
+          "player_name": "Chris Mubiru",
+          "team": "HCU",
           "side": "away",
+          "first_shot_rate": 28.571428571428573,
+          "first_basket_rate": 14.285714285714286,
+          "starts_sample": 7,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 12.84736
+        },
+        {
+          "player_id": 5175027,
+          "player_name": "Yanis Ndjonga",
+          "team": "SELA",
+          "side": "home",
+          "first_shot_rate": 11.11111111111111,
+          "first_basket_rate": 11.11111111111111,
+          "starts_sample": 9,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 11.495
+        },
+        {
+          "player_id": 5176950,
+          "player_name": "Mambourou Mara",
+          "team": "HCU",
+          "side": "away",
+          "first_shot_rate": 20.0,
+          "first_basket_rate": 10.0,
+          "starts_sample": 20,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 10.92025
+        },
+        {
+          "player_id": 5239833,
+          "player_name": "Tybo Bailey",
+          "team": "SELA",
+          "side": "home",
           "first_shot_rate": 0.0,
-          "first_basket_rate": 20.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 4,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 7.80018
+        },
+        {
+          "player_id": 5313080,
+          "player_name": "Gio Sanford",
+          "team": "SELA",
+          "side": "home",
+          "first_shot_rate": 50.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 4,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 7.80018
+        },
+        {
+          "player_id": 5177049,
+          "player_name": "Bubz Alvarez",
+          "team": "HCU",
+          "side": "away",
+          "first_shot_rate": 20.0,
+          "first_basket_rate": 0.0,
           "starts_sample": 5,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 12.75067
+          "probability": 7.28017
         },
         {
-          "player_id": 5241743,
-          "player_name": "Jack Stanton",
-          "team": "PRIN",
+          "player_id": 5242556,
+          "player_name": "D'Aundre Samuels",
+          "team": "HCU",
           "side": "away",
-          "first_shot_rate": 3.3333333333333335,
-          "first_basket_rate": 13.333333333333334,
-          "starts_sample": 30,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 11.95375
-        },
-        {
-          "player_id": 5174791,
-          "player_name": "Malik Abdullahi",
-          "team": "PRIN",
-          "side": "away",
-          "first_shot_rate": 2.857142857142857,
-          "first_basket_rate": 11.428571428571429,
-          "starts_sample": 35,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.62556
-        },
-        {
-          "player_id": 5106715,
-          "player_name": "Rashad King",
-          "team": "NE",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.06632
-        },
-        {
-          "player_id": 5177174,
-          "player_name": "Jackson Hicke",
-          "team": "PRIN",
-          "side": "away",
-          "first_shot_rate": 10.256410256410257,
-          "first_basket_rate": 10.256410256410257,
-          "starts_sample": 39,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.75817
-        },
-        {
-          "player_id": 5174569,
-          "player_name": "Mike Loughnane",
-          "team": "NE",
-          "side": "home",
-          "first_shot_rate": 6.25,
-          "first_basket_rate": 9.375,
-          "starts_sample": 32,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.10762
-        },
-        {
-          "player_id": 5313504,
-          "player_name": "Dorian Grosber",
-          "team": "NE",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.31278
-        },
-        {
-          "player_id": 5313171,
-          "player_name": "Louis Bond",
-          "team": "NE",
-          "side": "home",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.03316
-        },
-        {
-          "player_id": 5177173,
-          "player_name": "Jacob Huggins",
-          "team": "PRIN",
-          "side": "away",
-          "first_shot_rate": 6.666666666666667,
-          "first_basket_rate": 0.0,
-          "starts_sample": 15,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 3.8252
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5174791,
-          "player_name": "Malik Abdullahi",
-          "team": "PRIN",
-          "side": "away"
-        },
-        {
-          "player_id": 5177173,
-          "player_name": "Jacob Huggins",
-          "team": "PRIN",
-          "side": "away"
-        },
-        {
-          "player_id": 5177174,
-          "player_name": "Jackson Hicke",
-          "team": "PRIN",
-          "side": "away"
-        },
-        {
-          "player_id": 5241743,
-          "player_name": "Jack Stanton",
-          "team": "PRIN",
-          "side": "away"
-        },
-        {
-          "player_id": 5459451,
-          "player_name": "Christopher Kirkpatrick",
-          "team": "PRIN",
-          "side": "away"
-        },
-        {
-          "player_id": 5106715,
-          "player_name": "Rashad King",
-          "team": "NE",
-          "side": "home"
-        },
-        {
-          "player_id": 5174569,
-          "player_name": "Mike Loughnane",
-          "team": "NE",
-          "side": "home"
-        },
-        {
-          "player_id": 5239630,
-          "player_name": "Brayden Young",
-          "team": "NE",
-          "side": "home"
-        },
-        {
-          "player_id": 5313171,
-          "player_name": "Louis Bond",
-          "team": "NE",
-          "side": "home"
-        },
-        {
-          "player_id": 5313504,
-          "player_name": "Dorian Grosber",
-          "team": "NE",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-03",
-        "home": "2026-12-02"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401920282",
-      "game_date": "2026-12-06",
-      "away_team": "MSM",
-      "home_team": "CAN",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5107325,
-          "player_name": "Anthony Arrington Jr.",
-          "team": "MSM",
-          "side": "away",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 30.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 21.61953
-        },
-        {
-          "player_id": 5242638,
-          "player_name": "Abdou Khadre Kebe",
-          "team": "MSM",
-          "side": "away",
-          "first_shot_rate": 19.047619047619047,
-          "first_basket_rate": 14.285714285714286,
+          "first_shot_rate": 4.761904761904762,
+          "first_basket_rate": 4.761904761904762,
           "starts_sample": 21,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 13.94808
+          "probability": 7.04533
         },
         {
-          "player_id": 5314337,
-          "player_name": "Yakhya Diop",
-          "team": "MSM",
+          "player_id": 5317514,
+          "player_name": "Max Alexander",
+          "team": "HCU",
           "side": "away",
           "first_shot_rate": 0.0,
-          "first_basket_rate": 14.285714285714286,
-          "starts_sample": 7,
+          "first_basket_rate": 0.0,
+          "starts_sample": 9,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 12.71737
+          "probability": 5.7475
         },
         {
-          "player_id": 5105646,
-          "player_name": "Wilguens Junior Exacte",
-          "team": "MSM",
-          "side": "away",
-          "first_shot_rate": 37.5,
-          "first_basket_rate": 12.5,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 12.01085
-        },
-        {
-          "player_id": 5254207,
-          "player_name": "Michael Wilson Jr.",
-          "team": "CAN",
-          "side": "home",
-          "first_shot_rate": 20.0,
-          "first_basket_rate": 10.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.80976
-        },
-        {
-          "player_id": 5107219,
-          "player_name": "Vinny Sigona",
-          "team": "CAN",
+          "player_id": 4845370,
+          "player_name": "Tyler Rolison",
+          "team": "SELA",
           "side": "home",
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 7,
+          "starts_sample": 9,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 6.35868
-        },
-        {
-          "player_id": 5101649,
-          "player_name": "Redd Thompson Jr.",
-          "team": "MSM",
-          "side": "away",
-          "first_shot_rate": 25.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.00542
-        },
-        {
-          "player_id": 5176268,
-          "player_name": "Preist Ryan",
-          "team": "CAN",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.40488
-        },
-        {
-          "player_id": 5177253,
-          "player_name": "Nate Fouts",
-          "team": "CAN",
-          "side": "home",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.40488
-        },
-        {
-          "player_id": 5243252,
-          "player_name": "Clinton Efinda",
-          "team": "CAN",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.40488
+          "probability": 5.7475
         }
       ],
       "projected_starters": [
         {
-          "player_id": 5101649,
-          "player_name": "Redd Thompson Jr.",
-          "team": "MSM",
+          "player_id": 5176672,
+          "player_name": "Chris Mubiru",
+          "team": "HCU",
           "side": "away"
         },
         {
-          "player_id": 5105646,
-          "player_name": "Wilguens Junior Exacte",
-          "team": "MSM",
+          "player_id": 5176950,
+          "player_name": "Mambourou Mara",
+          "team": "HCU",
           "side": "away"
         },
         {
-          "player_id": 5107325,
-          "player_name": "Anthony Arrington Jr.",
-          "team": "MSM",
+          "player_id": 5177049,
+          "player_name": "Bubz Alvarez",
+          "team": "HCU",
           "side": "away"
         },
         {
-          "player_id": 5242638,
-          "player_name": "Abdou Khadre Kebe",
-          "team": "MSM",
+          "player_id": 5242556,
+          "player_name": "D'Aundre Samuels",
+          "team": "HCU",
           "side": "away"
         },
         {
-          "player_id": 5314337,
-          "player_name": "Yakhya Diop",
-          "team": "MSM",
+          "player_id": 5317514,
+          "player_name": "Max Alexander",
+          "team": "HCU",
           "side": "away"
         },
         {
-          "player_id": 5107219,
-          "player_name": "Vinny Sigona",
-          "team": "CAN",
+          "player_id": 4845370,
+          "player_name": "Tyler Rolison",
+          "team": "SELA",
           "side": "home"
         },
         {
-          "player_id": 5176268,
-          "player_name": "Preist Ryan",
-          "team": "CAN",
+          "player_id": 5175027,
+          "player_name": "Yanis Ndjonga",
+          "team": "SELA",
           "side": "home"
         },
         {
-          "player_id": 5177253,
-          "player_name": "Nate Fouts",
-          "team": "CAN",
+          "player_id": 5239833,
+          "player_name": "Tybo Bailey",
+          "team": "SELA",
           "side": "home"
         },
         {
-          "player_id": 5243252,
-          "player_name": "Clinton Efinda",
-          "team": "CAN",
+          "player_id": 5313080,
+          "player_name": "Gio Sanford",
+          "team": "SELA",
           "side": "home"
         },
         {
-          "player_id": 5254207,
-          "player_name": "Michael Wilson Jr.",
-          "team": "CAN",
+          "player_id": 5314567,
+          "player_name": "Garrett Shoemaker",
+          "team": "SELA",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-12-04",
-        "home": "2026-12-04"
+        "away": "2026-12-05",
+        "home": "2026-12-05"
       },
-      "other_player_probability": 0.31566,
+      "other_player_probability": 0.32651,
       "reason": null
     },
     {
-      "game_id": "401918078",
-      "game_date": "2026-12-06",
-      "away_team": "LEM",
-      "home_team": "CLEM",
+      "game_id": "401920204",
+      "game_date": "2026-12-07",
+      "away_team": "NCCU",
+      "home_team": "VCU",
       "status": "unavailable",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [],
       "projected_starters": [
         {
-          "player_id": 5175676,
-          "player_name": "Trevor Roe",
-          "team": "LEM",
+          "player_id": 5176266,
+          "player_name": "Ryan Archey",
+          "team": "NCCU",
           "side": "away"
         },
         {
-          "player_id": 5239715,
-          "player_name": "Khalil Williams",
-          "team": "LEM",
+          "player_id": 5313401,
+          "player_name": "Tyler Mason",
+          "team": "NCCU",
           "side": "away"
         },
         {
-          "player_id": 5242118,
-          "player_name": "Kole Williams",
-          "team": "LEM",
+          "player_id": 5460709,
+          "player_name": "Darius Kane",
+          "team": "NCCU",
           "side": "away"
         },
         {
-          "player_id": 5312177,
-          "player_name": "Ty Francis",
-          "team": "LEM",
+          "player_id": 5460710,
+          "player_name": "Duor Duor",
+          "team": "NCCU",
           "side": "away"
         },
         {
-          "player_id": 5460973,
-          "player_name": "Leandro Gysel",
-          "team": "LEM",
+          "player_id": 5460715,
+          "player_name": "Cristian Sanon",
+          "team": "NCCU",
           "side": "away"
         },
         {
-          "player_id": 5144373,
-          "player_name": "Cole Certa",
-          "team": "CLEM",
+          "player_id": 5174672,
+          "player_name": "Michael Belle",
+          "team": "VCU",
           "side": "home"
         },
         {
-          "player_id": 5174624,
-          "player_name": "David Fuchs",
-          "team": "CLEM",
+          "player_id": 5175368,
+          "player_name": "Lazar Djokovic",
+          "team": "VCU",
           "side": "home"
         },
         {
-          "player_id": 5179085,
-          "player_name": "Ace Buckner",
-          "team": "CLEM",
+          "player_id": 5239713,
+          "player_name": "Brandon Jennings",
+          "team": "VCU",
           "side": "home"
         },
         {
-          "player_id": 5196962,
-          "player_name": "Chase Thompson",
-          "team": "CLEM",
+          "player_id": 5243101,
+          "player_name": "Blake Harper",
+          "team": "VCU",
           "side": "home"
         },
         {
-          "player_id": 5245624,
-          "player_name": "Liutauras Lelevicius",
-          "team": "CLEM",
+          "player_id": 5311890,
+          "player_name": "Nyk Lewis",
+          "team": "VCU",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-12-03",
-        "home": "2026-12-01"
+        "away": "2026-12-05",
+        "home": "2026-12-03"
       },
       "reason": "Projected lineups available; insufficient verified opening-field-goal history."
     },
     {
-      "game_id": "401912217",
-      "game_date": "2026-12-06",
-      "away_team": "AMER",
-      "home_team": "UCF",
+      "game_id": "401919832",
+      "game_date": "2026-12-07",
+      "away_team": "MERC",
+      "home_team": "COPP",
       "status": "estimated",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [
         {
-          "player_id": 4432741,
-          "player_name": "Dior Johnson",
-          "team": "UCF",
-          "side": "home",
-          "first_shot_rate": 33.333333333333336,
-          "first_basket_rate": 33.333333333333336,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 18.38877
-        },
-        {
-          "player_id": 5242760,
-          "player_name": "Eric Michaels",
-          "team": "AMER",
-          "side": "away",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 20.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.102
-        },
-        {
-          "player_id": 5176029,
-          "player_name": "Matt Mayock",
-          "team": "AMER",
-          "side": "away",
-          "first_shot_rate": 12.195121951219512,
-          "first_basket_rate": 12.195121951219512,
-          "starts_sample": 41,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.27608
-        },
-        {
-          "player_id": 5106868,
-          "player_name": "Arturo Dean",
-          "team": "UCF",
-          "side": "home",
-          "first_shot_rate": 12.5,
-          "first_basket_rate": 12.5,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.70518
-        },
-        {
-          "player_id": 5105529,
-          "player_name": "Riley Kugel",
-          "team": "UCF",
-          "side": "home",
-          "first_shot_rate": 20.512820512820515,
-          "first_basket_rate": 10.256410256410257,
-          "starts_sample": 39,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.91292
-        },
-        {
-          "player_id": 5314444,
-          "player_name": "Madden Collins",
-          "team": "AMER",
-          "side": "away",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 10.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.73466
-        },
-        {
-          "player_id": 5176028,
-          "player_name": "Greg Jones",
-          "team": "AMER",
-          "side": "away",
-          "first_shot_rate": 7.317073170731708,
-          "first_basket_rate": 9.75609756097561,
-          "starts_sample": 41,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.5634
-        },
-        {
-          "player_id": 4915060,
-          "player_name": "John Bol",
-          "team": "UCF",
+          "player_id": 5176269,
+          "player_name": "Camaren Sparrow",
+          "team": "COPP",
           "side": "home",
           "first_shot_rate": 0.0,
-          "first_basket_rate": 9.75609756097561,
-          "starts_sample": 41,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.5634
-        },
-        {
-          "player_id": 5242761,
-          "player_name": "Julen Iturbe",
-          "team": "AMER",
-          "side": "away",
-          "first_shot_rate": 2.380952380952381,
-          "first_basket_rate": 7.142857142857143,
-          "starts_sample": 42,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.71897
-        },
-        {
-          "player_id": 5175360,
-          "player_name": "Churchill Abass",
-          "team": "UCF",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 3,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.71897
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5176028,
-          "player_name": "Greg Jones",
-          "team": "AMER",
-          "side": "away"
-        },
-        {
-          "player_id": 5176029,
-          "player_name": "Matt Mayock",
-          "team": "AMER",
-          "side": "away"
-        },
-        {
-          "player_id": 5242760,
-          "player_name": "Eric Michaels",
-          "team": "AMER",
-          "side": "away"
-        },
-        {
-          "player_id": 5242761,
-          "player_name": "Julen Iturbe",
-          "team": "AMER",
-          "side": "away"
-        },
-        {
-          "player_id": 5314444,
-          "player_name": "Madden Collins",
-          "team": "AMER",
-          "side": "away"
-        },
-        {
-          "player_id": 4432741,
-          "player_name": "Dior Johnson",
-          "team": "UCF",
-          "side": "home"
-        },
-        {
-          "player_id": 4915060,
-          "player_name": "John Bol",
-          "team": "UCF",
-          "side": "home"
-        },
-        {
-          "player_id": 5105529,
-          "player_name": "Riley Kugel",
-          "team": "UCF",
-          "side": "home"
-        },
-        {
-          "player_id": 5106868,
-          "player_name": "Arturo Dean",
-          "team": "UCF",
-          "side": "home"
-        },
-        {
-          "player_id": 5175360,
-          "player_name": "Churchill Abass",
-          "team": "UCF",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-01"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401909732",
-      "game_date": "2026-12-06",
-      "away_team": "WAKE",
-      "home_team": "MASS",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5144551,
-          "player_name": "Gavin Placide",
-          "team": "WAKE",
-          "side": "away",
-          "first_shot_rate": 22.22222222222222,
-          "first_basket_rate": 33.333333333333336,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 19.03834
-        },
-        {
-          "player_id": 5176426,
-          "player_name": "Junjie Wang",
-          "team": "MASS",
-          "side": "home",
-          "first_shot_rate": 57.142857142857146,
-          "first_basket_rate": 28.571428571428573,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 15.95861
-        },
-        {
-          "player_id": 5183975,
-          "player_name": "Abdullah Ahmed",
-          "team": "MASS",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 28.571428571428573,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 15.95861
-        },
-        {
-          "player_id": 5103571,
-          "player_name": "Jamari McDowell",
-          "team": "WAKE",
-          "side": "away",
-          "first_shot_rate": 14.285714285714286,
-          "first_basket_rate": 14.285714285714286,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.63907
-        },
-        {
-          "player_id": 5242598,
-          "player_name": "Justin Ray",
-          "team": "WAKE",
-          "side": "away",
-          "first_shot_rate": 33.333333333333336,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.51917
-        },
-        {
-          "player_id": 5041934,
-          "player_name": "Danny Carbuccia",
-          "team": "MASS",
-          "side": "home",
-          "first_shot_rate": 6.0606060606060606,
-          "first_basket_rate": 9.090909090909092,
-          "starts_sample": 33,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.41229
-        },
-        {
-          "player_id": 5311831,
-          "player_name": "Antonio Dorn",
-          "team": "WAKE",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.31954
-        },
-        {
-          "player_id": 5093250,
-          "player_name": "Jordan Clayton",
-          "team": "MASS",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.31954
-        },
-        {
-          "player_id": 5314298,
-          "player_name": "Kevair Kennedy",
-          "team": "WAKE",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.75959
-        },
-        {
-          "player_id": 5101843,
-          "player_name": "Dwayne Wimbley Jr.",
-          "team": "MASS",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.75959
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5103571,
-          "player_name": "Jamari McDowell",
-          "team": "WAKE",
-          "side": "away"
-        },
-        {
-          "player_id": 5144551,
-          "player_name": "Gavin Placide",
-          "team": "WAKE",
-          "side": "away"
-        },
-        {
-          "player_id": 5242598,
-          "player_name": "Justin Ray",
-          "team": "WAKE",
-          "side": "away"
-        },
-        {
-          "player_id": 5311831,
-          "player_name": "Antonio Dorn",
-          "team": "WAKE",
-          "side": "away"
-        },
-        {
-          "player_id": 5314298,
-          "player_name": "Kevair Kennedy",
-          "team": "WAKE",
-          "side": "away"
-        },
-        {
-          "player_id": 5041934,
-          "player_name": "Danny Carbuccia",
-          "team": "MASS",
-          "side": "home"
-        },
-        {
-          "player_id": 5093250,
-          "player_name": "Jordan Clayton",
-          "team": "MASS",
-          "side": "home"
-        },
-        {
-          "player_id": 5101843,
-          "player_name": "Dwayne Wimbley Jr.",
-          "team": "MASS",
-          "side": "home"
-        },
-        {
-          "player_id": 5176426,
-          "player_name": "Junjie Wang",
-          "team": "MASS",
-          "side": "home"
-        },
-        {
-          "player_id": 5183975,
-          "player_name": "Abdullah Ahmed",
-          "team": "MASS",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-01",
-        "home": "2026-12-02"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401925823",
-      "game_date": "2026-12-06",
-      "away_team": "UNA",
-      "home_team": "CLT",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 5106804,
-          "player_name": "Drey Carter",
-          "team": "UNA",
-          "side": "away"
-        },
-        {
-          "player_id": 5177167,
-          "player_name": "Mike Evbagharu",
-          "team": "UNA",
-          "side": "away"
-        },
-        {
-          "player_id": 5314351,
-          "player_name": "Cortez Graham-Howard",
-          "team": "UNA",
-          "side": "away"
-        },
-        {
-          "player_id": 5460978,
-          "player_name": "Caden Harris",
-          "team": "UNA",
-          "side": "away"
-        },
-        {
-          "player_id": 5460980,
-          "player_name": "EJ King",
-          "team": "UNA",
-          "side": "away"
-        },
-        {
-          "player_id": 5061576,
-          "player_name": "Dylan Grant",
-          "team": "CLT",
-          "side": "home"
-        },
-        {
-          "player_id": 5093265,
-          "player_name": "Arden Conyers",
-          "team": "CLT",
-          "side": "home"
-        },
-        {
-          "player_id": 5105974,
-          "player_name": "Michael Walz",
-          "team": "CLT",
-          "side": "home"
-        },
-        {
-          "player_id": 5189001,
-          "player_name": "Chaze Harris",
-          "team": "CLT",
-          "side": "home"
-        },
-        {
-          "player_id": 5196876,
-          "player_name": "Keyshuan Tillery",
-          "team": "CLT",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-01",
-        "home": "2026-12-02"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401925776",
-      "game_date": "2026-12-06",
-      "away_team": "DAV",
-      "home_team": "COFC",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5176031,
-          "player_name": "Josh Scovens",
-          "team": "DAV",
-          "side": "away",
-          "first_shot_rate": 26.19047619047619,
-          "first_basket_rate": 26.19047619047619,
-          "starts_sample": 42,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 19.89649
-        },
-        {
-          "player_id": 5060721,
-          "player_name": "Nick Janowski",
-          "team": "DAV",
-          "side": "away",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 22.22222222222222,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.61339
-        },
-        {
-          "player_id": 5108059,
-          "player_name": "Tavari Johnson",
-          "team": "COFC",
-          "side": "home",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 22.22222222222222,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.61339
-        },
-        {
-          "player_id": 5242943,
-          "player_name": "Max Green",
-          "team": "COFC",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 22.22222222222222,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.61339
-        },
-        {
-          "player_id": 5101859,
-          "player_name": "Jackson Keith",
-          "team": "DAV",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.07559
-        },
-        {
-          "player_id": 5142360,
-          "player_name": "Braden Pierce",
-          "team": "COFC",
-          "side": "home",
-          "first_shot_rate": 33.333333333333336,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.07559
-        },
-        {
-          "player_id": 5182413,
-          "player_name": "Sam Brown",
-          "team": "DAV",
-          "side": "away",
-          "first_shot_rate": 7.317073170731708,
-          "first_basket_rate": 7.317073170731708,
-          "starts_sample": 41,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.76221
-        },
-        {
-          "player_id": 5311851,
-          "player_name": "Ian Platteeuw",
-          "team": "DAV",
-          "side": "away",
-          "first_shot_rate": 2.857142857142857,
-          "first_basket_rate": 5.714285714285714,
-          "starts_sample": 35,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.74788
-        },
-        {
-          "player_id": 5239828,
-          "player_name": "Ben Bradford",
-          "team": "COFC",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.5378
-        },
-        {
-          "player_id": 5313547,
-          "player_name": "Martin Kalu",
-          "team": "COFC",
-          "side": "home",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 2.7777777777777777,
-          "starts_sample": 36,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 3.74861
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5060721,
-          "player_name": "Nick Janowski",
-          "team": "DAV",
-          "side": "away"
-        },
-        {
-          "player_id": 5101859,
-          "player_name": "Jackson Keith",
-          "team": "DAV",
-          "side": "away"
-        },
-        {
-          "player_id": 5176031,
-          "player_name": "Josh Scovens",
-          "team": "DAV",
-          "side": "away"
-        },
-        {
-          "player_id": 5182413,
-          "player_name": "Sam Brown",
-          "team": "DAV",
-          "side": "away"
-        },
-        {
-          "player_id": 5311851,
-          "player_name": "Ian Platteeuw",
-          "team": "DAV",
-          "side": "away"
-        },
-        {
-          "player_id": 5108059,
-          "player_name": "Tavari Johnson",
-          "team": "COFC",
-          "side": "home"
-        },
-        {
-          "player_id": 5142360,
-          "player_name": "Braden Pierce",
-          "team": "COFC",
-          "side": "home"
-        },
-        {
-          "player_id": 5239828,
-          "player_name": "Ben Bradford",
-          "team": "COFC",
-          "side": "home"
-        },
-        {
-          "player_id": 5242943,
-          "player_name": "Max Green",
-          "team": "COFC",
-          "side": "home"
-        },
-        {
-          "player_id": 5313547,
-          "player_name": "Martin Kalu",
-          "team": "COFC",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-02"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401924878",
-      "game_date": "2026-12-06",
-      "away_team": "SHU",
-      "home_team": "SPU",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 4897700,
-          "player_name": "Griffin Barrouk",
-          "team": "SHU",
-          "side": "away"
-        },
-        {
-          "player_id": 5239673,
-          "player_name": "Jaylen Robinson",
-          "team": "SHU",
-          "side": "away"
-        },
-        {
-          "player_id": 5242906,
-          "player_name": "Samson Reilly",
-          "team": "SHU",
-          "side": "away"
-        },
-        {
-          "player_id": 5243020,
-          "player_name": "Jaden Slaughter",
-          "team": "SHU",
-          "side": "away"
-        },
-        {
-          "player_id": 5455079,
-          "player_name": "Kedrick Curtis",
-          "team": "SHU",
-          "side": "away"
-        },
-        {
-          "player_id": 4713885,
-          "player_name": "Trey Patterson",
-          "team": "SPU",
-          "side": "home"
-        },
-        {
-          "player_id": 4848641,
-          "player_name": "Xavier Thomas",
-          "team": "SPU",
-          "side": "home"
-        },
-        {
-          "player_id": 5106667,
-          "player_name": "Elijah Perkins",
-          "team": "SPU",
-          "side": "home"
-        },
-        {
-          "player_id": 5176176,
-          "player_name": "Bryce Eaton",
-          "team": "SPU",
-          "side": "home"
-        },
-        {
-          "player_id": 5464872,
-          "player_name": "Jordan Mathews",
-          "team": "SPU",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-04",
-        "home": "2026-12-02"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401924860",
-      "game_date": "2026-12-06",
-      "away_team": "SIE",
-      "home_team": "QUIN",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5311609,
-          "player_name": "Keith McKnight",
-          "team": "QUIN",
-          "side": "home",
-          "first_shot_rate": 46.15384615384615,
-          "first_basket_rate": 30.76923076923077,
+          "first_basket_rate": 15.384615384615385,
           "starts_sample": 13,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 23.93955
+          "probability": 15.05359
         },
         {
-          "player_id": 5455086,
-          "player_name": "Trent Egbiremolen",
-          "team": "SIE",
-          "side": "away",
-          "first_shot_rate": 33.333333333333336,
-          "first_basket_rate": 22.22222222222222,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 17.38768
-        },
-        {
-          "player_id": 5455068,
-          "player_name": "Lucas Sekasi",
-          "team": "QUIN",
+          "player_id": 5313944,
+          "player_name": "Baasil Saunders",
+          "team": "COPP",
           "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
+          "first_shot_rate": 5.2631578947368425,
+          "first_basket_rate": 10.526315789473685,
+          "starts_sample": 19,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 11.59178
+          "probability": 11.93905
         },
         {
-          "player_id": 4897963,
-          "player_name": "Mike Parrotta",
-          "team": "QUIN",
+          "player_id": 5106034,
+          "player_name": "Tafara Gapare",
+          "team": "COPP",
           "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 3,
+          "first_shot_rate": 10.0,
+          "first_basket_rate": 10.0,
+          "starts_sample": 10,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 8.47092
+          "probability": 11.54109
         },
         {
-          "player_id": 5107811,
-          "player_name": "Brendan Coyle",
-          "team": "SIE",
+          "player_id": 5242631,
+          "player_name": "Brendan Johnson",
+          "team": "COPP",
+          "side": "home",
+          "first_shot_rate": 10.0,
+          "first_basket_rate": 10.0,
+          "starts_sample": 10,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 11.54109
+        },
+        {
+          "player_id": 5313948,
+          "player_name": "Jamari Piercy",
+          "team": "COPP",
+          "side": "home",
+          "first_shot_rate": 10.0,
+          "first_basket_rate": 10.0,
+          "starts_sample": 20,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 11.54109
+        },
+        {
+          "player_id": 5105660,
+          "player_name": "Geoff Sprouse",
+          "team": "MERC",
           "side": "away",
-          "first_shot_rate": 2.3255813953488373,
+          "first_shot_rate": 9.090909090909092,
+          "first_basket_rate": 9.090909090909092,
+          "starts_sample": 11,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 10.99151
+        },
+        {
+          "player_id": 5243381,
+          "player_name": "Jake Lemelman",
+          "team": "MERC",
+          "side": "away",
+          "first_shot_rate": 0.0,
           "first_basket_rate": 6.976744186046512,
           "starts_sample": 43,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 8.31109
+          "probability": 8.71025
         },
         {
-          "player_id": 5311863,
-          "player_name": "Nas Hart",
-          "team": "QUIN",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.47776
-        },
-        {
-          "player_id": 5455070,
-          "player_name": "Tayeshawn Cunningham-Pemberton",
-          "team": "QUIN",
-          "side": "home",
-          "first_shot_rate": 12.5,
-          "first_basket_rate": 0.0,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.11789
-        },
-        {
-          "player_id": 4685660,
-          "player_name": "Reid Ducharme",
-          "team": "SIE",
+          "player_id": 5106044,
+          "player_name": "Marcus Jackson",
+          "team": "MERC",
           "side": "away",
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 9,
+          "starts_sample": 4,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 5.79589
+          "probability": 8.24363
         },
         {
-          "player_id": 5455089,
-          "player_name": "Tim Ibukunoluwa",
-          "team": "SIE",
+          "player_id": 4897606,
+          "player_name": "Deraje Agbaosi",
+          "team": "MERC",
           "side": "away",
-          "first_shot_rate": 11.11111111111111,
+          "first_shot_rate": 18.181818181818183,
           "first_basket_rate": 0.0,
-          "starts_sample": 9,
+          "starts_sample": 11,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 5.79589
+          "probability": 5.49576
         },
         {
-          "player_id": 5455090,
-          "player_name": "Pace Prosser",
-          "team": "SIE",
+          "player_id": 5315592,
+          "player_name": "Cameron Johnson",
+          "team": "MERC",
           "side": "away",
-          "first_shot_rate": 22.22222222222222,
+          "first_shot_rate": 6.666666666666667,
           "first_basket_rate": 0.0,
-          "starts_sample": 9,
+          "starts_sample": 15,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 5.79589
+          "probability": 4.61643
         }
       ],
       "projected_starters": [
         {
-          "player_id": 4685660,
-          "player_name": "Reid Ducharme",
-          "team": "SIE",
+          "player_id": 4897606,
+          "player_name": "Deraje Agbaosi",
+          "team": "MERC",
           "side": "away"
         },
         {
-          "player_id": 5107811,
-          "player_name": "Brendan Coyle",
-          "team": "SIE",
+          "player_id": 5105660,
+          "player_name": "Geoff Sprouse",
+          "team": "MERC",
           "side": "away"
         },
         {
-          "player_id": 5455086,
-          "player_name": "Trent Egbiremolen",
-          "team": "SIE",
+          "player_id": 5106044,
+          "player_name": "Marcus Jackson",
+          "team": "MERC",
           "side": "away"
         },
         {
-          "player_id": 5455089,
-          "player_name": "Tim Ibukunoluwa",
-          "team": "SIE",
+          "player_id": 5243381,
+          "player_name": "Jake Lemelman",
+          "team": "MERC",
           "side": "away"
         },
         {
-          "player_id": 5455090,
-          "player_name": "Pace Prosser",
-          "team": "SIE",
+          "player_id": 5315592,
+          "player_name": "Cameron Johnson",
+          "team": "MERC",
           "side": "away"
         },
         {
-          "player_id": 4897963,
-          "player_name": "Mike Parrotta",
-          "team": "QUIN",
+          "player_id": 5106034,
+          "player_name": "Tafara Gapare",
+          "team": "COPP",
           "side": "home"
         },
         {
-          "player_id": 5311609,
-          "player_name": "Keith McKnight",
-          "team": "QUIN",
+          "player_id": 5176269,
+          "player_name": "Camaren Sparrow",
+          "team": "COPP",
           "side": "home"
         },
         {
-          "player_id": 5311863,
-          "player_name": "Nas Hart",
-          "team": "QUIN",
+          "player_id": 5242631,
+          "player_name": "Brendan Johnson",
+          "team": "COPP",
           "side": "home"
         },
         {
-          "player_id": 5455068,
-          "player_name": "Lucas Sekasi",
-          "team": "QUIN",
+          "player_id": 5313944,
+          "player_name": "Baasil Saunders",
+          "team": "COPP",
           "side": "home"
         },
         {
-          "player_id": 5455070,
-          "player_name": "Tayeshawn Cunningham-Pemberton",
-          "team": "QUIN",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-04",
-        "home": "2026-12-04"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401924846",
-      "game_date": "2026-12-06",
-      "away_team": "RID",
-      "home_team": "NIA",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5106806,
-          "player_name": "Logan Woods",
-          "team": "NIA",
-          "side": "home",
-          "first_shot_rate": 22.22222222222222,
-          "first_basket_rate": 22.22222222222222,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 19.50346
-        },
-        {
-          "player_id": 5455046,
-          "player_name": "Ruey Ruey",
-          "team": "NIA",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.00231
-        },
-        {
-          "player_id": 5455047,
-          "player_name": "Fidel Rotta",
-          "team": "NIA",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.00231
-        },
-        {
-          "player_id": 5106463,
-          "player_name": "Bryce Baker",
-          "team": "RID",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 9.090909090909092,
-          "starts_sample": 11,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 11.76399
-        },
-        {
-          "player_id": 5144371,
-          "player_name": "Ty Bevins",
-          "team": "RID",
-          "side": "away",
-          "first_shot_rate": 9.090909090909092,
-          "first_basket_rate": 9.090909090909092,
-          "starts_sample": 11,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 11.76399
-        },
-        {
-          "player_id": 5315578,
-          "player_name": "Bastien Rieber",
-          "team": "NIA",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.50115
-        },
-        {
-          "player_id": 5455051,
-          "player_name": "Samuele Miccoli",
-          "team": "NIA",
-          "side": "home",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.50115
-        },
-        {
-          "player_id": 5105717,
-          "player_name": "Khalil Farmer",
-          "team": "RID",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 11,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.882
-        },
-        {
-          "player_id": 5176065,
-          "player_name": "Mark Butler",
-          "team": "RID",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 11,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.882
-        },
-        {
-          "player_id": 5241469,
-          "player_name": "Rich Brisco",
-          "team": "RID",
-          "side": "away",
-          "first_shot_rate": 27.272727272727273,
-          "first_basket_rate": 0.0,
-          "starts_sample": 11,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.882
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5105717,
-          "player_name": "Khalil Farmer",
-          "team": "RID",
-          "side": "away"
-        },
-        {
-          "player_id": 5106463,
-          "player_name": "Bryce Baker",
-          "team": "RID",
-          "side": "away"
-        },
-        {
-          "player_id": 5144371,
-          "player_name": "Ty Bevins",
-          "team": "RID",
-          "side": "away"
-        },
-        {
-          "player_id": 5176065,
-          "player_name": "Mark Butler",
-          "team": "RID",
-          "side": "away"
-        },
-        {
-          "player_id": 5241469,
-          "player_name": "Rich Brisco",
-          "team": "RID",
-          "side": "away"
-        },
-        {
-          "player_id": 5106806,
-          "player_name": "Logan Woods",
-          "team": "NIA",
-          "side": "home"
-        },
-        {
-          "player_id": 5315578,
-          "player_name": "Bastien Rieber",
-          "team": "NIA",
-          "side": "home"
-        },
-        {
-          "player_id": 5455046,
-          "player_name": "Ruey Ruey",
-          "team": "NIA",
-          "side": "home"
-        },
-        {
-          "player_id": 5455047,
-          "player_name": "Fidel Rotta",
-          "team": "NIA",
-          "side": "home"
-        },
-        {
-          "player_id": 5455051,
-          "player_name": "Samuele Miccoli",
-          "team": "NIA",
+          "player_id": 5313948,
+          "player_name": "Jamari Piercy",
+          "team": "COPP",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-12-04",
-        "home": "2026-12-04"
+        "away": "2026-12-05",
+        "home": "2026-12-03"
       },
-      "other_player_probability": 0.31566,
+      "other_player_probability": 0.32651,
       "reason": null
     },
     {
-      "game_id": "401922294",
-      "game_date": "2026-12-06",
-      "away_team": "AL",
-      "home_team": "UNCA",
+      "game_id": "401911384",
+      "game_date": "2026-12-07",
+      "away_team": "WNWL",
+      "home_team": "CHSO",
       "status": "unavailable",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [],
       "projected_starters": [
         {
-          "player_id": 5117332,
-          "player_name": "Landon Napier",
-          "team": "AL",
+          "player_id": 5113292,
+          "player_name": "Braxton Crocker",
+          "team": "WNWL",
           "side": "away"
         },
         {
-          "player_id": 5187755,
-          "player_name": "Jackson Tackett",
-          "team": "AL",
+          "player_id": 5321150,
+          "player_name": "Jordan Moore",
+          "team": "WNWL",
           "side": "away"
         },
         {
-          "player_id": 5247277,
-          "player_name": "Desmier Hatchett",
-          "team": "AL",
+          "player_id": 5464307,
+          "player_name": "Aman Chatha",
+          "team": "WNWL",
           "side": "away"
         },
         {
-          "player_id": 5322188,
-          "player_name": "Evin Eversole",
-          "team": "AL",
+          "player_id": 5464308,
+          "player_name": "Oscar Engfors",
+          "team": "WNWL",
           "side": "away"
         },
         {
-          "player_id": 5469789,
-          "player_name": "Braxton Highbaugh",
-          "team": "AL",
+          "player_id": 5464315,
+          "player_name": "Takeo Moore",
+          "team": "WNWL",
           "side": "away"
         },
         {
-          "player_id": 5174622,
-          "player_name": "Connor Dubsky",
-          "team": "UNCA",
+          "player_id": 5175655,
+          "player_name": "Lase Olalere",
+          "team": "CHSO",
           "side": "home"
         },
         {
-          "player_id": 5175677,
-          "player_name": "Kelcy Phipps",
-          "team": "UNCA",
+          "player_id": 5313449,
+          "player_name": "Jacob Taylor",
+          "team": "CHSO",
           "side": "home"
         },
         {
-          "player_id": 5241247,
-          "player_name": "Daniel Thomas",
-          "team": "UNCA",
+          "player_id": 5456890,
+          "player_name": "Alex Harper",
+          "team": "CHSO",
           "side": "home"
         },
         {
-          "player_id": 5313720,
-          "player_name": "Ja'Corey Lipkins",
-          "team": "UNCA",
+          "player_id": 5456891,
+          "player_name": "Jackson Crawford",
+          "team": "CHSO",
           "side": "home"
         },
         {
-          "player_id": 5459895,
-          "player_name": "Tylon Chatman",
-          "team": "UNCA",
+          "player_id": 5456892,
+          "player_name": "Anthony Ruffolo",
+          "team": "CHSO",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-11-22",
-        "home": "2026-12-02"
+        "away": "2026-11-03",
+        "home": "2026-12-05"
       },
       "reason": "Projected lineups available; insufficient verified opening-field-goal history."
     },
     {
-      "game_id": "401921144",
-      "game_date": "2026-12-06",
-      "away_team": "NCW",
-      "home_team": "ELON",
+      "game_id": "401911205",
+      "game_date": "2026-12-07",
+      "away_team": "FDU",
+      "home_team": "FOR",
       "status": "unavailable",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [],
       "projected_starters": [
         {
-          "player_id": 4902376,
-          "player_name": "Rashod Smith",
-          "team": "NCW",
+          "player_id": 5107884,
+          "player_name": "JR Jacobs",
+          "team": "FDU",
           "side": "away"
         },
         {
-          "player_id": 5247172,
-          "player_name": "Omari Bolden",
-          "team": "NCW",
+          "player_id": 5312889,
+          "player_name": "Travis Torain",
+          "team": "FDU",
           "side": "away"
         },
         {
-          "player_id": 5247178,
-          "player_name": "Markquan Gilbert",
-          "team": "NCW",
+          "player_id": 5313937,
+          "player_name": "David Jevtic",
+          "team": "FDU",
           "side": "away"
         },
         {
-          "player_id": 5247181,
-          "player_name": "James Jones",
-          "team": "NCW",
+          "player_id": 5314170,
+          "player_name": "Bol Agu",
+          "team": "FDU",
           "side": "away"
         },
         {
-          "player_id": 5471189,
-          "player_name": "Nasir Johnson",
-          "team": "NCW",
+          "player_id": 5460921,
+          "player_name": "Diing Maiwen",
+          "team": "FDU",
           "side": "away"
         },
         {
-          "player_id": 5177193,
-          "player_name": "Randall Pettus II",
-          "team": "ELON",
+          "player_id": 5174571,
+          "player_name": "Rikus Schulte",
+          "team": "FOR",
           "side": "home"
         },
         {
-          "player_id": 5239594,
-          "player_name": "Bryson Cokley",
-          "team": "ELON",
+          "player_id": 5226072,
+          "player_name": "Kelvin Odih",
+          "team": "FOR",
           "side": "home"
         },
         {
-          "player_id": 5241422,
-          "player_name": "Iker Garmendia",
-          "team": "ELON",
+          "player_id": 5239812,
+          "player_name": "Amir Lindsey",
+          "team": "FOR",
           "side": "home"
         },
         {
-          "player_id": 5312042,
-          "player_name": "Raúl Villar",
-          "team": "ELON",
+          "player_id": 5241957,
+          "player_name": "Jack Whitbourn",
+          "team": "FOR",
           "side": "home"
         },
         {
-          "player_id": 5314796,
-          "player_name": "Josh Dalton",
-          "team": "ELON",
+          "player_id": 5314591,
+          "player_name": "Lateef Patrick Jr.",
+          "team": "FOR",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-11-27",
+        "away": "2026-12-04",
         "home": "2026-12-03"
       },
       "reason": "Projected lineups available; insufficient verified opening-field-goal history."
     },
     {
-      "game_id": "401920417",
-      "game_date": "2026-12-06",
-      "away_team": "WPEA",
-      "home_team": "HPU",
+      "game_id": "401906796",
+      "game_date": "2026-12-07",
+      "away_team": "AAMU",
+      "home_team": "MSST",
       "status": "unavailable",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [],
-      "projected_starters": [],
+      "projected_starters": [
+        {
+          "player_id": 4711691,
+          "player_name": "James Graham III",
+          "team": "AAMU",
+          "side": "away"
+        },
+        {
+          "player_id": 5106791,
+          "player_name": "Stephaun Walker",
+          "team": "AAMU",
+          "side": "away"
+        },
+        {
+          "player_id": 5108915,
+          "player_name": "Sami Pissis",
+          "team": "AAMU",
+          "side": "away"
+        },
+        {
+          "player_id": 5177520,
+          "player_name": "Bilal Abdur-Rahman",
+          "team": "AAMU",
+          "side": "away"
+        },
+        {
+          "player_id": 5461657,
+          "player_name": "Kevin Paul",
+          "team": "AAMU",
+          "side": "away"
+        },
+        {
+          "player_id": 4895740,
+          "player_name": "Josh Hubbard",
+          "team": "MSST",
+          "side": "home"
+        },
+        {
+          "player_id": 5105538,
+          "player_name": "Kimani Hamilton",
+          "team": "MSST",
+          "side": "home"
+        },
+        {
+          "player_id": 5105588,
+          "player_name": "ND Okafor",
+          "team": "MSST",
+          "side": "home"
+        },
+        {
+          "player_id": 5142708,
+          "player_name": "King Grace",
+          "team": "MSST",
+          "side": "home"
+        },
+        {
+          "player_id": 5239637,
+          "player_name": "Tajuan Simpkins",
+          "team": "MSST",
+          "side": "home"
+        }
+      ],
       "lineup_sources": {
-        "home": "2026-12-04"
-      },
-      "reason": "No complete recent starting lineup could be verified against current rosters and reported injuries."
-    },
-    {
-      "game_id": "401920240",
-      "game_date": "2026-12-06",
-      "away_team": "UMMA",
-      "home_team": "DART",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [],
-      "lineup_sources": {
+        "away": "2026-12-01",
         "home": "2026-12-02"
       },
-      "reason": "No complete recent starting lineup could be verified against current rosters and reported injuries."
+      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
     },
     {
-      "game_id": "401919009",
-      "game_date": "2026-12-06",
-      "away_team": "UL",
-      "home_team": "TULN",
+      "game_id": "401926220",
+      "game_date": "2026-12-07",
+      "away_team": "WLCH",
+      "home_team": "TNTC",
       "status": "unavailable",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [],
       "projected_starters": [],
       "lineup_sources": {
-        "home": "2026-12-02"
+        "home": "2026-12-05"
       },
       "reason": "No complete recent starting lineup could be verified against current rosters and reported injuries."
     },
     {
-      "game_id": "401911340",
-      "game_date": "2026-12-06",
-      "away_team": "NAVY",
-      "home_team": "AF",
+      "game_id": "401925052",
+      "game_date": "2026-12-07",
+      "away_team": "AMCC",
+      "home_team": "NOLA",
+      "status": "unavailable",
+      "lineup_status": "projected",
+      "history_games": 7963,
+      "players": [],
+      "projected_starters": [
+        {
+          "player_id": 5107288,
+          "player_name": "Dan Mukuna",
+          "team": "AMCC",
+          "side": "away"
+        },
+        {
+          "player_id": 5314705,
+          "player_name": "Daniel Michelini-Jackson",
+          "team": "AMCC",
+          "side": "away"
+        },
+        {
+          "player_id": 5462753,
+          "player_name": "Beau Billingsley",
+          "team": "AMCC",
+          "side": "away"
+        },
+        {
+          "player_id": 5462756,
+          "player_name": "Desmond Kent Jr.",
+          "team": "AMCC",
+          "side": "away"
+        },
+        {
+          "player_id": 5462758,
+          "player_name": "CJ Worsham",
+          "team": "AMCC",
+          "side": "away"
+        },
+        {
+          "player_id": 5176059,
+          "player_name": "Kahlil Singleton",
+          "team": "NOLA",
+          "side": "home"
+        },
+        {
+          "player_id": 5240907,
+          "player_name": "Solomon Ominu",
+          "team": "NOLA",
+          "side": "home"
+        },
+        {
+          "player_id": 5242971,
+          "player_name": "Cham Okey",
+          "team": "NOLA",
+          "side": "home"
+        },
+        {
+          "player_id": 5317314,
+          "player_name": "Nick Jones",
+          "team": "NOLA",
+          "side": "home"
+        },
+        {
+          "player_id": 5462523,
+          "player_name": "Yohandry Ortiz",
+          "team": "NOLA",
+          "side": "home"
+        }
+      ],
+      "lineup_sources": {
+        "away": "2026-12-05",
+        "home": "2026-12-05"
+      },
+      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
+    },
+    {
+      "game_id": "401924994",
+      "game_date": "2026-12-07",
+      "away_team": "UIW",
+      "home_team": "MCN",
       "status": "estimated",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [
         {
-          "player_id": 5242959,
-          "player_name": "David Burnett",
-          "team": "NAVY",
-          "side": "away",
-          "first_shot_rate": 18.181818181818183,
-          "first_basket_rate": 18.181818181818183,
-          "starts_sample": 11,
+          "player_id": 5238164,
+          "player_name": "Christian Nitu",
+          "team": "MCN",
+          "side": "home",
+          "first_shot_rate": 50.0,
+          "first_basket_rate": 50.0,
+          "starts_sample": 4,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 17.67193
+          "probability": 20.33974
         },
         {
-          "player_id": 5313897,
-          "player_name": "Justin Hinds",
-          "team": "AF",
+          "player_id": 5144375,
+          "player_name": "Larry Johnson",
+          "team": "MCN",
+          "side": "home",
+          "first_shot_rate": 31.25,
+          "first_basket_rate": 21.875,
+          "starts_sample": 32,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 18.07977
+        },
+        {
+          "player_id": 5074087,
+          "player_name": "Elijah Moore",
+          "team": "MCN",
           "side": "home",
           "first_shot_rate": 0.0,
-          "first_basket_rate": 10.0,
-          "starts_sample": 10,
+          "first_basket_rate": 14.285714285714286,
+          "starts_sample": 7,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 12.37035
+          "probability": 11.16692
         },
         {
-          "player_id": 5313893,
-          "player_name": "Kam Sanders",
-          "team": "AF",
-          "side": "home",
-          "first_shot_rate": 14.634146341463415,
-          "first_basket_rate": 9.75609756097561,
-          "starts_sample": 41,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 12.12779
-        },
-        {
-          "player_id": 5314521,
-          "player_name": "Jerry Ashley Jr.",
-          "team": "NAVY",
+          "player_id": 5101686,
+          "player_name": "Godswill Erheriene",
+          "team": "UIW",
           "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 9.090909090909092,
-          "starts_sample": 11,
+          "first_shot_rate": 11.11111111111111,
+          "first_basket_rate": 11.11111111111111,
+          "starts_sample": 9,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 11.78128
+          "probability": 9.99145
         },
         {
-          "player_id": 5176086,
-          "player_name": "Jinwoo Kim",
-          "team": "NAVY",
+          "player_id": 5313155,
+          "player_name": "D'Arrae Goodwin",
+          "team": "UIW",
           "side": "away",
-          "first_shot_rate": 6.976744186046512,
-          "first_basket_rate": 9.30232558139535,
-          "starts_sample": 43,
+          "first_shot_rate": 22.22222222222222,
+          "first_basket_rate": 11.11111111111111,
+          "starts_sample": 9,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 11.67014
+          "probability": 9.99145
         },
         {
-          "player_id": 5182084,
-          "player_name": "Caleb Walker",
-          "team": "AF",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 7.142857142857143,
-          "starts_sample": 14,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.30862
-        },
-        {
-          "player_id": 5459527,
-          "player_name": "Luke Mayberry",
-          "team": "NAVY",
+          "player_id": 4711838,
+          "player_name": "Ismail Habib",
+          "team": "UIW",
           "side": "away",
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 5,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 8.2469
+          "probability": 6.32792
         },
         {
-          "player_id": 5461326,
-          "player_name": "Grant Best",
-          "team": "AF",
+          "player_id": 5460763,
+          "player_name": "Krisnan-Cole Ioane",
+          "team": "UIW",
+          "side": "away",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 5,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 6.32792
+        },
+        {
+          "player_id": 5324033,
+          "player_name": "Jayden Thomas",
+          "team": "UIW",
+          "side": "away",
+          "first_shot_rate": 16.666666666666668,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 5.93243
+        },
+        {
+          "player_id": 5238166,
+          "player_name": "Alier Maluk",
+          "team": "MCN",
           "side": "home",
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 9,
+          "starts_sample": 6,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 6.51071
+          "probability": 5.93243
         },
         {
-          "player_id": 5176091,
-          "player_name": "Jordan Pennick",
-          "team": "NAVY",
-          "side": "away",
-          "first_shot_rate": 6.666666666666667,
-          "first_basket_rate": 3.3333333333333335,
-          "starts_sample": 30,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.18517
-        },
-        {
-          "player_id": 5313899,
-          "player_name": "Lucas Hobin",
-          "team": "AF",
+          "player_id": 4873112,
+          "player_name": "Dellquan Warren",
+          "team": "MCN",
           "side": "home",
-          "first_shot_rate": 11.764705882352942,
+          "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 34,
+          "starts_sample": 7,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 2.81144
+          "probability": 5.58346
         }
       ],
       "projected_starters": [
         {
-          "player_id": 5176086,
-          "player_name": "Jinwoo Kim",
-          "team": "NAVY",
+          "player_id": 4711838,
+          "player_name": "Ismail Habib",
+          "team": "UIW",
           "side": "away"
         },
         {
-          "player_id": 5176091,
-          "player_name": "Jordan Pennick",
-          "team": "NAVY",
+          "player_id": 5101686,
+          "player_name": "Godswill Erheriene",
+          "team": "UIW",
           "side": "away"
         },
         {
-          "player_id": 5242959,
-          "player_name": "David Burnett",
-          "team": "NAVY",
+          "player_id": 5313155,
+          "player_name": "D'Arrae Goodwin",
+          "team": "UIW",
           "side": "away"
         },
         {
-          "player_id": 5314521,
-          "player_name": "Jerry Ashley Jr.",
-          "team": "NAVY",
+          "player_id": 5324033,
+          "player_name": "Jayden Thomas",
+          "team": "UIW",
           "side": "away"
         },
         {
-          "player_id": 5459527,
-          "player_name": "Luke Mayberry",
-          "team": "NAVY",
+          "player_id": 5460763,
+          "player_name": "Krisnan-Cole Ioane",
+          "team": "UIW",
           "side": "away"
         },
         {
-          "player_id": 5182084,
-          "player_name": "Caleb Walker",
-          "team": "AF",
+          "player_id": 4873112,
+          "player_name": "Dellquan Warren",
+          "team": "MCN",
           "side": "home"
         },
         {
-          "player_id": 5313893,
-          "player_name": "Kam Sanders",
-          "team": "AF",
+          "player_id": 5074087,
+          "player_name": "Elijah Moore",
+          "team": "MCN",
           "side": "home"
         },
         {
-          "player_id": 5313897,
-          "player_name": "Justin Hinds",
-          "team": "AF",
+          "player_id": 5144375,
+          "player_name": "Larry Johnson",
+          "team": "MCN",
           "side": "home"
         },
         {
-          "player_id": 5313899,
-          "player_name": "Lucas Hobin",
-          "team": "AF",
+          "player_id": 5238164,
+          "player_name": "Christian Nitu",
+          "team": "MCN",
           "side": "home"
         },
         {
-          "player_id": 5461326,
-          "player_name": "Grant Best",
-          "team": "AF",
+          "player_id": 5238166,
+          "player_name": "Alier Maluk",
+          "team": "MCN",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-01"
+        "away": "2026-12-05",
+        "home": "2026-12-05"
       },
-      "other_player_probability": 0.31566,
+      "other_player_probability": 0.32651,
       "reason": null
     },
     {
-      "game_id": "401911257",
-      "game_date": "2026-12-06",
-      "away_team": "SEMO",
-      "home_team": "SLU",
+      "game_id": "401917562",
+      "game_date": "2026-12-07",
+      "away_team": "FGCU",
+      "home_team": "LMU",
       "status": "unavailable",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [],
       "projected_starters": [
         {
-          "player_id": 5144381,
-          "player_name": "Darrion Sutton",
-          "team": "SEMO",
+          "player_id": 5239792,
+          "player_name": "BB Washington",
+          "team": "FGCU",
           "side": "away"
         },
         {
-          "player_id": 5242134,
-          "player_name": "Landren Blocker",
-          "team": "SEMO",
+          "player_id": 5239793,
+          "player_name": "Tristen Guillouette",
+          "team": "FGCU",
           "side": "away"
         },
         {
-          "player_id": 5314338,
-          "player_name": "PJ Farmer",
-          "team": "SEMO",
+          "player_id": 5313661,
+          "player_name": "Chase Konieczny",
+          "team": "FGCU",
           "side": "away"
         },
         {
-          "player_id": 5462442,
-          "player_name": "Alonzo Clawson-Smith",
-          "team": "SEMO",
+          "player_id": 5458814,
+          "player_name": "Bryson Lucas",
+          "team": "FGCU",
           "side": "away"
         },
         {
-          "player_id": 5462444,
-          "player_name": "Drew Cooper",
-          "team": "SEMO",
+          "player_id": 5458817,
+          "player_name": "Turk Brown III",
+          "team": "FGCU",
           "side": "away"
         },
         {
-          "player_id": 4711258,
-          "player_name": "Trey Green",
-          "team": "SLU",
+          "player_id": 4684798,
+          "player_name": "Jevon Porter",
+          "team": "LMU",
           "side": "home"
         },
         {
-          "player_id": 5105980,
-          "player_name": "Kellen Thames",
-          "team": "SLU",
+          "player_id": 5143601,
+          "player_name": "Jasai Miles",
+          "team": "LMU",
           "side": "home"
         },
         {
-          "player_id": 5175171,
-          "player_name": "Quentin Jones",
-          "team": "SLU",
+          "player_id": 5144106,
+          "player_name": "Mazi Mosley",
+          "team": "LMU",
           "side": "home"
         },
         {
-          "player_id": 5236225,
-          "player_name": "Jax Kerr",
-          "team": "SLU",
+          "player_id": 5179287,
+          "player_name": "Donovan Rivers",
+          "team": "LMU",
           "side": "home"
         },
         {
-          "player_id": 5239707,
-          "player_name": "Amari McCottry",
-          "team": "SLU",
+          "player_id": 5242262,
+          "player_name": "Zion Sensley",
+          "team": "LMU",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-12-03",
-        "home": "2026-12-02"
+        "away": "2026-12-05",
+        "home": "2026-12-04"
       },
       "reason": "Projected lineups available; insufficient verified opening-field-goal history."
     },
     {
-      "game_id": "401929382",
-      "game_date": "2026-12-06",
-      "away_team": "LR",
-      "home_team": "ARST",
-      "status": "unavailable",
+      "game_id": "401918458",
+      "game_date": "2026-12-07",
+      "away_team": "W&M",
+      "home_team": "MISS",
+      "status": "estimated",
       "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
+      "history_games": 7963,
+      "players": [
+        {
+          "player_id": 5175759,
+          "player_name": "Corey Stephenson",
+          "team": "MISS",
+          "side": "home",
+          "first_shot_rate": 12.5,
+          "first_basket_rate": 37.5,
+          "starts_sample": 8,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 19.63952
+        },
+        {
+          "player_id": 5177275,
+          "player_name": "Adam Clark",
+          "team": "MISS",
+          "side": "home",
+          "first_shot_rate": 25.0,
+          "first_basket_rate": 25.0,
+          "starts_sample": 8,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 14.72964
+        },
+        {
+          "player_id": 5106245,
+          "player_name": "Josh Baldwin",
+          "team": "W&M",
+          "side": "away",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 20.0,
+          "starts_sample": 10,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 13.25668
+        },
+        {
+          "player_id": 5314753,
+          "player_name": "Jesse McIntosh",
+          "team": "W&M",
+          "side": "away",
+          "first_shot_rate": 10.0,
+          "first_basket_rate": 20.0,
+          "starts_sample": 10,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 13.25668
+        },
+        {
+          "player_id": 5106590,
+          "player_name": "Tre Blassingame",
+          "team": "W&M",
+          "side": "away",
+          "first_shot_rate": 11.11111111111111,
+          "first_basket_rate": 11.11111111111111,
+          "starts_sample": 9,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 9.30293
+        },
+        {
+          "player_id": 5312327,
+          "player_name": "Ethan Connery",
+          "team": "W&M",
+          "side": "away",
+          "first_shot_rate": 10.0,
+          "first_basket_rate": 10.0,
+          "starts_sample": 10,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 8.83778
+        },
+        {
+          "player_id": 5311523,
+          "player_name": "Ilias Kamardine",
+          "team": "MISS",
+          "side": "home",
+          "first_shot_rate": 6.976744186046512,
+          "first_basket_rate": 6.976744186046512,
+          "starts_sample": 43,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 6.67003
+        },
+        {
+          "player_id": 5312288,
+          "player_name": "Roman Siulepa",
+          "team": "MISS",
+          "side": "home",
+          "first_shot_rate": 25.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 8,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 4.90988
+        },
+        {
+          "player_id": 5144099,
+          "player_name": "Patton Pinkins",
+          "team": "MISS",
+          "side": "home",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 3.5714285714285716,
+          "starts_sample": 28,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 4.65147
+        },
+        {
+          "player_id": 5459999,
+          "player_name": "John Roland Jr.",
+          "team": "W&M",
+          "side": "away",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 10,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 4.41889
+        }
+      ],
       "projected_starters": [
         {
-          "player_id": 4895742,
-          "player_name": "Aaron Clark",
-          "team": "LR",
+          "player_id": 5106245,
+          "player_name": "Josh Baldwin",
+          "team": "W&M",
           "side": "away"
         },
         {
-          "player_id": 5174565,
-          "player_name": "Papa Amadou Kante",
-          "team": "LR",
+          "player_id": 5106590,
+          "player_name": "Tre Blassingame",
+          "team": "W&M",
           "side": "away"
         },
         {
-          "player_id": 5241314,
-          "player_name": "Bradyn Hubbard",
-          "team": "LR",
+          "player_id": 5312327,
+          "player_name": "Ethan Connery",
+          "team": "W&M",
           "side": "away"
         },
         {
-          "player_id": 5314203,
-          "player_name": "Taj Walters",
-          "team": "LR",
+          "player_id": 5314753,
+          "player_name": "Jesse McIntosh",
+          "team": "W&M",
           "side": "away"
         },
         {
-          "player_id": 5461020,
-          "player_name": "Tyrese Lacey",
-          "team": "LR",
+          "player_id": 5459999,
+          "player_name": "John Roland Jr.",
+          "team": "W&M",
           "side": "away"
         },
         {
-          "player_id": 5239652,
-          "player_name": "Amadou Doumbia",
-          "team": "ARST",
+          "player_id": 5144099,
+          "player_name": "Patton Pinkins",
+          "team": "MISS",
           "side": "home"
         },
         {
-          "player_id": 5239783,
-          "player_name": "Layne Taylor",
-          "team": "ARST",
+          "player_id": 5175759,
+          "player_name": "Corey Stephenson",
+          "team": "MISS",
           "side": "home"
         },
         {
-          "player_id": 5242568,
-          "player_name": "Jordan Pyke",
-          "team": "ARST",
+          "player_id": 5177275,
+          "player_name": "Adam Clark",
+          "team": "MISS",
           "side": "home"
         },
         {
-          "player_id": 5459642,
-          "player_name": "Aaron McGee",
-          "team": "ARST",
+          "player_id": 5311523,
+          "player_name": "Ilias Kamardine",
+          "team": "MISS",
           "side": "home"
         },
         {
-          "player_id": 5459643,
-          "player_name": "Tameron Ferguson",
-          "team": "ARST",
+          "player_id": 5312288,
+          "player_name": "Roman Siulepa",
+          "team": "MISS",
           "side": "home"
         }
       ],
       "lineup_sources": {
         "away": "2026-12-01",
-        "home": "2026-12-03"
+        "home": "2026-12-01"
       },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
+      "other_player_probability": 0.32651,
+      "reason": null
     },
     {
-      "game_id": "401928860",
-      "game_date": "2026-12-06",
-      "away_team": "CSJ",
-      "home_team": "UIC",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 5324451,
-          "player_name": "Kyrin Dock",
-          "team": "CSJ",
-          "side": "away"
-        },
-        {
-          "player_id": 5466667,
-          "player_name": "Willie Miller",
-          "team": "CSJ",
-          "side": "away"
-        },
-        {
-          "player_id": 5466673,
-          "player_name": "AJ Austin-Robinson",
-          "team": "CSJ",
-          "side": "away"
-        },
-        {
-          "player_id": 5466674,
-          "player_name": "Vinko Polovic",
-          "team": "CSJ",
-          "side": "away"
-        },
-        {
-          "player_id": 5466677,
-          "player_name": "Antonio Foxwell",
-          "team": "CSJ",
-          "side": "away"
-        },
-        {
-          "player_id": 4845387,
-          "player_name": "Gabe Cupps",
-          "team": "UIC",
-          "side": "home"
-        },
-        {
-          "player_id": 5105633,
-          "player_name": "Benny Gealer",
-          "team": "UIC",
-          "side": "home"
-        },
-        {
-          "player_id": 5175146,
-          "player_name": "Mekhi Lowery",
-          "team": "UIC",
-          "side": "home"
-        },
-        {
-          "player_id": 5176401,
-          "player_name": "Lucas Scroggins",
-          "team": "UIC",
-          "side": "home"
-        },
-        {
-          "player_id": 5313879,
-          "player_name": "Rashund Washington Jr.",
-          "team": "UIC",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-11-21",
-        "home": "2026-12-02"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401902284",
-      "game_date": "2026-12-06",
-      "away_team": "BTLR",
-      "home_team": "UNC",
+      "game_id": "401925882",
+      "game_date": "2026-12-07",
+      "away_team": "WCBC",
+      "home_team": "MTST",
       "status": "estimated",
       "lineup_status": "projected",
-      "history_games": 7920,
+      "history_games": 7963,
       "players": [
         {
-          "player_id": 5196877,
-          "player_name": "Matt Able",
-          "team": "UNC",
+          "player_id": 5241290,
+          "player_name": "Jeremiah Davis",
+          "team": "MTST",
           "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 25.0,
-          "starts_sample": 8,
+          "first_shot_rate": 6.0606060606060606,
+          "first_basket_rate": 18.181818181818183,
+          "starts_sample": 33,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 16.21941
+          "probability": 17.32877
         },
         {
-          "player_id": 5144522,
-          "player_name": "Maximo Adams",
-          "team": "UNC",
+          "player_id": 5313224,
+          "player_name": "Cavin Holden",
+          "team": "MTST",
           "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 25.0,
-          "starts_sample": 4,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.90235
-        },
-        {
-          "player_id": 5107876,
-          "player_name": "Jalen Jackson",
-          "team": "BTLR",
-          "side": "away",
           "first_shot_rate": 6.666666666666667,
           "first_basket_rate": 13.333333333333334,
           "starts_sample": 15,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 11.67798
+          "probability": 12.77378
         },
         {
-          "player_id": 5143607,
-          "player_name": "Drayton Jones",
-          "team": "BTLR",
-          "side": "away",
-          "first_shot_rate": 7.317073170731708,
-          "first_basket_rate": 12.195121951219512,
-          "starts_sample": 41,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 11.449
-        },
-        {
-          "player_id": 5171788,
-          "player_name": "Eduardo Klafke",
-          "team": "BTLR",
-          "side": "away",
-          "first_shot_rate": 22.22222222222222,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.24384
-        },
-        {
-          "player_id": 5459441,
-          "player_name": "Asim Djulovic",
-          "team": "BTLR",
-          "side": "away",
-          "first_shot_rate": 22.22222222222222,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.24384
-        },
-        {
-          "player_id": 4873181,
-          "player_name": "Jarin Stevenson",
-          "team": "UNC",
-          "side": "home",
-          "first_shot_rate": 12.121212121212121,
-          "first_basket_rate": 9.090909090909092,
-          "starts_sample": 33,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.0527
-        },
-        {
-          "player_id": 5252599,
-          "player_name": "Samis Calderon",
-          "team": "BTLR",
-          "side": "away",
-          "first_shot_rate": 16.666666666666668,
-          "first_basket_rate": 0.0,
-          "starts_sample": 6,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.08228
-        },
-        {
-          "player_id": 5177233,
-          "player_name": "Terrence Brown",
-          "team": "UNC",
-          "side": "home",
-          "first_shot_rate": 12.5,
-          "first_basket_rate": 0.0,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.40647
-        },
-        {
-          "player_id": 5347035,
-          "player_name": "Sayon Keita",
-          "team": "UNC",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.40647
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5107876,
-          "player_name": "Jalen Jackson",
-          "team": "BTLR",
-          "side": "away"
-        },
-        {
-          "player_id": 5143607,
-          "player_name": "Drayton Jones",
-          "team": "BTLR",
-          "side": "away"
-        },
-        {
-          "player_id": 5171788,
-          "player_name": "Eduardo Klafke",
-          "team": "BTLR",
-          "side": "away"
-        },
-        {
-          "player_id": 5252599,
-          "player_name": "Samis Calderon",
-          "team": "BTLR",
-          "side": "away"
-        },
-        {
-          "player_id": 5459441,
-          "player_name": "Asim Djulovic",
-          "team": "BTLR",
-          "side": "away"
-        },
-        {
-          "player_id": 4873181,
-          "player_name": "Jarin Stevenson",
-          "team": "UNC",
-          "side": "home"
-        },
-        {
-          "player_id": 5144522,
-          "player_name": "Maximo Adams",
-          "team": "UNC",
-          "side": "home"
-        },
-        {
-          "player_id": 5177233,
-          "player_name": "Terrence Brown",
-          "team": "UNC",
-          "side": "home"
-        },
-        {
-          "player_id": 5196877,
-          "player_name": "Matt Able",
-          "team": "UNC",
-          "side": "home"
-        },
-        {
-          "player_id": 5347035,
-          "player_name": "Sayon Keita",
-          "team": "UNC",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-01"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401911315",
-      "game_date": "2026-12-06",
-      "away_team": "BRWN",
-      "home_team": "CCSU",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5242403,
-          "player_name": "Victor Payne Jr.",
-          "team": "CCSU",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 33.333333333333336,
-          "starts_sample": 6,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 15.94583
-        },
-        {
-          "player_id": 5312654,
-          "player_name": "Daniel James",
-          "team": "CCSU",
-          "side": "home",
-          "first_shot_rate": 42.857142857142854,
-          "first_basket_rate": 28.571428571428573,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 15.00784
-        },
-        {
-          "player_id": 5312599,
-          "player_name": "Isaiah Langham",
-          "team": "BRWN",
-          "side": "away",
-          "first_shot_rate": 21.05263157894737,
-          "first_basket_rate": 21.05263157894737,
-          "starts_sample": 19,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 14.66284
-        },
-        {
-          "player_id": 5312655,
-          "player_name": "Elijah Parker",
-          "team": "CCSU",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 25.0,
-          "starts_sample": 4,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 12.14921
-        },
-        {
-          "player_id": 5175857,
-          "player_name": "N'famara Dabo",
-          "team": "BRWN",
-          "side": "away",
-          "first_shot_rate": 8.571428571428571,
-          "first_basket_rate": 14.285714285714286,
-          "starts_sample": 35,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 11.33926
-        },
-        {
-          "player_id": 5312601,
-          "player_name": "Brady Loughlin",
-          "team": "BRWN",
-          "side": "away",
-          "first_shot_rate": 18.181818181818183,
-          "first_basket_rate": 9.090909090909092,
-          "starts_sample": 11,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.09947
-        },
-        {
-          "player_id": 5458751,
-          "player_name": "Timmy Bollin",
-          "team": "BRWN",
-          "side": "away",
-          "first_shot_rate": 9.090909090909092,
-          "first_basket_rate": 9.090909090909092,
-          "starts_sample": 11,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.09947
-        },
-        {
-          "player_id": 4873101,
-          "player_name": "Jeremiah Jenkins",
-          "team": "BRWN",
-          "side": "away",
-          "first_shot_rate": 5.405405405405405,
-          "first_basket_rate": 5.405405405405405,
-          "starts_sample": 37,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.42837
-        },
-        {
-          "player_id": 5243056,
-          "player_name": "Jayden Mott",
-          "team": "CCSU",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.47602
-        },
-        {
-          "player_id": 5248487,
-          "player_name": "Raphel Laurent",
-          "team": "CCSU",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.47602
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 4873101,
-          "player_name": "Jeremiah Jenkins",
-          "team": "BRWN",
-          "side": "away"
-        },
-        {
-          "player_id": 5175857,
-          "player_name": "N'famara Dabo",
-          "team": "BRWN",
-          "side": "away"
-        },
-        {
-          "player_id": 5312599,
-          "player_name": "Isaiah Langham",
-          "team": "BRWN",
-          "side": "away"
-        },
-        {
-          "player_id": 5312601,
-          "player_name": "Brady Loughlin",
-          "team": "BRWN",
-          "side": "away"
-        },
-        {
-          "player_id": 5458751,
-          "player_name": "Timmy Bollin",
-          "team": "BRWN",
-          "side": "away"
-        },
-        {
-          "player_id": 5242403,
-          "player_name": "Victor Payne Jr.",
-          "team": "CCSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5243056,
-          "player_name": "Jayden Mott",
-          "team": "CCSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5248487,
-          "player_name": "Raphel Laurent",
-          "team": "CCSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5312654,
-          "player_name": "Daniel James",
-          "team": "CCSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5312655,
-          "player_name": "Elijah Parker",
-          "team": "CCSU",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-04",
-        "home": "2026-12-03"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401929364",
-      "game_date": "2026-12-06",
-      "away_team": "NDSU",
-      "home_team": "WSU",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 5101782,
-          "player_name": "Melvin Bell Jr.",
-          "team": "NDSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5241910,
-          "player_name": "Andrew Nagy",
-          "team": "NDSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5311973,
-          "player_name": "Jaziah Harper",
-          "team": "NDSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5312976,
-          "player_name": "Rob Diaz III",
-          "team": "NDSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5461686,
-          "player_name": "Max Iversen",
-          "team": "NDSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5117582,
-          "player_name": "Ladji Dembele",
-          "team": "WSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5144104,
-          "player_name": "Jaylen Harrell",
-          "team": "WSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5241435,
-          "player_name": "Ronnie Harrison",
-          "team": "WSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5241913,
-          "player_name": "Sebastian Akins",
-          "team": "WSU",
-          "side": "home"
-        },
-        {
-          "player_id": 5460883,
-          "player_name": "Lazerek Houston",
-          "team": "WSU",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-03",
-        "home": "2026-12-03"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401926785",
-      "game_date": "2026-12-06",
-      "away_team": "LT",
-      "home_team": "JXST",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5461588,
-          "player_name": "Iyran Francis Jr.",
-          "team": "LT",
-          "side": "away",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 33.333333333333336,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 17.05164
-        },
-        {
-          "player_id": 5313917,
-          "player_name": "Ethan Croley",
-          "team": "JXST",
-          "side": "home",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 30.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 16.19906
-        },
-        {
-          "player_id": 5176082,
-          "player_name": "Jordan Stiemke",
-          "team": "JXST",
-          "side": "home",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 20.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 12.14929
-        },
-        {
-          "player_id": 5461583,
-          "player_name": "Adam Boyd",
-          "team": "LT",
-          "side": "away",
-          "first_shot_rate": 20.0,
-          "first_basket_rate": 20.0,
-          "starts_sample": 5,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.79937
-        },
-        {
-          "player_id": 4869766,
-          "player_name": "Naas Cunningham",
-          "team": "JXST",
-          "side": "home",
-          "first_shot_rate": 20.0,
-          "first_basket_rate": 20.0,
-          "starts_sample": 5,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.79937
-        },
-        {
-          "player_id": 5461581,
-          "player_name": "Kyran Tilley",
-          "team": "LT",
-          "side": "away",
-          "first_shot_rate": 22.22222222222222,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.52582
-        },
-        {
-          "player_id": 5461585,
-          "player_name": "Braylon Wenger",
-          "team": "LT",
-          "side": "away",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.52582
-        },
-        {
-          "player_id": 5254333,
-          "player_name": "Jaylen Fenner",
-          "team": "LT",
-          "side": "away",
-          "first_shot_rate": 9.090909090909092,
-          "first_basket_rate": 9.090909090909092,
-          "starts_sample": 33,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 7.53445
-        },
-        {
-          "player_id": 4683768,
-          "player_name": "Chris Lockett Jr.",
-          "team": "JXST",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.04976
-        },
-        {
-          "player_id": 5240271,
-          "player_name": "Leon Horner",
-          "team": "JXST",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.04976
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5254333,
-          "player_name": "Jaylen Fenner",
-          "team": "LT",
-          "side": "away"
-        },
-        {
-          "player_id": 5461581,
-          "player_name": "Kyran Tilley",
-          "team": "LT",
-          "side": "away"
-        },
-        {
-          "player_id": 5461583,
-          "player_name": "Adam Boyd",
-          "team": "LT",
-          "side": "away"
-        },
-        {
-          "player_id": 5461585,
-          "player_name": "Braylon Wenger",
-          "team": "LT",
-          "side": "away"
-        },
-        {
-          "player_id": 5461588,
-          "player_name": "Iyran Francis Jr.",
-          "team": "LT",
-          "side": "away"
-        },
-        {
-          "player_id": 4683768,
-          "player_name": "Chris Lockett Jr.",
-          "team": "JXST",
-          "side": "home"
-        },
-        {
-          "player_id": 4869766,
-          "player_name": "Naas Cunningham",
-          "team": "JXST",
-          "side": "home"
-        },
-        {
-          "player_id": 5176082,
-          "player_name": "Jordan Stiemke",
-          "team": "JXST",
-          "side": "home"
-        },
-        {
-          "player_id": 5240271,
-          "player_name": "Leon Horner",
-          "team": "JXST",
-          "side": "home"
-        },
-        {
-          "player_id": 5313917,
-          "player_name": "Ethan Croley",
-          "team": "JXST",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-01"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401925833",
-      "game_date": "2026-12-06",
-      "away_team": "MVSU",
-      "home_team": "UNT",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5241608,
-          "player_name": "Je'Shawn Stevenson",
-          "team": "UNT",
-          "side": "home",
-          "first_shot_rate": 20.0,
-          "first_basket_rate": 15.0,
-          "starts_sample": 40,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 16.50681
-        },
-        {
-          "player_id": 5462522,
-          "player_name": "Gabriel Martinez",
-          "team": "MVSU",
-          "side": "away",
-          "first_shot_rate": 14.285714285714286,
-          "first_basket_rate": 14.285714285714286,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.87127
-        },
-        {
-          "player_id": 5183293,
-          "player_name": "Cash Chavis",
-          "team": "UNT",
-          "side": "home",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 12.41114
-        },
-        {
-          "player_id": 5458682,
-          "player_name": "Ousmane Ndour",
-          "team": "UNT",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 12.41114
-        },
-        {
-          "player_id": 5312305,
-          "player_name": "Tory James Jr.",
-          "team": "MVSU",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 4,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.42184
-        },
-        {
-          "player_id": 5462512,
-          "player_name": "Eli Pippins",
-          "team": "MVSU",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 4,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.42184
-        },
-        {
-          "player_id": 5241610,
-          "player_name": "Reece Robinson",
-          "team": "UNT",
-          "side": "home",
-          "first_shot_rate": 5.128205128205129,
-          "first_basket_rate": 5.128205128205129,
-          "starts_sample": 39,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 7.21872
-        },
-        {
-          "player_id": 5462515,
-          "player_name": "Tymias Williams",
-          "team": "MVSU",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.93563
-        },
-        {
-          "player_id": 5462516,
-          "player_name": "Caleb Cameron",
-          "team": "MVSU",
-          "side": "away",
-          "first_shot_rate": 14.285714285714286,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.93563
-        },
-        {
-          "player_id": 5239836,
-          "player_name": "Amar Amkou",
-          "team": "UNT",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 6.55032
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5312305,
-          "player_name": "Tory James Jr.",
-          "team": "MVSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5462512,
-          "player_name": "Eli Pippins",
-          "team": "MVSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5462515,
-          "player_name": "Tymias Williams",
-          "team": "MVSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5462516,
-          "player_name": "Caleb Cameron",
-          "team": "MVSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5462522,
-          "player_name": "Gabriel Martinez",
-          "team": "MVSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5183293,
-          "player_name": "Cash Chavis",
-          "team": "UNT",
-          "side": "home"
-        },
-        {
-          "player_id": 5239836,
-          "player_name": "Amar Amkou",
-          "team": "UNT",
-          "side": "home"
-        },
-        {
-          "player_id": 5241608,
-          "player_name": "Je'Shawn Stevenson",
-          "team": "UNT",
-          "side": "home"
-        },
-        {
-          "player_id": 5241610,
-          "player_name": "Reece Robinson",
-          "team": "UNT",
-          "side": "home"
-        },
-        {
-          "player_id": 5458682,
-          "player_name": "Ousmane Ndour",
-          "team": "UNT",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-01",
-        "home": "2026-12-04"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401922050",
-      "game_date": "2026-12-06",
-      "away_team": "LONG",
-      "home_team": "JMU",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5313634,
-          "player_name": "MJ Williams",
-          "team": "LONG",
-          "side": "away",
-          "first_shot_rate": 20.0,
-          "first_basket_rate": 50.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 26.46259
-        },
-        {
-          "player_id": 5142584,
-          "player_name": "Adrian Myers",
-          "team": "JMU",
-          "side": "home",
-          "first_shot_rate": 11.11111111111111,
-          "first_basket_rate": 22.22222222222222,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.92768
-        },
-        {
-          "player_id": 5175669,
-          "player_name": "Jaylen Benard",
-          "team": "LONG",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 20.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.23129
-        },
-        {
-          "player_id": 5311833,
-          "player_name": "Brandon Lee",
-          "team": "JMU",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 12.5,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.80096
-        },
-        {
-          "player_id": 5106039,
-          "player_name": "Alphonzo Billups III",
-          "team": "LONG",
-          "side": "away",
-          "first_shot_rate": 7.407407407407407,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 27,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.53607
-        },
-        {
-          "player_id": 5101650,
-          "player_name": "K.J. Windham",
-          "team": "JMU",
-          "side": "home",
-          "first_shot_rate": 22.22222222222222,
-          "first_basket_rate": 11.11111111111111,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.28512
-        },
-        {
-          "player_id": 5313096,
-          "player_name": "Preston Fowler",
-          "team": "JMU",
-          "side": "home",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 4.3478260869565215,
-          "starts_sample": 23,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 5.34598
-        },
-        {
-          "player_id": 5142610,
-          "player_name": "Garrett Sundra",
-          "team": "JMU",
-          "side": "home",
-          "first_shot_rate": 22.22222222222222,
-          "first_basket_rate": 0.0,
-          "starts_sample": 9,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.64256
-        },
-        {
-          "player_id": 5311860,
-          "player_name": "Lazar Milosevic",
-          "team": "LONG",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.41043
-        },
-        {
-          "player_id": 5313508,
-          "player_name": "Elijah Kelly",
-          "team": "LONG",
-          "side": "away",
-          "first_shot_rate": 5.2631578947368425,
-          "first_basket_rate": 0.0,
-          "starts_sample": 19,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 3.04168
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5106039,
-          "player_name": "Alphonzo Billups III",
-          "team": "LONG",
-          "side": "away"
-        },
-        {
-          "player_id": 5175669,
-          "player_name": "Jaylen Benard",
-          "team": "LONG",
-          "side": "away"
-        },
-        {
-          "player_id": 5311860,
-          "player_name": "Lazar Milosevic",
-          "team": "LONG",
-          "side": "away"
-        },
-        {
-          "player_id": 5313508,
-          "player_name": "Elijah Kelly",
-          "team": "LONG",
-          "side": "away"
-        },
-        {
-          "player_id": 5313634,
-          "player_name": "MJ Williams",
-          "team": "LONG",
-          "side": "away"
-        },
-        {
-          "player_id": 5101650,
-          "player_name": "K.J. Windham",
-          "team": "JMU",
-          "side": "home"
-        },
-        {
-          "player_id": 5142584,
-          "player_name": "Adrian Myers",
-          "team": "JMU",
-          "side": "home"
-        },
-        {
-          "player_id": 5142610,
-          "player_name": "Garrett Sundra",
-          "team": "JMU",
-          "side": "home"
-        },
-        {
-          "player_id": 5311833,
-          "player_name": "Brandon Lee",
-          "team": "JMU",
-          "side": "home"
-        },
-        {
-          "player_id": 5313096,
-          "player_name": "Preston Fowler",
-          "team": "JMU",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-03"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401920812",
-      "game_date": "2026-12-06",
-      "away_team": "UAPB",
-      "home_team": "TA&M",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 5177353,
-          "player_name": "Creed Williamson",
-          "team": "UAPB",
-          "side": "away"
-        },
-        {
-          "player_id": 5240267,
-          "player_name": "CJ Smith",
-          "team": "UAPB",
-          "side": "away"
-        },
-        {
-          "player_id": 5243345,
-          "player_name": "Jalen Tatum",
-          "team": "UAPB",
-          "side": "away"
-        },
-        {
-          "player_id": 5313436,
-          "player_name": "Jai'chaunn Hayes",
-          "team": "UAPB",
-          "side": "away"
-        },
-        {
-          "player_id": 5322027,
-          "player_name": "Elijah Hernandez",
-          "team": "UAPB",
-          "side": "away"
-        },
-        {
-          "player_id": 4683146,
-          "player_name": "Zach Clemence",
-          "team": "TA&M",
-          "side": "home"
-        },
-        {
-          "player_id": 4683779,
-          "player_name": "Mackenzie Mgbako",
-          "team": "TA&M",
-          "side": "home"
-        },
-        {
-          "player_id": 5037874,
-          "player_name": "Jalen Shelley",
-          "team": "TA&M",
-          "side": "home"
-        },
-        {
-          "player_id": 5105624,
-          "player_name": "Jordan Pope",
-          "team": "TA&M",
-          "side": "home"
-        },
-        {
-          "player_id": 5106275,
-          "player_name": "PJ Haggerty",
-          "team": "TA&M",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-02"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401920800",
-      "game_date": "2026-12-06",
-      "away_team": "EKU",
-      "home_team": "AUB",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 4895779,
-          "player_name": "Austin Ball",
-          "team": "EKU",
-          "side": "away"
-        },
-        {
-          "player_id": 5239657,
-          "player_name": "Damone King",
-          "team": "EKU",
-          "side": "away"
-        },
-        {
-          "player_id": 5239788,
-          "player_name": "Yvens Paul",
-          "team": "EKU",
-          "side": "away"
-        },
-        {
-          "player_id": 5313328,
-          "player_name": "Omer Hamama",
-          "team": "EKU",
-          "side": "away"
-        },
-        {
-          "player_id": 5461522,
-          "player_name": "Josh Lowe",
-          "team": "EKU",
-          "side": "away"
-        },
-        {
-          "player_id": 4873089,
-          "player_name": "Tahaad Pettiford",
-          "team": "AUB",
-          "side": "home"
-        },
-        {
-          "player_id": 5176314,
-          "player_name": "Kevin Overton",
-          "team": "AUB",
-          "side": "home"
-        },
-        {
-          "player_id": 5176732,
-          "player_name": "Thomas Dowd",
-          "team": "AUB",
-          "side": "home"
-        },
-        {
-          "player_id": 5313206,
-          "player_name": "Adam Olsen",
-          "team": "AUB",
-          "side": "home"
-        },
-        {
-          "player_id": 5345015,
-          "player_name": "Narcisse Ngoy",
-          "team": "AUB",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-01"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401920311",
-      "game_date": "2026-12-06",
-      "away_team": "MUR",
-      "home_team": "GT",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 5176311,
-          "player_name": "Brigham Rogers",
-          "team": "MUR",
-          "side": "away"
-        },
-        {
-          "player_id": 5313870,
-          "player_name": "Lachlan Crate",
-          "team": "MUR",
-          "side": "away"
-        },
-        {
-          "player_id": 5313872,
-          "player_name": "Brayden Shorter",
-          "team": "MUR",
-          "side": "away"
-        },
-        {
-          "player_id": 5313873,
-          "player_name": "Roman Domon",
-          "team": "MUR",
-          "side": "away"
-        },
-        {
-          "player_id": 5460757,
-          "player_name": "Talis Soulhac",
-          "team": "MUR",
-          "side": "away"
-        },
-        {
-          "player_id": 5105607,
-          "player_name": "Kam Craft",
-          "team": "GT",
-          "side": "home"
-        },
-        {
-          "player_id": 5106449,
-          "player_name": "Jackson Fields",
-          "team": "GT",
-          "side": "home"
-        },
-        {
-          "player_id": 5144115,
-          "player_name": "Tylis Jordan",
-          "team": "GT",
-          "side": "home"
-        },
-        {
-          "player_id": 5172343,
-          "player_name": "Cole Kirouac",
-          "team": "GT",
-          "side": "home"
-        },
-        {
-          "player_id": 5176315,
-          "player_name": "Colby Garland",
-          "team": "GT",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-02"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401917561",
-      "game_date": "2026-12-06",
-      "away_team": "PAC",
-      "home_team": "STAN",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5107878,
-          "player_name": "CJ Jones",
-          "team": "PAC",
-          "side": "away",
-          "first_shot_rate": 28.571428571428573,
-          "first_basket_rate": 28.571428571428573,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 15.56442
-        },
-        {
-          "player_id": 5313563,
-          "player_name": "Adriel Nyorha",
-          "team": "PAC",
-          "side": "away",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 20.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.22976
-        },
-        {
-          "player_id": 5164370,
-          "player_name": "Evan Stinson",
-          "team": "STAN",
-          "side": "home",
-          "first_shot_rate": 16.666666666666668,
-          "first_basket_rate": 16.666666666666668,
-          "starts_sample": 6,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 11.0248
-        },
-        {
-          "player_id": 5241338,
-          "player_name": "Austin Maurer",
-          "team": "STAN",
-          "side": "home",
-          "first_shot_rate": 28.571428571428573,
-          "first_basket_rate": 14.285714285714286,
-          "starts_sample": 7,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 10.37628
-        },
-        {
-          "player_id": 5292604,
-          "player_name": "Aziz Olajuwon",
-          "team": "STAN",
-          "side": "home",
-          "first_shot_rate": 25.0,
-          "first_basket_rate": 12.5,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 9.79982
-        },
-        {
-          "player_id": 5101832,
-          "player_name": "Jaion Pitt",
-          "team": "PAC",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 10.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.81984
-        },
-        {
-          "player_id": 5241002,
-          "player_name": "Gavin Ripp",
-          "team": "PAC",
-          "side": "away",
-          "first_shot_rate": 20.0,
-          "first_basket_rate": 10.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.81984
-        },
-        {
-          "player_id": 5107174,
-          "player_name": "Nick Townsend",
-          "team": "STAN",
-          "side": "home",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 10.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.81984
-        },
-        {
-          "player_id": 5210397,
-          "player_name": "Julius Price",
-          "team": "STAN",
-          "side": "home",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 10.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.81984
-        },
-        {
-          "player_id": 5177116,
-          "player_name": "Jaden Winston",
-          "team": "PAC",
-          "side": "away",
-          "first_shot_rate": 10.0,
-          "first_basket_rate": 0.0,
-          "starts_sample": 10,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 4.40992
-        }
-      ],
-      "projected_starters": [
-        {
-          "player_id": 5101832,
-          "player_name": "Jaion Pitt",
-          "team": "PAC",
-          "side": "away"
-        },
-        {
-          "player_id": 5107878,
-          "player_name": "CJ Jones",
-          "team": "PAC",
-          "side": "away"
-        },
-        {
-          "player_id": 5177116,
-          "player_name": "Jaden Winston",
-          "team": "PAC",
-          "side": "away"
-        },
-        {
-          "player_id": 5241002,
-          "player_name": "Gavin Ripp",
-          "team": "PAC",
-          "side": "away"
-        },
-        {
-          "player_id": 5313563,
-          "player_name": "Adriel Nyorha",
-          "team": "PAC",
-          "side": "away"
-        },
-        {
-          "player_id": 5107174,
-          "player_name": "Nick Townsend",
-          "team": "STAN",
-          "side": "home"
-        },
-        {
-          "player_id": 5164370,
-          "player_name": "Evan Stinson",
-          "team": "STAN",
-          "side": "home"
-        },
-        {
-          "player_id": 5210397,
-          "player_name": "Julius Price",
-          "team": "STAN",
-          "side": "home"
-        },
-        {
-          "player_id": 5241338,
-          "player_name": "Austin Maurer",
-          "team": "STAN",
-          "side": "home"
-        },
-        {
-          "player_id": 5292604,
-          "player_name": "Aziz Olajuwon",
-          "team": "STAN",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-02"
-      },
-      "other_player_probability": 0.31566,
-      "reason": null
-    },
-    {
-      "game_id": "401909791",
-      "game_date": "2026-12-06",
-      "away_team": "KU",
-      "home_team": "MIZ",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 4897438,
-          "player_name": "Trey Kaufman-Renn",
-          "team": "KU",
-          "side": "away"
-        },
-        {
-          "player_id": 5060685,
-          "player_name": "Keanu Dawes",
-          "team": "KU",
-          "side": "away"
-        },
-        {
-          "player_id": 5105643,
-          "player_name": "Tre White",
-          "team": "KU",
-          "side": "away"
-        },
-        {
-          "player_id": 5144479,
-          "player_name": "Taylen Kinney",
-          "team": "KU",
-          "side": "away"
-        },
-        {
-          "player_id": 5314225,
-          "player_name": "Leroy Blyden Jr.",
-          "team": "KU",
-          "side": "away"
-        },
-        {
-          "player_id": 4433285,
-          "player_name": "Mark Mitchell Jr.",
-          "team": "MIZ",
-          "side": "home"
-        },
-        {
-          "player_id": 5037881,
-          "player_name": "Trent Pierce",
-          "team": "MIZ",
-          "side": "home"
-        },
-        {
-          "player_id": 5041958,
-          "player_name": "Bryson Tiller",
-          "team": "MIZ",
-          "side": "home"
-        },
-        {
-          "player_id": 5142715,
-          "player_name": "Jason Crowe Jr.",
-          "team": "MIZ",
-          "side": "home"
-        },
-        {
-          "player_id": 5144572,
-          "player_name": "Toni Bryant",
-          "team": "MIZ",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-01",
-        "home": "2026-12-01"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401929037",
-      "game_date": "2026-12-06",
-      "away_team": "MEC",
-      "home_team": "NHVN",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [],
-      "lineup_sources": {
-        "home": "2026-12-04"
-      },
-      "reason": "No complete recent starting lineup could be verified against current rosters and reported injuries."
-    },
-    {
-      "game_id": "401917907",
-      "game_date": "2026-12-06",
-      "away_team": "LIFE",
-      "home_team": "WGA",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 5248104,
-          "player_name": "Tanner Pate",
-          "team": "LIFE",
-          "side": "away"
-        },
-        {
-          "player_id": 5322323,
-          "player_name": "Triston Conger",
-          "team": "LIFE",
-          "side": "away"
-        },
-        {
-          "player_id": 5466747,
-          "player_name": "J.R. Watson",
-          "team": "LIFE",
-          "side": "away"
-        },
-        {
-          "player_id": 5466748,
-          "player_name": "Sergio Corta",
-          "team": "LIFE",
-          "side": "away"
-        },
-        {
-          "player_id": 5466752,
-          "player_name": "Maurice Wright",
-          "team": "LIFE",
-          "side": "away"
-        },
-        {
-          "player_id": 5239886,
-          "player_name": "Micah Smith",
-          "team": "WGA",
-          "side": "home"
-        },
-        {
-          "player_id": 5240033,
-          "player_name": "Kenneth Chime",
-          "team": "WGA",
-          "side": "home"
-        },
-        {
-          "player_id": 5241000,
-          "player_name": "Chas Lewless",
-          "team": "WGA",
-          "side": "home"
-        },
-        {
-          "player_id": 5243093,
-          "player_name": "Justin Redmond",
-          "team": "WGA",
-          "side": "home"
-        },
-        {
-          "player_id": 5460814,
-          "player_name": "Aleix Sempere",
-          "team": "WGA",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-11-17",
-        "home": "2026-12-01"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401906855",
-      "game_date": "2026-12-06",
-      "away_team": "NCSU",
-      "home_team": "TENN",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 4684799,
-          "player_name": "Ven-Allen Lubin",
-          "team": "NCSU",
-          "side": "away"
-        },
-        {
-          "player_id": 4873151,
-          "player_name": "Paul McNeil Jr.",
-          "team": "NCSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5101858,
-          "player_name": "Zymicah Wilkins",
-          "team": "NCSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5176359,
-          "player_name": "Christian Hammond",
-          "team": "NCSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5236222,
-          "player_name": "Preston Edmead",
-          "team": "NCSU",
-          "side": "away"
-        },
-        {
-          "player_id": 5060712,
-          "player_name": "Terrence Hill Jr.",
-          "team": "TENN",
-          "side": "home"
-        },
-        {
-          "player_id": 5142609,
-          "player_name": "Juke Harris",
-          "team": "TENN",
-          "side": "home"
-        },
-        {
-          "player_id": 5142710,
-          "player_name": "DeWayne Brown II",
-          "team": "TENN",
-          "side": "home"
-        },
-        {
-          "player_id": 5174609,
-          "player_name": "Miles Rubin",
-          "team": "TENN",
-          "side": "home"
-        },
-        {
-          "player_id": 5312258,
-          "player_name": "Jalen Haralson",
-          "team": "TENN",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-01",
-        "home": "2026-12-01"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401925868",
-      "game_date": "2026-12-06",
-      "away_team": "TLSA",
-      "home_team": "MOST",
-      "status": "unavailable",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [],
-      "projected_starters": [
-        {
-          "player_id": 4711262,
-          "player_name": "Jeremiah Johnson",
-          "team": "TLSA",
-          "side": "away"
-        },
-        {
-          "player_id": 5176734,
-          "player_name": "Myles Rigsby",
-          "team": "TLSA",
-          "side": "away"
-        },
-        {
-          "player_id": 5176765,
-          "player_name": "Chris Loofe",
-          "team": "TLSA",
-          "side": "away"
-        },
-        {
-          "player_id": 5239618,
-          "player_name": "Macon Emory",
-          "team": "TLSA",
-          "side": "away"
-        },
-        {
-          "player_id": 5254171,
-          "player_name": "Jaylen Lawal",
-          "team": "TLSA",
-          "side": "away"
-        },
-        {
-          "player_id": 5311837,
-          "player_name": "Andrej Acimovic",
-          "team": "MOST",
-          "side": "home"
-        },
-        {
-          "player_id": 5313695,
-          "player_name": "Melakih Cunningham",
-          "team": "MOST",
-          "side": "home"
-        },
-        {
-          "player_id": 5460061,
-          "player_name": "Kevin Stubblefield Jr.",
-          "team": "MOST",
-          "side": "home"
-        },
-        {
-          "player_id": 5460063,
-          "player_name": "Dylan Rowe",
-          "team": "MOST",
-          "side": "home"
-        },
-        {
-          "player_id": 5460064,
-          "player_name": "Ngundeng Ruey",
-          "team": "MOST",
-          "side": "home"
-        }
-      ],
-      "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-03"
-      },
-      "reason": "Projected lineups available; insufficient verified opening-field-goal history."
-    },
-    {
-      "game_id": "401918059",
-      "game_date": "2026-12-06",
-      "away_team": "VAN",
-      "home_team": "CAL",
-      "status": "estimated",
-      "lineup_status": "projected",
-      "history_games": 7920,
-      "players": [
-        {
-          "player_id": 5061606,
-          "player_name": "Sammie Yeanay",
-          "team": "CAL",
-          "side": "home",
-          "first_shot_rate": 12.5,
-          "first_basket_rate": 37.5,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 17.34988
-        },
-        {
-          "player_id": 5142622,
-          "player_name": "Jake Wilkins",
-          "team": "CAL",
-          "side": "home",
-          "first_shot_rate": 25.0,
-          "first_basket_rate": 37.5,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 17.34988
-        },
-        {
-          "player_id": 5187600,
-          "player_name": "Tyler Tanner",
-          "team": "VAN",
-          "side": "away",
-          "first_shot_rate": 17.073170731707318,
-          "first_basket_rate": 19.51219512195122,
-          "starts_sample": 41,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.77785
-        },
-        {
-          "player_id": 5313054,
-          "player_name": "Ace Glass",
-          "team": "VAN",
-          "side": "away",
-          "first_shot_rate": 0.0,
-          "first_basket_rate": 25.0,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 13.01241
-        },
-        {
-          "player_id": 5095154,
-          "player_name": "Sebastian Williams-Adams",
-          "team": "VAN",
-          "side": "away",
-          "first_shot_rate": 12.5,
-          "first_basket_rate": 12.5,
-          "starts_sample": 8,
-          "lineup_status": "projected",
-          "estimate_source": "historical opening field goals",
-          "probability": 8.67494
-        },
-        {
-          "player_id": 4711402,
-          "player_name": "Jordan Ross",
-          "team": "CAL",
+          "player_id": 5313225,
+          "player_name": "Christian King",
+          "team": "MTST",
           "side": "home",
           "first_shot_rate": 12.5,
           "first_basket_rate": 12.5,
-          "starts_sample": 8,
+          "starts_sample": 24,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 8.67494
+          "probability": 12.52332
         },
         {
-          "player_id": 4683672,
-          "player_name": "Lee Dort",
-          "team": "CAL",
+          "player_id": 5107844,
+          "player_name": "Jed Miller",
+          "team": "MTST",
           "side": "home",
-          "first_shot_rate": 3.5714285714285716,
-          "first_basket_rate": 7.142857142857143,
-          "starts_sample": 28,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 10.526315789473685,
+          "starts_sample": 38,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 6.16377
+          "probability": 11.08835
         },
         {
-          "player_id": 5164560,
-          "player_name": "Semetri Carr",
-          "team": "CAL",
-          "side": "home",
-          "first_shot_rate": 33.333333333333336,
+          "player_id": 5464982,
+          "player_name": "Jacob Winkelman",
+          "team": "WCBC",
+          "side": "away",
+          "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 3,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 6.00573
+          "probability": 8.18832
         },
         {
-          "player_id": 5174982,
-          "player_name": "Berke Buyuktuncel",
-          "team": "VAN",
+          "player_id": 5464984,
+          "player_name": "Aaron Blake",
+          "team": "WCBC",
           "side": "away",
-          "first_shot_rate": 12.5,
+          "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 8,
+          "starts_sample": 3,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 4.33747
+          "probability": 8.18832
         },
         {
-          "player_id": 5311759,
-          "player_name": "Chandler Bing",
-          "team": "VAN",
+          "player_id": 5464986,
+          "player_name": "AmenEL Tadasse",
+          "team": "WCBC",
           "side": "away",
-          "first_shot_rate": 12.5,
+          "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
-          "starts_sample": 8,
+          "starts_sample": 3,
           "lineup_status": "projected",
           "estimate_source": "historical opening field goals",
-          "probability": 4.33747
+          "probability": 8.18832
+        },
+        {
+          "player_id": 5464987,
+          "player_name": "Cayden Penha",
+          "team": "WCBC",
+          "side": "away",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 3,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 8.18832
+        },
+        {
+          "player_id": 5320753,
+          "player_name": "Isaias Salgado",
+          "team": "WCBC",
+          "side": "away",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 4,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 7.60344
+        },
+        {
+          "player_id": 5061605,
+          "player_name": "Jaden Steppe",
+          "team": "MTST",
+          "side": "home",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 9,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 5.60254
         }
       ],
       "projected_starters": [
         {
-          "player_id": 5095154,
-          "player_name": "Sebastian Williams-Adams",
-          "team": "VAN",
+          "player_id": 5320753,
+          "player_name": "Isaias Salgado",
+          "team": "WCBC",
           "side": "away"
         },
         {
-          "player_id": 5174982,
-          "player_name": "Berke Buyuktuncel",
-          "team": "VAN",
+          "player_id": 5464982,
+          "player_name": "Jacob Winkelman",
+          "team": "WCBC",
           "side": "away"
         },
         {
-          "player_id": 5187600,
-          "player_name": "Tyler Tanner",
-          "team": "VAN",
+          "player_id": 5464984,
+          "player_name": "Aaron Blake",
+          "team": "WCBC",
           "side": "away"
         },
         {
-          "player_id": 5311759,
-          "player_name": "Chandler Bing",
-          "team": "VAN",
+          "player_id": 5464986,
+          "player_name": "AmenEL Tadasse",
+          "team": "WCBC",
           "side": "away"
         },
         {
-          "player_id": 5313054,
-          "player_name": "Ace Glass",
-          "team": "VAN",
+          "player_id": 5464987,
+          "player_name": "Cayden Penha",
+          "team": "WCBC",
           "side": "away"
         },
         {
-          "player_id": 4683672,
-          "player_name": "Lee Dort",
-          "team": "CAL",
+          "player_id": 5061605,
+          "player_name": "Jaden Steppe",
+          "team": "MTST",
           "side": "home"
         },
         {
-          "player_id": 4711402,
-          "player_name": "Jordan Ross",
-          "team": "CAL",
+          "player_id": 5107844,
+          "player_name": "Jed Miller",
+          "team": "MTST",
           "side": "home"
         },
         {
-          "player_id": 5061606,
-          "player_name": "Sammie Yeanay",
-          "team": "CAL",
+          "player_id": 5241290,
+          "player_name": "Jeremiah Davis",
+          "team": "MTST",
           "side": "home"
         },
         {
-          "player_id": 5142622,
-          "player_name": "Jake Wilkins",
-          "team": "CAL",
+          "player_id": 5313224,
+          "player_name": "Cavin Holden",
+          "team": "MTST",
           "side": "home"
         },
         {
-          "player_id": 5164560,
-          "player_name": "Semetri Carr",
-          "team": "CAL",
+          "player_id": 5313225,
+          "player_name": "Christian King",
+          "team": "MTST",
           "side": "home"
         }
       ],
       "lineup_sources": {
-        "away": "2026-12-02",
-        "home": "2026-12-02"
+        "away": "2026-11-20",
+        "home": "2026-12-05"
       },
-      "other_player_probability": 0.31566,
+      "other_player_probability": 0.32651,
+      "reason": null
+    },
+    {
+      "game_id": "401906810",
+      "game_date": "2026-12-07",
+      "away_team": "ALST",
+      "home_team": "OU",
+      "status": "estimated",
+      "lineup_status": "projected",
+      "history_games": 7963,
+      "players": [
+        {
+          "player_id": 5106285,
+          "player_name": "Pop Isaacs",
+          "team": "OU",
+          "side": "home",
+          "first_shot_rate": 55.55555555555556,
+          "first_basket_rate": 55.55555555555556,
+          "starts_sample": 9,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 28.98601
+        },
+        {
+          "player_id": 5108892,
+          "player_name": "Trey Miller",
+          "team": "ALST",
+          "side": "away",
+          "first_shot_rate": 50.0,
+          "first_basket_rate": 25.0,
+          "starts_sample": 4,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 13.11272
+        },
+        {
+          "player_id": 5314773,
+          "player_name": "Mike James",
+          "team": "ALST",
+          "side": "away",
+          "first_shot_rate": 20.0,
+          "first_basket_rate": 20.0,
+          "starts_sample": 5,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 12.23854
+        },
+        {
+          "player_id": 5174633,
+          "player_name": "Xzayvier Brown",
+          "team": "OU",
+          "side": "home",
+          "first_shot_rate": 6.666666666666667,
+          "first_basket_rate": 8.88888888888889,
+          "starts_sample": 45,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 8.34446
+        },
+        {
+          "player_id": 5105485,
+          "player_name": "Isaiah Barganier",
+          "team": "ALST",
+          "side": "away",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 3,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 7.0607
+        },
+        {
+          "player_id": 5095155,
+          "player_name": "Derrion Reid",
+          "team": "OU",
+          "side": "home",
+          "first_shot_rate": 2.1739130434782608,
+          "first_basket_rate": 6.521739130434782,
+          "starts_sample": 46,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 6.55636
+        },
+        {
+          "player_id": 5101844,
+          "player_name": "Kai Rogers",
+          "team": "OU",
+          "side": "home",
+          "first_shot_rate": 20.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 5,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 6.11927
+        },
+        {
+          "player_id": 5105552,
+          "player_name": "B.J. Edwards",
+          "team": "OU",
+          "side": "home",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 5,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 6.11927
+        },
+        {
+          "player_id": 5114198,
+          "player_name": "Damarion Bonds",
+          "team": "ALST",
+          "side": "away",
+          "first_shot_rate": 16.666666666666668,
+          "first_basket_rate": 0.0,
+          "starts_sample": 6,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 5.73681
+        },
+        {
+          "player_id": 5461684,
+          "player_name": "Terrance Hampton",
+          "team": "ALST",
+          "side": "away",
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 7,
+          "lineup_status": "projected",
+          "estimate_source": "historical opening field goals",
+          "probability": 5.39936
+        }
+      ],
+      "projected_starters": [
+        {
+          "player_id": 5105485,
+          "player_name": "Isaiah Barganier",
+          "team": "ALST",
+          "side": "away"
+        },
+        {
+          "player_id": 5108892,
+          "player_name": "Trey Miller",
+          "team": "ALST",
+          "side": "away"
+        },
+        {
+          "player_id": 5114198,
+          "player_name": "Damarion Bonds",
+          "team": "ALST",
+          "side": "away"
+        },
+        {
+          "player_id": 5314773,
+          "player_name": "Mike James",
+          "team": "ALST",
+          "side": "away"
+        },
+        {
+          "player_id": 5461684,
+          "player_name": "Terrance Hampton",
+          "team": "ALST",
+          "side": "away"
+        },
+        {
+          "player_id": 5095155,
+          "player_name": "Derrion Reid",
+          "team": "OU",
+          "side": "home"
+        },
+        {
+          "player_id": 5101844,
+          "player_name": "Kai Rogers",
+          "team": "OU",
+          "side": "home"
+        },
+        {
+          "player_id": 5105552,
+          "player_name": "B.J. Edwards",
+          "team": "OU",
+          "side": "home"
+        },
+        {
+          "player_id": 5106285,
+          "player_name": "Pop Isaacs",
+          "team": "OU",
+          "side": "home"
+        },
+        {
+          "player_id": 5174633,
+          "player_name": "Xzayvier Brown",
+          "team": "OU",
+          "side": "home"
+        }
+      ],
+      "lineup_sources": {
+        "away": "2026-11-29",
+        "home": "2026-12-05"
+      },
+      "other_player_probability": 0.32651,
       "reason": null
     }
   ],
