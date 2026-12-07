@@ -1,5 +1,6 @@
 "use client";
 import { MostConfidentBet, normalOutcomeProbability } from "@/components/projections/MostConfidentBet";
+import { noVigMoneyline, nonPushPointLine, validAmerican } from "@/components/ncaa/marketMath";
 
 
 import { useEffect, useMemo, useState } from "react";
@@ -706,6 +707,7 @@ function MoneylineCard({
   homeOdds,
   awayMarketProbability,
   homeMarketProbability,
+  allowPick = true,
   awayModelProbability,
   homeModelProbability,
   sportsbook,
@@ -717,6 +719,7 @@ function MoneylineCard({
   homeOdds: number | null;
   awayMarketProbability: number | null;
   homeMarketProbability: number | null;
+  allowPick?: boolean;
   awayModelProbability: number | null;
   homeModelProbability: number | null;
   sportsbook: string;
@@ -751,7 +754,8 @@ function MoneylineCard({
   // Alpha's moneyline pick is the team the MODEL predicts to win.
   // Sportsbook odds and probability edge are displayed for context only;
   // they do not determine Alpha's selection.
-  if (awayModel !== null && homeModel !== null) {
+  if (!allowPick && validAmerican(awayOdds) && validAmerican(homeOdds)) pick = "PASS";
+  if (allowPick && awayModel !== null && homeModel !== null && validAmerican(awayOdds) && validAmerican(homeOdds)) {
     if (Math.abs(awayModel - homeModel) < 0.0001) {
       pick = "PASS";
     } else if (awayModel > homeModel) {
@@ -839,11 +843,11 @@ export default function CollegeFootballProjectionsPage() {
   const [games, setGames] = useState<NFLGame[]>([]);
   const [projections, setProjections] = useState<ProjectionGame[]>([]);
   const [markets, setMarkets] = useState<MarketGame[]>([]);
-  const [periodMarkets, setPeriodMarkets] = useState<Array<{game_id?:string|number;away_team?:string;home_team?:string;periods?:Record<string,{moneyline?:{away?:number;home?:number};spread?:{away_line?:number;home_line?:number;away_odds?:number;home_odds?:number};total?:{line?:number};team_totals?:{away?:number;home?:number}}>}>>([]);
+  const [periodMarkets, setPeriodMarkets] = useState<Array<{game_id?:string|number;away_team?:string;home_team?:string;periods?:Record<string,{moneyline?:{away?:number;home?:number};spread?:{away_line?:number;home_line?:number;away_odds?:number;home_odds?:number};total?:{line?:number;over_odds?:number;under_odds?:number};team_totals?:{away?:number;home?:number}}>}>>([]);
   const [teams, setTeams] = useState<NFLTeam[]>([]);
   const [selectedGameId, setSelectedGameId] = useState("");
   const [projectionPeriod, setProjectionPeriod] = useState("Full Game");
-  const [periodGames, setPeriodGames] = useState<Array<{game_id:string|number;away:string;home:string;periods:Record<string,{away_points:number|null;home_points:number|null;away_win_probability?:number|null;home_win_probability?:number|null;sample_games:number}>}>>([]);
+  const [periodGames, setPeriodGames] = useState<Array<{game_id:string|number;away:string;home:string;periods:Record<string,{away_points:number|null;home_points:number|null;away_win_probability?:number|null;home_win_probability?:number|null;sample_games:number;margin_sd?:number;total_sd?:number;validation_samples?:number}>}>>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -1058,13 +1062,7 @@ export default function CollegeFootballProjectionsPage() {
   const awayMoneyline = num(selectedMarket?.moneyline?.away);
   const homeMoneyline = num(selectedMarket?.moneyline?.home);
 
-  const awayMarketProbability =
-    num(selectedMarket?.moneyline?.away_no_vig_probability) ??
-    num(selectedMarket?.moneyline?.away_implied_probability);
-
-  const homeMarketProbability =
-    num(selectedMarket?.moneyline?.home_no_vig_probability) ??
-    num(selectedMarket?.moneyline?.home_implied_probability);
+  const fullMarketProbability = noVigMoneyline(awayMoneyline, homeMoneyline);
 
   const periodGame = periodGames.find(g => String(g.game_id) === selectedGameId) || periodGames.find(g => sameTeam(g.away, away) && sameTeam(g.home, home));
   const periodStats = periodGame?.periods?.[projectionPeriod];
@@ -1084,7 +1082,6 @@ export default function CollegeFootballProjectionsPage() {
   const periodSpread = periodMarket?.spread;
   const periodTotal = periodMarket?.total;
   const periodTeamTotals = periodMarket?.team_totals;
-  const impliedOdds = (price: number | null): number | null => price === null || price === 0 ? null : price > 0 ? 100 / (100 + price) : -price / (100 - price);
   const shownTotalLine = isPeriod ? num(periodTotal?.line) : totalLine;
   const shownAwayTeamTotal = isPeriod ? num(periodTeamTotals?.away) : awayTeamTotal;
   const shownHomeTeamTotal = isPeriod ? num(periodTeamTotals?.home) : homeTeamTotal;
@@ -1092,8 +1089,18 @@ export default function CollegeFootballProjectionsPage() {
   const shownHomeSpread = isPeriod ? num(periodSpread?.home_line) : homeSpread;
   const shownAwayMoneyline = isPeriod ? num(periodMoneyline?.away) : awayMoneyline;
   const shownHomeMoneyline = isPeriod ? num(periodMoneyline?.home) : homeMoneyline;
-  const shownAwayMarketProbability = isPeriod ? impliedOdds(num(periodMoneyline?.away)) : awayMarketProbability;
-  const shownHomeMarketProbability = isPeriod ? impliedOdds(num(periodMoneyline?.home)) : homeMarketProbability;
+  const shownMarketProbability = isPeriod ? noVigMoneyline(shownAwayMoneyline, shownHomeMoneyline) : fullMarketProbability;
+  const shownAwayMarketProbability = shownMarketProbability?.away ?? null;
+  const shownHomeMarketProbability = shownMarketProbability?.home ?? null;
+  const shownAwaySpreadPrice = isPeriod ? num(periodSpread?.away_odds) : awaySpreadPrice;
+  const shownHomeSpreadPrice = isPeriod ? num(periodSpread?.home_odds) : homeSpreadPrice;
+  const shownOverPrice = isPeriod ? num(periodTotal?.over_odds) : num(selectedMarket?.game_total_prices?.over);
+  const shownUnderPrice = isPeriod ? num(periodTotal?.under_odds) : num(selectedMarket?.game_total_prices?.under);
+  const shownMarginSd = isPeriod ? periodStats?.margin_sd : selectedProjection?.margin_sd;
+  const shownTotalSd = isPeriod ? periodStats?.total_sd : selectedProjection?.total_sd;
+  const validatedPeriod = !isPeriod || (periodStats?.validation_samples ?? 0) >= 50;
+  const eligibleSpread = (line: number | null, price: number | null) => validatedPeriod && validAmerican(price) && (!isPeriod || nonPushPointLine(line));
+  const eligibleTotal = (price: number | null) => validatedPeriod && validAmerican(price) && (!isPeriod || nonPushPointLine(shownTotalLine));
 
   return (
     <div className="space-y-5 pt-4">
@@ -1124,13 +1131,13 @@ export default function CollegeFootballProjectionsPage() {
           </div>
           <div className="shrink-0">
         <MostConfidentBet candidates={[
-          { label: `${away} ML`, probability: shownAwayMoneyline!=null&&!isPeriod ? shownAwayWin : null },
-          { label: `${home} ML`, probability: shownHomeMoneyline!=null&&!isPeriod ? shownHomeWin : null },
-          { label: `${home} ${homeSpread != null && homeSpread > 0 ? "+" : ""}${homeSpread} spread`, probability: isPeriod || homeSpreadPrice==null ? null : normalOutcomeProbability(shownMargin, homeSpread == null ? null : -homeSpread, selectedProjection?.margin_sd) },
-          { label: `${away} ${awaySpread != null && awaySpread > 0 ? "+" : ""}${awaySpread} spread`, probability: isPeriod || awaySpreadPrice==null ? null : normalOutcomeProbability(shownMargin == null ? null : -shownMargin, awaySpread == null ? null : -awaySpread, selectedProjection?.margin_sd) },
-          { label: `Over ${totalLine}`, probability: isPeriod ? null : normalOutcomeProbability(shownTotal, shownTotalLine, selectedProjection?.total_sd) },
-          { label: `Under ${totalLine}`, probability: isPeriod ? null : normalOutcomeProbability(shownTotalLine, shownTotal, selectedProjection?.total_sd) },
-        ]} note="Highest available full-game modeled probability; period settlement and calibration require further validation." />
+          { label: `${away} ML`, probability: validAmerican(shownAwayMoneyline)&&!isPeriod ? shownAwayWin : null },
+          { label: `${home} ML`, probability: validAmerican(shownHomeMoneyline)&&!isPeriod ? shownHomeWin : null },
+          { label: `${home} ${signed(shownHomeSpread)} spread`, probability: eligibleSpread(shownHomeSpread, shownHomeSpreadPrice) ? normalOutcomeProbability(shownMargin, shownHomeSpread == null ? null : -shownHomeSpread, shownMarginSd) : null },
+          { label: `${away} ${signed(shownAwaySpread)} spread`, probability: eligibleSpread(shownAwaySpread, shownAwaySpreadPrice) ? normalOutcomeProbability(shownMargin == null ? null : -shownMargin, shownAwaySpread == null ? null : -shownAwaySpread, shownMarginSd) : null },
+          { label: `Over ${shownTotalLine}`, probability: eligibleTotal(shownOverPrice) ? normalOutcomeProbability(shownTotal, shownTotalLine, shownTotalSd) : null },
+          { label: `Under ${shownTotalLine}`, probability: eligibleTotal(shownUnderPrice) ? normalOutcomeProbability(shownTotalLine, shownTotal, shownTotalSd) : null },
+        ]} note="Highest available modeled probability with a verified quote. Period moneylines and integer period lines are excluded pending tie/push settlement modeling. Estimates are not calibrated guarantees." />
           </div>
 
         </div>
@@ -1154,15 +1161,15 @@ export default function CollegeFootballProjectionsPage() {
         <div className="mt-4 grid gap-3 lg:grid-cols-2">
           <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
             <h3 className="mb-3 text-xs font-black uppercase tracking-wider text-slate-400">Moneyline</h3>
-            <MoneylineCard away={away} home={home} teams={teams} awayOdds={shownAwayMoneyline} homeOdds={shownHomeMoneyline} awayMarketProbability={shownAwayMarketProbability} homeMarketProbability={shownHomeMarketProbability} awayModelProbability={shownAwayWin} homeModelProbability={shownHomeWin} sportsbook={sportsbook} />
+            <MoneylineCard away={away} home={home} teams={teams} awayOdds={shownAwayMoneyline} homeOdds={shownHomeMoneyline} awayMarketProbability={shownAwayMarketProbability} homeMarketProbability={shownHomeMarketProbability} awayModelProbability={shownAwayWin} homeModelProbability={shownHomeWin} allowPick={!isPeriod} sportsbook={sportsbook} />
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
             <h3 className="mb-3 text-xs font-black uppercase tracking-wider text-slate-400">Spread</h3>
-            <SpreadCard away={away} home={home} teams={teams} awaySpread={shownAwaySpread} homeSpread={shownHomeSpread} awayPrice={isPeriod ? num(periodSpread?.away_odds) : awaySpreadPrice} homePrice={isPeriod ? num(periodSpread?.home_odds) : homeSpreadPrice} awayPoints={shownAway} homePoints={shownHome} sportsbook={sportsbook} />
+            <SpreadCard away={away} home={home} teams={teams} awaySpread={shownAwaySpread} homeSpread={shownHomeSpread} awayPrice={shownAwaySpreadPrice} homePrice={shownHomeSpreadPrice} awayPoints={shownAway} homePoints={shownHome} sportsbook={sportsbook} />
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-4 lg:col-span-2">
             <h3 className="mb-3 text-xs font-black uppercase tracking-wider text-slate-400">Over / Under</h3>
-            <GameTotalCard line={shownTotalLine} projection={shownTotal} overPrice={isPeriod ? null : num(selectedMarket?.game_total_prices?.over)} underPrice={isPeriod ? null : num(selectedMarket?.game_total_prices?.under)} sportsbook={sportsbook} />
+            <GameTotalCard line={shownTotalLine} projection={shownTotal} overPrice={shownOverPrice} underPrice={shownUnderPrice} sportsbook={sportsbook} />
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-4 lg:col-span-2">
             <h3 className="mb-3 text-xs font-black uppercase tracking-wider text-slate-400">Team Totals</h3>
@@ -1179,12 +1186,11 @@ export default function CollegeFootballProjectionsPage() {
           How To Read This Page
         </div>
         <p className="mt-2 text-sm leading-6 text-slate-400">
-          Sportsbook lines come from the NFL market file. Alpha projections remain
+          Sportsbook lines come from the NCAA Football market feed. Alpha projections remain
           independent of those sportsbook numbers. OVER or UNDER means the Alpha
           projection is above or below the displayed total. The spread pick is based
           on Alpha&apos;s projected scoring margin versus the market spread. The
-          moneyline pick compares Alpha&apos;s win probability with the market&apos;s
-          no-vig probability. These are model opinions, not guaranteed outcomes.
+          moneyline pick follows Alpha&apos;s projected winner when both prices are available. Market probabilities remove the two-sided sportsbook margin; period moneyline settlement may differ. These are model opinions, not guaranteed outcomes.
         </p>
       </section>
 

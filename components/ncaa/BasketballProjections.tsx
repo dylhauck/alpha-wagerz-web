@@ -1,5 +1,6 @@
 "use client";
 import { MostConfidentBet, normalOutcomeProbability } from "@/components/projections/MostConfidentBet";
+import { noVigMoneyline, nonPushPointLine, validAmerican } from "@/components/ncaa/marketMath";
 
 
 import { useEffect, useMemo, useState } from "react";
@@ -42,6 +43,7 @@ type Projection = {
   method?: string;
   sample_games?: number;
   half_share_samples?: number;
+  validation_samples?: number;
 };
 
 type ProjectionGame = SlateGame & {
@@ -345,11 +347,13 @@ function MarketPanel({
   p,
   market,
   teams,
+  isPeriod = false,
 }: {
   game: SlateGame;
   p: Projection;
   market?: Market;
   teams: Team[];
+  isPeriod?: boolean;
 }) {
   const away = abbr(game, "away");
   const home = abbr(game, "home");
@@ -393,10 +397,8 @@ function MarketPanel({
   const metric = (label: string, content: React.ReactNode) => (
     <div className={innerBox}><p className={caption}>{label}</p><div className={value}>{content}</div></div>
   );
-  const edge = (win?: number, odds?: number) => {
-    const implied = americanImplied(odds);
-    return win == null || implied == null ? "Unavailable" : plus(win - implied) + "%";
-  };
+  const marketProb = noVigMoneyline(market?.moneyline?.away, market?.moneyline?.home);
+  const edge = (win?: number, implied?: number) => win == null || implied == null ? "Unavailable" : plus(win - implied) + "%";
   const spreadLine = market?.spread?.home_line;
   const homeMargin = p.home_margin;
   const spreadPick = spreadLine == null || homeMargin == null ? null :
@@ -420,17 +422,18 @@ function MarketPanel({
             const team = side === "away" ? away : home;
             const odds = market?.moneyline?.[side];
             const win = side === "away" ? awayWin : homeWin;
+            const implied = marketProb ? marketProb[side]*100 : undefined;
             return <div key={side} className="rounded-xl border border-white/10 bg-black/20 p-4">
               <div className="mb-3 flex items-center gap-3"><img src={teams.find(t => (t.abbr || t.abbreviation || "").toUpperCase() === team)?.logo || ""} alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0 object-contain" /><p className="text-lg font-black text-white">{team} ML {odds == null ? "Unavailable" : plus(odds)}</p></div>
               <div className="grid grid-cols-3 gap-2">
-                {metric("Market Prob.", americanImplied(odds) == null ? "Unavailable" : fmt(americanImplied(odds)) + "%")}
+                {metric("Market Prob.", implied == null ? "Unavailable" : fmt(implied) + "%")}
                 {metric("Alpha Prob.", win == null ? "Unavailable" : fmt(win) + "%")}
-                {metric("Margin Edge", edge(win, odds))}
+                {metric("Margin Edge", edge(win, implied))}
               </div>
             </div>;
           })}
         </div>
-        <div className="mt-auto pt-3">{pick(awayWin == null || homeWin == null ? null : `${awayWin >= homeWin ? away : home} ML ${market?.moneyline?.[awayWin >= homeWin ? "away" : "home"] == null ? "" : plus(market?.moneyline?.[awayWin >= homeWin ? "away" : "home"])}`)}</div>
+        <div className="mt-auto pt-3">{pick(!marketProb || awayWin == null || homeWin == null ? null : isPeriod || awayWin === homeWin ? "PASS" : `${awayWin > homeWin ? away : home} ML ${plus(market?.moneyline?.[awayWin > homeWin ? "away" : "home"])}`)}</div>
         </div>
       </div>
       <div className={marketBox}>
@@ -458,6 +461,8 @@ function MarketPanel({
           {metric("Alpha Projection", fmt(p.projected_total))}
           {metric("Difference", totalLine == null || p.projected_total == null ? "Unavailable" : plus(p.projected_total - totalLine))}
           {metric("Over Probability", over == null ? "Unavailable" : fmt(over) + "%")}
+          {metric("Over Odds", validAmerican(market?.total?.over_odds) ? plus(market?.total?.over_odds) : "Unavailable")}
+          {metric("Under Odds", validAmerican(market?.total?.under_odds) ? plus(market?.total?.under_odds) : "Unavailable")}
         </div>
         {pick(totalPick)}
       </div>
@@ -760,6 +765,10 @@ export default function CollegeBasketballProjectionsPage() {
   // LOADED PROJECTION COUNT
   // ==========================================================
 
+  const periodEligible = period === "Full Game" || (model?.validation_samples ?? 0) >= 50;
+  const rankable = (line: number | undefined, price: number | undefined) =>
+    periodEligible && validAmerican(price) && (period === "Full Game" || nonPushPointLine(line));
+
   const loaded = games.filter(
     (g) =>
       projectionData?.games?.some(
@@ -918,12 +927,12 @@ export default function CollegeBasketballProjectionsPage() {
             </div>
 
             <MostConfidentBet candidates={[
-              { label: `${abbr(selected, "away")} ML`, probability: period==="Full Game"&&market?.moneyline?.away!=null ? model?.away_win_probability : null },
-              { label: `${abbr(selected, "home")} ML`, probability: period==="Full Game"&&market?.moneyline?.home!=null ? model?.home_win_probability : null },
-              { label: `${abbr(selected, "home")} ${market?.spread?.home_line && market.spread.home_line > 0 ? "+" : ""}${market?.spread?.home_line} spread`, probability: normalOutcomeProbability(model?.home_margin, market?.spread?.home_line == null ? null : -market.spread.home_line, model?.margin_sd) },
-              { label: `${abbr(selected, "away")} ${market?.spread?.away_line && market.spread.away_line > 0 ? "+" : ""}${market?.spread?.away_line} spread`, probability: normalOutcomeProbability(model?.home_margin == null ? null : -model.home_margin, market?.spread?.away_line == null ? null : -market.spread.away_line, model?.margin_sd) },
-              { label: `Over ${market?.total?.line}`, probability: normalOutcomeProbability(model?.projected_total, market?.total?.line, model?.total_sd) },
-              { label: `Under ${market?.total?.line}`, probability: normalOutcomeProbability(market?.total?.line, model?.projected_total, model?.total_sd) },
+              { label: `${abbr(selected, "away")} ML`, probability: period==="Full Game"&&validAmerican(market?.moneyline?.away) ? model?.away_win_probability : null },
+              { label: `${abbr(selected, "home")} ML`, probability: period==="Full Game"&&validAmerican(market?.moneyline?.home) ? model?.home_win_probability : null },
+              { label: `${abbr(selected, "home")} ${market?.spread?.home_line && market.spread.home_line > 0 ? "+" : ""}${market?.spread?.home_line} spread`, probability: rankable(market?.spread?.home_line, market?.spread?.home_odds) ? normalOutcomeProbability(model?.home_margin, market?.spread?.home_line == null ? null : -market.spread.home_line, model?.margin_sd) : null },
+              { label: `${abbr(selected, "away")} ${market?.spread?.away_line && market.spread.away_line > 0 ? "+" : ""}${market?.spread?.away_line} spread`, probability: rankable(market?.spread?.away_line, market?.spread?.away_odds) ? normalOutcomeProbability(model?.home_margin == null ? null : -model.home_margin, market?.spread?.away_line == null ? null : -market.spread.away_line, model?.margin_sd) : null },
+              { label: `Over ${market?.total?.line}`, probability: rankable(market?.total?.line, market?.total?.over_odds) ? normalOutcomeProbability(model?.projected_total, market?.total?.line, model?.total_sd) : null },
+              { label: `Under ${market?.total?.line}`, probability: rankable(market?.total?.line, market?.total?.under_odds) ? normalOutcomeProbability(market?.total?.line, model?.projected_total, model?.total_sd) : null },
             ]} note="Highest available model win probability. Odds and expected value are not selection factors; other markets need validated outcome probabilities." />
           </div>
 
@@ -1022,6 +1031,7 @@ export default function CollegeBasketballProjectionsPage() {
                 p={model}
                 market={market}
                 teams={teams}
+                isPeriod={period !== "Full Game"}
               />
 
               {market?.bookmaker && (
