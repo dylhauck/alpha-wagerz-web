@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T16:44:54.118319+00:00",
+  "generated_at": "2026-12-07T18:19:49.975244+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -40,24 +40,14 @@
     "matched": 59,
     "market_games": 59,
     "event_leagues": {
-      "israel-wbl-women": 4,
-      "usa-ncaa-women": 87,
-      "israel-super-league": 2,
-      "poland-basket-liga": 2,
-      "romania-liga-nationala": 1,
-      "international-estonian-latvian-basketball-league": 3,
-      "czechia-nbl": 1,
-      "cyprus-division-a": 1,
-      "north-macedonia-super-league": 1,
-      "international-aba-liga-group-b": 1,
-      "albania-superliga": 1,
-      "bosnia-and-herzegovina-1-division-women": 1,
       "lebanon-first-division": 4,
+      "israel-super-league": 1,
       "italy-serie-a": 1,
       "germany-bbl": 1,
       "montenegro-i-a-mckl": 2,
       "morocco-division-excellence": 3,
       "iceland-urvalsdeild-women": 4,
+      "poland-basket-liga": 1,
       "montenegro-i-a-zckl-women": 2,
       "portugal-nacional-1division": 1,
       "portugal-nacional-2division": 1,
@@ -65,11 +55,13 @@
       "uruguay-lub": 4,
       "brazil-nbb": 4,
       "usa-ncaa": 184,
+      "usa-ncaa-women": 85,
       "argentina-lnb": 3,
       "usa-nba": 6,
-      "puerto-rico-superior-nacional": 14,
+      "puerto-rico-superior-nacional": 15,
       "argentina-liga-argentina-conference-north": 4,
       "usa-nba-g-league-tip-off-tournament": 11,
+      "chinese-taipei-uba": 2,
       "republic-of-korea-kbl-d-league": 4,
       "international-the-asian-tournament": 8,
       "australia-wnbl": 1,
@@ -91,6 +83,7 @@
       "austria-superliga": 4,
       "finland-korisliiga": 6,
       "international-eurocup-group-b": 4,
+      "international-estonian-latvian-basketball-league": 2,
       "international-united-cup-group-a": 1,
       "international-fiba-europe-cup-group-b": 3,
       "slovenia-1-a-skl": 2,
@@ -304,6 +297,7 @@
               "ML 2H",
               "ML HT",
               "Odd/Even",
+              "Player Props",
               "Spread",
               "Spread 2H",
               "Spread HT",
@@ -1310,6 +1304,7 @@
             "names": [
               "ML",
               "ML HT",
+              "Player Props",
               "Spread",
               "Spread HT",
               "Team Total Away",
@@ -1791,8 +1786,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -1814,6 +1811,7 @@
               "2H": [
                 "moneyline",
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -1822,6 +1820,7 @@
             "names": [
               "ML",
               "ML HT",
+              "Player Props",
               "Spread",
               "Spread HT",
               "Team Total Away",
@@ -1971,8 +1970,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -1993,6 +1994,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -2823,12 +2825,8 @@
         "rows": 0
       },
       "action_network": {
-        "status": "ok",
-        "rows": 98,
-        "unmatched_teams": [
-          ".css-losz6z{max-height:24px;max-width:24px;border-radius:unset;}Alabama Crimson Tide",
-          "Connecticut Huskies"
-        ]
+        "status": "unavailable",
+        "error": "ValueError"
       },
       "public_availability": {
         "status": "ok",
@@ -2838,7 +2836,7 @@
     },
     "team_requests": 24,
     "team_errors": 24,
-    "reported_players": 140,
+    "reported_players": 92,
     "scope": "Reported availability only; missing players are not confirmed healthy."
   },
   "slate_games": [
@@ -2884,7 +2882,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-07T16:44:53.351078+00:00",
+      "as_of": "2026-12-07T18:19:49.057914+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
