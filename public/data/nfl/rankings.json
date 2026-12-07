@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T16:09:40.911129+00:00",
+  "generated_at": "2026-12-07T16:39:02.498776+00:00",
   "model": "nfl_rankings",
   "model_version": "1.0",
   "philosophy": {
@@ -30,8 +30,8 @@
     "player_props": 0,
     "all_candidates": 2,
     "best_bets": 0,
-    "strong_plays": 2,
-    "leans": 0,
+    "strong_plays": 1,
+    "leans": 1,
     "passes": 0
   },
   "best_bets": [],
@@ -67,15 +67,17 @@
         "confidence_score": 76.6,
         "confidence_label": "STRONG"
       }
-    },
+    }
+  ],
+  "leans": [
     {
       "ranking_type": "game_bet",
-      "tier": "STRONG PLAY",
-      "ranking_score": 83.41,
-      "confidence": 76.3,
-      "upstream_label": "STRONG",
-      "edge_strength": 4.32,
-      "edge": 0.108,
+      "tier": "LEAN",
+      "ranking_score": 78.44,
+      "confidence": 69.2,
+      "upstream_label": "GOOD",
+      "edge_strength": 3.76,
+      "edge": 0.094,
       "market_type": "moneyline",
       "game_id": "2026_13_DAL_SEA",
       "matchup": "DAL @ SEA",
@@ -95,13 +97,12 @@
         "home_team": "SEA",
         "market": "moneyline",
         "selection": "DAL",
-        "edge": 0.108,
-        "confidence_score": 76.3,
-        "confidence_label": "STRONG"
+        "edge": 0.094,
+        "confidence_score": 69.2,
+        "confidence_label": "GOOD"
       }
     }
   ],
-  "leans": [],
   "passes": [],
   "ranked_recommendations": [
     {
@@ -138,12 +139,12 @@
     },
     {
       "ranking_type": "game_bet",
-      "tier": "STRONG PLAY",
-      "ranking_score": 83.41,
-      "confidence": 76.3,
-      "upstream_label": "STRONG",
-      "edge_strength": 4.32,
-      "edge": 0.108,
+      "tier": "LEAN",
+      "ranking_score": 78.44,
+      "confidence": 69.2,
+      "upstream_label": "GOOD",
+      "edge_strength": 3.76,
+      "edge": 0.094,
       "market_type": "moneyline",
       "game_id": "2026_13_DAL_SEA",
       "matchup": "DAL @ SEA",
@@ -163,9 +164,9 @@
         "home_team": "SEA",
         "market": "moneyline",
         "selection": "DAL",
-        "edge": 0.108,
-        "confidence_score": 76.3,
-        "confidence_label": "STRONG"
+        "edge": 0.094,
+        "confidence_score": 69.2,
+        "confidence_label": "GOOD"
       }
     }
   ],
@@ -204,12 +205,12 @@
     },
     {
       "ranking_type": "game_bet",
-      "tier": "STRONG PLAY",
-      "ranking_score": 83.41,
-      "confidence": 76.3,
-      "upstream_label": "STRONG",
-      "edge_strength": 4.32,
-      "edge": 0.108,
+      "tier": "LEAN",
+      "ranking_score": 78.44,
+      "confidence": 69.2,
+      "upstream_label": "GOOD",
+      "edge_strength": 3.76,
+      "edge": 0.094,
       "market_type": "moneyline",
       "game_id": "2026_13_DAL_SEA",
       "matchup": "DAL @ SEA",
@@ -229,9 +230,9 @@
         "home_team": "SEA",
         "market": "moneyline",
         "selection": "DAL",
-        "edge": 0.108,
-        "confidence_score": 76.3,
-        "confidence_label": "STRONG"
+        "edge": 0.094,
+        "confidence_score": 69.2,
+        "confidence_label": "GOOD"
       }
     }
   ],
