@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T15:18:14.035174+00:00",
+  "generated_at": "2026-12-08T16:58:29.313621+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -40,19 +40,8 @@
     "matched": 81,
     "market_games": 81,
     "event_leagues": {
-      "israel-national-league": 4,
-      "usa-ncaa-women": 98,
-      "lithuania-nkl": 11,
-      "international-eurocup-group-d": 4,
-      "austria-2nd-league": 1,
-      "spain-liga-acb": 5,
-      "spain-liga-femenina-challenge-women": 4,
-      "austria-superliga": 5,
-      "finland-korisliiga": 6,
-      "international-eurocup-group-b": 4,
-      "international-estonian-latvian-basketball-league": 2,
-      "international-united-cup-group-a": 1,
       "international-fiba-europe-cup-group-b": 3,
+      "spain-liga-femenina-challenge-women": 3,
       "slovenia-1-a-skl": 3,
       "latvia-nbl-west": 3,
       "international-aba-liga-group-a": 1,
@@ -63,6 +52,7 @@
       "international-european-north-basketball-league-group-b": 1,
       "qatar-qbl": 1,
       "international-waba-liga-women-group-b": 2,
+      "lithuania-nkl": 10,
       "bosnia-and-herzegovina-1st-division": 1,
       "hungary-nb-i": 3,
       "austria-superliga-women": 2,
@@ -72,6 +62,8 @@
       "portugal-campeonato-nacional-liga-feminina": 3,
       "international-fiba-europe-cup-group-g": 3,
       "international-fiba-europe-cup-group-d": 3,
+      "spain-liga-acb": 4,
+      "international-eurocup-group-d": 3,
       "czechia-1-liga-group-west": 2,
       "spain-tercera-feb": 1,
       "international-fiba-champions-league-group-f": 2,
@@ -83,6 +75,9 @@
       "international-eurocup-group-a": 4,
       "france-nationale-1-group-a": 1,
       "switzerland-nlb": 4,
+      "usa-ncaa-women": 94,
+      "austria-superliga": 2,
+      "international-eurocup-group-b": 3,
       "portugal-cup": 1,
       "usa-ncaa": 227,
       "chile-liga-nacional-femenina-women": 3,
@@ -122,6 +117,7 @@
       "turkiye-super-cup-women": 1,
       "international-fiba-europe-cup-group-h": 3,
       "norway-blno-women": 2,
+      "finland-korisliiga": 4,
       "finland-korisliiga-women": 4,
       "poland-basket-liga-women": 6,
       "international-fiba-europe-cup-group-e": 3,
@@ -129,6 +125,7 @@
       "international-aba-liga-2-group-b": 2,
       "international-wbbl-women": 2,
       "international-fiba-champions-league-group-a": 2,
+      "international-estonian-latvian-basketball-league": 1,
       "international-european-north-basketball-league-group-a": 2,
       "montenegro-i-a-zckl-women": 1,
       "latvia-nbl-east": 2,
@@ -175,6 +172,36 @@
     "period_market_audit": {
       "401921090": {
         "bulk": {
+          "BetRivers": {
+            "names": [
+              "3-Way Result HT",
+              "ML",
+              "ML HT",
+              "Odd/Even",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home HT",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
           "DraftKings": {
             "names": [
               "1st Half Team Total Points Away",
@@ -402,8 +429,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -424,6 +453,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -564,9 +594,13 @@
               "ML HT",
               "Odd/Even",
               "Spread",
+              "Spread 2H",
+              "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -581,10 +615,13 @@
             "periods": {
               "1H": [
                 "moneyline",
+                "spread",
                 "team_totals",
                 "total"
               ],
               "2H": [
+                "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -634,7 +671,6 @@
         "bulk": {
           "BetRivers": {
             "names": [
-              "3-Way Result HT",
               "ML",
               "ML HT",
               "Odd/Even",
@@ -732,8 +768,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -754,6 +792,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -895,8 +934,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -917,6 +958,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -1076,10 +1118,13 @@
               "ML HT",
               "Odd/Even",
               "Spread",
+              "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -1099,6 +1144,8 @@
                 "total"
               ],
               "2H": [
+                "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -1183,8 +1230,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -1205,6 +1254,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -1308,9 +1358,13 @@
               "ML HT",
               "Odd/Even",
               "Spread",
+              "Spread 2H",
+              "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -1325,10 +1379,13 @@
             "periods": {
               "1H": [
                 "moneyline",
+                "spread",
                 "team_totals",
                 "total"
               ],
               "2H": [
+                "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -1475,8 +1532,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -1497,6 +1556,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -1504,10 +1564,13 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -1516,7 +1579,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -1588,8 +1657,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -1610,6 +1681,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -1765,8 +1837,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -1787,6 +1861,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -1794,10 +1869,13 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -1806,7 +1884,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -1874,8 +1958,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -1896,6 +1982,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -1968,6 +2055,7 @@
               "1st Half Team Total Points Home",
               "ML",
               "ML HT",
+              "Player Props",
               "Spread",
               "Spread HT",
               "Team Total Away",
@@ -2013,8 +2101,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -2035,6 +2125,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -2178,8 +2269,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -2200,6 +2293,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -2356,10 +2450,13 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -2368,7 +2465,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -2483,8 +2586,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -2505,6 +2610,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -2645,9 +2751,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
-              "Team Total Home HT",
+              "Team Total Home 2H",
               "Totals",
               "Totals 2H",
               "Totals HT"
@@ -2667,6 +2774,7 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -2808,8 +2916,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -2830,25 +2940,37 @@
               ],
               "2H": [
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
           },
           "bet365 NJ": {
             "names": [
+              "ML",
+              "ML HT",
               "Player Props",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
+              "moneyline",
               "spread",
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -2917,9 +3039,13 @@
               "ML HT",
               "Odd/Even",
               "Spread",
+              "Spread 2H",
+              "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -2934,10 +3060,13 @@
             "periods": {
               "1H": [
                 "moneyline",
+                "spread",
                 "team_totals",
                 "total"
               ],
               "2H": [
+                "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -2961,11 +3090,9 @@
           }
         },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -3091,10 +3218,13 @@
           },
           "bet365 NJ": {
             "names": [
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -3102,7 +3232,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -3250,11 +3386,14 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Player Props",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -3263,7 +3402,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -3555,10 +3700,13 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -3567,7 +3715,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -3707,18 +3861,29 @@
           },
           "bet365 NJ": {
             "names": [
+              "ML",
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
+              "moneyline",
               "spread",
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -3867,6 +4032,7 @@
             "names": [
               "ML",
               "ML HT",
+              "Player Props",
               "Spread",
               "Spread HT",
               "Team Total Away",
@@ -4201,11 +4367,14 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Player Props",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -4214,7 +4383,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -4342,10 +4517,13 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -4354,7 +4532,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -4483,10 +4667,13 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -4495,7 +4682,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -4641,11 +4834,14 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Player Props",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -4654,7 +4850,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -4892,6 +5094,7 @@
               "Team Total Away",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home HT",
               "Totals",
               "Totals 2H",
               "Totals HT"
@@ -5263,15 +5466,13 @@
               "Spread HT",
               "Team Total Away",
               "Team Total Home",
-              "Totals",
               "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
               "moneyline",
               "spread",
-              "team_totals",
-              "total"
+              "team_totals"
             ],
             "periods": {
               "1H": [
@@ -5444,10 +5645,13 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -5456,7 +5660,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -6340,13 +6550,13 @@
       },
       "public_availability": {
         "status": "ok",
-        "rows": 86,
+        "rows": 88,
         "tables": 79
       }
     },
     "team_requests": 24,
     "team_errors": 24,
-    "reported_players": 86,
+    "reported_players": 88,
     "scope": "Reported availability only; missing players are not confirmed healthy."
   },
   "slate_games": [
@@ -6392,7 +6602,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-08T15:18:13.104358+00:00",
+      "as_of": "2026-12-08T16:58:28.640820+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
@@ -6444,7 +6654,7 @@
         "games": 6228
       },
       "2027": {
-        "status": "ok",
+        "status": "cached",
         "games": 1992
       }
     },
