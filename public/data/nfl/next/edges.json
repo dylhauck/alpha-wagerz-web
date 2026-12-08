@@ -15,238 +15,64 @@
       },
       "market": {
         "game_id": "2026_14_TB_BAL",
-        "event_id": 71516114,
         "season": 2026,
         "week": 14,
         "game_type": "REG",
         "game_date": "2026-12-13",
         "game_time": "13:00",
-        "commence_time": "2026-12-13T18:00:00Z",
         "away_team": "TB",
         "home_team": "BAL",
         "moneyline": {
-          "away": 110.0,
-          "home": -130.0,
-          "away_implied_probability": 0.4762,
-          "home_implied_probability": 0.5652,
-          "away_no_vig_probability": 0.4573,
-          "home_no_vig_probability": 0.5427
+          "away": 115.0,
+          "home": -136.0,
+          "away_implied_probability": 0.4651,
+          "home_implied_probability": 0.5763,
+          "away_no_vig_probability": 0.4466,
+          "home_no_vig_probability": 0.5534
         },
         "spread": {
           "away": 2.5,
           "home": -2.5,
-          "away_price": -115.0,
-          "home_price": -105.0
+          "raw_spread_line": 2.5
         },
         "game_total": 43.5,
-        "game_total_prices": {
-          "over": -104.0,
-          "under": -116.0
-        },
         "team_totals": {
           "away": 20.5,
-          "home": 22.5,
-          "source": "sportsbook"
+          "home": 23.0,
+          "source": "derived_from_spread_and_total"
+        },
+        "implied_team_totals": {
+          "away": 20.5,
+          "home": 23.0,
+          "source": "derived_from_live_spread_and_total"
         },
         "posted_team_totals": {
           "away": {
-            "line": 20.5,
-            "over_price": -113.0,
-            "under_price": -113.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
           "home": {
-            "line": 22.5,
-            "over_price": -113.0,
-            "under_price": -113.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
-          "source": "sportsbook"
+          "source": ""
         },
         "available_markets": [
           "moneyline",
           "spread",
           "game_total",
-          "team_total",
           "implied_team_total"
         ],
         "source": {
-          "provider": "the_odds_api",
-          "sportsbook": "FanDuel",
-          "sportsbook_key": "FanDuel",
-          "last_update": "",
-          "note": "Live sportsbook market selected from the configured bookmaker preference. Projection models do not consume this file."
-        },
-        "bookmakers": [
-          {
-            "key": "FanDuel",
-            "title": "FanDuel",
-            "markets": {
-              "moneyline": {
-                "away": 110.0,
-                "home": -130.0
-              },
-              "spread": {
-                "away": 2.5,
-                "home": -2.5,
-                "away_price": -115.0,
-                "home_price": -105.0
-              },
-              "game_total": {
-                "line": 43.5,
-                "over_price": -104.0,
-                "under_price": -116.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 22.5,
-                  "over_price": -113.0,
-                  "under_price": -113.0
-                },
-                "away": {
-                  "line": 20.5,
-                  "over_price": -113.0,
-                  "under_price": -113.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": 115.0,
-                "home": -136.0
-              },
-              "spread": {
-                "away": 2.5,
-                "home": -2.5,
-                "away_price": -111.0,
-                "home_price": -108.0
-              },
-              "game_total": {
-                "line": 43.5,
-                "over_price": -107.0,
-                "under_price": -112.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 22.5,
-                  "over_price": -120.0,
-                  "under_price": -110.0
-                },
-                "away": {
-                  "line": 20.5,
-                  "over_price": -115.0,
-                  "under_price": -110.0
-                }
-              }
-            }
-          },
-          {
-            "key": "bet365 NJ",
-            "title": "bet365 NJ",
-            "markets": {
-              "moneyline": {
-                "away": 116.0,
-                "home": -137.0
-              },
-              "spread": {
-                "away": 2.5,
-                "home": -2.5,
-                "away_price": -112.0,
-                "home_price": -109.0
-              },
-              "game_total": {
-                "line": 43.5,
-                "over_price": -109.0,
-                "under_price": -112.0
-              }
-            }
-          },
-          {
-            "key": "BetRivers",
-            "title": "BetRivers",
-            "markets": {
-              "moneyline": {
-                "away": 110.0,
-                "home": -137.0
-              },
-              "spread": {
-                "away": 16.0,
-                "home": -16.0,
-                "away_price": -909.0,
-                "home_price": 500.0
-              },
-              "game_total": {
-                "line": 43.5,
-                "over_price": -109.0,
-                "under_price": -112.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 22.5,
-                  "over_price": -123.0,
-                  "under_price": -109.0
-                },
-                "away": {
-                  "line": 20.5,
-                  "over_price": -116.0,
-                  "under_price": -115.0
-                }
-              }
-            }
-          },
-          {
-            "key": "Fanatics",
-            "title": "Fanatics",
-            "markets": {
-              "moneyline": {
-                "away": 115.0,
-                "home": -140.0
-              },
-              "spread": {
-                "away": 21.0,
-                "home": -21.0,
-                "away_price": -3030.0,
-                "home_price": 1200.0
-              },
-              "game_total": {
-                "line": 43.0,
-                "over_price": -115.0,
-                "under_price": -105.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 22.5,
-                  "over_price": -125.0,
-                  "under_price": -105.0
-                },
-                "away": {
-                  "line": 20.5,
-                  "over_price": -115.0,
-                  "under_price": -115.0
-                }
-              }
-            }
-          }
-        ]
-      },
-      "recommendations": [
-        {
-          "market": "moneyline",
-          "selection": "BAL",
-          "edge": 0.026,
-          "confidence_score": 32.4,
-          "confidence_label": "PASS"
+          "provider": "nflverse_slate",
+          "sportsbook": "consensus/closing",
+          "note": "Normalized from the sportsbook fields already present in the NFL slate. Projection models do not consume this file."
         }
-      ],
-      "best_bet": {
-        "market": "moneyline",
-        "selection": "BAL",
-        "edge": 0.026,
-        "confidence_score": 32.4,
-        "confidence_label": "PASS"
-      }
+      },
+      "recommendations": [],
+      "best_bet": ""
     },
     {
       "game_id": "2026_14_NO_CAR",
@@ -263,236 +89,76 @@
       },
       "market": {
         "game_id": "2026_14_NO_CAR",
-        "event_id": 71516116,
         "season": 2026,
         "week": 14,
         "game_type": "REG",
         "game_date": "2026-12-13",
         "game_time": "13:00",
-        "commence_time": "2026-12-13T18:00:00Z",
         "away_team": "NO",
         "home_team": "CAR",
         "moneyline": {
-          "away": 205.0,
+          "away": 206.0,
           "home": -250.0,
-          "away_implied_probability": 0.3279,
+          "away_implied_probability": 0.3268,
           "home_implied_probability": 0.7143,
-          "away_no_vig_probability": 0.3146,
-          "home_no_vig_probability": 0.6854
+          "away_no_vig_probability": 0.3139,
+          "home_no_vig_probability": 0.6861
         },
         "spread": {
           "away": 5.5,
           "home": -5.5,
-          "away_price": -110.0,
-          "home_price": -110.0
+          "raw_spread_line": 5.5
         },
         "game_total": 45.5,
-        "game_total_prices": {
-          "over": -118.0,
-          "under": -108.0
-        },
         "team_totals": {
-          "away": 20.5,
-          "home": 26.5,
-          "source": "sportsbook"
+          "away": 20.0,
+          "home": 25.5,
+          "source": "derived_from_spread_and_total"
+        },
+        "implied_team_totals": {
+          "away": 20.0,
+          "home": 25.5,
+          "source": "derived_from_live_spread_and_total"
         },
         "posted_team_totals": {
           "away": {
-            "line": 20.5,
-            "over_price": 102.0,
-            "under_price": -130.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
           "home": {
-            "line": 26.5,
-            "over_price": -106.0,
-            "under_price": -120.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
-          "source": "sportsbook"
+          "source": ""
         },
         "available_markets": [
           "moneyline",
           "spread",
           "game_total",
-          "team_total",
           "implied_team_total"
         ],
         "source": {
-          "provider": "the_odds_api",
-          "sportsbook": "FanDuel",
-          "sportsbook_key": "FanDuel",
-          "last_update": "",
-          "note": "Live sportsbook market selected from the configured bookmaker preference. Projection models do not consume this file."
-        },
-        "bookmakers": [
-          {
-            "key": "FanDuel",
-            "title": "FanDuel",
-            "markets": {
-              "moneyline": {
-                "away": 205.0,
-                "home": -250.0
-              },
-              "spread": {
-                "away": 5.5,
-                "home": -5.5,
-                "away_price": -110.0,
-                "home_price": -110.0
-              },
-              "game_total": {
-                "line": 45.5,
-                "over_price": -118.0,
-                "under_price": -108.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 26.5,
-                  "over_price": -106.0,
-                  "under_price": -120.0
-                },
-                "away": {
-                  "line": 20.5,
-                  "over_price": 102.0,
-                  "under_price": -130.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": 206.0,
-                "home": -250.0
-              },
-              "spread": {
-                "away": 5.5,
-                "home": -5.5,
-                "away_price": -108.0,
-                "home_price": -111.0
-              },
-              "game_total": {
-                "line": 45.5,
-                "over_price": -120.0,
-                "under_price": 100.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 26.5,
-                  "over_price": -110.0,
-                  "under_price": -120.0
-                },
-                "away": {
-                  "line": 19.5,
-                  "over_price": -130.0,
-                  "under_price": 100.0
-                }
-              }
-            }
-          },
-          {
-            "key": "bet365 NJ",
-            "title": "bet365 NJ",
-            "markets": {
-              "moneyline": {
-                "away": 210.0,
-                "home": -263.0
-              },
-              "spread": {
-                "away": 5.5,
-                "home": -5.5,
-                "away_price": -111.0,
-                "home_price": -111.0
-              },
-              "game_total": {
-                "line": 45.5,
-                "over_price": -115.0,
-                "under_price": -106.0
-              }
-            }
-          },
-          {
-            "key": "BetRivers",
-            "title": "BetRivers",
-            "markets": {
-              "moneyline": {
-                "away": 200.0,
-                "home": -250.0
-              },
-              "spread": {
-                "away": 18.0,
-                "home": -18.0,
-                "away_price": -667.0,
-                "home_price": 400.0
-              },
-              "game_total": {
-                "line": 45.5,
-                "over_price": -108.0,
-                "under_price": -114.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 25.5,
-                  "over_price": -122.0,
-                  "under_price": -111.0
-                },
-                "away": {
-                  "line": 19.5,
-                  "over_price": -127.0,
-                  "under_price": -106.0
-                }
-              }
-            }
-          },
-          {
-            "key": "Fanatics",
-            "title": "Fanatics",
-            "markets": {
-              "moneyline": {
-                "away": 185.0,
-                "home": -225.0
-              },
-              "spread": {
-                "away": 26.5,
-                "home": -26.5,
-                "away_price": -2500.0,
-                "home_price": 1050.0
-              },
-              "game_total": {
-                "line": 45.5,
-                "over_price": -110.0,
-                "under_price": -110.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 26.5,
-                  "over_price": -110.0,
-                  "under_price": -120.0
-                },
-                "away": {
-                  "line": 20.5,
-                  "over_price": 100.0,
-                  "under_price": -135.0
-                }
-              }
-            }
-          }
-        ]
+          "provider": "nflverse_slate",
+          "sportsbook": "consensus/closing",
+          "note": "Normalized from the sportsbook fields already present in the NFL slate. Projection models do not consume this file."
+        }
       },
       "recommendations": [
         {
           "market": "moneyline",
           "selection": "NO",
-          "edge": 0.068,
-          "confidence_score": 55.2,
+          "edge": 0.069,
+          "confidence_score": 55.6,
           "confidence_label": "LEAN"
         }
       ],
       "best_bet": {
         "market": "moneyline",
         "selection": "NO",
-        "edge": 0.068,
-        "confidence_score": 55.2,
+        "edge": 0.069,
+        "confidence_score": 55.6,
         "confidence_label": "LEAN"
       }
     },
@@ -503,7 +169,7 @@
       "model_projection": {
         "away_points": "",
         "home_points": "",
-        "total": 41.1,
+        "total": 41.7,
         "home_margin": "",
         "away_win_probability": 0.39,
         "home_win_probability": 0.61,
@@ -521,12 +187,12 @@
         "away_team": "ATL",
         "home_team": "CLE",
         "moneyline": {
-          "away": 190.0,
-          "home": -230.0,
-          "away_implied_probability": 0.3448,
-          "home_implied_probability": 0.697,
-          "away_no_vig_probability": 0.331,
-          "home_no_vig_probability": 0.669
+          "away": 184.0,
+          "home": -220.0,
+          "away_implied_probability": 0.3521,
+          "home_implied_probability": 0.6875,
+          "away_no_vig_probability": 0.3387,
+          "home_no_vig_probability": 0.6613
         },
         "spread": {
           "away": 4.5,
@@ -534,10 +200,10 @@
           "away_price": -105.0,
           "home_price": -115.0
         },
-        "game_total": 36.5,
+        "game_total": 35.5,
         "game_total_prices": {
-          "over": -110.0,
-          "under": -110.0
+          "over": -115.0,
+          "under": -105.0
         },
         "team_totals": {
           "away": 15.5,
@@ -547,13 +213,13 @@
         "posted_team_totals": {
           "away": {
             "line": 15.5,
-            "over_price": -115.0,
-            "under_price": -111.0
+            "over_price": -113.0,
+            "under_price": -113.0
           },
           "home": {
             "line": 20.5,
-            "over_price": -111.0,
-            "under_price": -115.0
+            "over_price": 102.0,
+            "under_price": -130.0
           },
           "source": "sportsbook"
         },
@@ -577,8 +243,8 @@
             "title": "FanDuel",
             "markets": {
               "moneyline": {
-                "away": 190.0,
-                "home": -230.0
+                "away": 184.0,
+                "home": -220.0
               },
               "spread": {
                 "away": 4.5,
@@ -587,53 +253,20 @@
                 "home_price": -115.0
               },
               "game_total": {
-                "line": 36.5,
-                "over_price": -110.0,
-                "under_price": -110.0
+                "line": 35.5,
+                "over_price": -115.0,
+                "under_price": -105.0
               },
               "team_total": {
                 "home": {
                   "line": 20.5,
-                  "over_price": -111.0,
-                  "under_price": -115.0
+                  "over_price": 102.0,
+                  "under_price": -130.0
                 },
                 "away": {
                   "line": 15.5,
-                  "over_price": -115.0,
-                  "under_price": -111.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": 182.0,
-                "home": -219.0
-              },
-              "spread": {
-                "away": 4.5,
-                "home": -4.5,
-                "away_price": -111.0,
-                "home_price": -108.0
-              },
-              "game_total": {
-                "line": 36.5,
-                "over_price": -116.0,
-                "under_price": -103.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 20.5,
-                  "over_price": -110.0,
-                  "under_price": -120.0
-                },
-                "away": {
-                  "line": 15.5,
-                  "over_price": -130.0,
-                  "under_price": 100.0
+                  "over_price": -113.0,
+                  "under_price": -113.0
                 }
               }
             }
@@ -670,13 +303,13 @@
               "spread": {
                 "away": 18.0,
                 "home": -18.0,
-                "away_price": -667.0,
-                "home_price": 400.0
+                "away_price": -625.0,
+                "home_price": 390.0
               },
               "game_total": {
                 "line": 36.5,
-                "over_price": -111.0,
-                "under_price": -110.0
+                "over_price": -110.0,
+                "under_price": -112.0
               },
               "team_total": {
                 "home": {
@@ -686,8 +319,8 @@
                 },
                 "away": {
                   "line": 15.5,
-                  "over_price": -122.0,
-                  "under_price": -110.0
+                  "over_price": -120.0,
+                  "under_price": -111.0
                 }
               }
             }
@@ -707,15 +340,15 @@
                 "home_price": 1050.0
               },
               "game_total": {
-                "line": 36.5,
-                "over_price": -115.0,
-                "under_price": -105.0
+                "line": 36.0,
+                "over_price": -110.0,
+                "under_price": -110.0
               },
               "team_total": {
                 "home": {
                   "line": 20.5,
-                  "over_price": -110.0,
-                  "under_price": -120.0
+                  "over_price": -105.0,
+                  "under_price": -125.0
                 },
                 "away": {
                   "line": 16.5,
@@ -730,25 +363,25 @@
       "recommendations": [
         {
           "market": "game_total",
-          "selection": "OVER 36.5",
-          "edge": 4.6,
-          "confidence_score": 55.7,
-          "confidence_label": "LEAN"
+          "selection": "OVER 35.5",
+          "edge": 6.2,
+          "confidence_score": 68.7,
+          "confidence_label": "GOOD"
         },
         {
           "market": "moneyline",
           "selection": "ATL",
-          "edge": 0.059,
-          "confidence_score": 50.3,
-          "confidence_label": "LEAN"
+          "edge": 0.051,
+          "confidence_score": 46.1,
+          "confidence_label": "PASS"
         }
       ],
       "best_bet": {
         "market": "game_total",
-        "selection": "OVER 36.5",
-        "edge": 4.6,
-        "confidence_score": 55.7,
-        "confidence_label": "LEAN"
+        "selection": "OVER 35.5",
+        "edge": 6.2,
+        "confidence_score": 68.7,
+        "confidence_label": "GOOD"
       }
     },
     {
@@ -791,8 +424,8 @@
         },
         "game_total": 54.5,
         "game_total_prices": {
-          "over": -115.0,
-          "under": -111.0
+          "over": -118.0,
+          "under": -108.0
         },
         "team_totals": {
           "away": 22.5,
@@ -807,8 +440,8 @@
           },
           "home": {
             "line": 32.5,
-            "over_price": -118.0,
-            "under_price": -108.0
+            "over_price": -115.0,
+            "under_price": -111.0
           },
           "source": "sportsbook"
         },
@@ -843,52 +476,19 @@
               },
               "game_total": {
                 "line": 54.5,
-                "over_price": -115.0,
-                "under_price": -111.0
+                "over_price": -118.0,
+                "under_price": -108.0
               },
               "team_total": {
                 "home": {
                   "line": 32.5,
-                  "over_price": -118.0,
-                  "under_price": -108.0
+                  "over_price": -115.0,
+                  "under_price": -111.0
                 },
                 "away": {
                   "line": 22.5,
                   "over_price": -113.0,
                   "under_price": -113.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": 380.0,
-                "home": -495.0
-              },
-              "spread": {
-                "away": 8.5,
-                "home": -8.5,
-                "away_price": -111.0,
-                "home_price": -108.0
-              },
-              "game_total": {
-                "line": 54.5,
-                "over_price": -120.0,
-                "under_price": 100.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 32.5,
-                  "over_price": -110.0,
-                  "under_price": -115.0
-                },
-                "away": {
-                  "line": 22.5,
-                  "over_price": -120.0,
-                  "under_price": -110.0
                 }
               }
             }
@@ -919,25 +519,25 @@
             "title": "BetRivers",
             "markets": {
               "moneyline": {
-                "away": 350.0,
+                "away": 360.0,
                 "home": -500.0
               },
               "spread": {
                 "away": 21.0,
                 "home": -21.0,
-                "away_price": -556.0,
-                "home_price": 350.0
+                "away_price": -526.0,
+                "home_price": 340.0
               },
               "game_total": {
                 "line": 55.5,
                 "over_price": -108.0,
-                "under_price": -122.0
+                "under_price": -115.0
               },
               "team_total": {
                 "home": {
-                  "line": 32.5,
-                  "over_price": -119.0,
-                  "under_price": -112.0
+                  "line": 33.5,
+                  "over_price": -112.0,
+                  "under_price": -119.0
                 },
                 "away": {
                   "line": 22.5,
@@ -969,8 +569,8 @@
               "team_total": {
                 "home": {
                   "line": 32.5,
-                  "over_price": -115.0,
-                  "under_price": -115.0
+                  "over_price": -120.0,
+                  "under_price": -110.0
                 },
                 "away": {
                   "line": 22.5,
@@ -1021,227 +621,67 @@
       },
       "market": {
         "game_id": "2026_14_CHI_MIA",
-        "event_id": 71516122,
         "season": 2026,
         "week": 14,
         "game_type": "REG",
         "game_date": "2026-12-13",
         "game_time": "13:00",
-        "commence_time": "2026-12-13T18:00:00Z",
         "away_team": "CHI",
         "home_team": "MIA",
         "moneyline": {
           "away": -2500.0,
-          "home": 1200.0,
+          "home": 1180.0,
           "away_implied_probability": 0.9615,
-          "home_implied_probability": 0.0769,
-          "away_no_vig_probability": 0.9259,
-          "home_no_vig_probability": 0.0741
+          "home_implied_probability": 0.0781,
+          "away_no_vig_probability": 0.9249,
+          "home_no_vig_probability": 0.0751
         },
         "spread": {
-          "away": -17.5,
-          "home": 17.5,
-          "away_price": 100.0,
-          "home_price": -120.0
+          "away": -16.5,
+          "home": 16.5,
+          "raw_spread_line": -16.5
         },
         "game_total": 43.5,
-        "game_total_prices": {
-          "over": -104.0,
-          "under": -116.0
-        },
         "team_totals": {
-          "away": 29.5,
-          "home": 12.5,
-          "source": "sportsbook"
+          "away": 30.0,
+          "home": 13.5,
+          "source": "derived_from_spread_and_total"
+        },
+        "implied_team_totals": {
+          "away": 30.0,
+          "home": 13.5,
+          "source": "derived_from_live_spread_and_total"
         },
         "posted_team_totals": {
           "away": {
-            "line": 29.5,
-            "over_price": -128.0,
-            "under_price": 100.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
           "home": {
-            "line": 12.5,
-            "over_price": -136.0,
-            "under_price": 106.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
-          "source": "sportsbook"
+          "source": ""
         },
         "available_markets": [
           "moneyline",
           "spread",
           "game_total",
-          "team_total",
           "implied_team_total"
         ],
         "source": {
-          "provider": "the_odds_api",
-          "sportsbook": "FanDuel",
-          "sportsbook_key": "FanDuel",
-          "last_update": "",
-          "note": "Live sportsbook market selected from the configured bookmaker preference. Projection models do not consume this file."
-        },
-        "bookmakers": [
-          {
-            "key": "FanDuel",
-            "title": "FanDuel",
-            "markets": {
-              "moneyline": {
-                "away": -2500.0,
-                "home": 1200.0
-              },
-              "spread": {
-                "away": -17.5,
-                "home": 17.5,
-                "away_price": 100.0,
-                "home_price": -120.0
-              },
-              "game_total": {
-                "line": 43.5,
-                "over_price": -104.0,
-                "under_price": -116.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 12.5,
-                  "over_price": -136.0,
-                  "under_price": 106.0
-                },
-                "away": {
-                  "line": 29.5,
-                  "over_price": -128.0,
-                  "under_price": 100.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": -2500.0,
-                "home": 1180.0
-              },
-              "spread": {
-                "away": -16.5,
-                "home": 16.5,
-                "away_price": -117.0,
-                "home_price": -103.0
-              },
-              "game_total": {
-                "line": 43.5,
-                "over_price": -102.0,
-                "under_price": -118.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 12.5,
-                  "over_price": -135.0,
-                  "under_price": 105.0
-                },
-                "away": {
-                  "line": 30.5,
-                  "over_price": -105.0,
-                  "under_price": -125.0
-                }
-              }
-            }
-          },
-          {
-            "key": "bet365 NJ",
-            "title": "bet365 NJ",
-            "markets": {
-              "moneyline": {
-                "away": -2500.0,
-                "home": 1100.0
-              },
-              "spread": {
-                "away": -16.5,
-                "home": 16.5,
-                "away_price": -119.0,
-                "home_price": -102.0
-              },
-              "game_total": {
-                "line": 43.5,
-                "over_price": -104.0,
-                "under_price": -116.0
-              }
-            }
-          },
-          {
-            "key": "BetRivers",
-            "title": "BetRivers",
-            "markets": {
-              "moneyline": {
-                "away": -2000.0,
-                "home": 900.0
-              },
-              "spread": {
-                "away": -4.5,
-                "home": 4.5,
-                "away_price": -833.0,
-                "home_price": 450.0
-              },
-              "game_total": {
-                "line": 43.0,
-                "over_price": -106.0,
-                "under_price": -114.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 12.5,
-                  "over_price": -130.0,
-                  "under_price": 107.0
-                },
-                "away": {
-                  "line": 29.5,
-                  "over_price": -120.0,
-                  "under_price": 100.0
-                }
-              }
-            }
-          },
-          {
-            "key": "Fanatics",
-            "title": "Fanatics",
-            "markets": {
-              "moneyline": {
-                "away": -2000.0,
-                "home": 1100.0
-              },
-              "spread": {
-                "away": 1.5,
-                "home": -1.5,
-                "away_price": -2778.0,
-                "home_price": 1100.0
-              },
-              "game_total": {
-                "line": 43.0,
-                "over_price": -115.0,
-                "under_price": -105.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 12.5,
-                  "over_price": -125.0,
-                  "under_price": -105.0
-                },
-                "away": {
-                  "line": 30.5,
-                  "over_price": -110.0,
-                  "under_price": -120.0
-                }
-              }
-            }
-          }
-        ]
+          "provider": "nflverse_slate",
+          "sportsbook": "consensus/closing",
+          "note": "Normalized from the sportsbook fields already present in the NFL slate. Projection models do not consume this file."
+        }
       },
       "recommendations": [
         {
           "market": "moneyline",
           "selection": "MIA",
-          "edge": 0.338,
+          "edge": 0.337,
           "confidence_score": 84.4,
           "confidence_label": "ELITE"
         }
@@ -1249,7 +689,7 @@
       "best_bet": {
         "market": "moneyline",
         "selection": "MIA",
-        "edge": 0.338,
+        "edge": 0.337,
         "confidence_score": 84.4,
         "confidence_label": "ELITE"
       }
@@ -1279,18 +719,18 @@
         "away_team": "DEN",
         "home_team": "NYJ",
         "moneyline": {
-          "away": -164.0,
-          "home": 138.0,
-          "away_implied_probability": 0.6212,
-          "home_implied_probability": 0.4202,
-          "away_no_vig_probability": 0.5965,
-          "home_no_vig_probability": 0.4035
+          "away": -146.0,
+          "home": 124.0,
+          "away_implied_probability": 0.5935,
+          "home_implied_probability": 0.4464,
+          "away_no_vig_probability": 0.5707,
+          "home_no_vig_probability": 0.4293
         },
         "spread": {
-          "away": -3.0,
-          "home": 3.0,
-          "away_price": -110.0,
-          "home_price": -110.0
+          "away": -2.5,
+          "home": 2.5,
+          "away_price": -115.0,
+          "home_price": -105.0
         },
         "game_total": 43.5,
         "game_total_prices": {
@@ -1298,20 +738,20 @@
           "under": -122.0
         },
         "team_totals": {
-          "away": 23.5,
-          "home": 19.5,
+          "away": 22.5,
+          "home": 20.5,
           "source": "sportsbook"
         },
         "posted_team_totals": {
           "away": {
-            "line": 23.5,
-            "over_price": -102.0,
-            "under_price": -125.0
+            "line": 22.5,
+            "over_price": -125.0,
+            "under_price": -102.0
           },
           "home": {
-            "line": 19.5,
-            "over_price": -136.0,
-            "under_price": 106.0
+            "line": 20.5,
+            "over_price": -104.0,
+            "under_price": -122.0
           },
           "source": "sportsbook"
         },
@@ -1335,14 +775,14 @@
             "title": "FanDuel",
             "markets": {
               "moneyline": {
-                "away": -164.0,
-                "home": 138.0
+                "away": -146.0,
+                "home": 124.0
               },
               "spread": {
-                "away": -3.0,
-                "home": 3.0,
-                "away_price": -110.0,
-                "home_price": -110.0
+                "away": -2.5,
+                "home": 2.5,
+                "away_price": -115.0,
+                "home_price": -105.0
               },
               "game_total": {
                 "line": 43.5,
@@ -1351,47 +791,14 @@
               },
               "team_total": {
                 "home": {
-                  "line": 19.5,
-                  "over_price": -136.0,
-                  "under_price": 106.0
+                  "line": 20.5,
+                  "over_price": -104.0,
+                  "under_price": -122.0
                 },
                 "away": {
-                  "line": 23.5,
-                  "over_price": -102.0,
-                  "under_price": -125.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": -173.0,
-                "home": 146.0
-              },
-              "spread": {
-                "away": -3.0,
-                "home": 3.0,
-                "away_price": -118.0,
-                "home_price": -101.0
-              },
-              "game_total": {
-                "line": 42.5,
-                "over_price": -114.0,
-                "under_price": -105.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 19.5,
+                  "line": 22.5,
                   "over_price": -125.0,
-                  "under_price": -105.0
-                },
-                "away": {
-                  "line": 23.5,
-                  "over_price": -115.0,
-                  "under_price": -115.0
+                  "under_price": -102.0
                 }
               }
             }
@@ -1407,13 +814,13 @@
               "spread": {
                 "away": -3.5,
                 "home": 3.5,
-                "away_price": 110.0,
-                "home_price": -132.0
+                "away_price": 108.0,
+                "home_price": -128.0
               },
               "game_total": {
                 "line": 42.5,
-                "over_price": -115.0,
-                "under_price": -106.0
+                "over_price": -119.0,
+                "under_price": -102.0
               }
             }
           },
@@ -1422,30 +829,30 @@
             "title": "BetRivers",
             "markets": {
               "moneyline": {
-                "away": -172.0,
-                "home": 135.0
+                "away": -154.0,
+                "home": 123.0
               },
               "spread": {
                 "away": 10.0,
                 "home": -10.0,
-                "away_price": -1000.0,
-                "home_price": 510.0
+                "away_price": -833.0,
+                "home_price": 460.0
               },
               "game_total": {
                 "line": 42.5,
-                "over_price": -114.0,
+                "over_price": -112.0,
                 "under_price": -109.0
               },
               "team_total": {
                 "home": {
                   "line": 19.5,
-                  "over_price": -123.0,
-                  "under_price": -108.0
+                  "over_price": -133.0,
+                  "under_price": -102.0
                 },
                 "away": {
                   "line": 22.5,
-                  "over_price": -127.0,
-                  "under_price": -105.0
+                  "over_price": -119.0,
+                  "under_price": -112.0
                 }
               }
             }
@@ -1455,8 +862,8 @@
             "title": "Fanatics",
             "markets": {
               "moneyline": {
-                "away": -165.0,
-                "home": 135.0
+                "away": -145.0,
+                "home": 120.0
               },
               "spread": {
                 "away": 16.5,
@@ -1472,13 +879,13 @@
               "team_total": {
                 "home": {
                   "line": 20.5,
-                  "over_price": 100.0,
-                  "under_price": -135.0
+                  "over_price": -105.0,
+                  "under_price": -125.0
                 },
                 "away": {
                   "line": 22.5,
-                  "over_price": -125.0,
-                  "under_price": -105.0
+                  "over_price": -120.0,
+                  "under_price": -110.0
                 }
               }
             }
@@ -1489,7 +896,7 @@
         {
           "market": "moneyline",
           "selection": "NYJ",
-          "edge": 0.147,
+          "edge": 0.121,
           "confidence_score": 82.7,
           "confidence_label": "ELITE"
         }
@@ -1497,7 +904,7 @@
       "best_bet": {
         "market": "moneyline",
         "selection": "NYJ",
-        "edge": 0.147,
+        "edge": 0.121,
         "confidence_score": 82.7,
         "confidence_label": "ELITE"
       }
@@ -1612,39 +1019,6 @@
             }
           },
           {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": 132.0,
-                "home": -157.0
-              },
-              "spread": {
-                "away": 3.0,
-                "home": -3.0,
-                "away_price": -110.0,
-                "home_price": -109.0
-              },
-              "game_total": {
-                "line": 41.5,
-                "over_price": -105.0,
-                "under_price": -114.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 21.5,
-                  "over_price": -120.0,
-                  "under_price": -110.0
-                },
-                "away": {
-                  "line": 19.5,
-                  "over_price": -110.0,
-                  "under_price": -115.0
-                }
-              }
-            }
-          },
-          {
             "key": "bet365 NJ",
             "title": "bet365 NJ",
             "markets": {
@@ -1670,19 +1044,19 @@
             "title": "BetRivers",
             "markets": {
               "moneyline": {
-                "away": 135.0,
-                "home": -167.0
+                "away": 133.0,
+                "home": -164.0
               },
               "spread": {
-                "away": 17.0,
-                "home": -17.0,
-                "away_price": -909.0,
-                "home_price": 480.0
+                "away": 15.0,
+                "home": -15.0,
+                "away_price": -667.0,
+                "home_price": 400.0
               },
               "game_total": {
                 "line": 41.5,
-                "over_price": -110.0,
-                "under_price": -119.0
+                "over_price": -105.0,
+                "under_price": -116.0
               },
               "team_total": {
                 "home": {
@@ -1692,7 +1066,7 @@
                 },
                 "away": {
                   "line": 19.5,
-                  "over_price": -115.0,
+                  "over_price": -114.0,
                   "under_price": -118.0
                 }
               }
@@ -1713,9 +1087,9 @@
                 "home_price": 1100.0
               },
               "game_total": {
-                "line": 41.0,
-                "over_price": -115.0,
-                "under_price": -105.0
+                "line": 41.5,
+                "over_price": -110.0,
+                "under_price": -110.0
               },
               "team_total": {
                 "home": {
@@ -1725,8 +1099,8 @@
                 },
                 "away": {
                   "line": 18.5,
-                  "over_price": -140.0,
-                  "under_price": 105.0
+                  "over_price": -150.0,
+                  "under_price": 110.0
                 }
               }
             }
@@ -1860,51 +1234,18 @@
             }
           },
           {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": -148.0,
-                "home": 125.0
-              },
-              "spread": {
-                "away": -3.0,
-                "home": 3.0,
-                "away_price": 101.0,
-                "home_price": -121.0
-              },
-              "game_total": {
-                "line": 44.5,
-                "over_price": -113.0,
-                "under_price": -106.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 21.5,
-                  "over_price": -110.0,
-                  "under_price": -120.0
-                },
-                "away": {
-                  "line": 23.5,
-                  "over_price": -120.0,
-                  "under_price": -110.0
-                }
-              }
-            }
-          },
-          {
             "key": "bet365 NJ",
             "title": "bet365 NJ",
             "markets": {
               "moneyline": {
-                "away": -141.0,
-                "home": 120.0
+                "away": -145.0,
+                "home": 122.0
               },
               "spread": {
                 "away": -2.5,
                 "home": 2.5,
-                "away_price": -116.0,
-                "home_price": -104.0
+                "away_price": -119.0,
+                "home_price": -102.0
               },
               "game_total": {
                 "line": 44.5,
@@ -2005,7 +1346,7 @@
       "model_projection": {
         "away_points": "",
         "home_points": "",
-        "total": 45.8,
+        "total": 46.4,
         "home_margin": "",
         "away_win_probability": 0.523,
         "home_win_probability": 0.47700000000000004,
@@ -2013,243 +1354,76 @@
       },
       "market": {
         "game_id": "2026_14_KC_CIN",
-        "event_id": 71516132,
         "season": 2026,
         "week": 14,
         "game_type": "REG",
         "game_date": "2026-12-13",
         "game_time": "13:00",
-        "commence_time": "2026-12-13T18:00:00Z",
         "away_team": "KC",
         "home_team": "CIN",
         "moneyline": {
-          "away": -144.0,
-          "home": 122.0,
-          "away_implied_probability": 0.5902,
-          "home_implied_probability": 0.4505,
-          "away_no_vig_probability": 0.5671,
-          "home_no_vig_probability": 0.4329
+          "away": -142.0,
+          "home": 120.0,
+          "away_implied_probability": 0.5868,
+          "home_implied_probability": 0.4545,
+          "away_no_vig_probability": 0.5635,
+          "home_no_vig_probability": 0.4365
         },
         "spread": {
           "away": -2.5,
           "home": 2.5,
-          "away_price": -115.0,
-          "home_price": -105.0
+          "raw_spread_line": -2.5
         },
         "game_total": 47.5,
-        "game_total_prices": {
-          "over": -110.0,
-          "under": -110.0
-        },
         "team_totals": {
-          "away": 24.5,
-          "home": 23.5,
-          "source": "sportsbook"
+          "away": 25.0,
+          "home": 22.5,
+          "source": "derived_from_spread_and_total"
+        },
+        "implied_team_totals": {
+          "away": 25.0,
+          "home": 22.5,
+          "source": "derived_from_live_spread_and_total"
         },
         "posted_team_totals": {
           "away": {
-            "line": 24.5,
-            "over_price": -115.0,
-            "under_price": -111.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
           "home": {
-            "line": 23.5,
-            "over_price": -102.0,
-            "under_price": -125.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
-          "source": "sportsbook"
+          "source": ""
         },
         "available_markets": [
           "moneyline",
           "spread",
           "game_total",
-          "team_total",
           "implied_team_total"
         ],
         "source": {
-          "provider": "the_odds_api",
-          "sportsbook": "FanDuel",
-          "sportsbook_key": "FanDuel",
-          "last_update": "",
-          "note": "Live sportsbook market selected from the configured bookmaker preference. Projection models do not consume this file."
-        },
-        "bookmakers": [
-          {
-            "key": "FanDuel",
-            "title": "FanDuel",
-            "markets": {
-              "moneyline": {
-                "away": -144.0,
-                "home": 122.0
-              },
-              "spread": {
-                "away": -2.5,
-                "home": 2.5,
-                "away_price": -115.0,
-                "home_price": -105.0
-              },
-              "game_total": {
-                "line": 47.5,
-                "over_price": -110.0,
-                "under_price": -110.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 23.5,
-                  "over_price": -102.0,
-                  "under_price": -125.0
-                },
-                "away": {
-                  "line": 24.5,
-                  "over_price": -115.0,
-                  "under_price": -111.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": -143.0,
-                "home": 121.0
-              },
-              "spread": {
-                "away": -3.0,
-                "home": 3.0,
-                "away_price": -103.0,
-                "home_price": -116.0
-              },
-              "game_total": {
-                "line": 47.5,
-                "over_price": -113.0,
-                "under_price": -107.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 22.5,
-                  "over_price": -125.0,
-                  "under_price": 100.0
-                },
-                "away": {
-                  "line": 24.5,
-                  "over_price": -115.0,
-                  "under_price": -110.0
-                }
-              }
-            }
-          },
-          {
-            "key": "bet365 NJ",
-            "title": "bet365 NJ",
-            "markets": {
-              "moneyline": {
-                "away": -147.0,
-                "home": 123.0
-              },
-              "spread": {
-                "away": -2.5,
-                "home": 2.5,
-                "away_price": -118.0,
-                "home_price": -103.0
-              },
-              "game_total": {
-                "line": 47.5,
-                "over_price": -111.0,
-                "under_price": -110.0
-              }
-            }
-          },
-          {
-            "key": "BetRivers",
-            "title": "BetRivers",
-            "markets": {
-              "moneyline": {
-                "away": -147.0,
-                "home": 120.0
-              },
-              "spread": {
-                "away": 7.5,
-                "home": -7.5,
-                "away_price": -714.0,
-                "home_price": 410.0
-              },
-              "game_total": {
-                "line": 47.5,
-                "over_price": -112.0,
-                "under_price": -108.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 22.5,
-                  "over_price": -120.0,
-                  "under_price": 100.0
-                },
-                "away": {
-                  "line": 24.5,
-                  "over_price": -112.0,
-                  "under_price": -108.0
-                }
-              }
-            }
-          },
-          {
-            "key": "Fanatics",
-            "title": "Fanatics",
-            "markets": {
-              "moneyline": {
-                "away": -150.0,
-                "home": 125.0
-              },
-              "spread": {
-                "away": 18.5,
-                "home": -18.5,
-                "away_price": -2778.0,
-                "home_price": 1100.0
-              },
-              "game_total": {
-                "line": 47.5,
-                "over_price": -110.0,
-                "under_price": -110.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 22.5,
-                  "over_price": -135.0,
-                  "under_price": 100.0
-                },
-                "away": {
-                  "line": 24.5,
-                  "over_price": -120.0,
-                  "under_price": -110.0
-                }
-              }
-            }
-          }
-        ]
+          "provider": "nflverse_slate",
+          "sportsbook": "consensus/closing",
+          "note": "Normalized from the sportsbook fields already present in the NFL slate. Projection models do not consume this file."
+        }
       },
       "recommendations": [
         {
           "market": "moneyline",
           "selection": "CIN",
-          "edge": 0.044,
-          "confidence_score": 42.3,
-          "confidence_label": "PASS"
-        },
-        {
-          "market": "game_total",
-          "selection": "UNDER 47.5",
-          "edge": 1.7,
-          "confidence_score": 32.2,
+          "edge": 0.041,
+          "confidence_score": 40.3,
           "confidence_label": "PASS"
         }
       ],
       "best_bet": {
         "market": "moneyline",
         "selection": "CIN",
-        "edge": 0.044,
-        "confidence_score": 42.3,
+        "edge": 0.041,
+        "confidence_score": 40.3,
         "confidence_label": "PASS"
       }
     },
@@ -2278,18 +1452,18 @@
         "away_team": "LAC",
         "home_team": "LV",
         "moneyline": {
-          "away": 148.0,
-          "home": -176.0,
-          "away_implied_probability": 0.4032,
-          "home_implied_probability": 0.6377,
-          "away_no_vig_probability": 0.3874,
-          "home_no_vig_probability": 0.6126
+          "away": 132.0,
+          "home": -156.0,
+          "away_implied_probability": 0.431,
+          "home_implied_probability": 0.6094,
+          "away_no_vig_probability": 0.4143,
+          "home_no_vig_probability": 0.5857
         },
         "spread": {
-          "away": 3.5,
-          "home": -3.5,
-          "away_price": -120.0,
-          "home_price": 100.0
+          "away": 2.5,
+          "home": -2.5,
+          "away_price": 100.0,
+          "home_price": -120.0
         },
         "game_total": 44.5,
         "game_total_prices": {
@@ -2304,13 +1478,13 @@
         "posted_team_totals": {
           "away": {
             "line": 20.5,
-            "over_price": -106.0,
-            "under_price": -120.0
+            "over_price": -118.0,
+            "under_price": -108.0
           },
           "home": {
             "line": 23.5,
-            "over_price": -120.0,
-            "under_price": -106.0
+            "over_price": -113.0,
+            "under_price": -113.0
           },
           "source": "sportsbook"
         },
@@ -2334,14 +1508,14 @@
             "title": "FanDuel",
             "markets": {
               "moneyline": {
-                "away": 148.0,
-                "home": -176.0
+                "away": 132.0,
+                "home": -156.0
               },
               "spread": {
-                "away": 3.5,
-                "home": -3.5,
-                "away_price": -120.0,
-                "home_price": 100.0
+                "away": 2.5,
+                "home": -2.5,
+                "away_price": 100.0,
+                "home_price": -120.0
               },
               "game_total": {
                 "line": 44.5,
@@ -2351,46 +1525,13 @@
               "team_total": {
                 "home": {
                   "line": 23.5,
-                  "over_price": -120.0,
-                  "under_price": -106.0
+                  "over_price": -113.0,
+                  "under_price": -113.0
                 },
                 "away": {
                   "line": 20.5,
-                  "over_price": -106.0,
-                  "under_price": -120.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": 151.0,
-                "home": -180.0
-              },
-              "spread": {
-                "away": 3.5,
-                "home": -3.5,
-                "away_price": -118.0,
-                "home_price": -101.0
-              },
-              "game_total": {
-                "line": 43.5,
-                "over_price": -112.0,
-                "under_price": -107.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 23.5,
-                  "over_price": -115.0,
-                  "under_price": -110.0
-                },
-                "away": {
-                  "line": 20.5,
-                  "over_price": 100.0,
-                  "under_price": -130.0
+                  "over_price": -118.0,
+                  "under_price": -108.0
                 }
               }
             }
@@ -2421,30 +1562,30 @@
             "title": "BetRivers",
             "markets": {
               "moneyline": {
-                "away": 150.0,
-                "home": -185.0
+                "away": 138.0,
+                "home": -172.0
               },
               "spread": {
-                "away": 17.0,
-                "home": -17.0,
+                "away": 16.0,
+                "home": -16.0,
                 "away_price": -769.0,
-                "home_price": 450.0
+                "home_price": 430.0
               },
               "game_total": {
                 "line": 43.5,
-                "over_price": -115.0,
-                "under_price": -106.0
+                "over_price": -116.0,
+                "under_price": -105.0
               },
               "team_total": {
                 "home": {
                   "line": 23.5,
-                  "over_price": -120.0,
-                  "under_price": -111.0
+                  "over_price": -116.0,
+                  "under_price": -116.0
                 },
                 "away": {
                   "line": 20.5,
-                  "over_price": 100.0,
-                  "under_price": -133.0
+                  "over_price": -109.0,
+                  "under_price": -123.0
                 }
               }
             }
@@ -2454,12 +1595,12 @@
             "title": "Fanatics",
             "markets": {
               "moneyline": {
-                "away": 150.0,
-                "home": -180.0
+                "away": 135.0,
+                "home": -165.0
               },
               "spread": {
-                "away": 23.5,
-                "home": -23.5,
+                "away": 22.5,
+                "home": -22.5,
                 "away_price": -2778.0,
                 "home_price": 1100.0
               },
@@ -2470,14 +1611,14 @@
               },
               "team_total": {
                 "home": {
-                  "line": 24.5,
-                  "over_price": 110.0,
-                  "under_price": -150.0
+                  "line": 22.5,
+                  "over_price": -150.0,
+                  "under_price": 110.0
                 },
                 "away": {
                   "line": 20.5,
-                  "over_price": -105.0,
-                  "under_price": -125.0
+                  "over_price": -110.0,
+                  "under_price": -120.0
                 }
               }
             }
@@ -2502,228 +1643,68 @@
       },
       "market": {
         "game_id": "2026_14_NYG_SEA",
-        "event_id": 71516134,
         "season": 2026,
         "week": 14,
         "game_type": "REG",
         "game_date": "2026-12-13",
         "game_time": "16:25",
-        "commence_time": "2026-12-13T21:25:00Z",
         "away_team": "NYG",
         "home_team": "SEA",
         "moneyline": {
           "away": 265.0,
-          "home": -330.0,
+          "home": -328.0,
           "away_implied_probability": 0.274,
-          "home_implied_probability": 0.7674,
-          "away_no_vig_probability": 0.2631,
-          "home_no_vig_probability": 0.7369
+          "home_implied_probability": 0.7664,
+          "away_no_vig_probability": 0.2634,
+          "home_no_vig_probability": 0.7366
         },
         "spread": {
           "away": 7.0,
           "home": -7.0,
-          "away_price": -110.0,
-          "home_price": -110.0
+          "raw_spread_line": 7.0
         },
         "game_total": 40.5,
-        "game_total_prices": {
-          "over": -114.0,
-          "under": -106.0
-        },
         "team_totals": {
-          "away": 16.5,
-          "home": 23.5,
-          "source": "sportsbook"
+          "away": 16.75,
+          "home": 23.75,
+          "source": "derived_from_spread_and_total"
+        },
+        "implied_team_totals": {
+          "away": 16.75,
+          "home": 23.75,
+          "source": "derived_from_live_spread_and_total"
         },
         "posted_team_totals": {
           "away": {
-            "line": 16.5,
-            "over_price": -113.0,
-            "under_price": -113.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
           "home": {
-            "line": 23.5,
-            "over_price": -128.0,
-            "under_price": 100.0
+            "line": "",
+            "over_price": "",
+            "under_price": ""
           },
-          "source": "sportsbook"
+          "source": ""
         },
         "available_markets": [
           "moneyline",
           "spread",
           "game_total",
-          "team_total",
           "implied_team_total"
         ],
         "source": {
-          "provider": "the_odds_api",
-          "sportsbook": "FanDuel",
-          "sportsbook_key": "FanDuel",
-          "last_update": "",
-          "note": "Live sportsbook market selected from the configured bookmaker preference. Projection models do not consume this file."
-        },
-        "bookmakers": [
-          {
-            "key": "FanDuel",
-            "title": "FanDuel",
-            "markets": {
-              "moneyline": {
-                "away": 265.0,
-                "home": -330.0
-              },
-              "spread": {
-                "away": 7.0,
-                "home": -7.0,
-                "away_price": -110.0,
-                "home_price": -110.0
-              },
-              "game_total": {
-                "line": 40.5,
-                "over_price": -114.0,
-                "under_price": -106.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 23.5,
-                  "over_price": -128.0,
-                  "under_price": 100.0
-                },
-                "away": {
-                  "line": 16.5,
-                  "over_price": -113.0,
-                  "under_price": -113.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": 261.0,
-                "home": -323.0
-              },
-              "spread": {
-                "away": 7.0,
-                "home": -7.0,
-                "away_price": -107.0,
-                "home_price": -112.0
-              },
-              "game_total": {
-                "line": 40.5,
-                "over_price": -110.0,
-                "under_price": -110.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 23.5,
-                  "over_price": -125.0,
-                  "under_price": 100.0
-                },
-                "away": {
-                  "line": 16.5,
-                  "over_price": -110.0,
-                  "under_price": -115.0
-                }
-              }
-            }
-          },
-          {
-            "key": "bet365 NJ",
-            "title": "bet365 NJ",
-            "markets": {
-              "moneyline": {
-                "away": 270.0,
-                "home": -345.0
-              },
-              "spread": {
-                "away": 6.5,
-                "home": -6.5,
-                "away_price": -102.0,
-                "home_price": -119.0
-              },
-              "game_total": {
-                "line": 40.5,
-                "over_price": -112.0,
-                "under_price": -109.0
-              }
-            }
-          },
-          {
-            "key": "BetRivers",
-            "title": "BetRivers",
-            "markets": {
-              "moneyline": {
-                "away": 250.0,
-                "home": -333.0
-              },
-              "spread": {
-                "away": 21.0,
-                "home": -21.0,
-                "away_price": -625.0,
-                "home_price": 390.0
-              },
-              "game_total": {
-                "line": 40.5,
-                "over_price": -111.0,
-                "under_price": -110.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 24.5,
-                  "over_price": -103.0,
-                  "under_price": -130.0
-                },
-                "away": {
-                  "line": 16.5,
-                  "over_price": -105.0,
-                  "under_price": -128.0
-                }
-              }
-            }
-          },
-          {
-            "key": "Fanatics",
-            "title": "Fanatics",
-            "markets": {
-              "moneyline": {
-                "away": 265.0,
-                "home": -340.0
-              },
-              "spread": {
-                "away": 26.5,
-                "home": -26.5,
-                "away_price": -1786.0,
-                "home_price": 850.0
-              },
-              "game_total": {
-                "line": 40.5,
-                "over_price": -110.0,
-                "under_price": -110.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 24.5,
-                  "over_price": 100.0,
-                  "under_price": -135.0
-                },
-                "away": {
-                  "line": 16.5,
-                  "over_price": -110.0,
-                  "under_price": -120.0
-                }
-              }
-            }
-          }
-        ]
+          "provider": "nflverse_slate",
+          "sportsbook": "consensus/closing",
+          "note": "Normalized from the sportsbook fields already present in the NFL slate. Projection models do not consume this file."
+        }
       },
       "recommendations": [
         {
           "market": "moneyline",
           "selection": "NYG",
           "edge": 0.113,
-          "confidence_score": 79.5,
+          "confidence_score": 79.3,
           "confidence_label": "STRONG"
         },
         {
@@ -2738,7 +1719,7 @@
         "market": "moneyline",
         "selection": "NYG",
         "edge": 0.113,
-        "confidence_score": 79.5,
+        "confidence_score": 79.3,
         "confidence_label": "STRONG"
       }
     },
@@ -2767,12 +1748,12 @@
         "away_team": "LAR",
         "home_team": "SF",
         "moneyline": {
-          "away": 210.0,
-          "home": -255.0,
-          "away_implied_probability": 0.3226,
-          "home_implied_probability": 0.7183,
-          "away_no_vig_probability": 0.3099,
-          "home_no_vig_probability": 0.6901
+          "away": 220.0,
+          "home": -270.0,
+          "away_implied_probability": 0.3125,
+          "home_implied_probability": 0.7297,
+          "away_no_vig_probability": 0.2998,
+          "home_no_vig_probability": 0.7002
         },
         "spread": {
           "away": 6.5,
@@ -2782,8 +1763,8 @@
         },
         "game_total": 46.5,
         "game_total_prices": {
-          "over": -115.0,
-          "under": -105.0
+          "over": -110.0,
+          "under": -110.0
         },
         "team_totals": {
           "away": 20.5,
@@ -2793,13 +1774,13 @@
         "posted_team_totals": {
           "away": {
             "line": 20.5,
-            "over_price": -104.0,
-            "under_price": -122.0
+            "over_price": 104.0,
+            "under_price": -132.0
           },
           "home": {
             "line": 26.5,
-            "over_price": -120.0,
-            "under_price": -106.0
+            "over_price": -113.0,
+            "under_price": -113.0
           },
           "source": "sportsbook"
         },
@@ -2823,8 +1804,8 @@
             "title": "FanDuel",
             "markets": {
               "moneyline": {
-                "away": 210.0,
-                "home": -255.0
+                "away": 220.0,
+                "home": -270.0
               },
               "spread": {
                 "away": 6.5,
@@ -2834,52 +1815,19 @@
               },
               "game_total": {
                 "line": 46.5,
-                "over_price": -115.0,
-                "under_price": -105.0
+                "over_price": -110.0,
+                "under_price": -110.0
               },
               "team_total": {
                 "home": {
                   "line": 26.5,
-                  "over_price": -120.0,
-                  "under_price": -106.0
+                  "over_price": -113.0,
+                  "under_price": -113.0
                 },
                 "away": {
                   "line": 20.5,
-                  "over_price": -104.0,
-                  "under_price": -122.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": 212.0,
-                "home": -257.0
-              },
-              "spread": {
-                "away": 5.5,
-                "home": -5.5,
-                "away_price": -102.0,
-                "home_price": -118.0
-              },
-              "game_total": {
-                "line": 46.5,
-                "over_price": -115.0,
-                "under_price": -104.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 26.5,
-                  "over_price": -120.0,
-                  "under_price": -110.0
-                },
-                "away": {
-                  "line": 20.5,
-                  "over_price": -105.0,
-                  "under_price": -125.0
+                  "over_price": 104.0,
+                  "under_price": -132.0
                 }
               }
             }
@@ -2949,8 +1897,8 @@
               "spread": {
                 "away": 25.5,
                 "home": -25.5,
-                "away_price": -1786.0,
-                "home_price": 850.0
+                "away_price": -2000.0,
+                "home_price": 900.0
               },
               "game_total": {
                 "line": 46.5,
@@ -2965,8 +1913,8 @@
                 },
                 "away": {
                   "line": 20.5,
-                  "over_price": 100.0,
-                  "under_price": -135.0
+                  "over_price": -105.0,
+                  "under_price": -125.0
                 }
               }
             }
@@ -2977,17 +1925,17 @@
         {
           "market": "moneyline",
           "selection": "LAR",
-          "edge": 0.073,
-          "confidence_score": 58.0,
-          "confidence_label": "LEAN"
+          "edge": 0.083,
+          "confidence_score": 63.5,
+          "confidence_label": "GOOD"
         }
       ],
       "best_bet": {
         "market": "moneyline",
         "selection": "LAR",
-        "edge": 0.073,
-        "confidence_score": 58.0,
-        "confidence_label": "LEAN"
+        "edge": 0.083,
+        "confidence_score": 63.5,
+        "confidence_label": "GOOD"
       }
     },
     {
@@ -2997,7 +1945,7 @@
       "model_projection": {
         "away_points": "",
         "home_points": "",
-        "total": 45.4,
+        "total": 44.8,
         "home_margin": "",
         "away_win_probability": 0.5,
         "home_win_probability": 0.5,
@@ -3015,39 +1963,39 @@
         "away_team": "BUF",
         "home_team": "GB",
         "moneyline": {
-          "away": -138.0,
-          "home": 118.0,
-          "away_implied_probability": 0.5798,
-          "home_implied_probability": 0.4587,
-          "away_no_vig_probability": 0.5583,
-          "home_no_vig_probability": 0.4417
+          "away": -148.0,
+          "home": 126.0,
+          "away_implied_probability": 0.5968,
+          "home_implied_probability": 0.4425,
+          "away_no_vig_probability": 0.5742,
+          "home_no_vig_probability": 0.4258
         },
         "spread": {
           "away": -2.5,
           "home": 2.5,
-          "away_price": -106.0,
-          "home_price": -114.0
+          "away_price": -110.0,
+          "home_price": -110.0
         },
         "game_total": 48.5,
         "game_total_prices": {
-          "over": -111.0,
-          "under": -115.0
+          "over": -115.0,
+          "under": -111.0
         },
         "team_totals": {
-          "away": 24.5,
+          "away": 25.5,
           "home": 23.5,
           "source": "sportsbook"
         },
         "posted_team_totals": {
           "away": {
-            "line": 24.5,
+            "line": 25.5,
             "over_price": -113.0,
             "under_price": -113.0
           },
           "home": {
             "line": 23.5,
-            "over_price": -118.0,
-            "under_price": -108.0
+            "over_price": -115.0,
+            "under_price": -111.0
           },
           "source": "sportsbook"
         },
@@ -3071,63 +2019,30 @@
             "title": "FanDuel",
             "markets": {
               "moneyline": {
-                "away": -138.0,
-                "home": 118.0
+                "away": -148.0,
+                "home": 126.0
               },
               "spread": {
                 "away": -2.5,
                 "home": 2.5,
-                "away_price": -106.0,
-                "home_price": -114.0
+                "away_price": -110.0,
+                "home_price": -110.0
               },
               "game_total": {
                 "line": 48.5,
-                "over_price": -111.0,
-                "under_price": -115.0
-              },
-              "team_total": {
-                "home": {
-                  "line": 23.5,
-                  "over_price": -118.0,
-                  "under_price": -108.0
-                },
-                "away": {
-                  "line": 24.5,
-                  "over_price": -113.0,
-                  "under_price": -113.0
-                }
-              }
-            }
-          },
-          {
-            "key": "DraftKings",
-            "title": "DraftKings",
-            "markets": {
-              "moneyline": {
-                "away": -144.0,
-                "home": 122.0
-              },
-              "spread": {
-                "away": -2.5,
-                "home": 2.5,
-                "away_price": -114.0,
-                "home_price": -105.0
-              },
-              "game_total": {
-                "line": 49.5,
-                "over_price": -114.0,
-                "under_price": -106.0
+                "over_price": -115.0,
+                "under_price": -111.0
               },
               "team_total": {
                 "home": {
                   "line": 23.5,
                   "over_price": -115.0,
-                  "under_price": -110.0
+                  "under_price": -111.0
                 },
                 "away": {
-                  "line": 26.5,
-                  "over_price": -110.0,
-                  "under_price": -120.0
+                  "line": 25.5,
+                  "over_price": -113.0,
+                  "under_price": -113.0
                 }
               }
             }
@@ -3143,8 +2058,8 @@
               "spread": {
                 "away": -2.5,
                 "home": 2.5,
-                "away_price": -116.0,
-                "home_price": -104.0
+                "away_price": -114.0,
+                "home_price": -108.0
               },
               "game_total": {
                 "line": 49.5,
@@ -3213,8 +2128,8 @@
                 },
                 "away": {
                   "line": 26.5,
-                  "over_price": -115.0,
-                  "under_price": -115.0
+                  "over_price": -110.0,
+                  "under_price": -120.0
                 }
               }
             }
@@ -3225,24 +2140,24 @@
         {
           "market": "moneyline",
           "selection": "GB",
-          "edge": 0.058,
-          "confidence_score": 49.9,
-          "confidence_label": "PASS"
+          "edge": 0.074,
+          "confidence_score": 58.5,
+          "confidence_label": "LEAN"
         },
         {
           "market": "game_total",
           "selection": "UNDER 48.5",
-          "edge": 3.1,
-          "confidence_score": 43.5,
+          "edge": 3.7,
+          "confidence_score": 48.4,
           "confidence_label": "PASS"
         }
       ],
       "best_bet": {
         "market": "moneyline",
         "selection": "GB",
-        "edge": 0.058,
-        "confidence_score": 49.9,
-        "confidence_label": "PASS"
+        "edge": 0.074,
+        "confidence_score": 58.5,
+        "confidence_label": "LEAN"
       }
     }
   ],
@@ -3253,7 +2168,7 @@
       "home_team": "MIA",
       "market": "moneyline",
       "selection": "MIA",
-      "edge": 0.338,
+      "edge": 0.337,
       "confidence_score": 84.4,
       "confidence_label": "ELITE"
     },
@@ -3263,7 +2178,7 @@
       "home_team": "NYJ",
       "market": "moneyline",
       "selection": "NYJ",
-      "edge": 0.147,
+      "edge": 0.121,
       "confidence_score": 82.7,
       "confidence_label": "ELITE"
     },
@@ -3274,7 +2189,7 @@
       "market": "moneyline",
       "selection": "NYG",
       "edge": 0.113,
-      "confidence_score": 79.5,
+      "confidence_score": 79.3,
       "confidence_label": "STRONG"
     },
     {
@@ -3298,13 +2213,33 @@
       "confidence_label": "STRONG"
     },
     {
+      "game_id": "2026_14_ATL_CLE",
+      "away_team": "ATL",
+      "home_team": "CLE",
+      "market": "game_total",
+      "selection": "OVER 35.5",
+      "edge": 6.2,
+      "confidence_score": 68.7,
+      "confidence_label": "GOOD"
+    },
+    {
       "game_id": "2026_14_LA_SF",
       "away_team": "LAR",
       "home_team": "SF",
       "market": "moneyline",
       "selection": "LAR",
-      "edge": 0.073,
-      "confidence_score": 58.0,
+      "edge": 0.083,
+      "confidence_score": 63.5,
+      "confidence_label": "GOOD"
+    },
+    {
+      "game_id": "2026_14_BUF_GB",
+      "away_team": "BUF",
+      "home_team": "GB",
+      "market": "moneyline",
+      "selection": "GB",
+      "edge": 0.074,
+      "confidence_score": 58.5,
       "confidence_label": "LEAN"
     },
     {
@@ -3318,44 +2253,14 @@
       "confidence_label": "LEAN"
     },
     {
-      "game_id": "2026_14_ATL_CLE",
-      "away_team": "ATL",
-      "home_team": "CLE",
-      "market": "game_total",
-      "selection": "OVER 36.5",
-      "edge": 4.6,
-      "confidence_score": 55.7,
-      "confidence_label": "LEAN"
-    },
-    {
       "game_id": "2026_14_NO_CAR",
       "away_team": "NO",
       "home_team": "CAR",
       "market": "moneyline",
       "selection": "NO",
-      "edge": 0.068,
-      "confidence_score": 55.2,
+      "edge": 0.069,
+      "confidence_score": 55.6,
       "confidence_label": "LEAN"
-    },
-    {
-      "game_id": "2026_14_ATL_CLE",
-      "away_team": "ATL",
-      "home_team": "CLE",
-      "market": "moneyline",
-      "selection": "ATL",
-      "edge": 0.059,
-      "confidence_score": 50.3,
-      "confidence_label": "LEAN"
-    },
-    {
-      "game_id": "2026_14_BUF_GB",
-      "away_team": "BUF",
-      "home_team": "GB",
-      "market": "moneyline",
-      "selection": "GB",
-      "edge": 0.058,
-      "confidence_score": 49.9,
-      "confidence_label": "PASS"
     },
     {
       "game_id": "2026_14_BUF_GB",
@@ -3363,8 +2268,18 @@
       "home_team": "GB",
       "market": "game_total",
       "selection": "UNDER 48.5",
-      "edge": 3.1,
-      "confidence_score": 43.5,
+      "edge": 3.7,
+      "confidence_score": 48.4,
+      "confidence_label": "PASS"
+    },
+    {
+      "game_id": "2026_14_ATL_CLE",
+      "away_team": "ATL",
+      "home_team": "CLE",
+      "market": "moneyline",
+      "selection": "ATL",
+      "edge": 0.051,
+      "confidence_score": 46.1,
       "confidence_label": "PASS"
     },
     {
@@ -3373,8 +2288,8 @@
       "home_team": "CIN",
       "market": "moneyline",
       "selection": "CIN",
-      "edge": 0.044,
-      "confidence_score": 42.3,
+      "edge": 0.041,
+      "confidence_score": 40.3,
       "confidence_label": "PASS"
     },
     {
@@ -3396,31 +2311,11 @@
       "edge": 0.038,
       "confidence_score": 38.9,
       "confidence_label": "PASS"
-    },
-    {
-      "game_id": "2026_14_TB_BAL",
-      "away_team": "TB",
-      "home_team": "BAL",
-      "market": "moneyline",
-      "selection": "BAL",
-      "edge": 0.026,
-      "confidence_score": 32.4,
-      "confidence_label": "PASS"
-    },
-    {
-      "game_id": "2026_14_KC_CIN",
-      "away_team": "KC",
-      "home_team": "CIN",
-      "market": "game_total",
-      "selection": "UNDER 47.5",
-      "edge": 1.7,
-      "confidence_score": 32.2,
-      "confidence_label": "PASS"
     }
   ],
   "counts": {
     "games": 13,
-    "bets": 17,
+    "bets": 15,
     "missing_projection": 0
   },
   "model": {
