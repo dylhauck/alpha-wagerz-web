@@ -1,131 +1,1247 @@
 {
   "games": [
     {
-      "game_id": "2026_14_MIN_NE",
-      "away_team": "MIN",
-      "home_team": "NE",
+      "game_id": "2026_14_TB_BAL",
+      "away_team": "TB",
+      "home_team": "BAL",
       "away": {
-        "offense_team": "MIN",
-        "defense_team": "NE",
-        "rating": -3.0,
-        "rating_label": "Neutral",
+        "offense_team": "TB",
+        "defense_team": "BAL",
+        "rating": -5.5,
+        "rating_label": "Difficult",
         "overall": {
-          "epa_edge": -7.8,
-          "success_edge": -4.4,
-          "yards_per_play_edge": -0.5,
-          "explosive_edge": 6.5,
-          "third_down_edge": -3.2,
-          "red_zone_edge": -3.4,
-          "turnover_edge": 1.3
+          "epa_edge": -6.9,
+          "success_edge": -3.3,
+          "yards_per_play_edge": -5.0,
+          "explosive_edge": -3.9,
+          "third_down_edge": -0.3,
+          "red_zone_edge": -3.7,
+          "turnover_edge": -10.1
         },
         "passing": {
-          "rating": -2.4,
-          "rating_label": "Neutral",
-          "epa_edge": -5.4,
-          "success_edge": -2.1,
-          "explosive_edge": 4.5
+          "rating": -13.4,
+          "rating_label": "Difficult",
+          "epa_edge": -19.0,
+          "success_edge": -8.1,
+          "explosive_edge": -7.2
         },
         "rushing": {
-          "rating": -4.9,
+          "rating": 4.3,
           "rating_label": "Neutral",
-          "epa_edge": -9.5,
-          "success_edge": -5.9,
-          "explosive_edge": 7.9
+          "epa_edge": 7.2,
+          "success_edge": 3.2,
+          "explosive_edge": -1.4
         },
         "raw": {
           "offense": {
-            "epa_per_play": -0.052,
-            "yards_per_play": 5.12,
+            "epa_per_play": -0.045,
+            "yards_per_play": 5.06,
             "success_rate": 41.8,
-            "explosive_rate": 9.7
+            "explosive_rate": 9.2
           },
           "defense_allowed": {
-            "epa_per_play": 0.029,
-            "yards_per_play": 5.69,
-            "success_rate": 44.6,
-            "explosive_rate": 10.6
+            "epa_per_play": 0.027,
+            "yards_per_play": 5.38,
+            "success_rate": 45.1,
+            "explosive_rate": 8.5
           }
         }
       },
       "home": {
-        "offense_team": "NE",
-        "defense_team": "MIN",
-        "rating": -4.0,
+        "offense_team": "BAL",
+        "defense_team": "TB",
+        "rating": -4.7,
         "rating_label": "Neutral",
         "overall": {
-          "epa_edge": -8.7,
-          "success_edge": -2.9,
-          "yards_per_play_edge": -0.9,
-          "explosive_edge": 6.9,
-          "third_down_edge": -13.4,
-          "red_zone_edge": -2.2,
-          "turnover_edge": -2.5
+          "epa_edge": -11.4,
+          "success_edge": -1.3,
+          "yards_per_play_edge": 5.2,
+          "explosive_edge": -1.9,
+          "third_down_edge": -8.3,
+          "red_zone_edge": -4.0,
+          "turnover_edge": 7.5
         },
         "passing": {
-          "rating": -7.7,
+          "rating": -12.4,
           "rating_label": "Difficult",
-          "epa_edge": -15.3,
-          "success_edge": -1.0,
-          "explosive_edge": 1.3
+          "epa_edge": -20.6,
+          "success_edge": -2.0,
+          "explosive_edge": -7.5
         },
         "rushing": {
-          "rating": 1.6,
+          "rating": 3.3,
           "rating_label": "Neutral",
-          "epa_edge": 1.1,
-          "success_edge": -4.0,
-          "explosive_edge": 11.4
+          "epa_edge": 3.9,
+          "success_edge": 0.3,
+          "explosive_edge": 6.3
         },
         "raw": {
           "offense": {
-            "epa_per_play": 0.037,
-            "yards_per_play": 5.88,
-            "success_rate": 46.2,
-            "explosive_rate": 11.4
+            "epa_per_play": 0.005,
+            "yards_per_play": 5.73,
+            "success_rate": 45.1,
+            "explosive_rate": 10.1
           },
           "defense_allowed": {
-            "epa_per_play": -0.065,
-            "yards_per_play": 4.9,
-            "success_rate": 40.8,
-            "explosive_rate": 9.0
+            "epa_per_play": -0.048,
+            "yards_per_play": 5.56,
+            "success_rate": 42.6,
+            "explosive_rate": 8.1
           }
         }
       },
-      "matchup_differential": 1.0,
+      "matchup_differential": -0.8,
       "matchup_advantage": "EVEN"
+    },
+    {
+      "game_id": "2026_14_NO_CAR",
+      "away_team": "NO",
+      "home_team": "CAR",
+      "away": {
+        "offense_team": "NO",
+        "defense_team": "CAR",
+        "rating": -4.3,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": -6.0,
+          "success_edge": -6.3,
+          "yards_per_play_edge": -6.4,
+          "explosive_edge": -9.9,
+          "third_down_edge": 23.3,
+          "red_zone_edge": 1.9,
+          "turnover_edge": -3.8
+        },
+        "passing": {
+          "rating": -7.4,
+          "rating_label": "Difficult",
+          "epa_edge": -5.9,
+          "success_edge": -3.3,
+          "explosive_edge": -17.0
+        },
+        "rushing": {
+          "rating": -4.8,
+          "rating_label": "Neutral",
+          "epa_edge": -5.9,
+          "success_edge": -9.3,
+          "explosive_edge": 4.9
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.047,
+            "yards_per_play": 4.76,
+            "success_rate": 41.7,
+            "explosive_rate": 7.4
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.034,
+            "yards_per_play": 5.56,
+            "success_rate": 44.0,
+            "explosive_rate": 8.8
+          }
+        }
+      },
+      "home": {
+        "offense_team": "CAR",
+        "defense_team": "NO",
+        "rating": 6.5,
+        "rating_label": "Favorable",
+        "overall": {
+          "epa_edge": 12.4,
+          "success_edge": 1.0,
+          "yards_per_play_edge": 6.5,
+          "explosive_edge": 6.1,
+          "third_down_edge": 2.5,
+          "red_zone_edge": 1.4,
+          "turnover_edge": -1.4
+        },
+        "passing": {
+          "rating": 7.7,
+          "rating_label": "Favorable",
+          "epa_edge": 10.9,
+          "success_edge": 2.6,
+          "explosive_edge": 7.5
+        },
+        "rushing": {
+          "rating": 7.5,
+          "rating_label": "Favorable",
+          "epa_edge": 14.1,
+          "success_edge": -1.2,
+          "explosive_edge": 4.2
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.054,
+            "yards_per_play": 5.66,
+            "success_rate": 43.9,
+            "explosive_rate": 9.7
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.035,
+            "yards_per_play": 5.74,
+            "success_rate": 44.7,
+            "explosive_rate": 10.5
+          }
+        }
+      },
+      "matchup_differential": -10.8,
+      "matchup_advantage": "CAR"
+    },
+    {
+      "game_id": "2026_14_ATL_CLE",
+      "away_team": "ATL",
+      "home_team": "CLE",
+      "away": {
+        "offense_team": "ATL",
+        "defense_team": "CLE",
+        "rating": -12.4,
+        "rating_label": "Difficult",
+        "overall": {
+          "epa_edge": -24.9,
+          "success_edge": -10.8,
+          "yards_per_play_edge": -2.6,
+          "explosive_edge": 10.9,
+          "third_down_edge": -18.9,
+          "red_zone_edge": -5.0,
+          "turnover_edge": -11.3
+        },
+        "passing": {
+          "rating": -26.9,
+          "rating_label": "Poor",
+          "epa_edge": -44.4,
+          "success_edge": -16.9,
+          "explosive_edge": 1.9
+        },
+        "rushing": {
+          "rating": 5.1,
+          "rating_label": "Favorable",
+          "epa_edge": 1.9,
+          "success_edge": 0.6,
+          "explosive_edge": 19.9
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.087,
+            "yards_per_play": 5.48,
+            "success_rate": 42.2,
+            "explosive_rate": 10.2
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.031,
+            "yards_per_play": 5.16,
+            "success_rate": 41.7,
+            "explosive_rate": 11.2
+          }
+        }
+      },
+      "home": {
+        "offense_team": "CLE",
+        "defense_team": "ATL",
+        "rating": -0.7,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": -4.2,
+          "success_edge": 0.2,
+          "yards_per_play_edge": 1.0,
+          "explosive_edge": 5.7,
+          "third_down_edge": -8.1,
+          "red_zone_edge": 0.4,
+          "turnover_edge": -1.2
+        },
+        "passing": {
+          "rating": 4.9,
+          "rating_label": "Neutral",
+          "epa_edge": 4.9,
+          "success_edge": 5.7,
+          "explosive_edge": 3.7
+        },
+        "rushing": {
+          "rating": -8.7,
+          "rating_label": "Difficult",
+          "epa_edge": -16.5,
+          "success_edge": -6.7,
+          "explosive_edge": 7.7
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.034,
+            "yards_per_play": 5.3,
+            "success_rate": 42.6,
+            "explosive_rate": 9.2
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.031,
+            "yards_per_play": 5.64,
+            "success_rate": 45.7,
+            "explosive_rate": 10.9
+          }
+        }
+      },
+      "matchup_differential": -11.7,
+      "matchup_advantage": "CLE"
+    },
+    {
+      "game_id": "2026_14_TEN_DET",
+      "away_team": "TEN",
+      "home_team": "DET",
+      "away": {
+        "offense_team": "TEN",
+        "defense_team": "DET",
+        "rating": -1.7,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": -2.2,
+          "success_edge": 4.5,
+          "yards_per_play_edge": -6.3,
+          "explosive_edge": -6.7,
+          "third_down_edge": 0.5,
+          "red_zone_edge": -0.7,
+          "turnover_edge": -0.0
+        },
+        "passing": {
+          "rating": -4.3,
+          "rating_label": "Neutral",
+          "epa_edge": -6.1,
+          "success_edge": 0.4,
+          "explosive_edge": -6.8
+        },
+        "rushing": {
+          "rating": 2.4,
+          "rating_label": "Neutral",
+          "epa_edge": 1.6,
+          "success_edge": 7.4,
+          "explosive_edge": -2.8
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.031,
+            "yards_per_play": 5.12,
+            "success_rate": 44.8,
+            "explosive_rate": 7.5
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.039,
+            "yards_per_play": 5.21,
+            "success_rate": 45.2,
+            "explosive_rate": 9.5
+          }
+        }
+      },
+      "home": {
+        "offense_team": "DET",
+        "defense_team": "TEN",
+        "rating": 26.4,
+        "rating_label": "Strong",
+        "overall": {
+          "epa_edge": 39.7,
+          "success_edge": 28.2,
+          "yards_per_play_edge": 18.3,
+          "explosive_edge": 16.5,
+          "third_down_edge": 7.1,
+          "red_zone_edge": 10.3,
+          "turnover_edge": 6.1
+        },
+        "passing": {
+          "rating": 42.2,
+          "rating_label": "Elite",
+          "epa_edge": 56.6,
+          "success_edge": 35.9,
+          "explosive_edge": 15.6
+        },
+        "rushing": {
+          "rating": 13.4,
+          "rating_label": "Favorable",
+          "epa_edge": 14.6,
+          "success_edge": 11.6,
+          "explosive_edge": 12.9
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.123,
+            "yards_per_play": 6.26,
+            "success_rate": 50.2,
+            "explosive_rate": 11.7
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.118,
+            "yards_per_play": 6.12,
+            "success_rate": 49.3,
+            "explosive_rate": 11.1
+          }
+        }
+      },
+      "matchup_differential": -28.1,
+      "matchup_advantage": "DET"
+    },
+    {
+      "game_id": "2026_14_CHI_MIA",
+      "away_team": "CHI",
+      "home_team": "MIA",
+      "away": {
+        "offense_team": "CHI",
+        "defense_team": "MIA",
+        "rating": 12.2,
+        "rating_label": "Favorable",
+        "overall": {
+          "epa_edge": 17.2,
+          "success_edge": 14.5,
+          "yards_per_play_edge": 5.7,
+          "explosive_edge": 4.9,
+          "third_down_edge": 24.9,
+          "red_zone_edge": -3.8,
+          "turnover_edge": -10.1
+        },
+        "passing": {
+          "rating": 23.9,
+          "rating_label": "Strong",
+          "epa_edge": 30.8,
+          "success_edge": 20.7,
+          "explosive_edge": 11.7
+        },
+        "rushing": {
+          "rating": 1.4,
+          "rating_label": "Neutral",
+          "epa_edge": 2.1,
+          "success_edge": 4.5,
+          "explosive_edge": -4.9
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.04,
+            "yards_per_play": 5.6,
+            "success_rate": 45.6,
+            "explosive_rate": 9.1
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.076,
+            "yards_per_play": 5.73,
+            "success_rate": 48.4,
+            "explosive_rate": 10.8
+          }
+        }
+      },
+      "home": {
+        "offense_team": "MIA",
+        "defense_team": "CHI",
+        "rating": -19.2,
+        "rating_label": "Poor",
+        "overall": {
+          "epa_edge": -28.7,
+          "success_edge": -25.0,
+          "yards_per_play_edge": -4.7,
+          "explosive_edge": 0.1,
+          "third_down_edge": -39.1,
+          "red_zone_edge": -9.2,
+          "turnover_edge": 2.4
+        },
+        "passing": {
+          "rating": -33.5,
+          "rating_label": "Severe",
+          "epa_edge": -48.3,
+          "success_edge": -26.0,
+          "explosive_edge": -7.9
+        },
+        "rushing": {
+          "rating": -1.1,
+          "rating_label": "Neutral",
+          "epa_edge": 2.6,
+          "success_edge": -15.9,
+          "explosive_edge": 12.2
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.096,
+            "yards_per_play": 4.69,
+            "success_rate": 36.7,
+            "explosive_rate": 9.4
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.043,
+            "yards_per_play": 5.77,
+            "success_rate": 41.5,
+            "explosive_rate": 9.3
+          }
+        }
+      },
+      "matchup_differential": 31.4,
+      "matchup_advantage": "CHI"
+    },
+    {
+      "game_id": "2026_14_DEN_NYJ",
+      "away_team": "DEN",
+      "home_team": "NYJ",
+      "away": {
+        "offense_team": "DEN",
+        "defense_team": "NYJ",
+        "rating": -0.4,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": 4.3,
+          "success_edge": -0.5,
+          "yards_per_play_edge": -9.8,
+          "explosive_edge": -7.9,
+          "third_down_edge": -4.5,
+          "red_zone_edge": 8.5,
+          "turnover_edge": 2.5
+        },
+        "passing": {
+          "rating": 0.0,
+          "rating_label": "Neutral",
+          "epa_edge": 6.6,
+          "success_edge": -6.2,
+          "explosive_edge": -7.2
+        },
+        "rushing": {
+          "rating": 1.5,
+          "rating_label": "Neutral",
+          "epa_edge": 1.9,
+          "success_edge": 7.2,
+          "explosive_edge": -8.1
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.003,
+            "yards_per_play": 4.81,
+            "success_rate": 40.6,
+            "explosive_rate": 7.4
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.047,
+            "yards_per_play": 5.23,
+            "success_rate": 47.4,
+            "explosive_rate": 9.3
+          }
+        }
+      },
+      "home": {
+        "offense_team": "NYJ",
+        "defense_team": "DEN",
+        "rating": -3.2,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": -4.2,
+          "success_edge": -3.0,
+          "yards_per_play_edge": -2.6,
+          "explosive_edge": -0.3,
+          "third_down_edge": -3.3,
+          "red_zone_edge": -12.7,
+          "turnover_edge": 5.1
+        },
+        "passing": {
+          "rating": -4.0,
+          "rating_label": "Neutral",
+          "epa_edge": -3.7,
+          "success_edge": -5.3,
+          "explosive_edge": -3.0
+        },
+        "rushing": {
+          "rating": -0.6,
+          "rating_label": "Neutral",
+          "epa_edge": -3.5,
+          "success_edge": 1.0,
+          "explosive_edge": 4.2
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.01,
+            "yards_per_play": 5.44,
+            "success_rate": 46.5,
+            "explosive_rate": 9.5
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.013,
+            "yards_per_play": 5.2,
+            "success_rate": 40.5,
+            "explosive_rate": 9.1
+          }
+        }
+      },
+      "matchup_differential": 2.8,
+      "matchup_advantage": "EVEN"
+    },
+    {
+      "game_id": "2026_14_IND_PHI",
+      "away_team": "IND",
+      "home_team": "PHI",
+      "away": {
+        "offense_team": "IND",
+        "defense_team": "PHI",
+        "rating": -7.7,
+        "rating_label": "Difficult",
+        "overall": {
+          "epa_edge": -9.8,
+          "success_edge": -6.8,
+          "yards_per_play_edge": -8.9,
+          "explosive_edge": 0.5,
+          "third_down_edge": -10.3,
+          "red_zone_edge": -2.9,
+          "turnover_edge": -16.2
+        },
+        "passing": {
+          "rating": -17.5,
+          "rating_label": "Poor",
+          "epa_edge": -25.5,
+          "success_edge": -14.5,
+          "explosive_edge": -1.9
+        },
+        "rushing": {
+          "rating": 8.0,
+          "rating_label": "Favorable",
+          "epa_edge": 11.6,
+          "success_edge": 5.2,
+          "explosive_edge": 3.1
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.103,
+            "yards_per_play": 4.67,
+            "success_rate": 41.2,
+            "explosive_rate": 8.7
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.069,
+            "yards_per_play": 5.44,
+            "success_rate": 44.3,
+            "explosive_rate": 10.1
+          }
+        }
+      },
+      "home": {
+        "offense_team": "PHI",
+        "defense_team": "IND",
+        "rating": -8.3,
+        "rating_label": "Difficult",
+        "overall": {
+          "epa_edge": -8.1,
+          "success_edge": -19.0,
+          "yards_per_play_edge": -1.9,
+          "explosive_edge": -1.1,
+          "third_down_edge": -18.9,
+          "red_zone_edge": 8.0,
+          "turnover_edge": -3.8
+        },
+        "passing": {
+          "rating": -15.1,
+          "rating_label": "Poor",
+          "epa_edge": -15.3,
+          "success_edge": -25.5,
+          "explosive_edge": 1.2
+        },
+        "rushing": {
+          "rating": -0.7,
+          "rating_label": "Neutral",
+          "epa_edge": 3.3,
+          "success_edge": -5.6,
+          "explosive_edge": -3.2
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.078,
+            "yards_per_play": 4.58,
+            "success_rate": 37.3,
+            "explosive_rate": 7.0
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.053,
+            "yards_per_play": 6.12,
+            "success_rate": 43.3,
+            "explosive_rate": 11.4
+          }
+        }
+      },
+      "matchup_differential": 0.6,
+      "matchup_advantage": "EVEN"
+    },
+    {
+      "game_id": "2026_14_HOU_WAS",
+      "away_team": "HOU",
+      "home_team": "WAS",
+      "away": {
+        "offense_team": "HOU",
+        "defense_team": "WAS",
+        "rating": 5.9,
+        "rating_label": "Favorable",
+        "overall": {
+          "epa_edge": 9.3,
+          "success_edge": 4.0,
+          "yards_per_play_edge": 2.1,
+          "explosive_edge": -2.7,
+          "third_down_edge": 6.5,
+          "red_zone_edge": 13.0,
+          "turnover_edge": 15.0
+        },
+        "passing": {
+          "rating": 12.7,
+          "rating_label": "Favorable",
+          "epa_edge": 18.4,
+          "success_edge": 9.0,
+          "explosive_edge": 4.0
+        },
+        "rushing": {
+          "rating": -6.9,
+          "rating_label": "Difficult",
+          "epa_edge": -6.6,
+          "success_edge": -4.7,
+          "explosive_edge": -10.9
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.048,
+            "yards_per_play": 5.58,
+            "success_rate": 43.1,
+            "explosive_rate": 9.9
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.024,
+            "yards_per_play": 5.45,
+            "success_rate": 46.7,
+            "explosive_rate": 8.1
+          }
+        }
+      },
+      "home": {
+        "offense_team": "WAS",
+        "defense_team": "HOU",
+        "rating": -4.8,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": -5.1,
+          "success_edge": -10.5,
+          "yards_per_play_edge": -0.4,
+          "explosive_edge": 0.9,
+          "third_down_edge": -15.1,
+          "red_zone_edge": 0.1,
+          "turnover_edge": 2.5
+        },
+        "passing": {
+          "rating": -7.0,
+          "rating_label": "Difficult",
+          "epa_edge": -8.8,
+          "success_edge": -15.8,
+          "explosive_edge": 10.7
+        },
+        "rushing": {
+          "rating": -2.4,
+          "rating_label": "Neutral",
+          "epa_edge": 0.5,
+          "success_edge": -0.3,
+          "explosive_edge": -12.6
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.006,
+            "yards_per_play": 5.43,
+            "success_rate": 42.9,
+            "explosive_rate": 9.6
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.002,
+            "yards_per_play": 5.39,
+            "success_rate": 41.1,
+            "explosive_rate": 9.3
+          }
+        }
+      },
+      "matchup_differential": 10.7,
+      "matchup_advantage": "HOU"
+    },
+    {
+      "game_id": "2026_14_KC_CIN",
+      "away_team": "KC",
+      "home_team": "CIN",
+      "away": {
+        "offense_team": "KC",
+        "defense_team": "CIN",
+        "rating": 14.6,
+        "rating_label": "Favorable",
+        "overall": {
+          "epa_edge": 20.3,
+          "success_edge": 14.5,
+          "yards_per_play_edge": 13.9,
+          "explosive_edge": 14.5,
+          "third_down_edge": 12.5,
+          "red_zone_edge": -5.5,
+          "turnover_edge": 7.5
+        },
+        "passing": {
+          "rating": 15.9,
+          "rating_label": "Strong",
+          "epa_edge": 20.9,
+          "success_edge": 15.0,
+          "explosive_edge": 4.7
+        },
+        "rushing": {
+          "rating": 16.6,
+          "rating_label": "Strong",
+          "epa_edge": 17.4,
+          "success_edge": 10.2,
+          "explosive_edge": 24.5
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.125,
+            "yards_per_play": 6.3,
+            "success_rate": 49.0,
+            "explosive_rate": 10.6
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.008,
+            "yards_per_play": 5.71,
+            "success_rate": 45.0,
+            "explosive_rate": 11.7
+          }
+        }
+      },
+      "home": {
+        "offense_team": "CIN",
+        "defense_team": "KC",
+        "rating": 0.3,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": 0.7,
+          "success_edge": 3.5,
+          "yards_per_play_edge": -0.5,
+          "explosive_edge": -8.3,
+          "third_down_edge": 14.3,
+          "red_zone_edge": -1.7,
+          "turnover_edge": 3.7
+        },
+        "passing": {
+          "rating": 3.3,
+          "rating_label": "Neutral",
+          "epa_edge": 3.7,
+          "success_edge": 9.0,
+          "explosive_edge": -6.5
+        },
+        "rushing": {
+          "rating": -9.7,
+          "rating_label": "Difficult",
+          "epa_edge": -11.2,
+          "success_edge": -9.1,
+          "explosive_edge": -6.7
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.11,
+            "yards_per_play": 6.06,
+            "success_rate": 49.1,
+            "explosive_rate": 9.2
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.086,
+            "yards_per_play": 4.75,
+            "success_rate": 40.5,
+            "explosive_rate": 7.4
+          }
+        }
+      },
+      "matchup_differential": 14.3,
+      "matchup_advantage": "KC"
+    },
+    {
+      "game_id": "2026_14_LAC_LV",
+      "away_team": "LAC",
+      "home_team": "LV",
+      "away": {
+        "offense_team": "LAC",
+        "defense_team": "LV",
+        "rating": -3.2,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": -12.6,
+          "success_edge": 1.5,
+          "yards_per_play_edge": 0.2,
+          "explosive_edge": 6.9,
+          "third_down_edge": 4.1,
+          "red_zone_edge": 3.2,
+          "turnover_edge": -7.5
+        },
+        "passing": {
+          "rating": -8.3,
+          "rating_label": "Difficult",
+          "epa_edge": -13.4,
+          "success_edge": -3.7,
+          "explosive_edge": -2.3
+        },
+        "rushing": {
+          "rating": 0.6,
+          "rating_label": "Neutral",
+          "epa_edge": -9.3,
+          "success_edge": 7.6,
+          "explosive_edge": 15.0
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.141,
+            "yards_per_play": 4.72,
+            "success_rate": 38.5,
+            "explosive_rate": 8.8
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.091,
+            "yards_per_play": 6.15,
+            "success_rate": 50.3,
+            "explosive_rate": 11.6
+          }
+        }
+      },
+      "home": {
+        "offense_team": "LV",
+        "defense_team": "LAC",
+        "rating": 2.4,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": 5.0,
+          "success_edge": -2.5,
+          "yards_per_play_edge": 1.1,
+          "explosive_edge": -5.9,
+          "third_down_edge": 12.9,
+          "red_zone_edge": 3.7,
+          "turnover_edge": 4.9
+        },
+        "passing": {
+          "rating": 15.9,
+          "rating_label": "Strong",
+          "epa_edge": 22.6,
+          "success_edge": 13.0,
+          "explosive_edge": 3.7
+        },
+        "rushing": {
+          "rating": -19.6,
+          "rating_label": "Poor",
+          "epa_edge": -19.4,
+          "success_edge": -21.4,
+          "explosive_edge": -17.5
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.011,
+            "yards_per_play": 5.19,
+            "success_rate": 42.0,
+            "explosive_rate": 8.0
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.059,
+            "yards_per_play": 5.76,
+            "success_rate": 45.2,
+            "explosive_rate": 9.2
+          }
+        }
+      },
+      "matchup_differential": -5.6,
+      "matchup_advantage": "LV"
+    },
+    {
+      "game_id": "2026_14_NYG_SEA",
+      "away_team": "NYG",
+      "home_team": "SEA",
+      "away": {
+        "offense_team": "NYG",
+        "defense_team": "SEA",
+        "rating": -13.1,
+        "rating_label": "Difficult",
+        "overall": {
+          "epa_edge": -15.9,
+          "success_edge": -17.0,
+          "yards_per_play_edge": -15.8,
+          "explosive_edge": -13.5,
+          "third_down_edge": -10.7,
+          "red_zone_edge": 6.1,
+          "turnover_edge": -1.2
+        },
+        "passing": {
+          "rating": -14.6,
+          "rating_label": "Difficult",
+          "epa_edge": -16.3,
+          "success_edge": -15.6,
+          "explosive_edge": -8.9
+        },
+        "rushing": {
+          "rating": -13.7,
+          "rating_label": "Difficult",
+          "epa_edge": -13.1,
+          "success_edge": -13.3,
+          "explosive_edge": -15.8
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.012,
+            "yards_per_play": 5.32,
+            "success_rate": 42.3,
+            "explosive_rate": 9.2
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.08,
+            "yards_per_play": 4.22,
+            "success_rate": 39.1,
+            "explosive_rate": 6.1
+          }
+        }
+      },
+      "home": {
+        "offense_team": "SEA",
+        "defense_team": "NYG",
+        "rating": -0.4,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": -1.1,
+          "success_edge": -1.0,
+          "yards_per_play_edge": -0.5,
+          "explosive_edge": -0.3,
+          "third_down_edge": 3.1,
+          "red_zone_edge": 0.8,
+          "turnover_edge": -5.0
+        },
+        "passing": {
+          "rating": 2.0,
+          "rating_label": "Neutral",
+          "epa_edge": 3.2,
+          "success_edge": 3.3,
+          "explosive_edge": -3.0
+        },
+        "rushing": {
+          "rating": -3.3,
+          "rating_label": "Neutral",
+          "epa_edge": -4.4,
+          "success_edge": -5.2,
+          "explosive_edge": 2.4
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": -0.001,
+            "yards_per_play": 5.41,
+            "success_rate": 44.1,
+            "explosive_rate": 9.1
+          },
+          "defense_allowed": {
+            "epa_per_play": 0.015,
+            "yards_per_play": 5.4,
+            "success_rate": 43.7,
+            "explosive_rate": 9.5
+          }
+        }
+      },
+      "matchup_differential": -12.7,
+      "matchup_advantage": "SEA"
+    },
+    {
+      "game_id": "2026_14_LA_SF",
+      "away_team": "LAR",
+      "home_team": "SF",
+      "away": {
+        "offense_team": "LAR",
+        "defense_team": "SF",
+        "rating": 2.0,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": 3.6,
+          "success_edge": 11.2,
+          "yards_per_play_edge": -2.8,
+          "explosive_edge": -18.3,
+          "third_down_edge": 16.5,
+          "red_zone_edge": 4.7,
+          "turnover_edge": 3.7
+        },
+        "passing": {
+          "rating": 1.9,
+          "rating_label": "Neutral",
+          "epa_edge": 4.1,
+          "success_edge": 6.4,
+          "explosive_edge": -10.3
+        },
+        "rushing": {
+          "rating": -0.1,
+          "rating_label": "Neutral",
+          "epa_edge": 1.0,
+          "success_edge": 14.6,
+          "explosive_edge": -25.2
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.064,
+            "yards_per_play": 5.68,
+            "success_rate": 49.1,
+            "explosive_rate": 8.4
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.024,
+            "yards_per_play": 4.94,
+            "success_rate": 43.6,
+            "explosive_rate": 5.7
+          }
+        }
+      },
+      "home": {
+        "offense_team": "SF",
+        "defense_team": "LAR",
+        "rating": 12.6,
+        "rating_label": "Favorable",
+        "overall": {
+          "epa_edge": 16.9,
+          "success_edge": 12.7,
+          "yards_per_play_edge": 10.6,
+          "explosive_edge": 6.9,
+          "third_down_edge": 11.9,
+          "red_zone_edge": 5.2,
+          "turnover_edge": 8.8
+        },
+        "passing": {
+          "rating": 18.0,
+          "rating_label": "Strong",
+          "epa_edge": 25.5,
+          "success_edge": 15.4,
+          "explosive_edge": 3.3
+        },
+        "rushing": {
+          "rating": 7.1,
+          "rating_label": "Favorable",
+          "epa_edge": 6.5,
+          "success_edge": 6.7,
+          "explosive_edge": 9.4
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.196,
+            "yards_per_play": 6.69,
+            "success_rate": 52.6,
+            "explosive_rate": 12.6
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.082,
+            "yards_per_play": 5.05,
+            "success_rate": 40.7,
+            "explosive_rate": 7.8
+          }
+        }
+      },
+      "matchup_differential": -10.6,
+      "matchup_advantage": "SF"
+    },
+    {
+      "game_id": "2026_14_BUF_GB",
+      "away_team": "BUF",
+      "home_team": "GB",
+      "away": {
+        "offense_team": "BUF",
+        "defense_team": "GB",
+        "rating": 8.4,
+        "rating_label": "Favorable",
+        "overall": {
+          "epa_edge": 9.7,
+          "success_edge": 12.7,
+          "yards_per_play_edge": 0.7,
+          "explosive_edge": 8.1,
+          "third_down_edge": 20.7,
+          "red_zone_edge": 0.1,
+          "turnover_edge": 6.3
+        },
+        "passing": {
+          "rating": 0.6,
+          "rating_label": "Neutral",
+          "epa_edge": -0.2,
+          "success_edge": 1.5,
+          "explosive_edge": 1.2
+        },
+        "rushing": {
+          "rating": 19.5,
+          "rating_label": "Strong",
+          "epa_edge": 20.4,
+          "success_edge": 22.6,
+          "explosive_edge": 12.6
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.104,
+            "yards_per_play": 5.96,
+            "success_rate": 48.2,
+            "explosive_rate": 12.5
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.03,
+            "yards_per_play": 4.95,
+            "success_rate": 45.1,
+            "explosive_rate": 8.2
+          }
+        }
+      },
+      "home": {
+        "offense_team": "GB",
+        "defense_team": "BUF",
+        "rating": -4.9,
+        "rating_label": "Neutral",
+        "overall": {
+          "epa_edge": -6.2,
+          "success_edge": -7.3,
+          "yards_per_play_edge": 0.1,
+          "explosive_edge": 3.3,
+          "third_down_edge": -20.5,
+          "red_zone_edge": -3.7,
+          "turnover_edge": -2.6
+        },
+        "passing": {
+          "rating": 1.0,
+          "rating_label": "Neutral",
+          "epa_edge": 2.4,
+          "success_edge": -7.5,
+          "explosive_edge": 10.3
+        },
+        "rushing": {
+          "rating": -15.2,
+          "rating_label": "Poor",
+          "epa_edge": -23.4,
+          "success_edge": -5.8,
+          "explosive_edge": -8.4
+        },
+        "raw": {
+          "offense": {
+            "epa_per_play": 0.007,
+            "yards_per_play": 5.66,
+            "success_rate": 41.0,
+            "explosive_rate": 10.0
+          },
+          "defense_allowed": {
+            "epa_per_play": -0.021,
+            "yards_per_play": 5.2,
+            "success_rate": 44.3,
+            "explosive_rate": 9.5
+          }
+        }
+      },
+      "matchup_differential": 13.3,
+      "matchup_advantage": "BUF"
     }
   ],
   "league_baselines": {
     "offense": {
-      "yards_per_play": 5.428125,
-      "epa_per_play": 0.0103125,
-      "success_rate": 44.078125,
-      "explosive_rate": 9.35625,
-      "pass_epa": 0.021218749999999998,
-      "pass_success": 44.425,
-      "pass_explosive": 8.5,
-      "rush_epa": -0.0084375,
-      "rush_success": 43.465625,
-      "rush_explosive": 10.409375,
-      "third_down_rate": 39.5125,
-      "red_zone_td_rate": 19.478125,
-      "turnovers_per_game": 1.1884375,
-      "sacks_per_game": 2.4090625
+      "yards_per_play": 5.4278125,
+      "epa_per_play": 0.01025,
+      "success_rate": 44.096875,
+      "explosive_rate": 9.353125,
+      "pass_epa": 0.021093749999999998,
+      "pass_success": 44.446875,
+      "pass_explosive": 8.5125,
+      "rush_epa": -0.00828125,
+      "rush_success": 43.48125,
+      "rush_explosive": 10.3875,
+      "third_down_rate": 39.51875,
+      "red_zone_td_rate": 19.45,
+      "turnovers_per_game": 1.1890625,
+      "sacks_per_game": 2.405625
     },
     "defense": {
-      "yards_per_play": 5.425,
-      "epa_per_play": 0.00990625,
-      "success_rate": 44.075,
-      "explosive_rate": 9.321875,
-      "pass_epa": 0.02471875,
-      "pass_success": 44.515625,
-      "pass_explosive": 8.51875,
-      "rush_epa": -0.00678125,
-      "rush_success": 43.53125,
-      "rush_explosive": 10.44375,
-      "third_down_rate": 39.403125,
-      "red_zone_td_rate": 19.365625,
-      "turnovers_per_game": 1.1884375,
-      "sacks_per_game": 2.4109375
+      "yards_per_play": 5.426875,
+      "epa_per_play": 0.0099375,
+      "success_rate": 44.10625,
+      "explosive_rate": 9.31875,
+      "pass_epa": 0.024874999999999998,
+      "pass_success": 44.55625,
+      "pass_explosive": 8.53125,
+      "rush_epa": -0.00684375,
+      "rush_success": 43.565625,
+      "rush_explosive": 10.421875,
+      "third_down_rate": 39.428125,
+      "red_zone_td_rate": 19.29375,
+      "turnovers_per_game": 1.1915625,
+      "sacks_per_game": 2.4053125
     }
   }
 }
