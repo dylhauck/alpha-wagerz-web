@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T16:56:56.988551+00:00",
+  "generated_at": "2026-12-08T20:15:09.855747+00:00",
   "slate_type": "current",
   "games": [
     {
@@ -220,8 +220,7 @@
       "lineup_sources": {
         "away": "previous_confirmed_lineup",
         "away_previous_game_id": "401909451",
-        "home": "previous_confirmed_lineup",
-        "home_previous_game_id": "401909453"
+        "home": "projected_by_minutes"
       },
       "projected_starters": [
         {
@@ -265,20 +264,12 @@
           "fg_pct": 0.44
         },
         {
-          "player_id": 1631200,
-          "player_name": "Kris Murray",
+          "player_id": 1630191,
+          "player_name": "Isaiah Stewart",
           "team": "MEM",
           "side": "home",
-          "minutes": 11.8,
+          "minutes": 30.0,
           "fg_pct": 0.5
-        },
-        {
-          "player_id": 1642907,
-          "player_name": "Cedric Coward",
-          "team": "MEM",
-          "side": "home",
-          "minutes": 27.3,
-          "fg_pct": 0.421
         },
         {
           "player_id": 1642377,
@@ -297,12 +288,20 @@
           "fg_pct": 0.545
         },
         {
-          "player_id": 1629660,
-          "player_name": "Ty Jerome",
+          "player_id": 1642907,
+          "player_name": "Cedric Coward",
           "team": "MEM",
           "side": "home",
-          "minutes": 0.0,
-          "fg_pct": 0.0
+          "minutes": 27.3,
+          "fg_pct": 0.421
+        },
+        {
+          "player_id": 1642285,
+          "player_name": "Cam Spencer",
+          "team": "MEM",
+          "side": "home",
+          "minutes": 26.5,
+          "fg_pct": 0.513
         }
       ],
       "source": "ESPN NBA play-by-play",
@@ -312,29 +311,29 @@
           "player_id": 1642377,
           "player_name": "Jaylen Wells",
           "team": "MEM",
-          "probability": 16.22,
+          "probability": 14.37,
           "first_shot_rate": 28.57,
           "first_basket_rate": 28.57,
           "starts_sample": 7,
           "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
+          "lineup_status": "projected_by_minutes"
         },
         {
           "player_id": 1641744,
           "player_name": "Zach Edey",
           "team": "MEM",
-          "probability": 12.93,
+          "probability": 11.45,
           "first_shot_rate": 20.0,
           "first_basket_rate": 20.0,
           "starts_sample": 5,
           "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
+          "lineup_status": "projected_by_minutes"
         },
         {
           "player_id": 1641705,
           "player_name": "Victor Wembanyama",
           "team": "SAS",
-          "probability": 12.49,
+          "probability": 11.07,
           "first_shot_rate": 40.0,
           "first_basket_rate": 20.0,
           "starts_sample": 5,
@@ -345,7 +344,7 @@
           "player_id": 1642264,
           "player_name": "Stephon Castle",
           "team": "SAS",
-          "probability": 11.88,
+          "probability": 10.52,
           "first_shot_rate": 16.67,
           "first_basket_rate": 16.67,
           "starts_sample": 6,
@@ -356,18 +355,40 @@
           "player_id": 1642907,
           "player_name": "Cedric Coward",
           "team": "MEM",
-          "probability": 11.06,
+          "probability": 9.8,
           "first_shot_rate": 14.29,
           "first_basket_rate": 14.29,
           "starts_sample": 7,
           "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
+          "lineup_status": "projected_by_minutes"
+        },
+        {
+          "player_id": 1630191,
+          "player_name": "Isaiah Stewart",
+          "team": "MEM",
+          "probability": 8.99,
+          "first_shot_rate": 0.0,
+          "first_basket_rate": 0.0,
+          "starts_sample": 1,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "projected_by_minutes"
+        },
+        {
+          "player_id": 1642285,
+          "player_name": "Cam Spencer",
+          "team": "MEM",
+          "probability": 8.69,
+          "first_shot_rate": null,
+          "first_basket_rate": null,
+          "starts_sample": 0,
+          "estimate_source": "statistical_fallback",
+          "lineup_status": "projected_by_minutes"
         },
         {
           "player_id": 1642844,
           "player_name": "Dylan Harper",
           "team": "SAS",
-          "probability": 8.69,
+          "probability": 7.7,
           "first_shot_rate": 50.0,
           "first_basket_rate": 50.0,
           "starts_sample": 2,
@@ -378,7 +399,7 @@
           "player_id": 1628368,
           "player_name": "De'Aaron Fox",
           "team": "SAS",
-          "probability": 6.73,
+          "probability": 5.97,
           "first_shot_rate": 0.0,
           "first_basket_rate": 0.0,
           "starts_sample": 5,
@@ -389,29 +410,7 @@
           "player_id": 1630170,
           "player_name": "Devin Vassell",
           "team": "SAS",
-          "probability": 6.13,
-          "first_shot_rate": 14.29,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1631200,
-          "player_name": "Kris Murray",
-          "team": "MEM",
-          "probability": 5.05,
-          "first_shot_rate": 14.29,
-          "first_basket_rate": 0.0,
-          "starts_sample": 7,
-          "estimate_source": "historical_blend",
-          "lineup_status": "previous_confirmed_lineup"
-        },
-        {
-          "player_id": 1629660,
-          "player_name": "Ty Jerome",
-          "team": "MEM",
-          "probability": 2.82,
+          "probability": 5.43,
           "first_shot_rate": 14.29,
           "first_basket_rate": 0.0,
           "starts_sample": 7,
