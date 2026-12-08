@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T18:23:12.771248+00:00",
+  "updated_at": "2026-12-08T16:57:49.731361+00:00",
   "events": [
     {
       "id": "espn-600061401",
@@ -278,7 +278,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/roque-conceicao",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 0.5
               },
@@ -349,7 +349,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/nilson-rojas",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 7,
                 "submission_wins": 0,
@@ -386,20 +386,34 @@
             }
           ],
           "market_event_id": "77157954",
-          "market_start_time": "2026-12-12T23:40:00+00:00",
+          "market_start_time": "2026-12-12T22:00:00+00:00",
           "markets": [
             {
               "type": "moneyline",
               "pick": "Roque Concei\u00e7\u00e3o ML",
-              "odds": -250,
+              "odds": -233,
               "probability": 0.5084163776524203,
               "bookmaker": "bet365 NJ"
             },
             {
               "type": "moneyline",
               "pick": "Nilson Rojas ML",
-              "odds": 200,
+              "odds": 190,
               "probability": 0.4915836223475797,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": 110,
+              "probability": 0.4881290173351763,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": -141,
+              "probability": 0.5118709826648238,
               "bookmaker": "bet365 NJ"
             }
           ],
@@ -424,6 +438,1279 @@
           }
         },
         {
+          "id": "espn-600061401-cfbb3edab781dfd2-f0feeb2192937424",
+          "event_id": "espn-600061401",
+          "date": "2026-12-12",
+          "status": "scheduled",
+          "fighter_a": "Angela Hill",
+          "fighter_a_id": "f0feeb2192937424",
+          "fighter_b": "Shanelle Dyer",
+          "fighter_b_id": "cfbb3edab781dfd2",
+          "weight_class": "W Strawweight",
+          "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "scheduled_rounds": 3,
+          "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "session_start_time": "2026-12-12T22:00:00+00:00",
+          "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "card_order": 1,
+          "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "history": [
+            "Angela Hill: 2026-05-30 W vs Xiong Jingnan (Decision - Unanimous )",
+            "Angela Hill: 2025-11-15 L vs Fatima Kline (Decision - Unanimous )",
+            "Angela Hill: 2025-08-09 L vs Iasmin Lucindo (Decision - Unanimous )",
+            "Angela Hill: 2025-02-15 W vs Ketlen Souza (Decision - Split )",
+            "Angela Hill: 2024-08-24 L vs Tabatha Ricci (Decision - Unanimous )",
+            "Shanelle Dyer: 2026-08-22 W vs Elise Reed (KO/TKO )",
+            "Shanelle Dyer: 2026-03-21 W vs Ravena Oliveira (KO/TKO )"
+          ],
+          "head_to_head": [],
+          "win_probability_a": 0.209767871045107,
+          "win_probability_b": 0.790232128954893,
+          "win_model_status": "Limited-history UFC model",
+          "win_model_cohort": "limited",
+          "method_probabilities": {
+            "Angela Hill by KO/TKO": 0.04391518819826957,
+            "Angela Hill by Submission": 0.025314272175969467,
+            "Angela Hill by Decision": 0.14053841067086797,
+            "Shanelle Dyer by KO/TKO": 0.16003933441354667,
+            "Shanelle Dyer by Submission": 0.12125074258190117,
+            "Shanelle Dyer by Decision": 0.5089420519594453
+          },
+          "method_model_status": "Conditional finish model passed held-out log-loss baseline",
+          "outcomes": [
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 0,
+              "probability": 0.008062009682643465
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 1,
+              "probability": 0.007890597820477676
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 0,
+              "probability": 0.004028779949954628
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 1,
+              "probability": 0.012184226188199416
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 0,
+              "probability": 0.009478949403945199
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 1,
+              "probability": 0.002270625153049184
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 1,
+              "half": 0,
+              "probability": 0.003764274296067737
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 1,
+              "half": 1,
+              "probability": 0.0052182321465645285
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 2,
+              "half": 0,
+              "probability": 0.0025600339269324
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 2,
+              "half": 1,
+              "probability": 0.010415093961653878
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 3,
+              "half": 0,
+              "probability": 0.0013809786129781194
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 3,
+              "half": 1,
+              "probability": 0.001975659231772802
+            },
+            {
+              "side": "a",
+              "method": "Decision",
+              "round": 3,
+              "half": 1,
+              "probability": 0.14053841067086797
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 0,
+              "probability": 0.029426105682736993
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 1,
+              "probability": 0.028816042852250753
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 0,
+              "probability": 0.04091998878429724
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 1,
+              "probability": 0.017863692593074573
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 0,
+              "probability": 0.03445716405278143
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 1,
+              "probability": 0.00855634044840568
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 1,
+              "half": 0,
+              "probability": 0.014005457630346024
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 1,
+              "half": 1,
+              "probability": 0.07285275533144822
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 2,
+              "half": 0,
+              "probability": 0.009617822687796441
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 2,
+              "half": 1,
+              "probability": 0.012034294506517636
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 3,
+              "half": 0,
+              "probability": 0.005269459604328189
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 3,
+              "half": 1,
+              "probability": 0.007470952821464665
+            },
+            {
+              "side": "b",
+              "method": "Decision",
+              "round": 3,
+              "half": 1,
+              "probability": 0.5089420519594453
+            }
+          ],
+          "decision_margin_distribution": {
+            "5": 0.13263384449825127,
+            "10": 0.03766478342749529,
+            "7": 0.12375571697605596,
+            "4": 0.0191014258810869,
+            "3": 0.24616626311541565,
+            "9": 0.20392789884315307,
+            "11": 0.01802528921172989,
+            "6": 0.013989776701641109,
+            "2": 0.010223298358891578,
+            "1": 0.13613128867366156,
+            "14": 0.005111649179445789,
+            "8": 0.014796879203658865,
+            "13": 0.005918751681463546,
+            "-1": 0.014796879203658865,
+            "12": 0.013720742534301856,
+            "15": 0.002421307506053269,
+            "0": 0.0005380683346785041,
+            "16": 0.0008071025020177562,
+            "17": 0.0002690341673392521
+          },
+          "spread_model_status": "Historical pooled scorecard-margin baseline; not independently calibrated",
+          "outcome_model_cohort": "limited_history",
+          "comparison": [
+            {
+              "id": "f0feeb2192937424",
+              "name": "Angela Hill",
+              "weight_class": "Women's Strawweight Bout",
+              "gender": "women",
+              "rating": 1503.8,
+              "wins": 14,
+              "losses": 16,
+              "other": 0,
+              "last_fight": "2026-05-30",
+              "stats": {
+                "strikes": 1.2418478260869565,
+                "takedowns": -0.39619565217391306,
+                "knockdowns": -0.075,
+                "submission_attempts": 0.453804347826087
+              },
+              "history": [
+                {
+                  "date": "2022-08-13",
+                  "opponent": "Loopy Godinez",
+                  "opponent_id": "8e5d953bdb9ae5e7",
+                  "result": "W",
+                  "weight_class": "Catch Weight Bout",
+                  "gender": null,
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2022-12-03",
+                  "opponent": "Emily Ducote",
+                  "opponent_id": "02f8fedc18cbd26c",
+                  "result": "W",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2023-05-20",
+                  "opponent": "Mackenzie Dern",
+                  "opponent_id": "7447e9f28508106a",
+                  "result": "L",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "Decision - Unanimous ",
+                  "round": "5",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2023-11-04",
+                  "opponent": "Denise Gomes",
+                  "opponent_id": "cffb87059e645bd1",
+                  "result": "W",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2024-05-18",
+                  "opponent": "Luana Pinheiro",
+                  "opponent_id": "a3a542074109b347",
+                  "result": "W",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "Submission ",
+                  "round": "2",
+                  "time": "4:12"
+                },
+                {
+                  "date": "2024-08-24",
+                  "opponent": "Tabatha Ricci",
+                  "opponent_id": "d25240135aee03e5",
+                  "result": "L",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2025-02-15",
+                  "opponent": "Ketlen Souza",
+                  "opponent_id": "8bd4200561c77a62",
+                  "result": "W",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "Decision - Split ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2025-08-09",
+                  "opponent": "Iasmin Lucindo",
+                  "opponent_id": "abcf2cc6efc42031",
+                  "result": "L",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2025-11-15",
+                  "opponent": "Fatima Kline",
+                  "opponent_id": "745fa7b605f8e2da",
+                  "result": "L",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2026-05-30",
+                  "opponent": "Xiong Jingnan",
+                  "opponent_id": "2cdb479a0ef0ee1d",
+                  "result": "W",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                }
+              ],
+              "physical": {
+                "name": "Angela Hill",
+                "height_in": 63,
+                "reach_in": 64.0,
+                "dob": "1985-01-12",
+                "stance": "Orthodox"
+              },
+              "physical_sources": {},
+              "career_record": {
+                "wins": 19,
+                "losses": 16,
+                "draws": 0
+              },
+              "career_record_source": "https://www.ufc.com/athlete/angela-hill",
+              "career_record_as_of": "2026-12-08",
+              "career_stats": {
+                "ko_wins": 5,
+                "submission_wins": 1,
+                "decision_wins": 13,
+                "finish_rate": 0.3157894736842105,
+                "win_rate": 0.5428571428571428
+              },
+              "career_stats_source": "https://www.ufc.com/athlete/angela-hill",
+              "career_stats_record": {
+                "wins": 19,
+                "losses": 16,
+                "draws": 0
+              },
+              "career_rating": 1515.4,
+              "career_rating_source": "Verified career record; record-only estimate",
+              "ufc_stats": {
+                "bouts": 30,
+                "wins": 14,
+                "losses": 16,
+                "draws": 0,
+                "no_contests": 0,
+                "ko_wins": 2,
+                "submission_wins": 1,
+                "decision_wins": 11,
+                "finish_rate": 0.21428571428571427,
+                "win_rate": 0.4666666666666667,
+                "win_streak": 1,
+                "average_minutes": 14.425,
+                "duration_samples": 30,
+                "last_fight": "2026-05-30",
+                "other": 0,
+                "known_method_wins": 14
+              }
+            },
+            {
+              "id": "cfbb3edab781dfd2",
+              "name": "Shanelle Dyer",
+              "weight_class": "Women's Strawweight Bout",
+              "gender": "women",
+              "rating": 1529.3,
+              "wins": 2,
+              "losses": 0,
+              "other": 0,
+              "last_fight": "2026-08-22",
+              "stats": {
+                "strikes": 83.22281167108754,
+                "takedowns": 1.834659593280283,
+                "knockdowns": 0.0,
+                "submission_attempts": 0.0
+              },
+              "history": [
+                {
+                  "date": "2026-03-21",
+                  "opponent": "Ravena Oliveira",
+                  "opponent_id": "4948e412fa6ab67d",
+                  "result": "W",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "KO/TKO ",
+                  "round": "2",
+                  "time": "1:17"
+                },
+                {
+                  "date": "2026-08-22",
+                  "opponent": "Elise Reed",
+                  "opponent_id": "ac7c765882f2c68c",
+                  "result": "W",
+                  "weight_class": "Women's Strawweight Bout",
+                  "gender": "women",
+                  "method": "KO/TKO ",
+                  "round": "3",
+                  "time": "1:42"
+                }
+              ],
+              "physical": {
+                "name": "Shanelle Dyer",
+                "height_in": 66,
+                "reach_in": 65.0,
+                "dob": "2001-04-23",
+                "stance": "Orthodox"
+              },
+              "physical_sources": {},
+              "career_record": {
+                "wins": 8,
+                "losses": 1,
+                "draws": 0
+              },
+              "career_record_source": "https://www.ufc.com/athlete/shanelle-dyer",
+              "career_record_as_of": "2026-12-08",
+              "career_stats": {
+                "ko_wins": 6,
+                "submission_wins": 0,
+                "decision_wins": 2,
+                "finish_rate": 0.75,
+                "win_rate": 0.8888888888888888
+              },
+              "career_stats_source": "https://www.ufc.com/athlete/shanelle-dyer",
+              "career_stats_record": {
+                "wins": 8,
+                "losses": 1,
+                "draws": 0
+              },
+              "career_rating": 1620.4,
+              "career_rating_source": "Verified career record; record-only estimate",
+              "ufc_stats": {
+                "bouts": 2,
+                "wins": 2,
+                "losses": 0,
+                "draws": 0,
+                "no_contests": 0,
+                "ko_wins": 2,
+                "submission_wins": 0,
+                "decision_wins": 0,
+                "finish_rate": 1.0,
+                "win_rate": 1.0,
+                "win_streak": 2,
+                "average_minutes": 8.991666666666667,
+                "duration_samples": 2,
+                "last_fight": "2026-08-22",
+                "other": 0,
+                "known_method_wins": 2
+              }
+            }
+          ],
+          "market_event_id": "77617460",
+          "market_start_time": "2026-12-12T22:20:00+00:00",
+          "markets": [
+            {
+              "type": "moneyline",
+              "pick": "Angela Hill ML",
+              "odds": 205,
+              "probability": 0.209767871045107,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "moneyline",
+              "pick": "Shanelle Dyer ML",
+              "odds": -263,
+              "probability": 0.790232128954893,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": 200,
+              "probability": 0.3505195373696868,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": -286,
+              "probability": 0.6494804626303132,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -909,
+              "probability": 0.772837899208484,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 475,
+              "probability": 0.227162100791516,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": -400,
+              "probability": 0.6697540402850056,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": 265,
+              "probability": 0.3302459597149944,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "moneyline",
+              "pick": "Angela Hill ML",
+              "odds": 200,
+              "probability": 0.209767871045107,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "moneyline",
+              "pick": "Shanelle Dyer ML",
+              "odds": -250,
+              "probability": 0.790232128954893,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -556,
+              "probability": 0.772837899208484,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 375,
+              "probability": 0.227162100791516,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": -323,
+              "probability": 0.6697540402850056,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": 235,
+              "probability": 0.3302459597149944,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Angela Hill by Decision",
+              "odds": 260,
+              "probability": 0.14053841067086797,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Shanelle Dyer by Decision",
+              "odds": 100,
+              "probability": 0.5089420519594453,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Angela Hill by KO/TKO",
+              "odds": 1500,
+              "probability": 0.04391518819826957,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Shanelle Dyer by KO/TKO",
+              "odds": 300,
+              "probability": 0.16003933441354667,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Angela Hill by Submission",
+              "odds": 2500,
+              "probability": 0.025314272175969467,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Shanelle Dyer by Submission",
+              "odds": 2200,
+              "probability": 0.12125074258190117,
+              "bookmaker": "bet365 NJ"
+            }
+          ],
+          "analysis_scopes": {
+            "ufc": {
+              "win_probability_a": 0.209767871045107,
+              "win_probability_b": 0.790232128954893,
+              "method_probabilities": {
+                "Angela Hill by KO/TKO": 0.04391518819826957,
+                "Angela Hill by Submission": 0.025314272175969467,
+                "Angela Hill by Decision": 0.14053841067086797,
+                "Shanelle Dyer by KO/TKO": 0.16003933441354667,
+                "Shanelle Dyer by Submission": 0.12125074258190117,
+                "Shanelle Dyer by Decision": 0.5089420519594453
+              }
+            },
+            "career": {
+              "win_probability_a": null,
+              "win_probability_b": null,
+              "method_probabilities": {}
+            }
+          }
+        },
+        {
+          "id": "espn-600061401-2e45d08b3f2f02c8-450bcab0968562c4",
+          "event_id": "espn-600061401",
+          "date": "2026-12-12",
+          "status": "scheduled",
+          "fighter_a": "John Yannis",
+          "fighter_a_id": "450bcab0968562c4",
+          "fighter_b": "Malcolm Wellmaker",
+          "fighter_b_id": "2e45d08b3f2f02c8",
+          "weight_class": "Featherweight",
+          "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "scheduled_rounds": 3,
+          "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "session_start_time": "2026-12-12T22:00:00+00:00",
+          "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "card_order": 2,
+          "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "history": [
+            "John Yannis: 2026-06-06 L vs Marcus McGhee (Decision - Unanimous )",
+            "John Yannis: 2026-04-18 W vs Jamie Siraj (KO/TKO )",
+            "John Yannis: 2025-08-02 L vs Austin Bashi (Submission )",
+            "Malcolm Wellmaker: 2026-10-10 L vs Otari Tanzilovi (KO/TKO )",
+            "Malcolm Wellmaker: 2026-05-16 L vs Juan Diaz (Submission )",
+            "Malcolm Wellmaker: 2025-11-15 L vs Ethyn Ewing (Decision - Unanimous )",
+            "Malcolm Wellmaker: 2025-06-14 W vs Kris Moutinho (KO/TKO )",
+            "Malcolm Wellmaker: 2025-04-26 W vs Cameron Saaiman (KO/TKO )"
+          ],
+          "head_to_head": [],
+          "win_probability_a": 0.5314066652309627,
+          "win_probability_b": 0.4685933347690373,
+          "win_model_status": "Historical UFC model",
+          "win_model_cohort": "established",
+          "method_probabilities": {
+            "John Yannis by KO/TKO": 0.19865994765378484,
+            "John Yannis by Submission": 0.11325631555706343,
+            "John Yannis by Decision": 0.21949040202011438,
+            "Malcolm Wellmaker by KO/TKO": 0.177849532283074,
+            "Malcolm Wellmaker by Submission": 0.10301114697280477,
+            "Malcolm Wellmaker by Decision": 0.18773265551315854
+          },
+          "method_model_status": "Conditional finish model passed held-out log-loss baseline",
+          "outcomes": [
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 0,
+              "probability": 0.03606951471069109
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 1,
+              "probability": 0.06921136405645707
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 0,
+              "probability": 0.018024803168355644
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 1,
+              "probability": 0.054512353995281364
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 0,
+              "probability": 0.010683111301723267
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 1,
+              "probability": 0.01015880042127639
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 1,
+              "half": 0,
+              "probability": 0.01684140213691383
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 1,
+              "half": 1,
+              "probability": 0.023346424599256375
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 2,
+              "half": 0,
+              "probability": 0.011453618269170728
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 2,
+              "half": 1,
+              "probability": 0.04659723811444574
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 3,
+              "half": 0,
+              "probability": 0.006178512598812879
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 3,
+              "half": 1,
+              "probability": 0.008839119838463883
+            },
+            {
+              "side": "a",
+              "method": "Decision",
+              "round": 3,
+              "half": 1,
+              "probability": 0.21949040202011438
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 0,
+              "probability": 0.06164187573291284
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 1,
+              "probability": 0.06094243607579504
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 0,
+              "probability": 0.016418073991741007
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 1,
+              "probability": 0.01959955864335919
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 0,
+              "probability": 0.00985980334189456
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 1,
+              "probability": 0.009387784497371378
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 1,
+              "half": 0,
+              "probability": 0.0153664079653648
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 1,
+              "half": 1,
+              "probability": 0.04991018901613069
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 2,
+              "half": 0,
+              "probability": 0.010552413998882673
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 2,
+              "half": 1,
+              "probability": 0.01320370128869039
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 3,
+              "half": 0,
+              "probability": 0.005781508050238283
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 3,
+              "half": 1,
+              "probability": 0.008196926653497928
+            },
+            {
+              "side": "b",
+              "method": "Decision",
+              "round": 3,
+              "half": 1,
+              "probability": 0.18773265551315854
+            }
+          ],
+          "decision_margin_distribution": {
+            "5": 0.13263384449825127,
+            "10": 0.03766478342749529,
+            "7": 0.12375571697605596,
+            "4": 0.0191014258810869,
+            "3": 0.24616626311541565,
+            "9": 0.20392789884315307,
+            "11": 0.01802528921172989,
+            "6": 0.013989776701641109,
+            "2": 0.010223298358891578,
+            "1": 0.13613128867366156,
+            "14": 0.005111649179445789,
+            "8": 0.014796879203658865,
+            "13": 0.005918751681463546,
+            "-1": 0.014796879203658865,
+            "12": 0.013720742534301856,
+            "15": 0.002421307506053269,
+            "0": 0.0005380683346785041,
+            "16": 0.0008071025020177562,
+            "17": 0.0002690341673392521
+          },
+          "spread_model_status": "Historical pooled scorecard-margin baseline; not independently calibrated",
+          "outcome_model_cohort": "limited_history",
+          "comparison": [
+            {
+              "id": "450bcab0968562c4",
+              "name": "John Yannis",
+              "weight_class": "Bantamweight Bout",
+              "gender": "men",
+              "rating": 1486.3,
+              "wins": 1,
+              "losses": 2,
+              "other": 0,
+              "last_fight": "2026-06-06",
+              "stats": {
+                "strikes": 16.867635935792922,
+                "takedowns": -1.3698630136986303,
+                "knockdowns": 1.8404907975460123,
+                "submission_attempts": -1.3698630136986303
+              },
+              "history": [
+                {
+                  "date": "2025-08-02",
+                  "opponent": "Austin Bashi",
+                  "opponent_id": "d3f89fa685bd8420",
+                  "result": "L",
+                  "weight_class": "Featherweight Bout",
+                  "gender": "men",
+                  "method": "Submission ",
+                  "round": "1",
+                  "time": "3:39"
+                },
+                {
+                  "date": "2026-04-18",
+                  "opponent": "Jamie Siraj",
+                  "opponent_id": "e6679e38e7fab7a8",
+                  "result": "W",
+                  "weight_class": "Bantamweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "2:43"
+                },
+                {
+                  "date": "2026-06-06",
+                  "opponent": "Marcus McGhee",
+                  "opponent_id": "c0ac37a4a1133da9",
+                  "result": "L",
+                  "weight_class": "Bantamweight Bout",
+                  "gender": "men",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                }
+              ],
+              "physical": {
+                "name": "John Yannis",
+                "height_in": 67,
+                "reach_in": 70.0,
+                "dob": "1994-07-07",
+                "stance": "Southpaw"
+              },
+              "physical_sources": {},
+              "career_record": {
+                "wins": 10,
+                "losses": 5,
+                "draws": 0
+              },
+              "career_record_source": "https://www.ufc.com/athlete/john-yannis",
+              "career_record_as_of": "2026-12-08",
+              "career_stats": {
+                "ko_wins": 6,
+                "submission_wins": 0,
+                "decision_wins": 4,
+                "finish_rate": 0.6,
+                "win_rate": 0.6666666666666666
+              },
+              "career_stats_source": "https://www.ufc.com/athlete/john-yannis",
+              "career_stats_record": {
+                "wins": 10,
+                "losses": 5,
+                "draws": 0
+              },
+              "career_rating": 1553.9,
+              "career_rating_source": "Verified career record; record-only estimate",
+              "ufc_stats": {
+                "bouts": 3,
+                "wins": 1,
+                "losses": 2,
+                "draws": 0,
+                "no_contests": 0,
+                "ko_wins": 1,
+                "submission_wins": 0,
+                "decision_wins": 0,
+                "finish_rate": 1.0,
+                "win_rate": 0.3333333333333333,
+                "win_streak": 0,
+                "average_minutes": 7.122222222222223,
+                "duration_samples": 3,
+                "last_fight": "2026-06-06",
+                "other": 0,
+                "known_method_wins": 1
+              }
+            },
+            {
+              "id": "2e45d08b3f2f02c8",
+              "name": "Malcolm Wellmaker",
+              "weight_class": "Bantamweight Bout",
+              "gender": "men",
+              "rating": 1479.8,
+              "wins": 2,
+              "losses": 3,
+              "other": 0,
+              "last_fight": "2026-10-10",
+              "stats": {
+                "strikes": 8.067264553317726,
+                "takedowns": -3.026649491913554,
+                "knockdowns": 2.6591018573034306,
+                "submission_attempts": -0.3284671532846716
+              },
+              "history": [
+                {
+                  "date": "2025-04-26",
+                  "opponent": "Cameron Saaiman",
+                  "opponent_id": "3c8a5200436e19f3",
+                  "result": "W",
+                  "weight_class": "Bantamweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "1:59"
+                },
+                {
+                  "date": "2025-06-14",
+                  "opponent": "Kris Moutinho",
+                  "opponent_id": "9c27f3217891f3f0",
+                  "result": "W",
+                  "weight_class": "Bantamweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "2:37"
+                },
+                {
+                  "date": "2025-11-15",
+                  "opponent": "Ethyn Ewing",
+                  "opponent_id": "d776b5814f2400b4",
+                  "result": "L",
+                  "weight_class": "Featherweight Bout",
+                  "gender": "men",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2026-05-16",
+                  "opponent": "Juan Diaz",
+                  "opponent_id": "74939a16c7b56f33",
+                  "result": "L",
+                  "weight_class": "Bantamweight Bout",
+                  "gender": "men",
+                  "method": "Submission ",
+                  "round": "2",
+                  "time": "4:08"
+                },
+                {
+                  "date": "2026-10-10",
+                  "opponent": "Otari Tanzilovi",
+                  "opponent_id": "b9124c308671e303",
+                  "result": "L",
+                  "weight_class": "Bantamweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "2",
+                  "time": "2:39"
+                }
+              ],
+              "physical": {
+                "name": "Malcolm Wellmaker",
+                "height_in": 70,
+                "reach_in": 71.0,
+                "dob": "1994-06-04",
+                "stance": "Switch"
+              },
+              "physical_sources": {},
+              "career_record": {
+                "wins": 10,
+                "losses": 3,
+                "draws": 0
+              },
+              "career_record_source": "https://www.ufc.com/athlete/malcolm-wellmaker",
+              "career_record_as_of": "2026-12-08",
+              "career_stats": {
+                "ko_wins": 6,
+                "submission_wins": 2,
+                "decision_wins": 2,
+                "finish_rate": 0.8,
+                "win_rate": 0.7692307692307693
+              },
+              "career_stats_source": "https://www.ufc.com/athlete/malcolm-wellmaker",
+              "career_stats_record": {
+                "wins": 10,
+                "losses": 3,
+                "draws": 0
+              },
+              "career_rating": 1587.5,
+              "career_rating_source": "Verified career record; record-only estimate",
+              "ufc_stats": {
+                "bouts": 5,
+                "wins": 2,
+                "losses": 3,
+                "draws": 0,
+                "no_contests": 0,
+                "ko_wins": 2,
+                "submission_wins": 0,
+                "decision_wins": 0,
+                "finish_rate": 1.0,
+                "win_rate": 0.4,
+                "win_streak": 0,
+                "average_minutes": 7.276666666666666,
+                "duration_samples": 5,
+                "last_fight": "2026-10-10",
+                "other": 0,
+                "known_method_wins": 2
+              }
+            }
+          ],
+          "market_event_id": "77618600",
+          "market_start_time": "2026-12-12T22:40:00+00:00",
+          "markets": [
+            {
+              "type": "moneyline",
+              "pick": "John Yannis ML",
+              "odds": 125,
+              "probability": 0.5314066652309627,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "moneyline",
+              "pick": "Malcolm Wellmaker ML",
+              "odds": -156,
+              "probability": 0.4685933347690373,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "moneyline",
+              "pick": "John Yannis ML",
+              "odds": 145,
+              "probability": 0.5314066652309627,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "moneyline",
+              "pick": "Malcolm Wellmaker ML",
+              "odds": -175,
+              "probability": 0.4685933347690373,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -192,
+              "probability": 0.6102214762783281,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 150,
+              "probability": 0.3897785237216719,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": -105,
+              "probability": 0.4438056889438825,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": -125,
+              "probability": 0.5561943110561175,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Malcolm Wellmaker by Decision",
+              "odds": 280,
+              "probability": 0.18773265551315854,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "John Yannis by Decision",
+              "odds": 375,
+              "probability": 0.21949040202011438,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Malcolm Wellmaker by KO/TKO",
+              "odds": 155,
+              "probability": 0.177849532283074,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "John Yannis by KO/TKO",
+              "odds": 390,
+              "probability": 0.19865994765378484,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Malcolm Wellmaker by Submission",
+              "odds": 1500,
+              "probability": 0.10301114697280477,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "John Yannis by Submission",
+              "odds": 1800,
+              "probability": 0.11325631555706343,
+              "bookmaker": "bet365 NJ"
+            }
+          ],
+          "analysis_scopes": {
+            "ufc": {
+              "win_probability_a": 0.5314066652309627,
+              "win_probability_b": 0.4685933347690373,
+              "method_probabilities": {
+                "John Yannis by KO/TKO": 0.19865994765378484,
+                "John Yannis by Submission": 0.11325631555706343,
+                "John Yannis by Decision": 0.21949040202011438,
+                "Malcolm Wellmaker by KO/TKO": 0.177849532283074,
+                "Malcolm Wellmaker by Submission": 0.10301114697280477,
+                "Malcolm Wellmaker by Decision": 0.18773265551315854
+              }
+            },
+            "career": {
+              "win_probability_a": null,
+              "win_probability_b": null,
+              "method_probabilities": {}
+            }
+          }
+        },
+        {
           "id": "espn-600061401-ca80d72da81d7224-e3964ece586e0635",
           "event_id": "espn-600061401",
           "date": "2026-12-12",
@@ -438,7 +1725,7 @@
           "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "session_start_time": "2026-12-12T22:00:00+00:00",
           "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-          "card_order": 1,
+          "card_order": 3,
           "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "history": [
             "Jacqueline Cavalcanti: 2026-05-16 L vs Ketlen Vieira (Decision - Unanimous )",
@@ -769,7 +2056,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/jacqueline-cavalcanti",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 3,
                 "submission_wins": 0,
@@ -858,7 +2145,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/michelle-montague",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 0,
                 "submission_wins": 6,
@@ -896,20 +2183,62 @@
             }
           ],
           "market_event_id": "77176980",
-          "market_start_time": "2026-12-13T00:00:00+00:00",
+          "market_start_time": "2026-12-12T23:00:00+00:00",
           "markets": [
             {
               "type": "moneyline",
               "pick": "Jacqueline Cavalcanti ML",
-              "odds": 123,
+              "odds": 125,
               "probability": 0.6271753174599268,
               "bookmaker": "BetRivers"
             },
             {
               "type": "moneyline",
               "pick": "Michelle Montague ML",
-              "odds": -154,
+              "odds": -156,
               "probability": 0.37282468254007317,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": 145,
+              "probability": 0.38113962455254424,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": -192,
+              "probability": 0.6188603754474558,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -455,
+              "probability": 0.7475431655396185,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 285,
+              "probability": 0.2524568344603815,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": -244,
+              "probability": 0.6528664016013666,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": 175,
+              "probability": 0.34713359839863345,
               "bookmaker": "BetRivers"
             },
             {
@@ -929,18 +2258,58 @@
             {
               "type": "total",
               "pick": "Over 2.5 rounds",
-              "odds": -230,
+              "odds": -250,
               "probability": 0.6528664016013666,
-              "bookmaker": "DraftKings",
-              "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936998/odds"
+              "bookmaker": "bet365 NJ"
             },
             {
               "type": "total",
               "pick": "Under 2.5 rounds",
-              "odds": 175,
+              "odds": 185,
               "probability": 0.34713359839863345,
-              "bookmaker": "DraftKings",
-              "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936998/odds"
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Jacqueline Cavalcanti by Decision",
+              "odds": 175,
+              "probability": 0.4013961404423597,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Michelle Montague by Decision",
+              "odds": 190,
+              "probability": 0.217464235005096,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Jacqueline Cavalcanti by KO/TKO",
+              "odds": 1100,
+              "probability": 0.1398127084398278,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Michelle Montague by KO/TKO",
+              "odds": 2000,
+              "probability": 0.09620623673634375,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Jacqueline Cavalcanti by Submission",
+              "odds": 2800,
+              "probability": 0.08596646857773937,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Michelle Montague by Submission",
+              "odds": 230,
+              "probability": 0.059154210798633436,
+              "bookmaker": "bet365 NJ"
             }
           ],
           "analysis_scopes": {
@@ -978,7 +2347,7 @@
           "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "session_start_time": "2026-12-13T00:00:00+00:00",
           "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-          "card_order": 2,
+          "card_order": 4,
           "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "history": [
             "Junior Tafa: 2026-06-06 L vs Iwo Baraniewski (KO/TKO )",
@@ -1340,7 +2709,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/junior-tafa",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 7,
                 "submission_wins": 0,
@@ -1405,7 +2774,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/quentin-pasley",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 1.0
               },
@@ -1431,12 +2800,12 @@
             }
           ],
           "market_event_id": "75642538",
-          "market_start_time": "2026-12-13T00:20:00+00:00",
+          "market_start_time": "2026-12-13T00:00:00+00:00",
           "markets": [
             {
               "type": "moneyline",
               "pick": "Junior Tafa ML",
-              "odds": 255,
+              "odds": 260,
               "probability": 0.5049474757034136,
               "bookmaker": "BetRivers"
             },
@@ -1445,6 +2814,48 @@
               "pick": "Quentin Pasley ML",
               "odds": -345,
               "probability": 0.4950525242965864,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": -1111,
+              "probability": 0.6335654582355033,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": 575,
+              "probability": 0.36643454176449675,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": 230,
+              "probability": 0.5544724557865554,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": -357,
+              "probability": 0.44552754421344465,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": 460,
+              "probability": 0.401543679685633,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": -833,
+              "probability": 0.598456320314367,
               "bookmaker": "BetRivers"
             },
             {
@@ -1511,7 +2922,7 @@
           "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "session_start_time": "2026-12-13T00:00:00+00:00",
           "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-          "card_order": 3,
+          "card_order": 5,
           "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "history": [
             "Chris Gutierrez: 2025-10-04 L vs Farid Basharat (Decision - Unanimous )",
@@ -1886,7 +3297,7 @@
                 "draws": 2
               },
               "career_record_source": "https://www.ufc.com/athlete/chris-gutierrez",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 9,
                 "submission_wins": 1,
@@ -1975,7 +3386,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/cody-haddon",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 6,
                 "submission_wins": 2,
@@ -2012,12 +3423,12 @@
             }
           ],
           "market_event_id": "77402380",
-          "market_start_time": "2026-12-12T23:00:00+00:00",
+          "market_start_time": "2026-12-13T00:20:00+00:00",
           "markets": [
             {
               "type": "moneyline",
               "pick": "Chris Gutierrez ML",
-              "odds": 250,
+              "odds": 255,
               "probability": 0.30663787434472345,
               "bookmaker": "BetRivers"
             },
@@ -2029,17 +3440,73 @@
               "bookmaker": "BetRivers"
             },
             {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -345,
+              "probability": 0.7160032384087346,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 230,
+              "probability": 0.2839967615912654,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": -185,
+              "probability": 0.5625728078565743,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": 133,
+              "probability": 0.43742719214342574,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": 112,
+              "probability": 0.46917634388830864,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": -149,
+              "probability": 0.5308236561116914,
+              "bookmaker": "BetRivers"
+            },
+            {
               "type": "moneyline",
               "pick": "Chris Gutierrez ML",
-              "odds": 270,
+              "odds": 265,
               "probability": 0.30663787434472345,
               "bookmaker": "bet365 NJ"
             },
             {
               "type": "moneyline",
               "pick": "Cody Haddon ML",
-              "odds": -345,
+              "odds": -333,
               "probability": 0.6933621256552766,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -294,
+              "probability": 0.7160032384087346,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 220,
+              "probability": 0.2839967615912654,
               "bookmaker": "bet365 NJ"
             },
             {
@@ -2054,6 +3521,48 @@
               "pick": "Under 2.5 rounds",
               "odds": 135,
               "probability": 0.43742719214342574,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Chris Gutierrez by Decision",
+              "odds": 475,
+              "probability": 0.18217517308997624,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Cody Haddon by Decision",
+              "odds": 120,
+              "probability": 0.34864848302171514,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Chris Gutierrez by KO/TKO",
+              "odds": 800,
+              "probability": 0.0924005456079819,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Cody Haddon by KO/TKO",
+              "odds": 250,
+              "probability": 0.20349127037109932,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Chris Gutierrez by Submission",
+              "odds": 2800,
+              "probability": 0.03206215564676528,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Cody Haddon by Submission",
+              "odds": 650,
+              "probability": 0.1412223722624621,
               "bookmaker": "bet365 NJ"
             }
           ],
@@ -2092,7 +3601,7 @@
           "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "session_start_time": "2026-12-13T00:00:00+00:00",
           "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-          "card_order": 4,
+          "card_order": 6,
           "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "history": [
             "Chris Padilla: 2026-08-22 W vs Nasrat Haqparast (Submission )",
@@ -2426,7 +3935,7 @@
                 "draws": 1
               },
               "career_record_source": "https://www.ufc.com/athlete/chris-padilla",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 9,
                 "submission_wins": 6,
@@ -2603,7 +4112,7 @@
                 "draws": 1
               },
               "career_record_source": "https://www.ufc.com/athlete/chase-hooper",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 4,
                 "submission_wins": 9,
@@ -2640,48 +4149,132 @@
             }
           ],
           "market_event_id": "77402382",
-          "market_start_time": "2026-12-12T23:20:00+00:00",
+          "market_start_time": "2026-12-13T00:40:00+00:00",
           "markets": [
             {
               "type": "moneyline",
               "pick": "Chris Padilla ML",
-              "odds": -227,
+              "odds": -185,
               "probability": 0.4156682078281054,
               "bookmaker": "BetRivers"
             },
             {
               "type": "moneyline",
               "pick": "Chase Hooper ML",
-              "odds": 180,
+              "odds": 150,
               "probability": 0.5843317921718947,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": -222,
+              "probability": 0.6229566204417818,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": 165,
+              "probability": 0.3770433795582182,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -154,
+              "probability": 0.6137907257161045,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 112,
+              "probability": 0.3862092742838955,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": 125,
+              "probability": 0.4744635343347116,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": -172,
+              "probability": 0.5255364656652883,
               "bookmaker": "BetRivers"
             },
             {
               "type": "moneyline",
               "pick": "Chris Padilla ML",
-              "odds": -227,
+              "odds": -182,
               "probability": 0.4156682078281054,
               "bookmaker": "bet365 NJ"
             },
             {
               "type": "moneyline",
               "pick": "Chase Hooper ML",
-              "odds": 185,
+              "odds": 150,
               "probability": 0.5843317921718947,
               "bookmaker": "bet365 NJ"
             },
             {
               "type": "total",
-              "pick": "Over 1.5 rounds",
-              "odds": -141,
-              "probability": 0.6137907257161045,
+              "pick": "Over 2.5 rounds",
+              "odds": 125,
+              "probability": 0.4744635343347116,
               "bookmaker": "bet365 NJ"
             },
             {
               "type": "total",
-              "pick": "Under 1.5 rounds",
-              "odds": 110,
-              "probability": 0.3862092742838955,
+              "pick": "Under 2.5 rounds",
+              "odds": -161,
+              "probability": 0.5255364656652883,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Chase Hooper by Decision",
+              "odds": 525,
+              "probability": 0.2154276080658464,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Chris Padilla by Decision",
+              "odds": 310,
+              "probability": 0.16161577149237177,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Chase Hooper by KO/TKO",
+              "odds": 1200,
+              "probability": 0.16452692459759755,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Chris Padilla by KO/TKO",
+              "odds": 175,
+              "probability": 0.17049214175970126,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Chase Hooper by Submission",
+              "odds": 350,
+              "probability": 0.20437725950845076,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Chris Padilla by Submission",
+              "odds": 750,
+              "probability": 0.0835602945760324,
               "bookmaker": "bet365 NJ"
             }
           ],
@@ -2720,7 +4313,7 @@
           "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "session_start_time": "2026-12-13T00:00:00+00:00",
           "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-          "card_order": 5,
+          "card_order": 7,
           "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "history": [
             "Kyler Phillips: 2026-04-18 L vs Charles Jourdain (Decision - Unanimous )",
@@ -3095,7 +4688,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/kyler-phillips",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 5,
                 "submission_wins": 2,
@@ -3188,7 +4781,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/ethyn-ewing",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 7,
                 "submission_wins": 1,
@@ -3226,7 +4819,7 @@
             }
           ],
           "market_event_id": "76883464",
-          "market_start_time": "2026-12-13T02:00:00+00:00",
+          "market_start_time": "2026-12-13T01:00:00+00:00",
           "markets": [
             {
               "type": "moneyline",
@@ -3240,6 +4833,48 @@
               "pick": "Ethyn Ewing ML",
               "odds": -278,
               "probability": 0.5719454990242205,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -400,
+              "probability": 0.7443682098812592,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 255,
+              "probability": 0.2556317901187408,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": -217,
+              "probability": 0.6051107213105956,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": 155,
+              "probability": 0.3948892786894044,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": 133,
+              "probability": 0.42672137453913583,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": -179,
+              "probability": 0.5732786254608642,
               "bookmaker": "BetRivers"
             },
             {
@@ -3259,18 +4894,58 @@
             {
               "type": "total",
               "pick": "Over 2.5 rounds",
-              "odds": -215,
+              "odds": -213,
               "probability": 0.6051107213105956,
-              "bookmaker": "DraftKings",
-              "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936138/odds"
+              "bookmaker": "bet365 NJ"
             },
             {
               "type": "total",
               "pick": "Under 2.5 rounds",
-              "odds": 165,
+              "odds": 160,
               "probability": 0.3948892786894044,
-              "bookmaker": "DraftKings",
-              "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401936138/odds"
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Kyler Phillips by Decision",
+              "odds": 350,
+              "probability": 0.2354615457655794,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Ethyn Ewing by Decision",
+              "odds": 125,
+              "probability": 0.3378170796952848,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Kyler Phillips by KO/TKO",
+              "odds": 950,
+              "probability": 0.11451171138503433,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Ethyn Ewing by KO/TKO",
+              "odds": 205,
+              "probability": 0.15561176314158448,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Kyler Phillips by Submission",
+              "odds": 2000,
+              "probability": 0.07808124382516562,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Ethyn Ewing by Submission",
+              "odds": 2200,
+              "probability": 0.07851665618735124,
+              "bookmaker": "bet365 NJ"
             }
           ],
           "analysis_scopes": {
@@ -3308,7 +4983,7 @@
           "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "session_start_time": "2026-12-13T02:00:00+00:00",
           "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-          "card_order": 6,
+          "card_order": 8,
           "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "history": [
             "Damian Pinas: 2026-10-03 W vs Andrey Pulyaev (KO/TKO )",
@@ -3558,15 +5233,15 @@
               },
               "physical_sources": {},
               "career_record": {
-                "wins": 7,
-                "losses": 1,
+                "wins": 9,
+                "losses": 2,
                 "draws": 0
               },
               "career_record_source": "https://site.web.api.espn.com/apis/common/v3/sports/mma/ufc/fightcenter/600061401",
               "career_stats": {
-                "win_rate": 0.875
+                "win_rate": 0.8181818181818182
               },
-              "career_rating": 1609.9,
+              "career_rating": 1601.2,
               "career_rating_source": "Verified career record; record-only estimate",
               "ufc_stats": {
                 "bouts": 0,
@@ -3651,7 +5326,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/damian-pinas",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 10,
                 "submission_wins": 1,
@@ -3688,7 +5363,24 @@
               }
             }
           ],
-          "markets": [],
+          "markets": [
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": 240,
+              "probability": 0.5709147630580983,
+              "bookmaker": "DraftKings",
+              "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938150/odds"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": -330,
+              "probability": 0.4290852369419017,
+              "bookmaker": "DraftKings",
+              "source": "https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/600061401/competitions/401938150/odds"
+            }
+          ],
           "analysis_scopes": {
             "ufc": {
               "win_probability_a": 0.4670864796747078,
@@ -3700,6 +5392,895 @@
                 "Damian Pinas by KO/TKO": 0.2520633185105433,
                 "Damian Pinas by Submission": 0.0868461187438756,
                 "Damian Pinas by Decision": 0.19400408307087325
+              }
+            },
+            "career": {
+              "win_probability_a": null,
+              "win_probability_b": null,
+              "method_probabilities": {}
+            }
+          }
+        },
+        {
+          "id": "espn-600061401-7026eca45f65377b-887961364be5ceb3",
+          "event_id": "espn-600061401",
+          "date": "2026-12-12",
+          "status": "scheduled",
+          "fighter_a": "King Green",
+          "fighter_a_id": "887961364be5ceb3",
+          "fighter_b": "Jared Gordon",
+          "fighter_b_id": "7026eca45f65377b",
+          "weight_class": "Catch Weight",
+          "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "scheduled_rounds": 3,
+          "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "session_start_time": "2026-12-13T02:00:00+00:00",
+          "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "card_order": 9,
+          "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
+          "history": [
+            "King Green: 2026-10-03 L vs Esteban Ribovics (KO/TKO )",
+            "King Green: 2026-07-11 W vs Terrance McKinney (KO/TKO )",
+            "King Green: 2026-05-09 W vs Jeremy Stephens (Submission )",
+            "King Green: 2026-02-28 W vs Daniel Zellhuber (KO/TKO )",
+            "King Green: 2025-12-13 W vs Lance Gibson Jr. (Decision - Split )",
+            "Jared Gordon: 2026-11-14 L vs Melquizael Costa (Decision - Unanimous )",
+            "Jared Gordon: 2026-05-09 L vs Jim Miller (Submission )",
+            "Jared Gordon: 2025-09-13 L vs Rafa Garcia (KO/TKO )",
+            "Jared Gordon: 2025-05-17 W vs Thiago Moises (KO/TKO )",
+            "Jared Gordon: 2024-06-22 L vs Nasrat Haqparast (Decision - Split )"
+          ],
+          "head_to_head": [
+            {
+              "date": "2023-04-22",
+              "opponent": "Jared Gordon",
+              "opponent_id": "7026eca45f65377b",
+              "result": "Other",
+              "weight_class": "Lightweight Bout",
+              "gender": "men",
+              "method": "Could Not Continue ",
+              "round": "1",
+              "time": "4:35"
+            }
+          ],
+          "win_probability_a": 0.620718839396907,
+          "win_probability_b": 0.379281160603093,
+          "win_model_status": "Historical UFC model",
+          "win_model_cohort": "established",
+          "method_probabilities": {
+            "King Green by KO/TKO": 0.20555711984099276,
+            "King Green by Submission": 0.11764412539425091,
+            "King Green by Decision": 0.29751759416166323,
+            "Jared Gordon by KO/TKO": 0.14159519453900088,
+            "Jared Gordon by Submission": 0.03701842665722203,
+            "Jared Gordon by Decision": 0.2006675394068701
+          },
+          "method_model_status": "Conditional finish model passed held-out log-loss baseline",
+          "outcomes": [
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 0,
+              "probability": 0.08242872837132531
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 1,
+              "probability": 0.0486418420611143
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 0,
+              "probability": 0.008747651454380027
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 1,
+              "probability": 0.025728631755790134
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 0,
+              "probability": 0.020142985849072998
+            },
+            {
+              "side": "a",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 1,
+              "probability": 0.019867280349309995
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 1,
+              "half": 0,
+              "probability": 0.008187317285476921
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 1,
+              "half": 1,
+              "probability": 0.04258829941603632
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 2,
+              "half": 0,
+              "probability": 0.005622391500426996
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 2,
+              "half": 1,
+              "probability": 0.007035013780502758
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 3,
+              "half": 0,
+              "probability": 0.003080423278005565
+            },
+            {
+              "side": "a",
+              "method": "Submission",
+              "round": 3,
+              "half": 1,
+              "probability": 0.051130680133802356
+            },
+            {
+              "side": "a",
+              "method": "Decision",
+              "round": 3,
+              "half": 1,
+              "probability": 0.29751759416166323
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 0,
+              "probability": 0.022151828446632608
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 1,
+              "half": 1,
+              "probability": 0.07850347169595848
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 0,
+              "probability": 0.005900053399818589
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 2,
+              "half": 1,
+              "probability": 0.028122964137192577
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 0,
+              "probability": 0.0035432515566778027
+            },
+            {
+              "side": "b",
+              "method": "KO/TKO",
+              "round": 3,
+              "half": 1,
+              "probability": 0.0033736253027208296
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 1,
+              "half": 0,
+              "probability": 0.00552212321644166
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 1,
+              "half": 1,
+              "probability": 0.01793589068598074
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 2,
+              "half": 0,
+              "probability": 0.003792150414337292
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 2,
+              "half": 1,
+              "probability": 0.004744925788354658
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 3,
+              "half": 0,
+              "probability": 0.0020776618649085334
+            },
+            {
+              "side": "b",
+              "method": "Submission",
+              "round": 3,
+              "half": 1,
+              "probability": 0.002945674687199141
+            },
+            {
+              "side": "b",
+              "method": "Decision",
+              "round": 3,
+              "half": 1,
+              "probability": 0.2006675394068701
+            }
+          ],
+          "decision_margin_distribution": {
+            "5": 0.13263384449825127,
+            "10": 0.03766478342749529,
+            "7": 0.12375571697605596,
+            "4": 0.0191014258810869,
+            "3": 0.24616626311541565,
+            "9": 0.20392789884315307,
+            "11": 0.01802528921172989,
+            "6": 0.013989776701641109,
+            "2": 0.010223298358891578,
+            "1": 0.13613128867366156,
+            "14": 0.005111649179445789,
+            "8": 0.014796879203658865,
+            "13": 0.005918751681463546,
+            "-1": 0.014796879203658865,
+            "12": 0.013720742534301856,
+            "15": 0.002421307506053269,
+            "0": 0.0005380683346785041,
+            "16": 0.0008071025020177562,
+            "17": 0.0002690341673392521
+          },
+          "spread_model_status": "Historical pooled scorecard-margin baseline; not independently calibrated",
+          "outcome_model_cohort": "established",
+          "comparison": [
+            {
+              "id": "887961364be5ceb3",
+              "name": "King Green",
+              "weight_class": "Lightweight Bout",
+              "gender": "men",
+              "rating": 1569.6,
+              "wins": 17,
+              "losses": 13,
+              "other": 2,
+              "last_fight": "2026-10-03",
+              "stats": {
+                "strikes": 55.56319271961158,
+                "takedowns": 1.1805957109159104,
+                "knockdowns": -1.5563840575736292,
+                "submission_attempts": -1.3029370163907148
+              },
+              "history": [
+                {
+                  "date": "2023-10-07",
+                  "opponent": "Grant Dawson",
+                  "opponent_id": "99bd51917728c25d",
+                  "result": "W",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "0:33"
+                },
+                {
+                  "date": "2023-12-02",
+                  "opponent": "Jalin Turner",
+                  "opponent_id": "4d8fa64202cee4c1",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "2:49"
+                },
+                {
+                  "date": "2024-04-13",
+                  "opponent": "Jim Miller",
+                  "opponent_id": "d1941565abf50b16",
+                  "result": "W",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2024-07-27",
+                  "opponent": "Paddy Pimblett",
+                  "opponent_id": "7826923b47f8d72a",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Submission ",
+                  "round": "1",
+                  "time": "3:22"
+                },
+                {
+                  "date": "2025-03-08",
+                  "opponent": "Mauricio Ruffy",
+                  "opponent_id": "9c393e836a852f30",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "2:07"
+                },
+                {
+                  "date": "2025-12-13",
+                  "opponent": "Lance Gibson Jr.",
+                  "opponent_id": "07bc580bdf3eb9c8",
+                  "result": "W",
+                  "weight_class": "Catch Weight Bout",
+                  "gender": null,
+                  "method": "Decision - Split ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2026-02-28",
+                  "opponent": "Daniel Zellhuber",
+                  "opponent_id": "4148802ae4a50768",
+                  "result": "W",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "2",
+                  "time": "4:55"
+                },
+                {
+                  "date": "2026-05-09",
+                  "opponent": "Jeremy Stephens",
+                  "opponent_id": "18968f97ad34f15c",
+                  "result": "W",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Submission ",
+                  "round": "1",
+                  "time": "4:20"
+                },
+                {
+                  "date": "2026-07-11",
+                  "opponent": "Terrance McKinney",
+                  "opponent_id": "809bd1a871491508",
+                  "result": "W",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "4:59"
+                },
+                {
+                  "date": "2026-10-03",
+                  "opponent": "Esteban Ribovics",
+                  "opponent_id": "323d4ca260dfa0ba",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "4:08"
+                }
+              ],
+              "physical": {
+                "name": "King Green",
+                "height_in": 70,
+                "reach_in": 71.0,
+                "dob": "1986-09-09",
+                "stance": "Orthodox"
+              },
+              "physical_sources": {},
+              "career_record": {
+                "wins": 36,
+                "losses": 18,
+                "draws": 1
+              },
+              "career_record_source": "https://www.ufc.com/athlete/king-green",
+              "career_record_as_of": "2026-12-08",
+              "career_stats": {
+                "ko_wins": 13,
+                "submission_wins": 10,
+                "decision_wins": 13,
+                "finish_rate": 0.6388888888888888,
+                "win_rate": 0.6545454545454545
+              },
+              "career_stats_source": "https://www.ufc.com/athlete/king-green",
+              "career_stats_record": {
+                "wins": 36,
+                "losses": 18,
+                "draws": 1
+              },
+              "career_rating": 1564.2,
+              "career_rating_source": "Verified career record; record-only estimate",
+              "ufc_stats": {
+                "bouts": 32,
+                "wins": 17,
+                "losses": 13,
+                "draws": 1,
+                "no_contests": 1,
+                "ko_wins": 5,
+                "submission_wins": 3,
+                "decision_wins": 9,
+                "finish_rate": 0.47058823529411764,
+                "win_rate": 0.5483870967741935,
+                "win_streak": 0,
+                "average_minutes": 10.199479166666666,
+                "duration_samples": 32,
+                "last_fight": "2026-10-03",
+                "other": 0,
+                "known_method_wins": 17
+              }
+            },
+            {
+              "id": "7026eca45f65377b",
+              "name": "Jared Gordon",
+              "weight_class": "Lightweight Bout",
+              "gender": "men",
+              "rating": 1508.1,
+              "wins": 9,
+              "losses": 9,
+              "other": 1,
+              "last_fight": "2026-11-14",
+              "stats": {
+                "strikes": -11.260960599411538,
+                "takedowns": 2.319385794008393,
+                "knockdowns": 0.7667669402977141,
+                "submission_attempts": -1.0894823312388309
+              },
+              "history": [
+                {
+                  "date": "2022-04-30",
+                  "opponent": "Grant Dawson",
+                  "opponent_id": "99bd51917728c25d",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Submission ",
+                  "round": "3",
+                  "time": "4:11"
+                },
+                {
+                  "date": "2022-08-20",
+                  "opponent": "Leonardo Santos",
+                  "opponent_id": "9c65736747ca92ec",
+                  "result": "W",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2022-12-10",
+                  "opponent": "Paddy Pimblett",
+                  "opponent_id": "7826923b47f8d72a",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2023-04-22",
+                  "opponent": "King Green",
+                  "opponent_id": "887961364be5ceb3",
+                  "result": "Other",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Could Not Continue ",
+                  "round": "1",
+                  "time": "4:35"
+                },
+                {
+                  "date": "2023-11-11",
+                  "opponent": "Mark Madsen",
+                  "opponent_id": "da0995f19b749cfa",
+                  "result": "W",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "4:42"
+                },
+                {
+                  "date": "2024-06-22",
+                  "opponent": "Nasrat Haqparast",
+                  "opponent_id": "b7b84ccd221be298",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Decision - Split ",
+                  "round": "3",
+                  "time": "5:00"
+                },
+                {
+                  "date": "2025-05-17",
+                  "opponent": "Thiago Moises",
+                  "opponent_id": "d945aae53e3e54e6",
+                  "result": "W",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "1",
+                  "time": "3:37"
+                },
+                {
+                  "date": "2025-09-13",
+                  "opponent": "Rafa Garcia",
+                  "opponent_id": "e132d47bd9efbbe0",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "KO/TKO ",
+                  "round": "3",
+                  "time": "2:27"
+                },
+                {
+                  "date": "2026-05-09",
+                  "opponent": "Jim Miller",
+                  "opponent_id": "d1941565abf50b16",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Submission ",
+                  "round": "1",
+                  "time": "3:29"
+                },
+                {
+                  "date": "2026-11-14",
+                  "opponent": "Melquizael Costa",
+                  "opponent_id": "20bccc9bb4ceb23e",
+                  "result": "L",
+                  "weight_class": "Lightweight Bout",
+                  "gender": "men",
+                  "method": "Decision - Unanimous ",
+                  "round": "3",
+                  "time": "5:00"
+                }
+              ],
+              "physical": {
+                "name": "Jared Gordon",
+                "height_in": 69,
+                "reach_in": 68.0,
+                "dob": "1988-09-06",
+                "stance": "Orthodox"
+              },
+              "physical_sources": {},
+              "career_record": {
+                "wins": 21,
+                "losses": 10,
+                "draws": 0
+              },
+              "career_record_source": "https://www.ufc.com/athlete/jared-gordon",
+              "career_record_as_of": "2026-12-08",
+              "career_stats": {
+                "ko_wins": 8,
+                "submission_wins": 2,
+                "decision_wins": 11,
+                "finish_rate": 0.47619047619047616,
+                "win_rate": 0.6774193548387096
+              },
+              "career_stats_source": "https://www.ufc.com/athlete/jared-gordon",
+              "career_stats_record": {
+                "wins": 21,
+                "losses": 10,
+                "draws": 0
+              },
+              "career_rating": 1565.1,
+              "career_rating_source": "Verified career record; record-only estimate",
+              "ufc_stats": {
+                "bouts": 19,
+                "wins": 9,
+                "losses": 9,
+                "draws": 0,
+                "no_contests": 1,
+                "ko_wins": 3,
+                "submission_wins": 0,
+                "decision_wins": 6,
+                "finish_rate": 0.3333333333333333,
+                "win_rate": 0.5,
+                "win_streak": 0,
+                "average_minutes": 10.708771929824561,
+                "duration_samples": 19,
+                "last_fight": "2026-11-14",
+                "other": 0,
+                "known_method_wins": 9
+              }
+            }
+          ],
+          "market_event_id": "77618586",
+          "market_start_time": "2026-12-13T02:20:00+00:00",
+          "markets": [
+            {
+              "type": "moneyline",
+              "pick": "King Green ML",
+              "odds": -238,
+              "probability": 0.620718839396907,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "moneyline",
+              "pick": "Jared Gordon ML",
+              "odds": 188,
+              "probability": 0.379281160603093,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": -185,
+              "probability": 0.5018148664314667,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": 138,
+              "probability": 0.49818513356853333,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -200,
+              "probability": 0.6699782520520707,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 143,
+              "probability": 0.33002174794792927,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": 102,
+              "probability": 0.5755023940415657,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": -139,
+              "probability": 0.42449760595843433,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "moneyline",
+              "pick": "King Green ML",
+              "odds": -250,
+              "probability": 0.620718839396907,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "moneyline",
+              "pick": "Jared Gordon ML",
+              "odds": 200,
+              "probability": 0.379281160603093,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "spread",
+              "pick": "King Green -3.5 points",
+              "odds": -167,
+              "probability": 0.49937456370439104,
+              "bookmaker": "bet365 NJ",
+              "model_status": "Pooled scorecard baseline; not independently calibrated"
+            },
+            {
+              "type": "spread",
+              "pick": "Jared Gordon +3.5 points",
+              "odds": 130,
+              "probability": 0.5006254362956088,
+              "bookmaker": "bet365 NJ",
+              "model_status": "Pooled scorecard baseline; not independently calibrated"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -182,
+              "probability": 0.6699782520520707,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 140,
+              "probability": 0.33002174794792927,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": 110,
+              "probability": 0.5755023940415657,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": -141,
+              "probability": 0.42449760595843433,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": -182,
+              "probability": 0.5018148664314667,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": 140,
+              "probability": 0.49818513356853333,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "King Green by Decision",
+              "odds": 260,
+              "probability": 0.29751759416166323,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Jared Gordon by Decision",
+              "odds": 500,
+              "probability": 0.2006675394068701,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "King Green by KO/TKO",
+              "odds": 165,
+              "probability": 0.20555711984099276,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Jared Gordon by KO/TKO",
+              "odds": 475,
+              "probability": 0.14159519453900088,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "King Green by Submission",
+              "odds": 575,
+              "probability": 0.11764412539425091,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Jared Gordon by Submission",
+              "odds": 2200,
+              "probability": 0.03701842665722203,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "King Green by Decision",
+              "odds": 260,
+              "probability": 0.29751759416166323,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Jared Gordon by Decision",
+              "odds": 500,
+              "probability": 0.2006675394068701,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "King Green wins in round 1",
+              "odds": 310,
+              "probability": 0.18184618713395284,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Jared Gordon wins in round 1",
+              "odds": 900,
+              "probability": 0.12411331404501348,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Either fighter wins in round 1",
+              "odds": 205,
+              "probability": 0.3059595011789663,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "King Green wins in round 2",
+              "odds": 475,
+              "probability": 0.04713368849109992,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Jared Gordon wins in round 2",
+              "odds": 1250,
+              "probability": 0.04256009373970312,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Either fighter wins in round 2",
+              "odds": 325,
+              "probability": 0.08969378223080303,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "King Green wins in round 3",
+              "odds": 800,
+              "probability": 0.09422136961019091,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Jared Gordon wins in round 3",
+              "odds": 2000,
+              "probability": 0.011940213411506306,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Either fighter wins in round 3",
+              "odds": 600,
+              "probability": 0.10616158302169722,
+              "bookmaker": "bet365 NJ"
+            }
+          ],
+          "analysis_scopes": {
+            "ufc": {
+              "win_probability_a": 0.620718839396907,
+              "win_probability_b": 0.379281160603093,
+              "method_probabilities": {
+                "King Green by KO/TKO": 0.20555711984099276,
+                "King Green by Submission": 0.11764412539425091,
+                "King Green by Decision": 0.29751759416166323,
+                "Jared Gordon by KO/TKO": 0.14159519453900088,
+                "Jared Gordon by Submission": 0.03701842665722203,
+                "Jared Gordon by Decision": 0.2006675394068701
               }
             },
             "career": {
@@ -3724,7 +6305,7 @@
           "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "session_start_time": "2026-12-13T02:00:00+00:00",
           "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-          "card_order": 7,
+          "card_order": 10,
           "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "history": [
             "Brandon Moreno: 2026-09-12 W vs Joseph Morales (Decision - Split )",
@@ -4102,7 +6683,7 @@
                 "draws": 2
               },
               "career_record_source": "https://www.ufc.com/athlete/brandon-moreno",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 5,
                 "submission_wins": 11,
@@ -4279,7 +6860,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/charles-johnson",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 8,
                 "submission_wins": 4,
@@ -4328,8 +6909,50 @@
             {
               "type": "moneyline",
               "pick": "Charles Johnson ML",
-              "odds": 180,
+              "odds": 185,
               "probability": 0.42621004778354,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 1.5 rounds",
+              "odds": -909,
+              "probability": 0.7444297218413749,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 1.5 rounds",
+              "odds": 480,
+              "probability": 0.2555702781586251,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Over 2.5 rounds",
+              "odds": -455,
+              "probability": 0.5941902440054504,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "total",
+              "pick": "Under 2.5 rounds",
+              "odds": 280,
+              "probability": 0.4058097559945496,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": 240,
+              "probability": 0.48395277213506693,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": -345,
+              "probability": 0.5160472278649331,
               "bookmaker": "BetRivers"
             },
             {
@@ -4364,30 +6987,30 @@
             },
             {
               "type": "total",
-              "pick": "Over 1.5 rounds",
-              "odds": -556,
-              "probability": 0.7444297218413749,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "total",
-              "pick": "Under 1.5 rounds",
-              "odds": 375,
-              "probability": 0.2555702781586251,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "total",
               "pick": "Over 2.5 rounds",
-              "odds": -333,
+              "odds": -385,
               "probability": 0.5941902440054504,
               "bookmaker": "bet365 NJ"
             },
             {
               "type": "total",
               "pick": "Under 2.5 rounds",
-              "odds": 240,
+              "odds": 275,
               "probability": 0.4058097559945496,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": 235,
+              "probability": 0.48395277213506693,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": -323,
+              "probability": 0.5160472278649331,
               "bookmaker": "bet365 NJ"
             },
             {
@@ -4431,6 +7054,83 @@
               "odds": 1800,
               "probability": 0.06299687083709425,
               "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Brandon Moreno by Decision",
+              "odds": -125,
+              "probability": 0.2974940671974977,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "decision",
+              "pick": "Charles Johnson by Decision",
+              "odds": 300,
+              "probability": 0.2185531606674354,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Brandon Moreno wins in round 1",
+              "odds": 850,
+              "probability": 0.12326513947783968,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Charles Johnson wins in round 1",
+              "odds": 1500,
+              "probability": 0.08032971338562067,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Either fighter wins in round 1",
+              "odds": 550,
+              "probability": 0.20359485286346035,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Brandon Moreno wins in round 2",
+              "odds": 1100,
+              "probability": 0.05756002545656075,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Charles Johnson wins in round 2",
+              "odds": 2000,
+              "probability": 0.07241553676837119,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Either fighter wins in round 2",
+              "odds": 750,
+              "probability": 0.12997556222493192,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Brandon Moreno wins in round 3",
+              "odds": 1600,
+              "probability": 0.09547072008456181,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Charles Johnson wins in round 3",
+              "odds": 2800,
+              "probability": 0.054911636962112674,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "round",
+              "pick": "Either fighter wins in round 3",
+              "odds": 1100,
+              "probability": 0.1503823570466745,
+              "bookmaker": "bet365 NJ"
             }
           ],
           "analysis_scopes": {
@@ -4468,7 +7168,7 @@
           "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "session_start_time": "2026-12-13T02:00:00+00:00",
           "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-          "card_order": 8,
+          "card_order": 11,
           "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "history": [
             "Sergei Pavlovich: 2026-05-30 W vs Tallison Teixeira (KO/TKO )",
@@ -4962,7 +7662,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/sergei-pavlovich",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 16,
                 "submission_wins": 0,
@@ -5139,7 +7839,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/alex-pereira",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 11,
                 "submission_wins": 0,
@@ -5181,29 +7881,15 @@
             {
               "type": "moneyline",
               "pick": "Sergei Pavlovich ML",
-              "odds": -200,
+              "odds": -185,
               "probability": 0.6203671126972514,
               "bookmaker": "BetRivers"
             },
             {
               "type": "moneyline",
               "pick": "Alex Pereira ML",
-              "odds": 160,
+              "odds": 148,
               "probability": 0.3796328873027486,
-              "bookmaker": "BetRivers"
-            },
-            {
-              "type": "distance",
-              "pick": "Goes the distance \u2014 No",
-              "odds": -625,
-              "probability": 0.9419721203274938,
-              "bookmaker": "BetRivers"
-            },
-            {
-              "type": "distance",
-              "pick": "Goes the distance \u2014 Yes",
-              "odds": 375,
-              "probability": 0.05802787967250626,
               "bookmaker": "BetRivers"
             },
             {
@@ -5263,6 +7949,20 @@
               "bookmaker": "BetRivers"
             },
             {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": -625,
+              "probability": 0.9419721203274938,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": 375,
+              "probability": 0.05802787967250626,
+              "bookmaker": "BetRivers"
+            },
+            {
               "type": "moneyline",
               "pick": "Sergei Pavlovich ML",
               "odds": -192,
@@ -5312,7 +8012,7 @@
           "rounds_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "session_start_time": "2026-12-13T02:00:00+00:00",
           "session_time_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
-          "card_order": 9,
+          "card_order": 12,
           "card_order_source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard",
           "history": [
             "Charles Oliveira: 2026-03-07 W vs Max Holloway (Decision - Unanimous )",
@@ -5806,7 +8506,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/charles-oliveira",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 10,
                 "submission_wins": 22,
@@ -5983,7 +8683,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/diego-lopes",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 12,
                 "submission_wins": 12,
@@ -6034,6 +8734,20 @@
               "pick": "Diego Lopes ML",
               "odds": 123,
               "probability": 0.5822146168875781,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": -303,
+              "probability": 0.9309395492037553,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": 210,
+              "probability": 0.06906045079624468,
               "bookmaker": "BetRivers"
             },
             {
@@ -6093,20 +8807,6 @@
               "bookmaker": "BetRivers"
             },
             {
-              "type": "distance",
-              "pick": "Goes the distance \u2014 No",
-              "odds": -303,
-              "probability": 0.9309395492037553,
-              "bookmaker": "BetRivers"
-            },
-            {
-              "type": "distance",
-              "pick": "Goes the distance \u2014 Yes",
-              "odds": 210,
-              "probability": 0.06906045079624468,
-              "bookmaker": "BetRivers"
-            },
-            {
               "type": "moneyline",
               "pick": "Charles Oliveira ML",
               "odds": -152,
@@ -6138,20 +8838,6 @@
             },
             {
               "type": "total",
-              "pick": "Over 1.5 rounds",
-              "odds": -192,
-              "probability": 0.43202533897945494,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "total",
-              "pick": "Under 1.5 rounds",
-              "odds": 150,
-              "probability": 0.5679746610205451,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "total",
               "pick": "Over 2.5 rounds",
               "odds": -105,
               "probability": 0.13242811972005547,
@@ -6165,31 +8851,59 @@
               "bookmaker": "bet365 NJ"
             },
             {
-              "type": "total",
-              "pick": "Over 3.5 rounds",
-              "odds": 150,
-              "probability": 0.09015181853594756,
+              "type": "distance",
+              "pick": "Goes the distance \u2014 No",
+              "odds": -278,
+              "probability": 0.9309395492037553,
               "bookmaker": "bet365 NJ"
             },
             {
-              "type": "total",
-              "pick": "Under 3.5 rounds",
-              "odds": -192,
-              "probability": 0.9098481814640524,
+              "type": "distance",
+              "pick": "Goes the distance \u2014 Yes",
+              "odds": 205,
+              "probability": 0.06906045079624468,
               "bookmaker": "bet365 NJ"
             },
             {
-              "type": "total",
-              "pick": "Over 4.5 rounds",
-              "odds": 185,
-              "probability": 0.07601530627037152,
+              "type": "decision",
+              "pick": "Charles Oliveira by Decision",
+              "odds": 390,
+              "probability": 0.057263190072761545,
               "bookmaker": "bet365 NJ"
             },
             {
-              "type": "total",
-              "pick": "Under 4.5 rounds",
-              "odds": -250,
-              "probability": 0.9239846937296284,
+              "type": "decision",
+              "pick": "Diego Lopes by Decision",
+              "odds": 625,
+              "probability": 0.011797260723483133,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Charles Oliveira by KO/TKO",
+              "odds": 325,
+              "probability": 0.10655709511723213,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "ko",
+              "pick": "Diego Lopes by KO/TKO",
+              "odds": 325,
+              "probability": 0.3649896548549657,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Charles Oliveira by Submission",
+              "odds": 310,
+              "probability": 0.2539650979224282,
+              "bookmaker": "bet365 NJ"
+            },
+            {
+              "type": "submission",
+              "pick": "Diego Lopes by Submission",
+              "odds": 600,
+              "probability": 0.20542770130912918,
               "bookmaker": "bet365 NJ"
             },
             {
@@ -6309,62 +9023,6 @@
               "pick": "Either fighter wins in round 5",
               "odds": 1500,
               "probability": 0.013599980757744174,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "distance",
-              "pick": "Goes the distance \u2014 No",
-              "odds": -278,
-              "probability": 0.9309395492037553,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "distance",
-              "pick": "Goes the distance \u2014 Yes",
-              "odds": 205,
-              "probability": 0.06906045079624468,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "decision",
-              "pick": "Charles Oliveira by Decision",
-              "odds": 390,
-              "probability": 0.057263190072761545,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "decision",
-              "pick": "Diego Lopes by Decision",
-              "odds": 625,
-              "probability": 0.011797260723483133,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "ko",
-              "pick": "Charles Oliveira by KO/TKO",
-              "odds": 310,
-              "probability": 0.10655709511723213,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "ko",
-              "pick": "Diego Lopes by KO/TKO",
-              "odds": 325,
-              "probability": 0.3649896548549657,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "submission",
-              "pick": "Charles Oliveira by Submission",
-              "odds": 325,
-              "probability": 0.2539650979224282,
-              "bookmaker": "bet365 NJ"
-            },
-            {
-              "type": "submission",
-              "pick": "Diego Lopes by Submission",
-              "odds": 600,
-              "probability": 0.20542770130912918,
               "bookmaker": "bet365 NJ"
             }
           ],
@@ -6789,7 +9447,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/karolina-kowalkiewicz",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 1,
                 "submission_wins": 3,
@@ -6966,7 +9624,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/sam-hughes",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 2,
                 "submission_wins": 4,
@@ -7317,7 +9975,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/gokhan-saricam",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 9,
                 "submission_wins": 0,
@@ -7418,7 +10076,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/steven-asplund",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 6,
                 "submission_wins": 0,
@@ -7799,7 +10457,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/toshiomi-kazama",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 3,
                 "submission_wins": 6,
@@ -7877,7 +10535,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/john-garza",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 3,
                 "submission_wins": 1,
@@ -8225,7 +10883,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/magomed-zaynukov",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 5,
                 "submission_wins": 0,
@@ -8290,7 +10948,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/piero-guaylupo",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 1.0
               },
@@ -8731,7 +11389,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/diego-ferreira",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 5,
                 "submission_wins": 7,
@@ -8853,7 +11511,7 @@
                 "draws": 1
               },
               "career_record_source": "https://www.ufc.com/athlete/marquel-mederos",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 7,
                 "submission_wins": 0,
@@ -9234,7 +11892,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/alden-coria",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 5,
                 "submission_wins": 4,
@@ -9316,7 +11974,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/michael-aljarouj",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 7,
                 "submission_wins": 3,
@@ -9713,7 +12371,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/gilbert-urbina",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 3,
                 "submission_wins": 2,
@@ -10273,7 +12931,7 @@
                 "draws": 1
               },
               "career_record_source": "https://www.ufc.com/athlete/kennedy-nzechukwu",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 10,
                 "submission_wins": 1,
@@ -10362,7 +13020,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/elisha-ellison",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 4,
                 "submission_wins": 1,
@@ -10813,7 +13471,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/ryan-spann",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 7,
                 "submission_wins": 14,
@@ -10924,7 +13582,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/louie-sutherland",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 8,
                 "submission_wins": 0,
@@ -11376,7 +14034,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/chris-curtis",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 17,
                 "submission_wins": 1,
@@ -11553,7 +14211,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/geoff-neal",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 10,
                 "submission_wins": 2,
@@ -12003,7 +14661,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/chidi-njokuani",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 15,
                 "submission_wins": 1,
@@ -12180,7 +14838,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/ignacio-bahamondes",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 11,
                 "submission_wins": 2,
@@ -12533,7 +15191,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/roberto-soldic",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 18,
                 "submission_wins": 1,
@@ -12710,7 +15368,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/daniel-rodriguez",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 9,
                 "submission_wins": 4,
@@ -13278,7 +15936,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/steve-garcia",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 15,
                 "submission_wins": 0,
@@ -13456,7 +16114,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/yair-rodriguez",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 8,
                 "submission_wins": 5,
@@ -13871,7 +16529,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/melissa-mullins",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 4,
                 "submission_wins": 0,
@@ -13936,7 +16594,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/smilla-sundell",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 1.0
               },
@@ -14281,7 +16939,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/ty-miller",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 4,
                 "submission_wins": 0,
@@ -14342,7 +17000,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/christopher-alvidrez",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 1.0
               },
@@ -14674,7 +17332,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/anna-melisano",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 2,
                 "submission_wins": 1,
@@ -14756,7 +17414,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/marina-spasic",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 6,
                 "submission_wins": 0,
@@ -15203,7 +17861,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/jamall-emmers",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 10,
                 "submission_wins": 3,
@@ -15264,7 +17922,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/ramiro-jimenez",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 1.0
               },
@@ -15586,7 +18244,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/roman-puga",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 1.0
               },
@@ -15675,7 +18333,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/ramon-taveras",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 5,
                 "submission_wins": 3,
@@ -16031,7 +18689,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/nick-klein",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 2,
                 "submission_wins": 3,
@@ -16092,7 +18750,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/trent-miller",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 0.5
               },
@@ -16462,7 +19120,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/yadier-del-valle",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 3,
                 "submission_wins": 4,
@@ -16924,7 +19582,7 @@
                 "draws": 1
               },
               "career_record_source": "https://www.ufc.com/athlete/eric-mcconico",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 4,
                 "submission_wins": 3,
@@ -17024,7 +19682,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/azamat-bekoev",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 8,
                 "submission_wins": 8,
@@ -17475,7 +20133,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/neil-magny",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 10,
                 "submission_wins": 5,
@@ -17586,7 +20244,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/daniil-donchenko",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 10,
                 "submission_wins": 2,
@@ -18038,7 +20696,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/pat-sabatini",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 2,
                 "submission_wins": 12,
@@ -18171,7 +20829,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/vinicius-oliveira",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 17,
                 "submission_wins": 2,
@@ -18737,7 +21395,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/sean-brady",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 3,
                 "submission_wins": 6,
@@ -18892,7 +21550,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/gabriel-bonfim",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 4,
                 "submission_wins": 13,
@@ -18934,14 +21592,28 @@
             {
               "type": "moneyline",
               "pick": "Sean Brady ML",
-              "odds": 115,
+              "odds": 120,
+              "probability": 0.42171454129290903,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "moneyline",
+              "pick": "Gabriel Bonfim ML",
+              "odds": -156,
+              "probability": 0.5782854587070909,
+              "bookmaker": "BetRivers"
+            },
+            {
+              "type": "moneyline",
+              "pick": "Sean Brady ML",
+              "odds": 120,
               "probability": 0.42171454129290903,
               "bookmaker": "bet365 NJ"
             },
             {
               "type": "moneyline",
               "pick": "Gabriel Bonfim ML",
-              "odds": -135,
+              "odds": -141,
               "probability": 0.5782854587070909,
               "bookmaker": "bet365 NJ"
             }
@@ -19264,7 +21936,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/julien-leblanc",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 4,
                 "submission_wins": 4,
@@ -19347,7 +22019,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/vlasto-cepo",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 10,
                 "submission_wins": 4,
@@ -19708,7 +22380,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/gable-steveson",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 4,
                 "submission_wins": 0,
@@ -19790,7 +22462,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/terrance-chatman",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 4,
                 "submission_wins": 0,
@@ -20242,7 +22914,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/marc-andre-barriault",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 12,
                 "submission_wins": 1,
@@ -20397,7 +23069,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/tresean-gore",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 0.6666666666666666
               },
@@ -20835,7 +23507,7 @@
                 "draws": 1
               },
               "career_record_source": "https://www.ufc.com/athlete/tanner-boser",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 13,
                 "submission_wins": 2,
@@ -20917,7 +23589,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/jose-montanha",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 1,
                 "submission_wins": 6,
@@ -21026,7 +23698,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/sean-clancy-jr",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 1.0
               },
@@ -21074,7 +23746,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/cam-nelson",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 2,
                 "submission_wins": 3,
@@ -21434,7 +24106,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/serhiy-sidey",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 7,
                 "submission_wins": 1,
@@ -21495,7 +24167,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/louis-lee-scott",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "win_rate": 1.0
               },
@@ -21933,7 +24605,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/michael-johnson",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 10,
                 "submission_wins": 2,
@@ -22026,7 +24698,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/lance-gibson-jr",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 5,
                 "submission_wins": 3,
@@ -22572,7 +25244,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/carlos-prates",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 19,
                 "submission_wins": 3,
@@ -22716,7 +25388,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/michael-morales",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 14,
                 "submission_wins": 1,
@@ -23314,7 +25986,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/manel-kape",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 15,
                 "submission_wins": 5,
@@ -23491,7 +26163,7 @@
                 "draws": 0
               },
               "career_record_source": "https://www.ufc.com/athlete/joshua-van",
-              "career_record_as_of": "2026-12-07",
+              "career_record_as_of": "2026-12-08",
               "career_stats": {
                 "ko_wins": 9,
                 "submission_wins": 2,
