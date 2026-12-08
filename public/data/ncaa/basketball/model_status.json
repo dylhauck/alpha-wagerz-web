@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T20:16:15.495584+00:00",
+  "generated_at": "2026-12-08T22:33:38.634999+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -38,13 +38,12 @@
   "market_coverage": {
     "status": "ok",
     "matched": 81,
-    "market_games": 57,
+    "market_games": 81,
     "event_leagues": {
-      "portugal-cup": 1,
-      "usa-ncaa": 227,
-      "chile-liga-nacional-femenina-women": 3,
-      "usa-ncaa-women": 93,
+      "usa-ncaa": 226,
+      "usa-ncaa-women": 92,
       "brazil-nbb": 6,
+      "chile-liga-nacional-femenina-women": 2,
       "usa-nba": 15,
       "puerto-rico-bsnf-playoffs-women": 2,
       "puerto-rico-superior-nacional": 15,
@@ -150,7 +149,8 @@
       "switzerland-sb-league-women": 1,
       "brazil-paulista-fpb-u20": 1,
       "brazil-liga-ouro": 2,
-      "argentina-liga-femenina-women-apertura-quadrangular-center": 2
+      "argentina-liga-femenina-women-apertura-quadrangular-center": 2,
+      "uruguay-tercera-de-ascenso": 1
     },
     "single_event_retries": 0,
     "period_market_audit": {
@@ -295,6 +295,152 @@
           "Fanatics"
         ]
       },
+      "401920684": {
+        "bulk": {
+          "BetRivers": {
+            "names": [
+              "Odd/Even",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home HT",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "FanDuel": {
+            "names": [
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "spread",
+                "total"
+              ],
+              "2H": [
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML 2H",
+              "ML HT",
+              "Odd/Even",
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away 2H",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home 2H",
+              "Team Total Home HT",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ],
+              "2H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "Player Props",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [],
+        "missing_after_retry": [],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401925713": {
+        "bulk": {},
+        "missing_before_retry": [
+          "1H",
+          "2H"
+        ],
+        "missing_after_retry": [
+          "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
       "401921012": {
         "bulk": {
           "BetRivers": {
@@ -395,6 +541,285 @@
             ],
             "full_game": [
               "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [],
+        "missing_after_retry": [],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401921883": {
+        "bulk": {
+          "BetRivers": {
+            "names": [
+              "Half Time / Full Time",
+              "ML",
+              "ML HT",
+              "Odd/Even",
+              "Player Props",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home HT",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "FanDuel": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ],
+              "2H": [
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "Fanatics": {
+            "names": [
+              "3-Way Result",
+              "ML",
+              "ML 2H",
+              "ML HT",
+              "Odd/Even",
+              "Player Props",
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away 2H",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home 2H",
+              "Team Total Home HT",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ],
+              "2H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Player Props",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [],
+        "missing_after_retry": [],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401920431": {
+        "bulk": {
+          "BetRivers": {
+            "names": [
+              "ML HT",
+              "Odd/Even",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home HT",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "FanDuel": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ],
+              "2H": [
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML 2H",
+              "ML HT",
+              "Odd/Even",
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away 2H",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home 2H",
+              "Team Total Home HT",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ],
+              "2H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT",
+              "Winning Margin"
+            ],
+            "full_game": [
               "spread",
               "team_totals",
               "total"
@@ -2066,7 +2491,6 @@
           },
           "bet365 NJ": {
             "names": [
-              "ML",
               "ML HT",
               "Player Props",
               "Spread",
@@ -2305,6 +2729,7 @@
           "bet365 NJ": {
             "names": [
               "ML HT",
+              "Player Props",
               "Spread",
               "Spread HT",
               "Team Total Away",
@@ -2845,7 +3270,6 @@
           "bet365 NJ": {
             "names": [
               "ML HT",
-              "Spread",
               "Spread HT",
               "Team Total Away",
               "Team Total Home",
@@ -2854,7 +3278,6 @@
               "Winning Margin"
             ],
             "full_game": [
-              "spread",
               "team_totals",
               "total"
             ],
@@ -3875,6 +4298,7 @@
           },
           "Fanatics": {
             "names": [
+              "3-Way Result",
               "ML",
               "ML 2H",
               "ML HT",
@@ -4252,6 +4676,288 @@
           "Fanatics"
         ]
       },
+      "401921736": {
+        "bulk": {
+          "BetRivers": {
+            "names": [
+              "3-Way Result HT",
+              "ML",
+              "ML HT",
+              "Odd/Even",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home HT",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "FanDuel": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ],
+              "2H": [
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "Fanatics": {
+            "names": [
+              "3-Way Result",
+              "ML",
+              "ML 2H",
+              "ML HT",
+              "Odd/Even",
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away 2H",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home 2H",
+              "Team Total Home HT",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ],
+              "2H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [],
+        "missing_after_retry": [],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401911475": {
+        "bulk": {
+          "BetRivers": {
+            "names": [
+              "3-Way Result HT",
+              "ML",
+              "ML HT",
+              "Odd/Even",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home HT",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "FanDuel": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ],
+              "2H": [
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "Fanatics": {
+            "names": [
+              "3-Way Result",
+              "ML",
+              "ML 2H",
+              "ML HT",
+              "Odd/Even",
+              "Spread",
+              "Spread 2H",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away 2H",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home 2H",
+              "Team Total Home HT",
+              "Totals",
+              "Totals 2H",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ],
+              "2H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [],
+        "missing_after_retry": [],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
       "401923326": {
         "bulk": {},
         "missing_before_retry": [
@@ -4309,6 +5015,23 @@
                 "total"
               ]
             }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
           }
         },
         "missing_before_retry": [
@@ -4364,6 +5087,24 @@
                 "total"
               ]
             }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Player Props",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
           }
         },
         "missing_before_retry": [
@@ -4419,6 +5160,340 @@
                 "total"
               ]
             }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401921887": {
+        "bulk": {
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401921013": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401909519": {
+        "bulk": {
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401926790": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [
+          "1H",
+          "2H"
+        ],
+        "missing_after_retry": [
+          "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401926148": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
           }
         },
         "missing_before_retry": [
@@ -4443,6 +5518,78 @@
         ],
         "missing_after_retry": [
           "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401921161": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
           "2H"
         ],
         "configured_books": [
@@ -4534,6 +5681,23 @@
                 "total"
               ]
             }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
           }
         },
         "missing_before_retry": [
@@ -4558,6 +5722,61 @@
         ],
         "missing_after_retry": [
           "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401918982": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
           "2H"
         ],
         "configured_books": [
@@ -4678,6 +5897,78 @@
           "Fanatics"
         ]
       },
+      "401911045": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
+        "missing_before_retry": [
+          "1H",
+          "2H"
+        ],
+        "missing_after_retry": [
+          "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
       "401909548": {
         "bulk": {
           "FanDuel": {
@@ -4708,8 +5999,116 @@
               "total"
             ],
             "periods": {}
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
           }
         },
+        "missing_before_retry": [
+          "1H",
+          "2H"
+        ],
+        "missing_after_retry": [
+          "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401928470": {
+        "bulk": {},
+        "missing_before_retry": [
+          "1H",
+          "2H"
+        ],
+        "missing_after_retry": [
+          "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401926736": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401925090": {
+        "bulk": {},
         "missing_before_retry": [
           "1H",
           "2H"
@@ -4817,7 +6216,170 @@
           "Fanatics"
         ]
       },
+      "401920956": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
       "401920767": {
+        "bulk": {},
+        "missing_before_retry": [
+          "1H",
+          "2H"
+        ],
+        "missing_after_retry": [
+          "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401917971": {
+        "bulk": {},
+        "missing_before_retry": [
+          "1H",
+          "2H"
+        ],
+        "missing_after_retry": [
+          "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401921886": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401937682": {
         "bulk": {},
         "missing_before_retry": [
           "1H",
@@ -4843,6 +6405,61 @@
         ],
         "missing_after_retry": [
           "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401920346": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
           "2H"
         ],
         "configured_books": [
@@ -4908,6 +6525,79 @@
           "Fanatics"
         ]
       },
+      "401909558": {
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
+      "401926120": {
+        "bulk": {},
+        "missing_before_retry": [
+          "1H",
+          "2H"
+        ],
+        "missing_after_retry": [
+          "1H",
+          "2H"
+        ],
+        "configured_books": [
+          "FanDuel",
+          "DraftKings",
+          "bet365 NJ",
+          "BetRivers",
+          "Fanatics"
+        ]
+      },
       "401921743": {
         "bulk": {
           "FanDuel": {
@@ -4947,6 +6637,23 @@
                 "total"
               ]
             }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
           }
         },
         "missing_before_retry": [
@@ -5057,6 +6764,23 @@
                 "total"
               ]
             }
+          },
+          "bet365 NJ": {
+            "names": [
+              "ML",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Winning Margin"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {}
           }
         },
         "missing_before_retry": [
@@ -5140,7 +6864,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-08T20:16:14.649057+00:00",
+      "as_of": "2026-12-08T22:33:37.768546+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
@@ -5192,7 +6916,7 @@
         "games": 6228
       },
       "2027": {
-        "status": "cached",
+        "status": "ok",
         "games": 1992
       }
     },
