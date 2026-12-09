@@ -1,25 +1,43 @@
 "use client";
 import {useEffect,useState} from "react";
 import {AppShell} from "@/components/AppShell";
+import {PickCard} from "@/components/AlphaPicks";
+import type {Sport,Ticket,MainTab} from "@/lib/alphaPickEngine";
 
 type Selection={label:string;category:string;odds?:number;probability:number;status?:string};
 type Game={id:string;away:string;home:string;start:string;captured_at:string;result?:{away_score:number;home_score:number};selections:Selection[];feeds:Record<string,unknown>};
-type Archive={previous_date:string|null;days:Record<string,Record<string,Game>>};
+type Group={mode:MainTab;category:string;tickets:(Ticket & {status?:string})[]};
+type Slot={captured_at:string;groups:Group[]};
+type Archive={previous_date:string|null;days:Record<string,Record<string,Game>>;tickets?:Record<string,Record<string,Slot>>};
 const names:Record<string,string>={nba:"NBA",nfl:"NFL",nhl:"NHL",mlb:"MLB",wnba:"WNBA",mls:"MLS",ufc:"UFC","ncaa-basketball":"NCAA Basketball","ncaa-football":"NCAA Football","ncaa-baseball":"NCAA Baseball"};
 const tone=(s?:string)=>s==="win"?"border-emerald-400/40 bg-emerald-950/60 text-emerald-100":s==="loss"?"border-red-500/40 bg-red-950/70 text-red-100":"border-white/10 bg-slate-900/60 text-slate-300";
 const status=(s?:string)=>s==="win"?"✓ Correct":s==="loss"?"✕ Incorrect":s==="push"?"– Push":s==="void"?"– Void":"Ungraded";
 export default function PreviousSlate({sport}:{sport:string}){
-  const [data,setData]=useState<Archive|null>(null),[loading,setLoading]=useState(true),[filter,setFilter]=useState("All");
+  const [data,setData]=useState<Archive|null>(null),[loading,setLoading]=useState(true),[filter,setFilter]=useState("All"),[view,setView]=useState("Projections"),[mode,setMode]=useState<MainTab>("parlay"),[market,setMarket]=useState(""),[slot,setSlot]=useState("current");
   useEffect(()=>{let active=true;setLoading(true);setData(null);setFilter("All");
     fetch("/data/previous/"+sport+"/archive.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(active)setData(d)}).catch(()=>{}).finally(()=>{if(active)setLoading(false)});return()=>{active=false};
   },[sport]);
   const games=Object.values(data?.previous_date?data.days[data.previous_date]??{}:{});
+  const slots=data?.previous_date?data.tickets?.[data.previous_date]??{}:{};
+  const activeSlot=slots[slot]??slots.current??slots.next;
+  const groups=(activeSlot?.groups??[]).filter(g=>g.mode===mode);
+  const activeGroup=groups.find(g=>g.category===market)??groups[0];
+  const displayCategory=(c:string)=>({moneyline:"Moneylines",spread:"Spreads",total:"Over / Unders",player_prop:"Player Props",combos:"Combos",first_basket:"First Basket",anytime_td:"Anytime TD Scorers",ko:"KO/TKO",submission:"Submission",decision:"Decision",distance:"Fight Distance",round:"Round Betting"} as Record<string,string>)[c]??c;
+  const tab=(active:boolean)=>"rounded-xl border px-4 py-2 text-xs font-black uppercase "+(active?"border-cyan-300/50 bg-cyan-300/15 text-cyan-100":"border-white/10 text-slate-400");
   const all=games.flatMap(g=>g.selections);
   const categories=["All",...new Set(all.map(p=>p.category))];
   const wins=all.filter(p=>p.status==="win").length,losses=all.filter(p=>p.status==="loss").length;
   return <AppShell><div className="mx-auto max-w-7xl space-y-5 py-8">
     <header className="text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{names[sport]} Previous Slate</h1><p className="mt-3 text-sm font-bold text-slate-400">{data?.previous_date??"Archived results"}</p></header>
     {loading?<p className="glass rounded-3xl p-8 text-center">Loading previous slate…</p>:!games.length?<p className="glass rounded-3xl p-8 text-center text-slate-400">No completed pregame archive is available yet. Results appear after an archived slate finishes.</p>:<>
+    <div className="flex flex-wrap justify-center gap-2">{["Projections","Alpha Picks","First Basket"].filter(v=>v!=="First Basket"||["nba","wnba","ncaa-basketball"].includes(sport)).map(v=><button key={v} className={tab(view===v)} onClick={()=>{setView(v);setFilter(v==="First Basket"?"First Basket":"All")}}>{v}</button>)}</div>
+    {view==="Alpha Picks"?<section className="space-y-5">
+      {Object.keys(slots).length>1&&<div className="flex justify-center gap-2">{Object.keys(slots).map(v=><button key={v} className={tab(activeSlot===slots[v])} onClick={()=>setSlot(v)}>{v==="current"?"Next Slate archive":"Future Slate archive"}</button>)}</div>}
+      <div className="flex justify-center gap-2">{(["parlay","straight","lotto"] as MainTab[]).map(v=><button key={v} className={tab(mode===v)} onClick={()=>{setMode(v);setMarket("")}}>{v==="parlay"?"Parlays":v==="straight"?"Straight Bets":"Lottos"}</button>)}</div>
+      <div className="flex flex-wrap justify-center gap-2">{groups.map(g=><button key={g.category} className={tab(activeGroup===g)} onClick={()=>setMarket(g.category)}>{displayCategory(g.category)}</button>)}</div>
+      {activeSlot&&<p className="text-center text-xs text-slate-400">Archived {new Date(activeSlot.captured_at).toLocaleString("en-US",{timeZone:"America/Chicago"})} CT</p>}
+      {activeGroup?.tickets.length?<div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{activeGroup.tickets.map((t,i)=><PickCard key={mode+activeGroup.category+i} ticket={t} index={i} category={mode} sport={sport.replace("ncaa-","ncaa/") as Sport} graded showGambly={false}/>)}</div>:<p className="glass rounded-2xl p-6 text-center text-slate-400">No archived qualifying tickets for this category.</p>}
+    </section>:<>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{[["Correct",wins],["Incorrect",losses],["Ungraded",all.filter(p=>!["win","loss","push","void"].includes(p.status??"")).length],["Hit rate",wins+losses?(100*wins/(wins+losses)).toFixed(1)+"%":"—"]].map(([label,value])=><div key={label} className="glass rounded-2xl p-4 text-center"><div className="text-xs font-black uppercase tracking-widest text-slate-400">{label}</div><div className="mt-2 text-2xl font-black text-cyan-100">{value}</div></div>)}</div>
     <div className="flex flex-wrap justify-center gap-2">{categories.map(c=><button key={c} onClick={()=>setFilter(c)} className={"rounded-xl border px-4 py-2 text-xs font-black uppercase "+(filter===c?"border-cyan-300/50 bg-cyan-300/15 text-cyan-100":"border-white/10 text-slate-400")}>{c}</button>)}</div>
     {games.map(g=><section key={g.id} className="glass rounded-3xl p-5"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="neon-text text-2xl font-black">{g.away} @ {g.home}</h2><span className="font-black text-slate-200">{g.result?g.result.away_score+" – "+g.result.home_score:"Result unavailable"}</span></div>
@@ -28,6 +46,7 @@ export default function PreviousSlate({sport}:{sport:string}){
       <details className="mt-4 text-xs text-slate-400"><summary className="cursor-pointer font-bold">Original archived projection and market data</summary><pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-black/30 p-3">{JSON.stringify(g.feeds,null,2)}</pre></details>
     </section>)}
     <p className="text-center text-xs text-slate-500">Archived pregame model selections only. Unsupported settlement markets remain ungraded; hit rate excludes ungraded selections and pushes.</p>
+    </>}
     </>}
   </div></AppShell>;
 }
