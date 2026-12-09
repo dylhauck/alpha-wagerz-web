@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T22:34:06.213206+00:00",
+  "generated_at": "2026-12-09T15:37:32.343592+00:00",
   "league": "NCAA Football",
   "current_season": "2026",
   "last_season": "2025",
@@ -63,16 +63,49 @@
         "bulk": {
           "BetRivers": {
             "names": [
+              "3-Way Result 1Q",
+              "3-Way Result HT",
+              "First Team To Score Touchdown",
+              "Half Time / Full Time",
               "ML",
+              "ML 1Q",
+              "ML HT",
+              "Odd/Even",
+              "Overtime",
+              "Player Props",
               "Spread",
-              "Totals"
+              "Spread 1Q",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away 1Q",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home 1Q",
+              "Team Total Home HT",
+              "Totals",
+              "Totals 1Q",
+              "Totals HT"
             ],
             "full_game": [
               "moneyline",
               "spread",
+              "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ],
+              "Q1": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
           },
           "Fanatics": {
             "names": [
@@ -138,16 +171,49 @@
         "single": {
           "BetRivers": {
             "names": [
+              "3-Way Result 1Q",
+              "3-Way Result HT",
+              "First Team To Score Touchdown",
+              "Half Time / Full Time",
               "ML",
+              "ML 1Q",
+              "ML HT",
+              "Odd/Even",
+              "Overtime",
+              "Player Props",
               "Spread",
-              "Totals"
+              "Spread 1Q",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Away 1Q",
+              "Team Total Away HT",
+              "Team Total Home",
+              "Team Total Home 1Q",
+              "Team Total Home HT",
+              "Totals",
+              "Totals 1Q",
+              "Totals HT"
             ],
             "full_game": [
               "moneyline",
               "spread",
+              "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ],
+              "Q1": [
+                "moneyline",
+                "spread",
+                "team_totals",
+                "total"
+              ]
+            }
           },
           "Fanatics": {
             "names": [
@@ -234,7 +300,7 @@
       "public_availability": {
         "status": "empty",
         "rows": 0,
-        "matched_games": 1,
+        "matched_games": 3,
         "errors": 0,
         "reported_teams_by_game": {}
       }
@@ -293,7 +359,7 @@
         "matched_games": 808
       },
       "2026": {
-        "status": "cached",
+        "status": "ok",
         "rows": 7292,
         "matched_games": 802
       }
@@ -316,7 +382,7 @@
       "status": "ok",
       "matched_teams": 137,
       "source_teams": 138,
-      "as_of": "2026-12-08T22:34:06.038268+00:00",
+      "as_of": "2026-12-09T15:37:32.092942+00:00",
       "unmatched": [
         "E Carolina"
       ]
@@ -367,10 +433,10 @@
     }
   },
   "touchdown_coverage": {
-    "raw_quotes": 39,
+    "raw_quotes": 53,
     "rosters_requested": 6,
     "rosters_loaded": 6,
-    "matched_quotes": 23,
+    "matched_quotes": 34,
     "modeled_players": 45
   }
 }
