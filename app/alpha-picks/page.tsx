@@ -1,2 +1,21 @@
 import AlphaPicks from "@/components/AlphaPicks";
-export default function Page() { return <AlphaPicks sport="mlb" />; }
+import { AppShell } from "@/components/AppShell";
+import Image from "next/image";
+
+export default function Page() {
+  const today = new Date().toLocaleDateString("en-US", {
+    timeZone: "America/Chicago",
+    weekday: "long", month: "long", day: "numeric", year: "numeric",
+  });
+  return (
+    <AppShell>
+      <div className="mb-3 flex flex-col items-center pt-8">
+        <div className="flex h-[92px] w-full items-center justify-center overflow-hidden">
+          <Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain" />
+        </div>
+        <div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{today}</div>
+      </div>
+      <AlphaPicks sport="mlb" />
+    </AppShell>
+  );
+}
