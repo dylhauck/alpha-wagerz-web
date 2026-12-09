@@ -7,6 +7,7 @@ import { AppShell } from "@/components/AppShell";
 import PlayersPagination from "@/components/PlayersPagination";
 import SportHowToPage from "@/components/how-to/SportHowToPage";
 import { PickCard } from "@/components/AlphaPicks";
+import {buildTickets,cats} from "@/lib/mlsPickEngine";
 
 type View="slate"|"players"|"teams"|"projections"|"alpha-picks"|"injuries"|"how-to";
 type Team={id:string;name:string;abbr:string;logo?:string};
@@ -96,63 +97,6 @@ function InjuryReport({g,feed}:{g:Game;feed:Feed}){
     </section>)}</div>
     <p className="text-center text-xs text-slate-500">{historical&&<>Source: <a href="https://www.mlssoccer.com/league-reports/player-availability-report/" target="_blank" rel="noreferrer" className="text-cyan-300 hover:underline">MLS Player Availability Report</a>. </>}Reported availability only; unlisted players are not confirmed healthy.</p>
   </>;
-}
-const cats=["Moneylines","Spreads","Over / Unders","Player Props","Combos","Anytime Goal Scorer"];
-type Ticket={legs:Pick[];d:number;p:number};
-function compatibleMLS(a:Pick,b:Pick):boolean {
-  if(a.game_id!==b.game_id)return true;
-  if(a.label===b.label)return false;
-  // Never combine opposing outcomes, alternative totals, or overlapping result markets.
-  const result=(p:Pick)=>p.category==="Moneylines"||p.category==="Spreads";
-  if(result(a)&&result(b))return false;
-  if(a.category===b.category)return a.category==="Anytime Goal Scorer";
-  // Player props need their own compatibility rules before being combined.
-  if(a.category==="Player Props"||b.category==="Player Props")return false;
-  return true;
-}
-function buildTickets(picks:Pick[],category:string,mode:string):Ticket[]{
-  const unique=new Map<string,Pick>();
-  for(const p of picks){
-    if(!cats.includes(p.category)||p.category==="Combos"||(category!=="Combos"&&p.category!==category)||
-       !Number.isFinite(p.probability)||p.probability<=0||p.probability>1||!Number.isFinite(p.odds)||
-       Math.abs(p.odds)<100||p.probability<=moneyProb(p.odds))continue;
-    const key=JSON.stringify([p.game_id,p.category,p.label]);
-    const prior=unique.get(key);
-    if(!prior||p.odds>prior.odds)unique.set(key,p);
-  }
-  const pool=[...unique.values()].sort((a,b)=>b.probability-a.probability);
-  if(mode==="Straight Bets")return pool.filter(p=>p.odds>=-150).slice(0,6).map(p=>({legs:[p],d:dec(p.odds),p:p.probability}));
-  // Keep a bounded beam by leg count and retain distinct high-price alternatives.
-  // Product of marginal estimates is only a search heuristic for correlated legs;
-  // the shared PickCard suppresses same-match joint probability and labels odds indicative.
-  let beam:Ticket[]=[{legs:[],d:1,p:1}];
-  for(const p of pool){
-    const next=[...beam];
-    for(const t of beam){
-      if(t.legs.length>=20||!t.legs.every(l=>compatibleMLS(l,p)))continue;
-      next.push({legs:[...t.legs,p],d:t.d*dec(p.odds),p:t.p*p.probability});
-    }
-    const buckets=new Map<number,Ticket[]>();
-    for(const t of next){const l=buckets.get(t.legs.length)??[];l.push(t);buckets.set(t.legs.length,l);}
-    beam=[...buckets.values()].flatMap(l=>{
-      const ranked=[...l].sort((a,b)=>b.p-a.p);
-      const priced=[...l].sort((a,b)=>b.d-a.d);
-      return [...new Set([...ranked.slice(0,80),...priced.slice(0,40)])];
-    });
-  }
-  const eligible=beam.filter(t=>t.legs.length>=3&&t.d>=(mode==="Lottos"?101:6)&&
-    (category!=="Combos"||new Set(t.legs.map(p=>p.category)).size>=2))
-    .sort((a,b)=>b.p-a.p);
-  const selected:Ticket[]=[];
-  for(const t of eligible){
-    if(selected.some(prior=>{
-      const overlap=t.legs.filter(p=>prior.legs.includes(p)).length;
-      return overlap/Math.max(t.legs.length,prior.legs.length)>=.8;
-    }))continue;
-    selected.push(t);
-    if(selected.length===6)break;
-  }
-  return selected;
 }
 function Alpha({feed}:{feed:Feed}){const [mode,setMode]=useState("Parlays"),[cat,setCat]=useState("Moneylines");const tickets=useMemo(()=>buildTickets(feed.games.flatMap(g=>g.picks??[]),cat,mode),[feed,cat,mode]);return <section className={card}><Title>MLS Alpha Picks</Title><div className="mt-5 flex flex-wrap justify-center gap-2">{["Parlays","Straight Bets","Lottos"].map(m=><button key={m} className={button(mode===m)} onClick={()=>setMode(m)}>{m}</button>)}</div><div className="my-3 flex flex-wrap justify-center gap-2">{cats.map(c=><button key={c} className={button(cat===c)} onClick={()=>setCat(c)}>{c}</button>)}</div>{!tickets.length?<p className="p-8 text-center text-slate-400">No qualifying selections meet the available market, leg-count and odds requirements.</p>:<div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{tickets.map((t,i)=><PickCard key={mode+cat+i} index={i} sport="mls" showGambly={false} category={mode==="Straight Bets"?"straight":mode==="Parlays"?"parlay":"lotto"} ticket={{odds:american(t.d),probability:t.p,legs:t.legs.map(p=>({id:p.game_id+":"+p.category+":"+p.label,game:p.matchup,pick:p.label,odds:p.odds,probability:p.probability,source:"MLS",marketType:p.category==="Moneylines"?"moneyline":p.category==="Spreads"?"spread":p.category==="Over / Unders"?"total":"player_prop",date:feed.games.find(g=>g.game_id===p.game_id)?.game_date}))}}/>)}</div>}<p className="mt-4 text-center text-xs text-slate-500">Regulation markets only. Same-match combinations show indicative odds, not sportsbook parlay quotes; joint probabilities are unavailable. Anytime goal estimates use historical appearances and projected team scoring; lineups may be unconfirmed.</p></section>}
 export default function MLSSection({view="slate",next=false}:{view?:View;next?:boolean}){const [feed,setFeed]=useState<Feed|null>(null),[loading,setLoading]=useState(true),[id,setId]=useState("");useEffect(()=>{let active=true;setLoading(true);setFeed(null);fetch("/data/mls/"+(next?"next/":"")+"slate.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!active)return;if(d?.schedule_status==="ok"&&Array.isArray(d.games)&&Array.isArray(d.teams)){setFeed(d);setId(d.games[0]?.game_id??"");}}).catch(()=>{}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[next]);const g=feed?.games.find(x=>x.game_id===id)??feed?.games[0];return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{dateText(feed?.slate_date)}</div></div><div className="space-y-5">{view==="how-to"?<SportHowToPage sport="MLS"/>:loading?<section className={card}><p className="text-center text-slate-400">Loading MLS data…</p></section>:!feed?<Empty next={next} unavailable/>:view==="teams"||view==="players"?<Stats feed={feed} view={view}/>:view==="alpha-picks"?<Alpha feed={feed}/>:!g?<Empty next={next}/>:<><div className="flex justify-center"><div className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-5 py-2 text-center text-xs font-black uppercase tracking-[0.2em] text-cyan-200">{feed.games.length} MLS Games Loaded For {next?"Future":"Next"} Slate</div></div><Ticker games={feed.games} teams={feed.teams} id={g.game_id} select={setId}/>{view==="slate"?<Matchup key={g.game_id} g={g} feed={feed}/>:view==="projections"?<Projections g={g} feed={feed}/>:<InjuryReport g={g} feed={feed}/>}<p className="text-xs text-slate-500">Model updated: {new Date(feed.generated_at).toLocaleString("en-US",{timeZone:"America/Chicago"})} CT</p></>}</div></AppShell>}
