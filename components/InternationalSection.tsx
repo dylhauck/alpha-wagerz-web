@@ -5,6 +5,7 @@ import { AppShell } from "@/components/AppShell";
 import { internationalSports } from "@/lib/internationalSports";
 import { useState } from "react";
 import InternationalBaseball from "@/components/InternationalBaseball";
+import InternationalSoccer from "@/components/InternationalSoccer";
 import SportHowToPage from "@/components/how-to/SportHowToPage";
 
 export default function InternationalSection(){
@@ -17,6 +18,7 @@ export default function InternationalSection(){
   const section=parts.filter(p=>p!=="previous"&&p!=="next")[0]??"slate";
   const currentDate = new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
   if(sport.path==="/international/baseball")return <InternationalBaseball section={section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
+  if(sport.path==="/international/soccer"){const view=section==="players"||section==="teams"||section==="projections"||section==="alpha-picks"||section==="injuries"||section==="how-to"?section:"slate";return <InternationalSoccer view={view} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;}
   const labels:Record<string,string>={"slate":"Slate Summary","alpha-picks":"Alpha Picks","projections":"Projections","players":"Players","teams":"Teams","injuries":"Injury Report","fighters":"Fighters","rankings":"Rankings","how-to":"How To"};
   return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400" suppressHydrationWarning>{currentDate}</div></div>
   {section==="how-to"?<SportHowToPage sport={sport.label}/>:<>
