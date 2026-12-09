@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:56:35.180252+00:00",
+  "generated_at": "2026-12-09T18:08:20.711831+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -40,28 +40,19 @@
     "matched": 49,
     "market_games": 49,
     "event_leagues": {
-      "spain-liga-femenina-women": 8,
-      "norway-blno-women": 1,
-      "slovenia-1-a-skl": 2,
-      "poland-basket-liga-women": 3,
-      "international-fiba-europe-cup-group-d": 1,
-      "international-fiba-europe-cup-group-e": 2,
-      "international-fiba-europe-cup-group-f": 2,
-      "czechia-zbl-women": 1,
-      "international-eurocup-group-c": 2,
-      "international-eurocup-group-d": 1,
-      "usa-ncaa-women": 82,
-      "hungary-nb-i-women": 2,
-      "poland-2-liga": 3,
-      "france-lfb-women": 6,
-      "usa-ncaa": 173,
-      "international-european-north-basketball-league-group-a": 1,
-      "france-u21-espoirs-elite": 2,
-      "morocco-division-excellence": 1,
       "germany-pro-a": 2,
+      "spain-liga-femenina-women": 5,
+      "hungary-nb-i-women": 1,
       "czechia-cup": 2,
+      "usa-ncaa-women": 81,
+      "usa-ncaa": 172,
       "italy-a1-women": 6,
       "spain-segunda-feb-group-b": 1,
+      "international-eurocup-group-c": 1,
+      "poland-basket-liga-women": 1,
+      "international-fiba-europe-cup-group-f": 1,
+      "poland-2-liga": 2,
+      "france-lfb-women": 5,
       "spain-segunda-feb-group-a": 2,
       "international-aba-liga-2-group-b": 1,
       "international-eurocup-group-a": 2,
@@ -110,6 +101,7 @@
       "international-wbbl-women": 1,
       "hungary-nb-i": 3,
       "estonia-i-liiga": 6,
+      "slovenia-1-a-skl": 1,
       "finland-1-division-women-group-b": 1,
       "finland-1-division-b": 2,
       "finland-1-division": 5,
@@ -147,6 +139,7 @@
       "cyprus-division-a": 6,
       "greece-elite-league": 1,
       "serbia-2-mls": 4,
+      "france-u21-espoirs-elite": 1,
       "bulgaria-nbl": 1,
       "turkiye-super-lig": 1,
       "slovenia-1-skl-women": 1,
@@ -2897,6 +2890,7 @@
             "names": [
               "ML",
               "ML HT",
+              "Player Props",
               "Spread",
               "Spread HT",
               "Team Total Away",
@@ -3371,8 +3365,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -3394,6 +3390,7 @@
               "2H": [
                 "moneyline",
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -3506,8 +3503,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -3529,6 +3528,7 @@
               "2H": [
                 "moneyline",
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -3623,9 +3623,13 @@
               "ML HT",
               "Odd/Even",
               "Spread",
+              "Spread 2H",
+              "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -3640,11 +3644,14 @@
             "periods": {
               "1H": [
                 "moneyline",
+                "spread",
                 "team_totals",
                 "total"
               ],
               "2H": [
                 "moneyline",
+                "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -3676,12 +3683,8 @@
             }
           }
         },
-        "missing_before_retry": [
-          "2H"
-        ],
-        "missing_after_retry": [
-          "2H"
-        ],
+        "missing_before_retry": [],
+        "missing_after_retry": [],
         "configured_books": [
           "FanDuel",
           "DraftKings",
@@ -3764,8 +3767,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -3787,6 +3792,7 @@
               "2H": [
                 "moneyline",
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -4924,7 +4930,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-09T17:56:34.330063+00:00",
+      "as_of": "2026-12-09T18:08:19.861356+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
