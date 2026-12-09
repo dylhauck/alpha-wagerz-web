@@ -418,8 +418,10 @@ export function AppShell({
             ? "/nhl/next"
           : activeSport === "UFC" ? "/ufc/next" : "";
 
+  const previousSlateBase = `${currentSlateBase}/previous`;
+  const isPreviousSlateSection = pathname === previousSlateBase;
   const isCurrentSlateSection =
-    !isNextSection &&
+    !isPreviousSlateSection && !isNextSection &&
     navItems.some((item) => {
       const href =
         item.path === ""
@@ -590,7 +592,7 @@ export function AppShell({
           )}
         </div>
 
-        <nav className="space-y-2">
+        <nav className="min-h-0 space-y-2 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
 
@@ -640,9 +642,19 @@ export function AppShell({
           className={
             mobile
               ? "mt-5 space-y-2 pb-5"
-              : "absolute bottom-3 left-3 right-3 space-y-2"
+              : "mt-auto space-y-2 pt-4"
           }
         >
+          <Link
+            href={previousSlateBase}
+            aria-current={isPreviousSlateSection ? "page" : undefined}
+            onClick={() => { if (mobile) setMobileNavOpen(false); }}
+            className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-3 py-3 text-sm font-bold transition ${isPreviousSlateSection ? "border-cyan-300/35 bg-cyan-300/15 text-white shadow-[0_0_18px_rgba(35,216,255,0.16)]" : "border-white/5 bg-white/[0.025] text-slate-400 hover:border-cyan-300/25 hover:text-white"}`}
+          >
+            {isPreviousSlateSection && <span className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-gradient-to-b from-cyan-300 to-pink-400 shadow-[0_0_12px_rgba(35,216,255,0.75)]" />}
+            <CalendarDays size={17} />
+            Previous Slate
+          </Link>
           <Link
             href={
               currentSlateBase || "/"
@@ -702,7 +714,7 @@ export function AppShell({
 
   return (
     <div className="min-h-screen">
-      <aside className="fixed left-0 top-0 z-40 hidden h-screen w-56 border-r border-cyan-300/10 bg-slate-950/90 p-3 backdrop-blur-xl lg:block">
+      <aside className="fixed left-0 top-0 z-40 hidden h-screen w-56 flex-col border-r border-cyan-300/10 bg-slate-950/90 p-3 backdrop-blur-xl lg:flex">
         {renderSidebarContent(false)}
       </aside>
 
