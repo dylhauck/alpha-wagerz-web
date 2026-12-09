@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:47:13.910594+00:00",
+  "generated_at": "2026-12-09T17:56:35.180252+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -2753,7 +2753,6 @@
               "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
-              "Totals 2H",
               "Totals HT"
             ],
             "full_game": [
@@ -2772,8 +2771,7 @@
               "2H": [
                 "moneyline",
                 "spread",
-                "team_totals",
-                "total"
+                "team_totals"
               ]
             }
           },
@@ -4460,6 +4458,7 @@
               "ML HT",
               "Spread",
               "Spread HT",
+              "Team Total Away",
               "Team Total Home",
               "Totals",
               "Totals HT"
@@ -4561,6 +4560,29 @@
               "total"
             ],
             "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -4728,17 +4750,48 @@
       "401911341": {
         "bulk": {
           "FanDuel": {
-            "names": [],
-            "full_game": [],
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
             "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -4871,7 +4924,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-09T17:47:13.290558+00:00",
+      "as_of": "2026-12-09T17:56:34.330063+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
