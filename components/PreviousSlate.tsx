@@ -1,0 +1,33 @@
+"use client";
+import {useEffect,useState} from "react";
+import {AppShell} from "@/components/AppShell";
+
+type Selection={label:string;category:string;odds?:number;probability:number;status?:string};
+type Game={id:string;away:string;home:string;start:string;captured_at:string;result?:{away_score:number;home_score:number};selections:Selection[];feeds:Record<string,unknown>};
+type Archive={previous_date:string|null;days:Record<string,Record<string,Game>>};
+const names:Record<string,string>={nba:"NBA",nfl:"NFL",nhl:"NHL",mlb:"MLB",wnba:"WNBA",mls:"MLS",ufc:"UFC","ncaa-basketball":"NCAA Basketball","ncaa-football":"NCAA Football","ncaa-baseball":"NCAA Baseball"};
+const tone=(s?:string)=>s==="win"?"border-emerald-400/40 bg-emerald-950/60 text-emerald-100":s==="loss"?"border-red-500/40 bg-red-950/70 text-red-100":"border-white/10 bg-slate-900/60 text-slate-300";
+const status=(s?:string)=>s==="win"?"✓ Correct":s==="loss"?"✕ Incorrect":s==="push"?"– Push":s==="void"?"– Void":"Ungraded";
+export default function PreviousSlate({sport}:{sport:string}){
+  const [data,setData]=useState<Archive|null>(null),[loading,setLoading]=useState(true),[filter,setFilter]=useState("All");
+  useEffect(()=>{let active=true;setLoading(true);setData(null);setFilter("All");
+    fetch("/data/previous/"+sport+"/archive.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(active)setData(d)}).catch(()=>{}).finally(()=>{if(active)setLoading(false)});return()=>{active=false};
+  },[sport]);
+  const games=Object.values(data?.previous_date?data.days[data.previous_date]??{}:{});
+  const all=games.flatMap(g=>g.selections);
+  const categories=["All",...new Set(all.map(p=>p.category))];
+  const wins=all.filter(p=>p.status==="win").length,losses=all.filter(p=>p.status==="loss").length;
+  return <AppShell><div className="mx-auto max-w-7xl space-y-5 py-8">
+    <header className="text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{names[sport]} Previous Slate</h1><p className="mt-3 text-sm font-bold text-slate-400">{data?.previous_date??"Archived results"}</p></header>
+    {loading?<p className="glass rounded-3xl p-8 text-center">Loading previous slate…</p>:!games.length?<p className="glass rounded-3xl p-8 text-center text-slate-400">No completed pregame archive is available yet. Results appear after an archived slate finishes.</p>:<>
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{[["Correct",wins],["Incorrect",losses],["Ungraded",all.filter(p=>!["win","loss","push","void"].includes(p.status??"")).length],["Hit rate",wins+losses?(100*wins/(wins+losses)).toFixed(1)+"%":"—"]].map(([label,value])=><div key={label} className="glass rounded-2xl p-4 text-center"><div className="text-xs font-black uppercase tracking-widest text-slate-400">{label}</div><div className="mt-2 text-2xl font-black text-cyan-100">{value}</div></div>)}</div>
+    <div className="flex flex-wrap justify-center gap-2">{categories.map(c=><button key={c} onClick={()=>setFilter(c)} className={"rounded-xl border px-4 py-2 text-xs font-black uppercase "+(filter===c?"border-cyan-300/50 bg-cyan-300/15 text-cyan-100":"border-white/10 text-slate-400")}>{c}</button>)}</div>
+    {games.map(g=><section key={g.id} className="glass rounded-3xl p-5"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="neon-text text-2xl font-black">{g.away} @ {g.home}</h2><span className="font-black text-slate-200">{g.result?g.result.away_score+" – "+g.result.home_score:"Result unavailable"}</span></div>
+      <p className="mt-2 text-xs text-slate-400">Archived {new Date(g.captured_at).toLocaleString("en-US",{timeZone:"America/Chicago"})} CT</p>
+      <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">{g.selections.filter(p=>filter==="All"||p.category===filter).map((p,i)=><article key={p.label+i} className={"rounded-2xl border p-4 "+tone(p.status)}><div className="flex justify-between gap-3 text-xs font-bold"><span>{p.category}</span><span>{status(p.status)}</span></div><div className="mt-3 text-lg font-black">{p.label}</div><div className="mt-2 flex justify-between text-sm"><span>{(p.probability*100).toFixed(1)}%</span>{typeof p.odds==="number"&&<span>{p.odds>0?"+":""}{p.odds}</span>}</div></article>)}</div>
+      <details className="mt-4 text-xs text-slate-400"><summary className="cursor-pointer font-bold">Original archived projection and market data</summary><pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-black/30 p-3">{JSON.stringify(g.feeds,null,2)}</pre></details>
+    </section>)}
+    <p className="text-center text-xs text-slate-500">Archived pregame model selections only. Unsupported settlement markets remain ungraded; hit rate excludes ungraded selections and pushes.</p>
+    </>}
+  </div></AppShell>;
+}
