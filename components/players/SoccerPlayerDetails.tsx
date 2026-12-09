@@ -8,9 +8,9 @@ type Player=Stat & {player:string;player_id:string;team_id:string};
 export type RecentMatch={game_id:string;game_date:string;opponent_id?:string|null;goals?:number|null;assists?:number|null;shots?:number|null;shots_on_target?:number|null;minutes?:number|null;saves?:number|null};
 export type PlayerHistory={player_id:string;team_id:string;recent:RecentMatch[]};
 export type PlayerProp={stat:string;line:number;bookmaker:string;over?:number|null;under?:number|null;projection?:number|null;over_probability?:number|null;under_probability?:number|null;samples?:number;model?:string};
-export type GamePlayer=PlayerHistory & {player:string;availability?:string;unavailable?:boolean;opponent_id?:string;opponent_stats?:Record<string,number|null>;props?:PlayerProp[];scoring_probability?:number|null;historical_scoring_probability?:number|null};
+export type GamePlayer=PlayerHistory & {player:string;availability?:string;unavailable?:boolean;opponent_id?:string;opponent_stats?:Record<string,number|null>;props?:PlayerProp[];display_props?:PlayerProp[];scoring_probability?:number|null;historical_scoring_probability?:number|null};
 type Game={game_id:string;game_date:string;away_team_id:string;home_team_id:string;away_team:string;home_team:string;scorers?: (Player & {probability?:number|null;odds?:number|null})[];picks?:{category:string;label:string;odds:number;probability:number}[];player_details?:GamePlayer[];markets?:unknown};
-const statLabels:Record<string,string>={goals:"Goals",assists:"Assists",shots:"Shots",shots_on_target:"Shots on Target",minutes:"Minutes",saves:"Saves",yellow_cards:"Yellow Cards",red_cards:"Red Cards"};
+const statLabels:Record<string,string>={goals:"Goals",assists:"Assists",score_or_assist:"To Score or Assist",score_and_assist:"To Score and Assist",shots:"Shots",shots_on_target:"Shots on Target",minutes:"Minutes",saves:"Saves",yellow_cards:"Yellow Cards",red_cards:"Red Cards"};
 const stats=["goals","assists","shots","shots_on_target","minutes","saves"] as const;
 const value=(v:unknown)=>typeof v==="number"&&Number.isFinite(v)?Number.isInteger(v)?String(v):v.toFixed(2):"—";
 const percent=(v:unknown)=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=1?(v*100).toFixed(1)+"%":"—";
@@ -51,13 +51,31 @@ export function SoccerQuotedPlayers({game}:{game:Game}){
  const matches=rows.filter(r=>r.name.toLowerCase().includes(search.toLowerCase()));
  return <div className="mt-5 rounded-2xl border border-white/10 p-4"><h3 className="text-center text-sm font-black uppercase tracking-wide text-cyan-200">Sportsbook-listed Player Odds</h3><p className="my-2 text-center text-xs text-slate-400">Roster identity and model projections are not verified for these quotes.</p><input aria-label="Search sportsbook-listed players" placeholder="Search quoted players..." value={search} onChange={e=>setSearch(e.target.value)} className="mx-auto my-3 block w-full max-w-xs rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 text-sm"/><div className="grid max-h-64 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">{matches.map(r=><div key={r.name} className="rounded-xl border border-white/10 p-2 text-center text-xs"><SoccerPlayerDetails player={{player:r.name,player_id:"",team_id:""}} games={[game]} quotedGameId={game.game_id} quotedProps={r.quotes}/></div>)}</div></div>;
 }
-function Props({props}:{props:PlayerProp[]}){
+const requiredPropLines:[string,number[]][]=[["goals",[.5]],["assists",[.5]],["score_or_assist",[.5]],["score_and_assist",[.5]],["shots_on_target",[.5,1.5,2.5]],["shots",[.5,1.5,2.5]]];
+function propTitle(q:PlayerProp){
+ if(q.line===.5){
+  if(q.stat==="goals")return "To Score (Anytime Goal Scorer)";
+  if(q.stat==="assists")return "To Assist";
+  if(q.stat==="score_or_assist")return "To Score or Assist";
+  if(q.stat==="score_and_assist")return "To Score and Assist";
+ }
+ const label=statLabels[q.stat]??q.stat;
+ return label+" · "+(q.line%1===.5?(q.line+.5)+"+":q.line);
+}
+function Props({props,showRequired=false}:{props:PlayerProp[];showRequired?:boolean}){
  const unique=new Map<string,PlayerProp[]>();
  for(const q of props){const key=q.stat+":"+q.line;unique.set(key,[...(unique.get(key)??[]),q]);}
- return unique.size?<div className="space-y-3">{[...unique.entries()].map(([key,quotes])=>{const q=quotes[0];return <div key={key} className="rounded-xl border border-white/10 p-3">
- <div className="font-black text-cyan-100">{q.stat==="goals"&&q.line===.5?"Anytime Goal Scorer":(statLabels[q.stat]??q.stat)+" · "+q.line}</div>
- <div className="my-2 grid grid-cols-2 gap-2 sm:grid-cols-4"><Metric label="Alpha Projection" v={value(q.projection)}/><Metric label="Over / Yes" v={percent(q.over_probability)}/><Metric label="Under / No" v={percent(q.under_probability)}/><Metric label="Observed Samples" v={value(q.samples)}/></div>
- <div className="table-scroll overflow-x-auto"><table className="w-full text-center text-xs"><thead><tr><th className="py-2 text-left text-slate-400">Sportsbook</th><th className="text-slate-400">Over / Yes</th><th className="text-slate-400">Under / No</th></tr></thead><tbody>{quotes.map((b,i)=><tr key={b.bookmaker+i} className="border-t border-white/10"><td className="py-2 text-left">{b.bookmaker}</td><td>{price(b.over)}</td><td>{price(b.under)}</td></tr>)}</tbody></table></div>
+ if(showRequired)for(const [stat,lines] of requiredPropLines)for(const line of lines){
+  const key=stat+":"+line;if(!unique.has(key))unique.set(key,[{stat,line,bookmaker:""}]);
+ }
+ const order=requiredPropLines.map(([stat])=>stat);
+ const rank=(stat:string)=>order.includes(stat)?order.indexOf(stat):order.length;
+ const sorted=[...unique.entries()].sort(([,a],[,b])=>rank(a[0].stat)-rank(b[0].stat)||a[0].stat.localeCompare(b[0].stat)||a[0].line-b[0].line);
+ return sorted.length?<div className="space-y-3">{sorted.map(([key,quotes])=>{const q=quotes.find(v=>typeof v.over_probability==="number")??quotes[0];const books=quotes.filter(b=>b.bookmaker&&(price(b.over)!=="—"||price(b.under)!=="—"));const binary=q.line===.5&&["goals","assists","score_or_assist","score_and_assist"].includes(q.stat);return <div key={key} className="rounded-xl border border-white/10 p-3">
+ <div className="font-black text-cyan-100">{propTitle(q)}</div>
+ <div className="my-2 grid grid-cols-2 gap-2 sm:grid-cols-4"><Metric label="Alpha Projection" v={q.stat.startsWith("score_")?percent(q.projection):value(q.projection)}/><Metric label={binary?"Alpha Yes":"Alpha Over"} v={percent(q.over_probability)}/><Metric label={binary?"Alpha No":"Alpha Under"} v={percent(q.under_probability)}/><Metric label="Observed Samples" v={value(q.samples)}/></div>
+ {books.length?<div className="table-scroll overflow-x-auto"><table className="w-full text-center text-xs"><thead><tr><th className="py-2 text-left text-slate-400">Sportsbook</th><th className="text-slate-400">{binary?"Yes":"Over"}</th><th className="text-slate-400">{binary?"No":"Under"}</th></tr></thead><tbody>{books.map((b,i)=><tr key={b.bookmaker+i} className="border-t border-white/10"><td className="py-2 text-left">{b.bookmaker}</td><td>{price(b.over)}</td><td>{price(b.under)}</td></tr>)}</tbody></table></div>:<p className="text-xs text-slate-400">No verified sportsbook quote.</p>}
+ {q.model&&<p className="mt-2 text-xs text-slate-500">{q.model}</p>}
  </div>})}</div>:<p className="text-sm text-slate-400">No verified player prop quotes for this matchup.</p>;
 }
 export default function SoccerPlayerDetails({player,teamName,games,history,teamNames={},quotedGameId,quotedProps}:{player:Player;teamName?:string;games:Game[];history?:PlayerHistory;teamNames?:Record<string,string>;quotedGameId?:string;quotedProps?:PlayerProp[]}){
@@ -78,7 +96,7 @@ export default function SoccerPlayerDetails({player,teamName,games,history,teamN
  const picks=unique?(g.picks??[]).filter(p=>p.category==="Anytime Goal Scorer"&&p.label===scorer.player+" to score"):[];
  const pick=picks.length===1?picks[0]:undefined;
  return <section key={g.game_id} className="rounded-2xl border border-white/10 p-4"><h3 className="font-black">{g.away_team} @ {g.home_team}</h3><p className="mb-3 text-xs text-slate-400">{g.game_date}{detail?.availability?" · "+detail.availability:""}</p>
- {tab==="Vs Opponent"?detail?.opponent_stats?.games?<div className="grid grid-cols-2 gap-2 sm:grid-cols-3"><Metric label="Games vs Opponent" v={value(detail.opponent_stats.games)}/>{stats.map(k=><Metric key={k} label={statLabels[k]+" / Game"} v={value(detail.opponent_stats?.[k])}/>)}</div>:<p className="text-sm text-slate-400">No verified appearances against this opponent.</p>:<><div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3"><Metric label={typeof scorer?.graph_probability==="number"?(scorer.graph_basis==="historical"?"Historical Graph Estimate":"Anytime Goal Graph Estimate"):"Anytime Goal Projection"} v={percent(scorer?.graph_probability??detail?.scoring_probability??pick?.probability)}/><Metric label="Historical Goal Chance" v={percent(detail?.historical_scoring_probability??scorer?.probability)}/><Metric label="Best Quoted Scorer Odds" v={price(pick?.odds??scorer?.odds)}/></div><Props props={quotedGameId?quotedProps??[]:detail?.props??[]}/><p className="mt-3 text-xs text-slate-400">{typeof scorer?.graph_samples==="number"?`Graph based on ${scorer.graph_samples} observed appearances${scorer.graph_scope==="club competitions"?" across club competitions":""}. `:""}Model estimates use observed regulation appearances; missing samples and unconfirmed lineups are not treated as zero.</p></>}</section>;
+ {tab==="Vs Opponent"?detail?.opponent_stats?.games?<div className="grid grid-cols-2 gap-2 sm:grid-cols-3"><Metric label="Games vs Opponent" v={value(detail.opponent_stats.games)}/>{stats.map(k=><Metric key={k} label={statLabels[k]+" / Game"} v={value(detail.opponent_stats?.[k])}/>)}</div>:<p className="text-sm text-slate-400">No verified appearances against this opponent.</p>:<><div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3"><Metric label={typeof scorer?.graph_probability==="number"?(scorer.graph_basis==="historical"?"Historical Graph Estimate":"Anytime Goal Graph Estimate"):"Anytime Goal Projection"} v={percent(scorer?.graph_probability??detail?.scoring_probability??pick?.probability)}/><Metric label="Historical Goal Chance" v={percent(detail?.historical_scoring_probability??scorer?.probability)}/><Metric label="Best Quoted Scorer Odds" v={price(pick?.odds??scorer?.odds)}/></div><Props props={quotedGameId?quotedProps??[]:detail?.display_props??detail?.props??[]} showRequired={!quotedGameId}/><p className="mt-3 text-xs text-slate-400">{typeof scorer?.graph_samples==="number"?`Graph based on ${scorer.graph_samples} observed appearances${scorer.graph_scope==="club competitions"?" across club competitions":""}. `:""}Model estimates use observed regulation appearances; missing samples and unconfirmed lineups are not treated as zero. Odds on games already started are captured pregame quotes, not live prices.</p></>}</section>;
  })}
  </div></dialog>}</>;
 }
