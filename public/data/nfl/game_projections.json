@@ -5,7 +5,7 @@
       "away_team": "MIN",
       "home_team": "NE",
       "away_projection": {
-        "projected_points": 21.1,
+        "projected_points": 21.4,
         "components": {
           "base_scoring": 22.5,
           "efficiency_adjustment": -0.14,
@@ -15,8 +15,8 @@
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
           "post_injury_projection": 21.37,
-          "weather_scoring_factor": 0.987,
-          "weather_adjustment_points": -0.28
+          "weather_scoring_factor": 1.0,
+          "weather_adjustment_points": 0.0
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -30,22 +30,22 @@
           "stadium": "Gillette Stadium",
           "weather": {
             "forecast_time": "2026-12-10T20:00",
-            "temperature_f": 39.8,
-            "feels_like_f": 35.4,
-            "humidity_pct": 91.0,
-            "precip_probability_pct": 8.0,
-            "precipitation_in": 0.008,
-            "wind_mph": 3.5,
-            "wind_gust_mph": 9.8,
-            "weather_code": 51,
-            "conditions": "Light Drizzle"
+            "temperature_f": 39.4,
+            "feels_like_f": 34.6,
+            "humidity_pct": 87.0,
+            "precip_probability_pct": 2.0,
+            "precipitation_in": 0.0,
+            "wind_mph": 3.8,
+            "wind_gust_mph": 8.1,
+            "weather_code": 3,
+            "conditions": "Overcast"
           },
-          "classification": "MINOR",
-          "severity_score": 1.0,
-          "scoring_factor": 0.987,
-          "passing_factor": 0.982,
-          "rushing_factor": 1.005,
-          "kicking_factor": 0.98
+          "classification": "NEUTRAL",
+          "severity_score": 0.0,
+          "scoring_factor": 1.0,
+          "passing_factor": 1.0,
+          "rushing_factor": 1.0,
+          "kicking_factor": 1.0
         },
         "matchup_rating": -3.0,
         "matchup_label": "Neutral",
@@ -59,7 +59,7 @@
         }
       },
       "home_projection": {
-        "projected_points": 22.5,
+        "projected_points": 22.8,
         "components": {
           "base_scoring": 22.5,
           "efficiency_adjustment": -0.18,
@@ -69,8 +69,8 @@
           "injury_scoring_factor": 1.0,
           "injury_adjustment_points": 0.0,
           "post_injury_projection": 22.76,
-          "weather_scoring_factor": 0.987,
-          "weather_adjustment_points": -0.3
+          "weather_scoring_factor": 1.0,
+          "weather_adjustment_points": 0.0
         },
         "injury_context": {
           "scoring_factor": 1.0,
@@ -84,22 +84,22 @@
           "stadium": "Gillette Stadium",
           "weather": {
             "forecast_time": "2026-12-10T20:00",
-            "temperature_f": 39.8,
-            "feels_like_f": 35.4,
-            "humidity_pct": 91.0,
-            "precip_probability_pct": 8.0,
-            "precipitation_in": 0.008,
-            "wind_mph": 3.5,
-            "wind_gust_mph": 9.8,
-            "weather_code": 51,
-            "conditions": "Light Drizzle"
+            "temperature_f": 39.4,
+            "feels_like_f": 34.6,
+            "humidity_pct": 87.0,
+            "precip_probability_pct": 2.0,
+            "precipitation_in": 0.0,
+            "wind_mph": 3.8,
+            "wind_gust_mph": 8.1,
+            "weather_code": 3,
+            "conditions": "Overcast"
           },
-          "classification": "MINOR",
-          "severity_score": 1.0,
-          "scoring_factor": 0.987,
-          "passing_factor": 0.982,
-          "rushing_factor": 1.005,
-          "kicking_factor": 0.98
+          "classification": "NEUTRAL",
+          "severity_score": 0.0,
+          "scoring_factor": 1.0,
+          "passing_factor": 1.0,
+          "rushing_factor": 1.0,
+          "kicking_factor": 1.0
         },
         "matchup_rating": -4.0,
         "matchup_label": "Neutral",
@@ -113,10 +113,10 @@
         }
       },
       "projected_score": {
-        "away": 21.1,
-        "home": 22.5
+        "away": 21.4,
+        "home": 22.8
       },
-      "projected_total": 43.6,
+      "projected_total": 44.2,
       "expected_margin": 1.4,
       "projected_winner": "NE",
       "win_probability": {
@@ -190,23 +190,23 @@
         "available": true,
         "weather": {
           "forecast_time": "2026-12-10T20:00",
-          "temperature_f": 39.8,
-          "feels_like_f": 35.4,
-          "humidity_pct": 91.0,
-          "precip_probability_pct": 8.0,
-          "precipitation_in": 0.008,
-          "wind_mph": 3.5,
-          "wind_gust_mph": 9.8,
-          "weather_code": 51,
-          "conditions": "Light Drizzle"
+          "temperature_f": 39.4,
+          "feels_like_f": 34.6,
+          "humidity_pct": 87.0,
+          "precip_probability_pct": 2.0,
+          "precipitation_in": 0.0,
+          "wind_mph": 3.8,
+          "wind_gust_mph": 8.1,
+          "weather_code": 3,
+          "conditions": "Overcast"
         },
         "context": {
-          "severity_score": 1.0,
-          "passing_factor": 0.982,
-          "rushing_factor": 1.005,
-          "scoring_factor": 0.987,
-          "kicking_factor": 0.98,
-          "classification": "MINOR"
+          "severity_score": 0.0,
+          "passing_factor": 1.0,
+          "rushing_factor": 1.0,
+          "scoring_factor": 1.0,
+          "kicking_factor": 1.0,
+          "classification": "NEUTRAL"
         }
       },
       "model": {
