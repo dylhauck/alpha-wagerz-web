@@ -50,9 +50,9 @@ export default function PreviousSlate({sport}:{sport:string}){
     <PreviousEmptySlate sport={names[sport]} home={home} unavailable={failed}/>
   </Shell>;
   if(!loading&&games.length&&sectionTitles[section]){
-    const archivedRows=(name:string,field:string)=>games.flatMap(g=>{
+    const archivedRows=(name:string,field:string):Record<string,any>[]=>games.flatMap<Record<string,any>>(g=>{
       const feed=g.feeds[name] as {games?:Record<string,any>[]} | undefined;
-      return (feed?.games??[]).flatMap(row=>{
+      return (feed?.games??[]).flatMap<Record<string,any>>(row=>{
         if(field==="hitters"){
           return ["away","home"].flatMap(side=>{
             const nested=row.hitters?.[side]??row[side+"_hitters"];
@@ -65,7 +65,7 @@ export default function PreviousSlate({sport}:{sport:string}){
     const pitchers=section==="pitchers"&&sport==="mlb"?archivedRows("all_games.json","pitchers").filter(p=>p.Pitcher):[];
     return <Shell><div className="mx-auto w-full max-w-[1500px] space-y-5 py-8">
       <header className="text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{names[sport]} {sectionTitles[section]}</h1><p className="mt-3 text-sm font-bold text-slate-400">{dateText} · Previous Slate</p></header>
-      {hitters.length?<HitterTable hitters={hitters}/>:pitchers.length?<PitcherTable pitchers={pitchers}/>:<section className="glass rounded-3xl p-8 text-center text-slate-400">No archived {sectionTitles[section].toLowerCase()} data is available for this slate.</section>}
+      {hitters.length?<HitterTable hitters={hitters} slateLabel="Previous Slate"/>:pitchers.length?<PitcherTable pitchers={pitchers} slateLabel="Previous Slate"/>:<section className="glass rounded-3xl p-8 text-center text-slate-400">No archived {sectionTitles[section].toLowerCase()} data is available for this slate.</section>}
       <Link href={(sport==="mlb"?"":"/"+sport.replace("ncaa-","ncaa/"))+"/previous"} className="block text-center text-sm font-bold text-cyan-200">Back to Previous Slate</Link>
     </div></Shell>;
   }
