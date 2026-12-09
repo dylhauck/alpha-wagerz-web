@@ -2,28 +2,28 @@
   "samples": 3966,
   "validated": true,
   "test_samples": 794,
-  "brier": 0.22761449221496424,
+  "brier": 0.2276144849234467,
   "model": "Chronological regularized logistic / Elo, holdout tested",
   "cohorts": {
     "established": {
       "samples": 3966,
       "validated": true,
       "test_samples": 794,
-      "brier": 0.22761449221496424,
+      "brier": 0.2276144849234467,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "limited": {
       "samples": 2630,
       "validated": true,
       "test_samples": 526,
-      "brier": 0.23555766492897093,
+      "brier": 0.23555766523782382,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "newcomer": {
       "samples": 1690,
       "validated": true,
       "test_samples": 338,
-      "brier": 0.23741591285469063,
+      "brier": 0.23741591285469069,
       "model": "Chronological regularized logistic / Elo, holdout tested"
     },
     "debut": {
@@ -43,7 +43,7 @@
     "samples": 8673,
     "validated": true,
     "test_samples": 4337,
-    "log_loss": 0.9675568077168135,
+    "log_loss": 0.9675568077168069,
     "baseline_log_loss": 1.0140946156383055
   },
   "finish_model": {
@@ -619,7 +619,7 @@
     "partial_market_recovery": {
       "requested": 11,
       "batches": 2,
-      "improved": 0,
+      "improved": 1,
       "errors": {},
       "events": {
         "77157954": {
@@ -757,19 +757,18 @@
         "77618586": {
           "before": [
             "distance",
-            "method",
             "moneyline",
-            "spread",
             "total"
           ],
           "returned": [
             "distance",
             "method",
             "moneyline",
+            "round",
             "spread",
             "total"
           ],
-          "accepted": false
+          "accepted": true
         },
         "77426592": {
           "before": [
@@ -1033,7 +1032,7 @@
             "parsed_counts": {
               "moneyline": 2,
               "spread": 0,
-              "total": 2,
+              "total": 4,
               "ko": 2,
               "submission": 2,
               "decision": 4,
@@ -1154,8 +1153,10 @@
           },
           "bet365 NJ": {
             "market_labels": [
+              "Fight to Go the Distance",
               "ML",
               "Method of Victory",
+              "Round Betting",
               "Spread",
               "Totals"
             ],
@@ -1166,9 +1167,9 @@
               "total": 2,
               "ko": 2,
               "submission": 2,
-              "decision": 2,
-              "distance": 0,
-              "round": 0
+              "decision": 4,
+              "distance": 2,
+              "round": 9
             }
           }
         }
@@ -1382,7 +1383,7 @@
       }
     },
     "quoted_fights": 16,
-    "quotes": 342,
+    "quotes": 357,
     "observed_markets": [
       "Fight to Go the Distance",
       "ML",
@@ -1393,72 +1394,6 @@
       "Totals"
     ],
     "specialty_market_samples": {
-      "bet365 NJ | Round Betting": [
-        {
-          "label": "Draw",
-          "home": "81.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Points (1)",
-          "home": "3.70",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Points (2)",
-          "home": "6.50",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 1 (1)",
-          "home": "4.20",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 1 (2)",
-          "home": "8.50",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 1 (Either)",
-          "home": "3.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 2 (1)",
-          "home": "5.75",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        },
-        {
-          "label": "Round 2 (2)",
-          "home": "12.00",
-          "row_keys": [
-            "home",
-            "label"
-          ]
-        }
-      ],
       "bet365 NJ | Fight to Go the Distance": [
         {
           "label": "No",
@@ -1591,6 +1526,72 @@
           ]
         }
       ],
+      "bet365 NJ | Round Betting": [
+        {
+          "label": "Draw",
+          "home": "81.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Points (1)",
+          "home": "3.70",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Points (2)",
+          "home": "6.50",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (1)",
+          "home": "4.20",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (2)",
+          "home": "8.50",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 1 (Either)",
+          "home": "3.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 2 (1)",
+          "home": "5.75",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        },
+        {
+          "label": "Round 2 (2)",
+          "home": "12.00",
+          "row_keys": [
+            "home",
+            "label"
+          ]
+        }
+      ],
       "BetRivers | Fight to Go the Distance": [
         {
           "label": "No",
@@ -1666,21 +1667,21 @@
     "market_counts": {
       "moneyline": 60,
       "spread": 6,
-      "total": 74,
+      "total": 76,
       "ko": 22,
       "submission": 22,
-      "decision": 38,
-      "distance": 42,
-      "round": 78
+      "decision": 40,
+      "distance": 44,
+      "round": 87
     },
     "espn_fallback": {
-      "requested": 24,
-      "explicitly_oriented": 24,
+      "requested": 23,
+      "explicitly_oriented": 23,
       "quoted_fights": 1,
       "market_counts": {
         "total": 2
       },
-      "prop_collections_requested": 11,
+      "prop_collections_requested": 10,
       "prop_types": [
         "Fight To Go The Distance"
       ],
@@ -1698,7 +1699,7 @@
       }
     },
     "combined_quoted_fights": 17,
-    "combined_quotes": 344,
+    "combined_quotes": 359,
     "combined_status": "ok"
   },
   "slates": [
