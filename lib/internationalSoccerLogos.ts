@@ -358,6 +358,10 @@ export const soccerLogos: Record<string,string> = {
   "torontofc": "https://a.espncdn.com/i/teamlogos/soccer/500/7318.png",
   "toronto": "https://a.espncdn.com/i/teamlogos/soccer/500/7318.png",
   "vancouverwhitecaps": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
-  "vancouver": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png"
+  "vancouver": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+  "assaintetienne": "https://a.espncdn.com/i/teamlogos/soccer/500/178.png",
+  "saintetienne": "https://a.espncdn.com/i/teamlogos/soccer/500/178.png",
+  "mazatlanfc": "https://a.espncdn.com/i/teamlogos/soccer/500/20702.png",
+  "mazatlan": "https://a.espncdn.com/i/teamlogos/soccer/500/20702.png"
 };
 export function soccerLogo(name:string){return soccerLogos[name.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")]??"";}
