@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:18:01.841300+00:00",
+  "generated_at": "2026-12-09T18:44:30.140162+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -40,10 +40,7 @@
     "matched": 49,
     "market_games": 49,
     "event_leagues": {
-      "germany-pro-a": 2,
-      "spain-liga-femenina-women": 5,
-      "hungary-nb-i-women": 1,
-      "czechia-cup": 2,
+      "spain-liga-femenina-women": 4,
       "usa-ncaa-women": 81,
       "usa-ncaa": 172,
       "italy-a1-women": 6,
@@ -111,6 +108,7 @@
       "international-euroleague": 10,
       "croatia-premijer-liga": 3,
       "czechia-1-liga-group-west": 3,
+      "germany-pro-a": 1,
       "montenegro-i-b-mckl": 1,
       "iceland-urvalsdeild": 6,
       "switzerland-sb-league-women": 1,
@@ -1407,6 +1405,7 @@
               "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
+              "Totals 2H",
               "Totals HT"
             ],
             "full_game": [
@@ -1425,7 +1424,8 @@
               "2H": [
                 "moneyline",
                 "spread",
-                "team_totals"
+                "team_totals",
+                "total"
               ]
             }
           },
@@ -1456,12 +1456,8 @@
             }
           }
         },
-        "missing_before_retry": [
-          "2H"
-        ],
-        "missing_after_retry": [
-          "2H"
-        ],
+        "missing_before_retry": [],
+        "missing_after_retry": [],
         "configured_books": [
           "FanDuel",
           "DraftKings",
@@ -3912,8 +3908,10 @@
               "Spread 2H",
               "Spread HT",
               "Team Total Away",
+              "Team Total Away 2H",
               "Team Total Away HT",
               "Team Total Home",
+              "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
               "Totals 2H",
@@ -3935,6 +3933,7 @@
               "2H": [
                 "moneyline",
                 "spread",
+                "team_totals",
                 "total"
               ]
             }
@@ -4934,7 +4933,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-09T18:18:01.223564+00:00",
+      "as_of": "2026-12-09T18:44:29.044540+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
