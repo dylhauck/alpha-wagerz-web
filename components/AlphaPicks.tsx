@@ -5,13 +5,15 @@ import GamblyButton from "@/components/GamblyButton";
 
 import { type Sport,type MarketType,type PickTab,type MainTab,type Leg,type Ticket,type InjuryRow,isCollege,displaySport,isFootball,isBasketball,num,normalizeProbability,fmtOdds,percent,probabilityFromOdds,list,key,gameDate,ticket,injuryKey,injuryStatus,isUnavailable,isUncertain,touchdownLegs,buildCandidates,makeParlays,makeStraights,makeBasketLegs } from "@/lib/alphaPickEngine";
 
-export function PickCard({ ticket: t, index, category, sport, showGambly = true }: { ticket: Ticket; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport; showGambly?: boolean }) {
+export function PickCard({ ticket: t, index, category, sport, showGambly = true, graded = false }: { ticket: Ticket & {status?:string;legs:(Leg & {status?:string})[]}; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport; showGambly?: boolean; graded?: boolean }) {
   // Multiplying leg probabilities and decimal odds is not a valid joint
   // model or confirmed sportsbook quote for a same-game parlay.
   const hasSameGameLegs = new Set(t.legs.map(leg => leg.game)).size < t.legs.length;
   const tdTicket=t.legs.some(l=>l.marketType==="anytime_td");
   const accent = category === "lotto" ? "text-fuchsia-200 border-fuchsia-400/25 bg-fuchsia-400/10" : category === "straight" ? "text-emerald-200 border-emerald-400/25 bg-emerald-400/10" : "text-cyan-200 border-cyan-400/25 bg-cyan-400/10";
-  return <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#121d30] via-[#0c1525] to-[#0a1020] shadow-[0_12px_35px_rgba(0,0,0,0.18)] transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:shadow-[0_18px_45px_rgba(0,0,0,0.3)]">
+  const resultTone=(v?:string)=>v==="win"?" !border-emerald-400/50 !bg-emerald-950/80 !bg-none":v==="loss"?" !border-red-500/50 !bg-red-950/80 !bg-none":"";
+  const mark=(v?:string)=>v==="win"?"✓ Correct":v==="loss"?"✕ Incorrect":v==="push"?"Push":v==="void"?"Void":"Ungraded";
+  return <article className={"group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#121d30] via-[#0c1525] to-[#0a1020] shadow-[0_12px_35px_rgba(0,0,0,0.18)] transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:shadow-[0_18px_45px_rgba(0,0,0,0.3)]"+(graded?resultTone(t.status):"")}>
     <div className="h-[2px] bg-gradient-to-r from-cyan-400/80 via-fuchsia-400/60 to-transparent" />
     <div className="flex items-start justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
       <div>
@@ -24,8 +26,8 @@ export function PickCard({ ticket: t, index, category, sport, showGambly = true 
       </div>
     </div>
     <div className="flex-1 px-5 py-2">
-      {t.legs.map((leg, i) => <div key={leg.id} className={"flex items-start gap-3 py-3 " + (i ? "border-t border-white/[0.07]" : "")}>
-        <span className={"mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-[11px] font-black " + accent}>{String(i + 1).padStart(2, "0")}</span>
+      {t.legs.map((leg, i) => <div key={leg.id} className={"flex items-start gap-3 py-3 " + (i ? "border-t border-white/[0.07]" : "")+(graded?resultTone((leg as Leg & {status?:string}).status):"")}>
+        <span className={"mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-[11px] font-black " + accent}>{graded?((leg as Leg & {status?:string}).status==="win"?"✓":(leg as Leg & {status?:string}).status==="loss"?"✕":"–"):String(i + 1).padStart(2, "0")}</span>
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{leg.game}</p>
           <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -41,9 +43,9 @@ export function PickCard({ ticket: t, index, category, sport, showGambly = true 
         <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{hasSameGameLegs ? "Joint Estimate Unavailable" : t.legs.length === 1 ? "Modeled Probability" : "Combined Model Estimate"}</p>
         <p className="mt-1 text-xl font-black tabular-nums text-white">{hasSameGameLegs ? "—" : percent(t.probability)}</p>
       </div>
-      <span className={"rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider " + accent}>{category === "lotto" ? "High Risk" : category === "straight" ? "Straight" : "Parlay"}</span>
+      <span className={"rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider " + accent}>{graded?mark(t.status):category === "lotto" ? "High Risk" : category === "straight" ? "Straight" : "Parlay"}</span>
     </div>
-    {showGambly&&!isCollege(sport)&&!tdTicket&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
+    {!graded&&showGambly&&!isCollege(sport)&&!tdTicket&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
   </article>;
 }
 
