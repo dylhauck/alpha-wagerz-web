@@ -25,7 +25,8 @@ type PeriodProbabilities = {
 };
 type PeriodProjection = {away_goals:number|null; home_goals:number|null; sample_games:number; probabilities?:PeriodProbabilities|null};
 type HistorySeason = "current" | "last" | "three";
-type History = { game_id: number; players: Array<{ player_id: string; player: string; team: string; opponent: string; position: string; games: number; goals: number; assists: number; points: number; shots: number; goals_per_game: number; shots_per_game: number }>; seasons?: Record<HistorySeason, History["players"]> };
+type RecentResult = {game_id:number;date:string;away:string;home:string;away_score:number;home_score:number};
+type History = { game_id: number; recent_form?:Record<string,RecentResult[]>; players: Array<{ player_id: string; player: string; team: string; opponent: string; position: string; games: number; goals: number; assists: number; points: number; shots: number; goals_per_game: number; shots_per_game: number }>; seasons?: Record<HistorySeason, History["players"]> };
 type Mode = "summary" | "players" | "teams" | "projections" | "injuries" | "how-to";
 const files = ["slate", "anytime_goals", "matchup_history", "players", "teams", "projections", "period_projections", "injuries", "live_team_markets"] as const;
 type Data = Record<(typeof files)[number], any>;
@@ -150,7 +151,7 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
       {active&&<section className="glass overflow-hidden rounded-3xl">
         <div className="px-5 py-4">
           <div className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-200/70">{tab==="goals"?"Anytime Goal Probability":"Matchup History"}</div>
-          <h2 className="mt-1 text-lg font-black text-white">{tab==="history"?"Player Matchup History":`${active.away} Players vs ${active.home}`}</h2>
+          <h2 className="mt-1 text-lg font-black text-white">{tab==="history"?"Matchup History":`${active.away} Players vs ${active.home}`}</h2>
           <div className="mt-3 flex justify-center"><div className="flex rounded-xl border border-white/10 bg-slate-950/70 p-1">
         {[["goals","Anytime Goal Graph"],["history","Matchup History"]].map(([key,label])=><button key={key} onClick={()=>setTab(key as "goals"|"history")}
           className={`rounded-lg px-5 py-2.5 text-xs font-black uppercase tracking-wider ${tab===key?"border border-cyan-300/50 bg-cyan-300/15 text-cyan-100":"text-slate-500"}`}>{label}</button>)}
@@ -186,6 +187,7 @@ export default function NHLView({ mode, next = false }: { mode: Mode; next?: boo
               </section>;
             })}
           </div></>:<div className="grid gap-3">
+          <div><h3 className="mb-3 text-center text-sm font-black uppercase tracking-wide text-cyan-200">Recent Team Form</h3><div className="grid gap-4 lg:grid-cols-2">{([ [active.away,active.away_name,active.away_logo],[active.home,active.home_name,active.home_logo] ] as const).map(([team,name,logo])=><section key={team} className="rounded-2xl border border-white/10 p-4"><h4 className="mb-3 flex items-center justify-center gap-2 text-sm font-black"><img src={logo||`https://assets.nhle.com/logos/nhl/svg/${team}_light.svg`} alt="" className="h-7 w-7 object-contain"/>{name||team}</h4>{(historyGame?.recent_form?.[team]??[]).length?<div className="space-y-2">{(historyGame?.recent_form?.[team]??[]).map(r=>{const win=team===r.away?r.away_score>r.home_score:r.home_score>r.away_score;return <div key={r.game_id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-950/40 p-3 text-sm font-bold"><span className="text-xs text-slate-400">{r.date}</span><span className="flex items-center gap-2"><img src={`https://assets.nhle.com/logos/nhl/svg/${r.away}_light.svg`} alt="" className="h-6 w-6"/>{r.away}<span className="whitespace-nowrap text-cyan-200">{r.away_score} – {r.home_score}</span>{r.home}<img src={`https://assets.nhle.com/logos/nhl/svg/${r.home}_light.svg`} alt="" className="h-6 w-6"/></span><span className={"rounded-md px-2 py-1 text-xs "+(win?"bg-emerald-400/15 text-emerald-300":"bg-pink-400/15 text-pink-300")}>{win?"W":"L"}</span></div>})}</div>:<p className="text-center text-sm text-slate-400">No verified recent results available.</p>}</section>)}</div><p className="mt-3 text-center text-xs text-slate-500">Up to five completed games per team before the matchup date.</p></div>
           {([["Away Players",active.away,active.home,active.away_logo],["Home Players",active.home,active.away,active.home_logo]] as const).map(([side,team,opponent,logo])=>{
             const rows=history.filter(p=>p.team===team&&(historyPosition==="ALL"||goalPositionOf(p)===historyPosition));
             const buttonClass=(selected:boolean)=>`rounded-xl border px-3 py-2 text-xs font-black uppercase tracking-wider transition ${selected?"border-cyan-300/60 bg-cyan-300/20 text-cyan-100":"border-white/10 bg-slate-950/60 text-slate-400 hover:border-white/30 hover:text-white"}`;
