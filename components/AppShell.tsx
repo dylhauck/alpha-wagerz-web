@@ -311,7 +311,7 @@ export function AppShell({
     setSportsOpen(false);
     setNcaaOpen(false);
     setMobileNavOpen(false);
-    router.push(sport.path);
+    router.push(sportSlatePath(sport.path));
   }
 
   /*
@@ -417,6 +417,13 @@ export function AppShell({
           : activeSport === "NHL"
             ? "/nhl/next"
           : activeSport === "UFC" ? "/ufc/next" : "";
+
+  function sportSlatePath(path: string) {
+    const base = path === "/" ? "" : path;
+    if (pathname === `${currentSlateBase}/previous`) return `${base}/previous`;
+    if (isNextSection) return base ? `${base}/next` : "/tomorrow";
+    return path;
+  }
 
   const previousSlateBase = `${currentSlateBase}/previous`;
   const isPreviousSlateSection = pathname === previousSlateBase;
@@ -571,7 +578,7 @@ export function AppShell({
                       {ncaaSports.map(sport => (
                         <Link
                           key={sport.path}
-                          href={sport.path}
+                          href={sportSlatePath(sport.path)}
                           aria-current={activeNcaaSport?.path === sport.path ? "page" : undefined}
                           onClick={() => {
                             setNcaaOpen(false);
