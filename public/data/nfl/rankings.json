@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:17:18.095413+00:00",
+  "generated_at": "2026-12-09T16:53:36.937845+00:00",
   "model": "nfl_rankings",
   "model_version": "1.0",
   "philosophy": {
@@ -31,8 +31,8 @@
     "all_candidates": 2,
     "best_bets": 1,
     "strong_plays": 0,
-    "leans": 1,
-    "passes": 0
+    "leans": 0,
+    "passes": 1
   },
   "best_bets": [
     {
@@ -41,8 +41,8 @@
       "ranking_score": 88.03,
       "confidence": 82.9,
       "upstream_label": "ELITE",
-      "edge_strength": 9.4,
-      "edge": 0.235,
+      "edge_strength": 5.28,
+      "edge": 0.132,
       "market_type": "moneyline",
       "game_id": "2026_14_MIN_NE",
       "matchup": "MIN @ NE",
@@ -62,22 +62,23 @@
         "home_team": "NE",
         "market": "moneyline",
         "selection": "NE",
-        "edge": 0.235,
+        "edge": 0.132,
         "confidence_score": 82.9,
         "confidence_label": "ELITE"
       }
     }
   ],
   "strong_plays": [],
-  "leans": [
+  "leans": [],
+  "passes": [
     {
       "ranking_type": "game_bet",
-      "tier": "LEAN",
-      "ranking_score": 69.27,
-      "confidence": 56.1,
-      "upstream_label": "LEAN",
-      "edge_strength": 3.1333,
-      "edge": 4.7,
+      "tier": "PASS",
+      "ranking_score": 43.41,
+      "confidence": 38.2,
+      "upstream_label": "PASS",
+      "edge_strength": 1.6667,
+      "edge": 2.5,
       "market_type": "game_total",
       "game_id": "2026_14_MIN_NE",
       "matchup": "MIN @ NE",
@@ -97,13 +98,12 @@
         "home_team": "NE",
         "market": "game_total",
         "selection": "OVER 39.5",
-        "edge": 4.7,
-        "confidence_score": 56.1,
-        "confidence_label": "LEAN"
+        "edge": 2.5,
+        "confidence_score": 38.2,
+        "confidence_label": "PASS"
       }
     }
   ],
-  "passes": [],
   "ranked_recommendations": [
     {
       "ranking_type": "game_bet",
@@ -111,8 +111,8 @@
       "ranking_score": 88.03,
       "confidence": 82.9,
       "upstream_label": "ELITE",
-      "edge_strength": 9.4,
-      "edge": 0.235,
+      "edge_strength": 5.28,
+      "edge": 0.132,
       "market_type": "moneyline",
       "game_id": "2026_14_MIN_NE",
       "matchup": "MIN @ NE",
@@ -132,41 +132,9 @@
         "home_team": "NE",
         "market": "moneyline",
         "selection": "NE",
-        "edge": 0.235,
+        "edge": 0.132,
         "confidence_score": 82.9,
         "confidence_label": "ELITE"
-      }
-    },
-    {
-      "ranking_type": "game_bet",
-      "tier": "LEAN",
-      "ranking_score": 69.27,
-      "confidence": 56.1,
-      "upstream_label": "LEAN",
-      "edge_strength": 3.1333,
-      "edge": 4.7,
-      "market_type": "game_total",
-      "game_id": "2026_14_MIN_NE",
-      "matchup": "MIN @ NE",
-      "away_team": "MIN",
-      "home_team": "NE",
-      "team": "",
-      "pick": "OVER 39.5",
-      "line": "",
-      "odds": "",
-      "sportsbook": "",
-      "projection": "",
-      "projection_confidence": "",
-      "source": "nfl_game_edges",
-      "raw": {
-        "game_id": "2026_14_MIN_NE",
-        "away_team": "MIN",
-        "home_team": "NE",
-        "market": "game_total",
-        "selection": "OVER 39.5",
-        "edge": 4.7,
-        "confidence_score": 56.1,
-        "confidence_label": "LEAN"
       }
     }
   ],
@@ -177,8 +145,8 @@
       "ranking_score": 88.03,
       "confidence": 82.9,
       "upstream_label": "ELITE",
-      "edge_strength": 9.4,
-      "edge": 0.235,
+      "edge_strength": 5.28,
+      "edge": 0.132,
       "market_type": "moneyline",
       "game_id": "2026_14_MIN_NE",
       "matchup": "MIN @ NE",
@@ -198,19 +166,19 @@
         "home_team": "NE",
         "market": "moneyline",
         "selection": "NE",
-        "edge": 0.235,
+        "edge": 0.132,
         "confidence_score": 82.9,
         "confidence_label": "ELITE"
       }
     },
     {
       "ranking_type": "game_bet",
-      "tier": "LEAN",
-      "ranking_score": 69.27,
-      "confidence": 56.1,
-      "upstream_label": "LEAN",
-      "edge_strength": 3.1333,
-      "edge": 4.7,
+      "tier": "PASS",
+      "ranking_score": 43.41,
+      "confidence": 38.2,
+      "upstream_label": "PASS",
+      "edge_strength": 1.6667,
+      "edge": 2.5,
       "market_type": "game_total",
       "game_id": "2026_14_MIN_NE",
       "matchup": "MIN @ NE",
@@ -230,9 +198,9 @@
         "home_team": "NE",
         "market": "game_total",
         "selection": "OVER 39.5",
-        "edge": 4.7,
-        "confidence_score": 56.1,
-        "confidence_label": "LEAN"
+        "edge": 2.5,
+        "confidence_score": 38.2,
+        "confidence_label": "PASS"
       }
     }
   ],
