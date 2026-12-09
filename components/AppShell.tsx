@@ -420,13 +420,13 @@ export function AppShell({
 
   function sportSlatePath(path: string) {
     const base = path === "/" ? "" : path;
-    if (pathname === `${currentSlateBase}/previous`) return `${base}/previous`;
+    if (isPreviousSlateSection) return `${base}/previous`;
     if (isNextSection) return base ? `${base}/next` : "/tomorrow";
     return path;
   }
 
   const previousSlateBase = `${currentSlateBase}/previous`;
-  const isPreviousSlateSection = pathname === previousSlateBase;
+  const isPreviousSlateSection = pathname === previousSlateBase || pathname.startsWith(`${previousSlateBase}/`);
   const isCurrentSlateSection =
     !isPreviousSlateSection && !isNextSection &&
     navItems.some((item) => {
@@ -604,6 +604,7 @@ export function AppShell({
             const Icon = item.icon;
 
             const href =
+              isPreviousSlateSection ? `${previousSlateBase}${item.path}` :
               activeSport === "UFC" && ["/fighters", "/rankings", "/how-to"].includes(item.path) ? `/ufc${item.path}` :
               activeSport === "WNBA" && item.path === "/how-to" ? "/wnba/how-to" :
               item.path === ""
