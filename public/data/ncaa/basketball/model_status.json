@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:08:20.711831+00:00",
+  "generated_at": "2026-12-09T18:18:01.841300+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -1407,7 +1407,6 @@
               "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
-              "Totals 2H",
               "Totals HT"
             ],
             "full_game": [
@@ -1426,8 +1425,7 @@
               "2H": [
                 "moneyline",
                 "spread",
-                "team_totals",
-                "total"
+                "team_totals"
               ]
             }
           },
@@ -1458,8 +1456,12 @@
             }
           }
         },
-        "missing_before_retry": [],
-        "missing_after_retry": [],
+        "missing_before_retry": [
+          "2H"
+        ],
+        "missing_after_retry": [
+          "2H"
+        ],
         "configured_books": [
           "FanDuel",
           "DraftKings",
@@ -2746,6 +2748,7 @@
               "Team Total Home 2H",
               "Team Total Home HT",
               "Totals",
+              "Totals 2H",
               "Totals HT"
             ],
             "full_game": [
@@ -2764,7 +2767,8 @@
               "2H": [
                 "moneyline",
                 "spread",
-                "team_totals"
+                "team_totals",
+                "total"
               ]
             }
           },
@@ -4930,7 +4934,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-09T18:08:19.861356+00:00",
+      "as_of": "2026-12-09T18:18:01.223564+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
