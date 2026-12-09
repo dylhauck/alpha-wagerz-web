@@ -4,8 +4,8 @@ import {AppShell} from "@/components/AppShell";
 import {PickCard} from "@/components/AlphaPicks";
 import type {Sport,Ticket,MainTab} from "@/lib/alphaPickEngine";
 
-type Selection={label:string;category:string;odds?:number;probability:number;status?:string};
-type Game={id:string;away:string;home:string;start:string;captured_at:string;result?:{away_score:number;home_score:number};selections:Selection[];feeds:Record<string,unknown>};
+type Selection={label:string;category:string;odds?:number;probability:number|null;period?:string;status?:string};
+type Game={id:string;away:string;home:string;start:string;captured_at:string;result?:{away_score:number;home_score:number;periods?:Record<string,[number,number]>};selections:Selection[];feeds:Record<string,unknown>};
 type Group={mode:MainTab;category:string;tickets:(Ticket & {status?:string})[]};
 type Slot={captured_at:string;groups:Group[]};
 type Archive={previous_date:string|null;days:Record<string,Record<string,Game>>;tickets?:Record<string,Record<string,Slot>>};
@@ -42,7 +42,7 @@ export default function PreviousSlate({sport}:{sport:string}){
     <div className="flex flex-wrap justify-center gap-2">{categories.map(c=><button key={c} onClick={()=>setFilter(c)} className={"rounded-xl border px-4 py-2 text-xs font-black uppercase "+(filter===c?"border-cyan-300/50 bg-cyan-300/15 text-cyan-100":"border-white/10 text-slate-400")}>{c}</button>)}</div>
     {games.map(g=><section key={g.id} className="glass rounded-3xl p-5"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="neon-text text-2xl font-black">{g.away} @ {g.home}</h2><span className="font-black text-slate-200">{g.result?g.result.away_score+" – "+g.result.home_score:"Result unavailable"}</span></div>
       <p className="mt-2 text-xs text-slate-400">Archived {new Date(g.captured_at).toLocaleString("en-US",{timeZone:"America/Chicago"})} CT</p>
-      <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">{g.selections.filter(p=>filter==="All"||p.category===filter).map((p,i)=><article key={p.label+i} className={"rounded-2xl border p-4 "+tone(p.status)}><div className="flex justify-between gap-3 text-xs font-bold"><span>{p.category}</span><span>{status(p.status)}</span></div><div className="mt-3 text-lg font-black">{p.label}</div><div className="mt-2 flex justify-between text-sm"><span>{(p.probability*100).toFixed(1)}%</span>{typeof p.odds==="number"&&<span>{p.odds>0?"+":""}{p.odds}</span>}</div></article>)}</div>
+      <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">{g.selections.filter(p=>filter==="All"||p.category===filter).map((p,i)=><article key={p.label+i} className={"rounded-2xl border p-4 "+tone(p.status)}><div className="flex justify-between gap-3 text-xs font-bold"><span>{p.period?p.period+" · ":""}{p.category}</span><span>{status(p.status)}</span></div><div className="mt-3 text-lg font-black">{p.label}</div><div className="mt-2 flex justify-between text-sm"><span>{typeof p.probability==="number"?(p.probability*100).toFixed(1)+"%":"—"}</span>{typeof p.odds==="number"&&<span>{p.odds>0?"+":""}{p.odds}</span>}</div></article>)}</div>
       <details className="mt-4 text-xs text-slate-400"><summary className="cursor-pointer font-bold">Original archived projection and market data</summary><pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-xl bg-black/30 p-3">{JSON.stringify(g.feeds,null,2)}</pre></details>
     </section>)}
     <p className="text-center text-xs text-slate-500">Archived pregame model selections only. Unsupported settlement markets remain ungraded; hit rate excludes ungraded selections and pushes.</p>
