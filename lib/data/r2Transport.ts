@@ -96,7 +96,10 @@ async function liveManifest(c: Credentials, sport: string) {
     return m;
   })();
   liveCache.set(sport,{expires:Date.now()+60_000,promise});
-  return promise;
+  try { return await promise; } catch(error) {
+    if(liveCache.get(sport)?.promise===promise) liveCache.delete(sport);
+    throw error;
+  }
 }
 export async function readLiveR2(key:string):Promise<Buffer|null> {
   const c = credentials(), sport = sportForKey(key);
@@ -134,4 +137,22 @@ export function chunkedBytes(raw: Uint8Array) {
     controller.enqueue(raw.subarray(offset,end));
     offset=end;
   }});
+}
+
+/** Serve only verified data. Keep fallback redirects uncached so recovery is immediate. */
+export async function sportsDataResponse(request:Request,key:string,index:Index,
+  liveReader=readLiveR2,seedReader=readMatchingR2) {
+  if(!validDataKey(key)) return new Response("Not found",{status:404});
+  const live=await liveReader(key).catch(()=>null);
+  const data=live ?? await seedReader(key,index).catch(()=>null);
+  if(data) return new Response(chunkedBytes(data),{headers:{
+    "Content-Type":"application/json; charset=utf-8",
+    "Cache-Control":"public, max-age=0, s-maxage="+(live?"60":"15"),
+    "Vercel-CDN-Cache-Control":"public, s-maxage="+(live?"60":"15"),
+    "X-Alpha-Data-Source":live?"r2-live":"r2-seed"}});
+  const local=new URL("/data/"+key.split("/").map(encodeURIComponent).join("/"),request.url);
+  local.searchParams.set("aw_local","1");
+  return new Response(null,{status:307,headers:{Location:local.pathname+local.search,
+    "Cache-Control":"no-store","Vercel-CDN-Cache-Control":"no-store",
+    "X-Alpha-Data-Source":"bundled-fallback"}});
 }

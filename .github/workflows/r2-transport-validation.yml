@@ -1,0 +1,24 @@
+name: R2 Transport Validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/data/r2Transport.ts'
+      - 'app/api/sports-data/**'
+      - 'tests/r2Transport.test.ts'
+      - 'cloudflare-data/**'
+      - '.github/workflows/r2-transport-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run test:r2
+      - run: node --test cloudflare-data/worker.test.mjs
