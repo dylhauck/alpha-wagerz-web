@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:38:46.844589+00:00",
+  "generated_at": "2026-12-09T17:47:13.910594+00:00",
   "league": "NCAA Basketball",
   "current_season": "2027",
   "last_season": "2026",
@@ -2915,6 +2915,7 @@
             ],
             "periods": {
               "1H": [
+                "moneyline",
                 "spread",
                 "total"
               ]
@@ -3537,10 +3538,13 @@
           "bet365 NJ": {
             "names": [
               "ML",
+              "ML HT",
               "Spread",
+              "Spread HT",
               "Team Total Away",
               "Team Total Home",
               "Totals",
+              "Totals HT",
               "Winning Margin"
             ],
             "full_game": [
@@ -3549,7 +3553,13 @@
               "team_totals",
               "total"
             ],
-            "periods": {}
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [],
@@ -4388,6 +4398,29 @@
               "total"
             ],
             "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
@@ -4407,13 +4440,49 @@
         ]
       },
       "401924269": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -4479,7 +4548,21 @@
         ]
       },
       "401918459": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -4588,7 +4671,44 @@
         ]
       },
       "401927394": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [
+              "ML",
+              "Spread",
+              "Totals"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "total"
+            ],
+            "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "total"
+              ]
+            }
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -4606,7 +4726,13 @@
         ]
       },
       "401911341": {
-        "bulk": {},
+        "bulk": {
+          "FanDuel": {
+            "names": [],
+            "full_game": [],
+            "periods": {}
+          }
+        },
         "missing_before_retry": [
           "1H",
           "2H"
@@ -4637,14 +4763,37 @@
               "total"
             ],
             "periods": {}
+          },
+          "Fanatics": {
+            "names": [
+              "ML",
+              "ML HT",
+              "Spread",
+              "Spread HT",
+              "Team Total Away",
+              "Team Total Home",
+              "Totals",
+              "Totals HT"
+            ],
+            "full_game": [
+              "moneyline",
+              "spread",
+              "team_totals",
+              "total"
+            ],
+            "periods": {
+              "1H": [
+                "moneyline",
+                "spread",
+                "total"
+              ]
+            }
           }
         },
         "missing_before_retry": [
-          "1H",
           "2H"
         ],
         "missing_after_retry": [
-          "1H",
           "2H"
         ],
         "configured_books": [
@@ -4722,7 +4871,7 @@
       "status": "ok",
       "matched_teams": 343,
       "source_teams": 365,
-      "as_of": "2026-12-09T17:38:45.705580+00:00",
+      "as_of": "2026-12-09T17:47:13.290558+00:00",
       "unmatched": [
         "Abl Christian",
         "Albany",
