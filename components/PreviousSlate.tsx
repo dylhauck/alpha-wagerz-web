@@ -1,6 +1,8 @@
 "use client";
 import {useEffect,useState} from "react";
 import {AppShell} from "@/components/AppShell";
+import Image from "next/image";
+import PreviousEmptySlate from "@/components/PreviousEmptySlate";
 import {PickCard} from "@/components/AlphaPicks";
 import type {Sport,Ticket,MainTab} from "@/lib/alphaPickEngine";
 
@@ -13,9 +15,9 @@ const names:Record<string,string>={nba:"NBA",nfl:"NFL",nhl:"NHL",mlb:"MLB",wnba:
 const tone=(s?:string)=>s==="win"?"border-emerald-400/40 bg-emerald-950/60 text-emerald-100":s==="loss"?"border-red-500/40 bg-red-950/70 text-red-100":"border-white/10 bg-slate-900/60 text-slate-300";
 const status=(s?:string)=>s==="win"?"✓ Correct":s==="loss"?"✕ Incorrect":s==="push"?"– Push":s==="void"?"– Void":"Ungraded";
 export default function PreviousSlate({sport}:{sport:string}){
-  const [data,setData]=useState<Archive|null>(null),[loading,setLoading]=useState(true),[filter,setFilter]=useState("All"),[view,setView]=useState("Projections"),[mode,setMode]=useState<MainTab>("parlay"),[market,setMarket]=useState(""),[slot,setSlot]=useState("current");
-  useEffect(()=>{let active=true;setLoading(true);setData(null);setFilter("All");
-    fetch("/data/previous/"+sport+"/archive.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(active)setData(d)}).catch(()=>{}).finally(()=>{if(active)setLoading(false)});return()=>{active=false};
+  const [data,setData]=useState<Archive|null>(null),[loading,setLoading]=useState(true),[failed,setFailed]=useState(false),[filter,setFilter]=useState("All"),[view,setView]=useState("Projections"),[mode,setMode]=useState<MainTab>("parlay"),[market,setMarket]=useState(""),[slot,setSlot]=useState("current");
+  useEffect(()=>{let active=true;setLoading(true);setData(null);setFailed(false);setFilter("All");
+    fetch("/data/previous/"+sport+"/archive.json",{cache:"no-store"}).then(r=>{if(r.status===404)return null;if(!r.ok)throw Error("Archive unavailable");return r.json()}).then(d=>{if(d!==null&&(!d||typeof d.days!=="object"||d.days===null))throw Error("Invalid archive");if(active)setData(d)}).catch(()=>{if(active)setFailed(true)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false};
   },[sport]);
   const games=Object.values(data?.previous_date?data.days[data.previous_date]??{}:{});
   const slots=data?.previous_date?data.tickets?.[data.previous_date]??{}:{};
@@ -27,9 +29,18 @@ export default function PreviousSlate({sport}:{sport:string}){
   const all=games.flatMap(g=>g.selections);
   const categories=["All",...new Set(all.map(p=>p.category))];
   const wins=all.filter(p=>p.status==="win").length,losses=all.filter(p=>p.status==="loss").length;
+  const home=sport==="mlb"?"/":"/"+sport.replace("ncaa-","ncaa/");
+  const dateText=new Date(data?.previous_date?data.previous_date+"T12:00:00Z":Date.now()).toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  if(!loading&&!games.length)return <AppShell>
+    <div className="mb-3 flex flex-col items-center pt-8">
+      <div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div>
+      <div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{dateText}</div>
+    </div>
+    <PreviousEmptySlate sport={names[sport]} home={home} unavailable={failed}/>
+  </AppShell>;
   return <AppShell><div className="mx-auto max-w-7xl space-y-5 py-8">
     <header className="text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{names[sport]} Previous Slate</h1><p className="mt-3 text-sm font-bold text-slate-400">{data?.previous_date??"Archived results"}</p></header>
-    {loading?<p className="glass rounded-3xl p-8 text-center">Loading previous slate…</p>:!games.length?<p className="glass rounded-3xl p-8 text-center text-slate-400">No completed pregame archive is available yet. Results appear after an archived slate finishes.</p>:<>
+    {loading?<p className="glass rounded-3xl p-8 text-center">Loading previous slate…</p>:<>
     <div className="flex flex-wrap justify-center gap-2">{["Projections","Alpha Picks","First Basket"].filter(v=>v!=="First Basket"||["nba","wnba","ncaa-basketball"].includes(sport)).map(v=><button key={v} className={tab(view===v)} onClick={()=>{setView(v);setFilter(v==="First Basket"?"First Basket":"All")}}>{v}</button>)}</div>
     {view==="Alpha Picks"?<section className="space-y-5">
       {Object.keys(slots).length>1&&<div className="flex justify-center gap-2">{Object.keys(slots).map(v=><button key={v} className={tab(activeSlot===slots[v])} onClick={()=>setSlot(v)}>{v==="current"?"Next Slate archive":"Future Slate archive"}</button>)}</div>}
