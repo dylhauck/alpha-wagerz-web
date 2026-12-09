@@ -1,7 +1,7 @@
 export type Sport = "mlb" | "nfl" | "nba" | "nhl" | "wnba" | "mls" | "ufc" | "ncaa/basketball" | "ncaa/football" | "ncaa/baseball";
 export const isCollege=(sport:Sport)=>sport==="ncaa/basketball"||sport==="ncaa/football"||sport==="ncaa/baseball";
 export const displaySport=(sport:Sport)=>sport==="ncaa/basketball"?"NCAA Basketball":sport==="ncaa/football"?"NCAA Football":sport==="ncaa/baseball"?"NCAA Baseball":sport.toUpperCase();
-export type MarketType = "moneyline" | "spread" | "total" | "player_prop" | "ko" | "submission" | "decision" | "distance" | "round" | "anytime_td";
+export type MarketType = "moneyline" | "spread" | "total" | "player_prop" | "ko" | "submission" | "decision" | "distance" | "round" | "anytime_td" | "anytime_goal";
 export const isFootball = (sport:Sport) => sport === "nfl" || sport === "ncaa/football";
 export const isBasketball = (sport:Sport) => sport === "nba" || sport === "wnba";
 export type PickTab = MarketType | "combos" | "first_basket" | "anytime_goal" | "first_goal" | "home_run";
@@ -260,6 +260,28 @@ export function buildCandidates(sport: Sport, projections: any[], markets: any[]
       add(game, prop.player_name + " Over " + line + " " + metric.toUpperCase(), prop.over_odds, over, displaySport(sport)+" model player distribution + sportsbook", "player_prop");
       add(game, prop.player_name + " Under " + line + " " + metric.toUpperCase(), prop.under_odds, 1 - over, sport.toUpperCase()+" player model distribution + sportsbook", "player_prop");
     }
+  }
+  if (sport === "nhl") {
+    const normalizeName=(v:unknown)=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const best=new Map<string,{game:any;player:any;odds:number;book:string}>();
+    for(const quote of propMarkets){
+      const odds=num(quote.yes_odds);
+      if(quote.prop_type!=="anytime_goal"||quote.line!==0.5||odds===null||!Number.isInteger(odds)||Math.abs(odds)<100||Math.abs(odds)>100000||!quote.bookmaker)continue;
+      const game=projections.find(g=>key(g)&&key(g)===key(quote));
+      const graph=nflPlayers.find(g=>key(g)===key(quote));
+      if(!game||!graph||!Array.isArray(graph.players)||!gameDate(game))continue;
+      const name=normalizeName(quote.player_name);
+      const sides=[game.away_team??game.away,game.home_team??game.home].map(injuryKey);
+      const matches=graph.players.filter((p:any)=>normalizeName(p.name)===name&&sides.includes(injuryKey(p.team)));
+      if(!name||matches.length!==1)continue;
+      const player=matches[0],prob=normalizeProbability(player.goal_probability);
+      if(prob===null||!(num(player.games)!>=3))continue;
+      const blocked=injuryRows.some(r=>injuryKey(r.team)===injuryKey(player.team)&&normalizeName(r.player_name??r.player??r.name)===name&&(isUnavailable(injuryStatus(r))||isUncertain(injuryStatus(r))));
+      if(blocked)continue;
+      const id=key(game)+":"+name;
+      if(!best.has(id)||odds>best.get(id)!.odds)best.set(id,{game,player,odds,book:String(quote.bookmaker)});
+    }
+    for(const {game,player,odds,book} of best.values())add(game,player.name+" · Anytime Goal",odds,player.goal_probability,book+" + NHL goal model baseline","anytime_goal");
   }
   if (sport === "nhl") {
     // Only verified two-sided sportsbook shots-on-goal quotes qualify.
@@ -532,7 +554,7 @@ export function makeStraights(eligibleLegs:Leg[],categoryTab:PickTab,sport:Sport
     // Require the model's probability to exceed the sportsbook break-even
     // probability; a high win chance alone is not a favorable wager.
     const expandedCategory = categoryTab === "player_prop" || categoryTab === "combos";
-    const scorerCategory = sport==="nfl"&&categoryTab==="anytime_td";
+    const scorerCategory = (sport==="nfl"&&categoryTab==="anytime_td")||(sport==="nhl"&&categoryTab==="anytime_goal");
     const ranked = eligibleLegs
       .filter(leg => leg.odds >= -150 && ((expandedCategory && sport !== "ufc") || scorerCategory || sport === "nhl" || leg.probability > probabilityFromOdds(leg.odds)))
       .sort((a, b) => expandedCategory || scorerCategory ? b.probability - a.probability :
@@ -542,7 +564,7 @@ export function makeStraights(eligibleLegs:Leg[],categoryTab:PickTab,sport:Sport
     const playerName = (leg: Leg) =>
       leg.pick.split(/\s+(?:Over|Under)\s+/i)[0].trim().toLowerCase();
     const conflicts = (a: Leg, b: Leg) => {
-      if(a.marketType==="anytime_td"&&b.marketType==="anytime_td")return a.id===b.id;
+      if((a.marketType==="anytime_td"||a.marketType==="anytime_goal")&&a.marketType===b.marketType)return a.id===b.id;
       if (a.marketType === "player_prop" && b.marketType === "player_prop") {
         return a.game === b.game && playerName(a) === playerName(b);
       }
@@ -599,10 +621,10 @@ export function makeBasketLegs(basketGames:any[],basketPrices:any[]):Leg[]{
 
 export function selectTickets(sport:Sport,legs:Leg[],basketLegs:Leg[],slateGameCount:number,mainTab:MainTab,categoryTab:PickTab):Ticket[]{
   if(categoryTab==="first_basket")return mainTab==="straight"?basketLegs.filter(leg=>leg.odds>=-150).slice(0,6).map(leg=>ticket([leg])):makeParlays(basketLegs,mainTab==="lotto"?10000:500,false,2,4,false,true,6,true);
-  const eligibleLegs=categoryTab==="combos"?legs.filter(leg=>leg.marketType!=="anytime_td"):legs.filter(leg=>leg.marketType===categoryTab);
+  const eligibleLegs=categoryTab==="combos"?legs.filter(leg=>leg.marketType!=="anytime_td"&&leg.marketType!=="anytime_goal"):legs.filter(leg=>leg.marketType===categoryTab);
   if(mainTab==="straight")return makeStraights(eligibleLegs,categoryTab,sport);
   const expanded=categoryTab==="player_prop"||categoryTab==="combos";
-  if(sport==="nfl"&&categoryTab==="anytime_td")return makeParlays(eligibleLegs,mainTab==="lotto"?10000:500,false,3,20,false,true,6,true);
+  if((sport==="nfl"&&categoryTab==="anytime_td")||(sport==="nhl"&&categoryTab==="anytime_goal"))return makeParlays(eligibleLegs,mainTab==="lotto"?10000:500,false,3,20,false,true,6,true);
   const small=!isCollege(sport)&&sport!=="ufc"&&mainTab==="parlay"&&slateGameCount>0&&slateGameCount<=4&&["moneyline","spread","total"].includes(categoryTab);
   const nbaLotto=isBasketball(sport)&&mainTab==="lotto"&&["spread","total"].includes(categoryTab);
   return makeParlays(eligibleLegs,mainTab==="lotto"?10000:small?-100000:500,categoryTab==="combos",small?Math.min(3,slateGameCount):3,20,sport==="ufc"||(!small&&!expanded&&!nbaLotto&&sport!=="nhl"),small||expanded||nbaLotto,sport==="ufc"?6:expanded?9:6,sport==="ufc"||categoryTab==="anytime_td");
