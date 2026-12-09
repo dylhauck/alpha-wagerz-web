@@ -71,6 +71,48 @@ async function getManifest(c: Credentials) {
   cached = {expires:Date.now()+300_000,promise};
   try { return await promise; } catch(error) { if(cached?.promise === promise) cached = undefined; throw error; }
 }
+
+const sports = ["nba","nfl","nhl","mlb","ufc","wnba","mls","ncaa-basketball","ncaa-football","ncaa-baseball","international-baseball","international-soccer"];
+export function sportForKey(key: string): string | undefined {
+  if (!validDataKey(key)) return undefined;
+  const parts = key.split("/");
+  if (parts[0] === "previous") return sports.includes(parts[1]) ? parts[1] : undefined;
+  if (parts[0] === "ncaa" || parts[0] === "international") {
+    const sport = parts.slice(0,2).join("-");
+    return sports.includes(sport) ? sport : undefined;
+  }
+  if (parts.length > 1 && parts[0] !== "mlb" && sports.includes(parts[0])) return parts[0];
+  const mlb = ["all_games.json","weather.json","rankings.json","game_projections.json","market_lines.json"];
+  if (mlb.includes(key) || ["hr_targets.json","injury_report.json"].includes(key) || (parts.length === 2 && parts[0] === "tomorrow" && mlb.includes(parts[1]))) return "mlb";
+}
+type LiveManifest = {version: number; sport: string; files: Record<string, Entry & {key:string}>};
+const liveCache = new Map<string,{expires:number; promise:Promise<LiveManifest>}>();
+async function liveManifest(c: Credentials, sport: string) {
+  const cached = liveCache.get(sport);
+  if (cached && cached.expires > Date.now()) return cached.promise;
+  const promise = (async () => {
+    const m = JSON.parse((await getObject(c,`live/${sport}/manifest.json`,2_000_000)).toString("utf8")) as LiveManifest;
+    if (m.version !== 1 || m.sport !== sport || !m.files || typeof m.files !== "object" || Array.isArray(m.files)) throw new Error("Invalid live manifest");
+    return m;
+  })();
+  liveCache.set(sport,{expires:Date.now()+60_000,promise});
+  return promise;
+}
+export async function readLiveR2(key:string):Promise<Buffer|null> {
+  const c = credentials(), sport = sportForKey(key);
+  if (!c || !sport) return null;
+  try {
+    const m = await liveManifest(c,sport);
+    if (!Object.hasOwn(m.files,key)) return null;
+    const e = m.files[key];
+    if (!e || !/^[a-f0-9]{64}$/.test(e.sha256) || !Number.isSafeInteger(e.bytes) || e.bytes <= 0 || e.bytes > 100_000_000 || e.key !== `objects/${sport}/${e.sha256}/${key}`) return null;
+    const raw = await getObject(c,e.key,e.bytes);
+    if (raw.length !== e.bytes || hash(raw) !== e.sha256) return null;
+    JSON.parse(raw.toString("utf8"));
+    return raw;
+  } catch { return null; }
+}
+
 // Phase 2 deliberately refuses stale seed objects if the deployed GitHub data has changed.
 export async function readMatchingR2(key: string, index: Index): Promise<Buffer | null> {
   const c = credentials();
