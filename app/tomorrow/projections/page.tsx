@@ -1,5 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
+import {readSportsArray} from "@/lib/data/readSportsData";
 import Image from "next/image";
 
 import { AppShell } from "@/components/AppShell";
@@ -9,39 +8,8 @@ export const dynamic = "force-dynamic";
 
 type Projection = Record<string, any>;
 
-function getTomorrowProjections(): Projection[] {
-  const filePath = path.join(
-    process.cwd(),
-    "public",
-    "data",
-    "tomorrow",
-    "game_projections.json",
-  );
-
-  try {
-    if (!fs.existsSync(filePath)) {
-      return [];
-    }
-
-    const raw = fs.readFileSync(filePath, "utf-8").trim();
-
-    if (!raw) {
-      return [];
-    }
-
-    const parsed: unknown = JSON.parse(raw);
-
-    return Array.isArray(parsed)
-      ? (parsed as Projection[])
-      : [];
-  } catch (error) {
-    console.error(
-      "Unable to load tomorrow projections:",
-      error,
-    );
-
-    return [];
-  }
+async function getTomorrowProjections(): Promise<Projection[]> {
+  return readSportsArray<Projection>("tomorrow/game_projections.json");
 }
 
 function getTomorrowLabel() {
@@ -57,8 +25,8 @@ function getTomorrowLabel() {
   });
 }
 
-export default function TomorrowProjectionsPage() {
-  const projections = getTomorrowProjections();
+export default async function TomorrowProjectionsPage() {
+  const projections = await getTomorrowProjections();
   const tomorrow = getTomorrowLabel();
 
   return (

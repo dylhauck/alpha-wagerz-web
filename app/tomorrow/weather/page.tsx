@@ -1,5 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
+import {readSportsArray} from "@/lib/data/readSportsData";
 import Image from "next/image";
 
 import { AppShell } from "@/components/AppShell";
@@ -9,39 +8,8 @@ export const dynamic = "force-dynamic";
 
 type Game = Record<string, any>;
 
-function getTomorrowGames(): Game[] {
-  const filePath = path.join(
-    process.cwd(),
-    "public",
-    "data",
-    "tomorrow",
-    "all_games.json",
-  );
-
-  try {
-    if (!fs.existsSync(filePath)) {
-      return [];
-    }
-
-    const raw = fs.readFileSync(filePath, "utf-8").trim();
-
-    if (!raw) {
-      return [];
-    }
-
-    const parsed: unknown = JSON.parse(raw);
-
-    return Array.isArray(parsed)
-      ? (parsed as Game[])
-      : [];
-  } catch (error) {
-    console.error(
-      "Unable to load tomorrow weather games:",
-      error,
-    );
-
-    return [];
-  }
+async function getTomorrowGames(): Promise<Game[]> {
+  return readSportsArray<Game>("tomorrow/all_games.json");
 }
 
 function getTomorrowLabel() {
@@ -57,8 +25,8 @@ function getTomorrowLabel() {
   });
 }
 
-export default function TomorrowWeatherPage() {
-  const games = getTomorrowGames();
+export default async function TomorrowWeatherPage() {
+  const games = await getTomorrowGames();
   const tomorrow = getTomorrowLabel();
 
   return (

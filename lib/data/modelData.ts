@@ -1,30 +1,13 @@
-import fs from "fs";
-import path from "path";
+import {readSportsArray} from "./readSportsData";
 
 export type AnyRecord = Record<string, any>;
 
-const DATA_FILE = path.join(process.cwd(), "public", "data", "all_games.json");
-const PROJECTIONS_FILE = path.join(
-  process.cwd(),
-  "public",
-  "data",
-  "game_projections.json"
-);
-
-export function getAllGames(): AnyRecord[] {
-  if (!fs.existsSync(DATA_FILE)) return [];
-
-  const raw = fs.readFileSync(DATA_FILE, "utf-8");
-
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+export async function getAllGames(): Promise<AnyRecord[]> {
+  return readSportsArray<AnyRecord>("all_games.json");
 }
 
-export function getAllHitters() {
-  const games = getAllGames();
+export async function getAllHitters() {
+  const games = await getAllGames();
   const hitters: AnyRecord[] = [];
 
   for (const game of games) {
@@ -50,15 +33,15 @@ export function getAllHitters() {
   return hitters;
 }
 
-export function getTopHitters(limit = 50) {
-  return getAllHitters()
+export async function getTopHitters(limit = 50) {
+  return (await getAllHitters())
     .filter((hitter) => hitter.Likely !== "" && hitter.Likely !== undefined)
     .sort((a, b) => Number(b.Likely || 0) - Number(a.Likely || 0))
     .slice(0, limit);
 }
 
-export function getAllPitchers() {
-  const games = getAllGames();
+export async function getAllPitchers() {
+  const games = await getAllGames();
   const pitchers: AnyRecord[] = [];
 
   for (const game of games) {
@@ -75,14 +58,6 @@ export function getAllPitchers() {
   return pitchers;
 }
 
-export function getGameProjections(): AnyRecord[] {
-  if (!fs.existsSync(PROJECTIONS_FILE)) return [];
-
-  const raw = fs.readFileSync(PROJECTIONS_FILE, "utf-8");
-
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+export async function getGameProjections(): Promise<AnyRecord[]> {
+  return readSportsArray<AnyRecord>("game_projections.json");
 }

@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/build-data-index.mjs",
+    "predev": "node scripts/build-data-index.mjs",
+    "test:r2": "node --experimental-strip-types --test tests/r2Transport.test.ts"
   },
   "dependencies": {
     "lucide-react": "^1.22.0",

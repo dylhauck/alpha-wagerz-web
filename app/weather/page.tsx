@@ -5,8 +5,8 @@ import Image from "next/image";
 
 export const dynamic = "force-dynamic";
 
-export default function WeatherPage() {
-  const games = getAllGames();
+export default async function WeatherPage() {
+  const games = (await getAllGames());
 
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",

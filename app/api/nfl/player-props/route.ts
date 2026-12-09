@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs/promises";
+import {readSportsData} from "@/lib/data/readSportsData";
 import path from "path";
 
 export const runtime = "nodejs";
@@ -379,8 +379,8 @@ function getProjectionRows(payload: unknown): PlayerProjection[] {
 
 async function readJsonFile(filePath: string): Promise<unknown> {
   try {
-    const text = await fs.readFile(filePath, "utf8");
-    return JSON.parse(text);
+    const key = path.relative(path.join(process.cwd(), "public", "data"), filePath).split(path.sep).join("/");
+    return await readSportsData(key);
   } catch {
     return null;
   }

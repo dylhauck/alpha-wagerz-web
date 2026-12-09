@@ -5,8 +5,8 @@ import Image from "next/image";
 
 export const dynamic = "force-dynamic";
 
-export default function TrendsPage() {
-  const projections = getGameProjections();
+export default async function TrendsPage() {
+  const projections = (await getGameProjections());
 
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",

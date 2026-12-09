@@ -1,0 +1,95 @@
+import { createHash, createHmac } from "node:crypto";
+
+export type Entry = { bytes: number; sha256: string };
+export type Index = Record<string, Entry>;
+export type Manifest = { version: 1; website_commit: string; files: Record<string, Entry & { key: string }> };
+export const SEED_COMMIT = "53d24bd406b79447554fa75ea1954d70314d1d1b";
+const BUCKET = "alpha-wagerz-data";
+const hash = (data: string | Uint8Array) => createHash("sha256").update(data).digest("hex");
+const hmac = (key: string | Buffer, data: string) => createHmac("sha256", key).update(data).digest();
+export function validDataKey(key: string) {
+  return key.length <= 512 && key.split("/").every(s => /^[A-Za-z0-9_.-]+$/.test(s) && s !== "." && s !== "..") && key.endsWith(".json");
+}
+export function snapshotEntry(manifest: Manifest, key: string, expected: Entry | undefined) {
+  if (!expected || !validDataKey(key) || !Object.hasOwn(manifest.files, key)) return null;
+  const entry = manifest.files[key];
+  if (!entry || entry.key !== `snapshots/${manifest.website_commit}/data/${key}` || entry.bytes !== expected.bytes || entry.sha256 !== expected.sha256 || !/^[a-f0-9]{64}$/.test(entry.sha256)) return null;
+  return entry;
+}
+export type Credentials = { endpoint: string; access: string; secret: string; bucket: string };
+export function credentials(env = process.env): Credentials | null {
+  const endpoint = env.R2_DATA_ENDPOINT_URL?.trim().replace(/\/$/, "");
+  const access = env.R2_DATA_ACCESS_KEY_ID;
+  const secret = env.R2_DATA_SECRET_ACCESS_KEY;
+  const bucket = env.R2_DATA_BUCKET;
+  if (env.R2_DATA_READ_ENABLED === "false" || !endpoint || !access || !secret || bucket !== BUCKET || !/^https:\/\/[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/i.test(endpoint)) return null;
+  return {endpoint, access, secret, bucket};
+}
+// Sign only GET requests to the explicitly configured private data bucket. No signed URL leaves the server.
+export function signedGet(c: Credentials, key: string, now = new Date()) {
+  const path = "/" + [c.bucket, ...key.split("/")].map(encodeURIComponent).join("/");
+  const url = new URL(path, c.endpoint);
+  const date = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
+  const day = date.slice(0,8);
+  const payloadHash = hash("");
+  const signed = "host;x-amz-content-sha256;x-amz-date";
+  const canonical = ["GET", path, "", `host:${url.host}\nx-amz-content-sha256:${payloadHash}\nx-amz-date:${date}\n`, signed, payloadHash].join("\n");
+  const scope = `${day}/auto/s3/aws4_request`;
+  const stringToSign = ["AWS4-HMAC-SHA256",date,scope,hash(canonical)].join("\n");
+  const signing = hmac(hmac(hmac(hmac("AWS4"+c.secret,day),"auto"),"s3"),"aws4_request");
+  const signature = hmac(signing,stringToSign).toString("hex");
+  return {url, headers: {"x-amz-content-sha256":payloadHash,"x-amz-date":date,authorization:`AWS4-HMAC-SHA256 Credential=${c.access}/${scope}, SignedHeaders=${signed}, Signature=${signature}`}};
+}
+async function getObject(c: Credentials, key: string, maxBytes: number) {
+  const {url,headers} = signedGet(c,key);
+  const r = await fetch(url,{headers,cache:"no-store",redirect:"error",signal:AbortSignal.timeout(25_000)});
+  if (!r.ok || !r.body) throw new Error("R2 object unavailable");
+  const reader = r.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  try {
+    for (;;) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      length += value.byteLength;
+      if (length > maxBytes) throw new Error("R2 object exceeded expected size");
+      chunks.push(value);
+    }
+  } catch (error) { await reader.cancel().catch(()=>{}); throw error; }
+  finally {reader.releaseLock();}
+  return Buffer.concat(chunks,length);
+}
+let cached: {expires: number; promise: Promise<Manifest>} | undefined;
+async function getManifest(c: Credentials) {
+  if (cached && cached.expires > Date.now()) return cached.promise;
+  const promise = (async () => {
+    const raw = await getObject(c,`snapshots/${SEED_COMMIT}/manifest.json`,2_000_000);
+    const m = JSON.parse(raw.toString("utf8")) as Manifest;
+    if (m.version !== 1 || m.website_commit !== SEED_COMMIT || !m.files || typeof m.files !== "object" || Array.isArray(m.files)) throw new Error("Invalid seed manifest");
+    return m;
+  })();
+  cached = {expires:Date.now()+300_000,promise};
+  try { return await promise; } catch(error) { if(cached?.promise === promise) cached = undefined; throw error; }
+}
+// Phase 2 deliberately refuses stale seed objects if the deployed GitHub data has changed.
+export async function readMatchingR2(key: string, index: Index): Promise<Buffer | null> {
+  const c = credentials();
+  if (!c || !validDataKey(key) || !Object.hasOwn(index,key)) return null;
+  try {
+    const m = await getManifest(c);
+    const entry = snapshotEntry(m,key,index[key]);
+    if (!entry || entry.bytes < 0 || entry.bytes > 100_000_000) return null;
+    const raw = await getObject(c,entry.key,entry.bytes);
+    if (raw.length !== entry.bytes || hash(raw) !== entry.sha256) return null;
+    return raw;
+  } catch { return null; }
+}
+export function chunkedBytes(raw: Uint8Array) {
+  let offset = 0;
+  return new ReadableStream<Uint8Array>({pull(controller) {
+    if (offset >= raw.byteLength) { controller.close(); return; }
+    const end = Math.min(offset+65536,raw.byteLength);
+    controller.enqueue(raw.subarray(offset,end));
+    offset=end;
+  }});
+}

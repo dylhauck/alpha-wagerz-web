@@ -1,10 +1,11 @@
+export const dynamic = "force-dynamic";
 import { AppShell } from "@/components/AppShell";
 import { HitterTable } from "@/components/HitterTable";
 import { getTopHitters } from "@/lib/data/modelData";
 import Image from "next/image";
 
-export default function HittersPage() {
-  const hitters = getTopHitters(250);
+export default async function HittersPage() {
+  const hitters = (await getTopHitters(250));
 
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",

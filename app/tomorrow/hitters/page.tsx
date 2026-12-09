@@ -1,5 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
+import {readSportsArray} from "@/lib/data/readSportsData";
 import Image from "next/image";
 
 import { AppShell } from "@/components/AppShell";
@@ -10,39 +9,8 @@ export const dynamic = "force-dynamic";
 type Game = Record<string, any>;
 type Hitter = Record<string, any>;
 
-function loadTomorrowGames(): Game[] {
-  const filePath = path.join(
-    process.cwd(),
-    "public",
-    "data",
-    "tomorrow",
-    "all_games.json",
-  );
-
-  try {
-    if (!fs.existsSync(filePath)) {
-      return [];
-    }
-
-    const raw = fs.readFileSync(filePath, "utf-8").trim();
-
-    if (!raw) {
-      return [];
-    }
-
-    const parsed: unknown = JSON.parse(raw);
-
-    return Array.isArray(parsed)
-      ? (parsed as Game[])
-      : [];
-  } catch (error) {
-    console.error(
-      "Unable to load tomorrow hitters:",
-      error,
-    );
-
-    return [];
-  }
+async function loadTomorrowGames(): Promise<Game[]> {
+  return readSportsArray<Game>("tomorrow/all_games.json");
 }
 
 function getGameHitters(
@@ -73,8 +41,8 @@ function getGameHitters(
     : [];
 }
 
-function getTomorrowHitters(): Hitter[] {
-  const games = loadTomorrowGames();
+async function getTomorrowHitters(): Promise<Hitter[]> {
+  const games = await loadTomorrowGames();
   const hitters: Hitter[] = [];
 
   for (const game of games) {
@@ -157,8 +125,8 @@ function getTomorrowLabel() {
   });
 }
 
-export default function TomorrowHittersPage() {
-  const hitters = getTomorrowHitters();
+export default async function TomorrowHittersPage() {
+  const hitters = await getTomorrowHitters();
   const tomorrow = getTomorrowLabel();
 
   return (

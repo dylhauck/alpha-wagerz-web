@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { POST as getExistingPlayerProps } from "../player-props/route";
-import fs from "fs/promises";
-import path from "path";
+import {readSportsData} from "@/lib/data/readSportsData";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,8 +24,7 @@ function normalize(value: unknown): string {
 }
 
 async function readData(relativePath: string): Promise<unknown> {
-  const file = path.join(process.cwd(), "public", "data", "nfl", relativePath);
-  return JSON.parse(await fs.readFile(file, "utf8"));
+  return readSportsData("nfl/" + relativePath);
 }
 
 /**

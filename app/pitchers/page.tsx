@@ -1,10 +1,11 @@
+export const dynamic = "force-dynamic";
 import { AppShell } from "@/components/AppShell";
 import { PitcherTable } from "@/components/pitchers/PitcherTable";
 import { getAllPitchers } from "@/lib/data/modelData";
 import Image from "next/image";
 
-export default function PitchersPage() {
-  const pitchers = getAllPitchers()
+export default async function PitchersPage() {
+  const pitchers = (await getAllPitchers())
     .filter((p) => p.Pitcher)
     .sort((a, b) => Number(b["Strikeout Score"] || 0) - Number(a["Strikeout Score"] || 0));
 

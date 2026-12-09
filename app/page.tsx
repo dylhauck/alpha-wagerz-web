@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
@@ -280,7 +281,7 @@ export default async function Home({
 }) {
   const params = await searchParams;
 
-  const games = getAllGames();
+  const games = (await getAllGames());
 
   const sortedGames = [...games].sort((a, b) => {
     return gameSortValue(a) - gameSortValue(b);
