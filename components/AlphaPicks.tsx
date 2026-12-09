@@ -5,7 +5,7 @@ import GamblyButton from "@/components/GamblyButton";
 
 import { type Sport,type MarketType,type PickTab,type MainTab,type Leg,type Ticket,type InjuryRow,isCollege,displaySport,isFootball,isBasketball,num,normalizeProbability,fmtOdds,percent,probabilityFromOdds,list,key,gameDate,ticket,injuryKey,injuryStatus,isUnavailable,isUncertain,touchdownLegs,buildCandidates,makeParlays,makeStraights,makeBasketLegs,selectTickets } from "@/lib/alphaPickEngine";
 
-export function PickCard({ ticket: t, index, category, sport, showGambly = true, graded = false }: { ticket: Ticket & {status?:string;legs:(Leg & {status?:string})[]}; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport; showGambly?: boolean; graded?: boolean }) {
+export function PickCard({ ticket: t, index, category, sport, showGambly = true, graded = false, renderMatchup }: { ticket: Ticket & {status?:string;legs:(Leg & {status?:string})[]}; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport; showGambly?: boolean; graded?: boolean; renderMatchup?: (leg:Leg)=>React.ReactNode }) {
   // Multiplying leg probabilities and decimal odds is not a valid joint
   // model or confirmed sportsbook quote for a same-game parlay.
   const hasSameGameLegs = new Set(t.legs.map(leg => leg.game)).size < t.legs.length;
@@ -29,7 +29,7 @@ export function PickCard({ ticket: t, index, category, sport, showGambly = true,
       {t.legs.map((leg, i) => <div key={leg.id} className={"flex items-start gap-3 py-3 " + (i ? "border-t border-white/[0.07]" : "")+(graded?resultTone((leg as Leg & {status?:string}).status):"")}>
         <span className={"mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-[11px] font-black " + accent}>{graded?((leg as Leg & {status?:string}).status==="win"?"✓":(leg as Leg & {status?:string}).status==="loss"?"✕":"–"):String(i + 1).padStart(2, "0")}</span>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{leg.game}</p>
+          <div className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{renderMatchup?renderMatchup(leg):leg.game}</div>
           <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <p className="text-[15px] font-extrabold leading-snug text-white">{leg.pick}</p>
             <span className="text-sm font-black tabular-nums text-cyan-200">{fmtOdds(leg.odds)}</span>
