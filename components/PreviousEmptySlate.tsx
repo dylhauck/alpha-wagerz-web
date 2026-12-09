@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function PreviousEmptySlate({sport,home}:{sport:string;home:string}) {
+export default function PreviousEmptySlate({sport,home,unavailable=false}:{sport:string;home:string;unavailable?:boolean}) {
   return (
     <div className="mx-auto flex w-full max-w-[1480px] items-center justify-center px-4 pb-16 pt-8 sm:px-6">
       <div className="relative w-full max-w-[1170px] overflow-hidden rounded-[24px] border border-cyan-400/35 bg-[#07101f]/80 px-6 py-12 shadow-[0_0_70px_rgba(34,211,238,0.06)] backdrop-blur-sm md:px-12 md:py-14">
@@ -94,6 +94,7 @@ export default function PreviousEmptySlate({sport,home}:{sport:string;home:strin
                 fill="#FF65C7"
               />
 
+              {sport.includes("Baseball") || sport==="MLB" ? <>
               {/* Baseball */}
               <circle
                 cx="43"
@@ -133,6 +134,23 @@ export default function PreviousEmptySlate({sport,home}:{sport:string;home:strin
                 strokeLinecap="round"
               />
 
+
+              </> : sport.includes("Basketball") || sport==="NBA" || sport==="WNBA" ? <>
+                <circle cx="43" cy="62" r="27" fill="#07101F" stroke="url(#baseballGradient)" strokeWidth="4"/>
+                <path d="M16 62H70M43 35V89M23 44C49 49 49 75 23 80M63 44C37 49 37 75 63 80" stroke="url(#baseballGradient)" strokeWidth="2.5" strokeLinecap="round"/>
+              </> : sport.includes("Football") || sport==="NFL" ? <>
+                <ellipse cx="43" cy="62" rx="30" ry="17" transform="rotate(-40 43 62)" fill="#07101F" stroke="url(#baseballGradient)" strokeWidth="4"/>
+                <path d="M32 71L54 53M34 60L41 68M40 55L47 63M46 50L53 58" stroke="url(#baseballGradient)" strokeWidth="2.5" strokeLinecap="round"/>
+              </> : sport==="NHL" ? <>
+                <path d="M17 62V76C17 88 69 88 69 76V62" fill="#07101F" stroke="url(#baseballGradient)" strokeWidth="4"/>
+                <ellipse cx="43" cy="62" rx="26" ry="12" fill="#07101F" stroke="url(#baseballGradient)" strokeWidth="4"/>
+              </> : sport==="MLS" ? <>
+                <circle cx="43" cy="62" r="27" fill="#07101F" stroke="url(#baseballGradient)" strokeWidth="4"/>
+                <path d="M43 49L55 57L50 71H36L31 57Z M43 49V35M55 57L69 51M50 71L59 84M36 71L27 84M31 57L17 51" stroke="url(#baseballGradient)" strokeWidth="2.5" strokeLinejoin="round"/>
+              </> : <>
+                <path d="M19 68V50Q19 39 30 39H51Q66 39 66 54V70L56 87H31L19 68Z" fill="#07101F" stroke="url(#baseballGradient)" strokeWidth="4" strokeLinejoin="round"/>
+                <path d="M20 65H65M32 65V86M54 65V86M31 49H54" stroke="url(#baseballGradient)" strokeWidth="3" strokeLinecap="round"/>
+              </>}
               <defs>
                 <linearGradient
                   id="calendarGradient"
@@ -170,7 +188,7 @@ export default function PreviousEmptySlate({sport,home}:{sport:string;home:strin
 
           {/* Main title */}
           <h2 className="bg-gradient-to-r from-cyan-200 via-white to-pink-300 bg-clip-text text-[34px] font-black uppercase leading-none tracking-[-0.035em] text-transparent sm:text-[44px] md:text-[56px] lg:text-[64px]">
-            No Archived Results
+            {unavailable ? "Archive Unavailable" : "No Archived Results"}
           </h2>
 
           {/* Divider */}
@@ -188,10 +206,10 @@ export default function PreviousEmptySlate({sport,home}:{sport:string;home:strin
 
           {/* Message */}
           <div className="max-w-[700px] text-[15px] font-semibold leading-7 text-slate-300 md:text-[17px]">
-            <p>No completed pregame archive is available yet.</p>
+            <p>{unavailable ? "Previous slate data is temporarily unavailable." : "No completed pregame archive is available yet."}</p>
 
             <p className="text-slate-400">
-              Results will appear after an archived slate finishes.
+              {unavailable ? "Check back after the next data refresh." : "Results will appear after an archived slate finishes."}
             </p>
           </div>
 
