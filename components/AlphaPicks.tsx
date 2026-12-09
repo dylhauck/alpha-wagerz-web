@@ -76,7 +76,8 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     };
     setLoading(true);
     Promise.all([...paths[sport], ...(isBasketball(sport) ? [`/data/${sport}/player_prop_markets.json`, `/data/${sport}/first_basket.json`, `/data/${sport}/first_basket_markets.json`] : sport === "nfl" ? ["/data/nfl/player_props.json", "/data/nfl/player_projections.json"] : sport === "nhl" ? ["/data/nhl/player_prop_markets.json", "/data/nhl/anytime_goals.json"] : []), ...(sport === "nfl" ? ["/data/nfl/touchdown_projections.json"] : sport === "ncaa/football" ? ["/data/ncaa/football/player_props.json","/data/ncaa/football/touchdown_projections.json"] : []), ...(sport === "ufc" ? [] : ["/data/" + sport + "/injuries.json"])].map(async path => {
-      if (next) path = path.replace(`/data/${sport}/`, `/data/${sport}/next/`);
+      if (sport === "mlb") path = path.replace("/data/mlb/", next ? "/data/tomorrow/" : "/data/");
+      else if (next) path = path.replace(`/data/${sport}/`, `/data/${sport}/next/`);
       const res = await fetch(path, { cache: "no-store" });
       if (!res.ok) { if (path.includes("player_prop") || path.includes("first_basket") || path.includes("injuries") || path.includes("touchdown_projections")) return {}; throw new Error("Missing " + path); }
       return res.json();
@@ -93,7 +94,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       const projections = list(p);
       let slateGames: any[] = [];
       if (sport !== "ufc" && projections.some(g => !gameDate(g))) {
-        try { const res = await fetch(`/data/${sport}/${next ? "next/" : ""}slate.json`, {cache:"no-store"}); if (res.ok) slateGames = list(await res.json()); } catch { /* Do not substitute an assumed date. */ }
+        try { const res = await fetch(sport==="mlb" ? (next?"/data/tomorrow/all_games.json":"/data/all_games.json") : `/data/${sport}/${next ? "next/" : ""}slate.json`, {cache:"no-store"}); if (res.ok) slateGames = list(await res.json()); } catch { /* Do not substitute an assumed date. */ }
       }
       if (!active) return;
       const datedGames = projections.map(g => ({...g, game_date:gameDate(g) ?? gameDate(slateGames.find(row=>key(row) && key(row)===key(g))) ?? (typeof p?.slate_date === "string" ? p.slate_date : undefined)}));
@@ -115,7 +116,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       setBasketPrices(Array.isArray(basketOdds?.props) ? basketOdds.props : []);
       setStatus(candidates.length ? "" : "No verified sportsbook odds and model-probability pairs are available for this slate.");
     }).catch(() => {
-      if (active) { setLegs([]); setSlateGameCount(0); setBasketGames([]); setBasketPrices([]); setStatus("Current slate projection or sportsbook data is unavailable."); }
+      if (active) { setLegs([]); setSlateGameCount(0); setBasketGames([]); setBasketPrices([]); setStatus("Selected slate projection or sportsbook data is unavailable."); }
     }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [sport, next]);
@@ -186,7 +187,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
         <span className="bg-gradient-to-r from-cyan-400 via-sky-200 to-fuchsia-400 bg-clip-text text-transparent">{displaySport(sport)}</span>{" "}
         <span className="bg-gradient-to-r from-white via-pink-100 to-pink-400 bg-clip-text text-transparent">Alpha Picks</span>
       </h1>
-      <p className="mt-3 text-sm font-semibold text-slate-400">🏆 {next ? "Next Slate" : "Current Slate"} · Model-Ranked Selections</p>
+      <p className="mt-3 text-sm font-semibold text-slate-400">🏆 {next ? "Future Slate" : "Next Slate"} · Model-Ranked Selections</p>
       <div role="tablist" aria-label="Alpha Picks categories" className="mt-6 flex flex-wrap items-center justify-center gap-2">
         {([{ id: "parlay", label: "Parlays" }, { id: "straight", label: "Straight Bets" }, { id: "lotto", label: "Lottos" }] as const).map(tab => <button key={tab.id} type="button" role="tab" aria-selected={mainTab === tab.id} onClick={() => setMainTab(tab.id)} className={"rounded-xl border px-5 py-2.5 text-xs font-extrabold uppercase tracking-wide transition sm:text-sm " + (mainTab === tab.id ? "border-cyan-300/60 bg-cyan-300/15 text-cyan-100" : "border-white/10 bg-[#0b1020] text-slate-400 hover:border-white/25 hover:text-white")}>{tab.label}</button>)}
       </div>
