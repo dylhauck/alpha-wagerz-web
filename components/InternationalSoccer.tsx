@@ -7,6 +7,7 @@ import { AppShell } from "@/components/AppShell";
 import PlayersPagination from "@/components/PlayersPagination";
 import SportHowToPage from "@/components/how-to/SportHowToPage";
 import { PickCard } from "@/components/AlphaPicks";
+import { soccerLogo } from "@/lib/internationalSoccerLogos";
 const cats=["Moneylines","Spreads","Over / Unders","Combos","Anytime Goal Scorer"];
 
 type View="slate"|"players"|"teams"|"projections"|"alpha-picks"|"injuries"|"how-to";
@@ -39,7 +40,13 @@ const time=(g:Game)=>new Date(g.game_datetime_utc).toLocaleTimeString("en-US",{t
 const moneyProb=(p:number)=>p>0?100/(100+p):-p/(100-p);
 const dec=(p:number)=>p>0?1+p/100:1+100/-p;
 const american=(d:number)=>d>=2?Math.round((d-1)*100):Math.round(-100/(d-1));
-function Logo({team,size=42}:{team?:Team;size?:number}){return team?.logo?<img src={team.logo} alt={team.name} width={size} height={size} className="shrink-0 object-contain" />:<span style={{width:size,height:size}} className="grid shrink-0 place-items-center rounded-full bg-white/10 text-xs font-black">{team?.abbr||"—"}</span>}
+function Logo({team,size=42}:{team?:Team;size?:number}){
+ const src=team?.logo||soccerLogo(team?.name??"");
+ const [failed,setFailed]=useState("");
+ const name=team?.name??"";
+ const fallback=team?.abbr&&team.abbr.length<=4?team.abbr:name.split(/\s+/).filter(w=>!["FC","CF","SC","AC","RC","CD","AS","AFC"].includes(w.toUpperCase())).map(w=>w[0]).join("").slice(0,3).toUpperCase()||name.slice(0,3).toUpperCase()||"—";
+ return src&&failed!==src?<img src={src} alt={name} title={name} width={size} height={size} onError={()=>setFailed(src)} style={{width:size,height:size}} className="shrink-0 object-contain"/>:<span title={name} style={{width:size,height:size}} className="grid shrink-0 place-items-center overflow-hidden rounded-full bg-white/10 text-[9px] leading-none font-black">{fallback}</span>;
+}
 function Glow({team}:{team?:Team}){return <div className="relative flex h-11 w-11 items-center justify-center"><div className="absolute inset-0 rounded-xl bg-white/50 blur-xl"/><div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl border border-white/50 bg-white/45 shadow-[0_0_24px_rgba(255,255,255,0.35)]"><Logo team={team} size={28}/></div></div>}
 function Title({children}:{children:React.ReactNode}){return <div className="flex justify-center text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{children}</h1></div>}
 // A scheduled knockout placeholder is not a verified matchup.
