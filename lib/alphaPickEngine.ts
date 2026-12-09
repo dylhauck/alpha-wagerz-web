@@ -532,9 +532,10 @@ export function makeStraights(eligibleLegs:Leg[],categoryTab:PickTab,sport:Sport
     // Require the model's probability to exceed the sportsbook break-even
     // probability; a high win chance alone is not a favorable wager.
     const expandedCategory = categoryTab === "player_prop" || categoryTab === "combos";
+    const scorerCategory = sport==="nfl"&&categoryTab==="anytime_td";
     const ranked = eligibleLegs
-      .filter(leg => leg.odds >= -150 && ((expandedCategory && sport !== "ufc") || sport === "nhl" || leg.probability > probabilityFromOdds(leg.odds)))
-      .sort((a, b) => expandedCategory ? b.probability - a.probability :
+      .filter(leg => leg.odds >= -150 && ((expandedCategory && sport !== "ufc") || scorerCategory || sport === "nhl" || leg.probability > probabilityFromOdds(leg.odds)))
+      .sort((a, b) => expandedCategory || scorerCategory ? b.probability - a.probability :
         (b.probability - probabilityFromOdds(b.odds)) - (a.probability - probabilityFromOdds(a.odds)) ||
         b.probability - a.probability);
     const selected: Leg[] = [];
@@ -570,25 +571,25 @@ export function makeStraights(eligibleLegs:Leg[],categoryTab:PickTab,sport:Sport
 }
 
 export function makeBasketLegs(basketGames:any[],basketPrices:any[]):Leg[]{
-    const normalizeName = (v: unknown) => String(v ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const normalizeName = (v: unknown) => String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g, "");
     const results: Leg[] = [];
     for (const game of basketGames) {
       if (game.status === "unavailable" || !Array.isArray(game.players)) continue;
       const matchupName = String(game.away_team) + " @ " + String(game.home_team);
       for (const player of game.players) {
         const probability = normalizeProbability(player.probability);
-        if (probability === null) continue;
+        if (probability === null || !game.game_id || !player.player_name) continue;
         const prices = basketPrices.filter(row =>
           String(row.game_id) === String(game.game_id) &&
           normalizeName(row.player_name) === normalizeName(player.player_name) &&
-          (!row.market_type || row.market_type === "first_made_field_goal") &&
-          num(row.odds) !== null && Math.abs(num(row.odds)!) >= 100
+          row.market_type === "first_made_field_goal" && Boolean(row.sportsbook) &&
+          num(row.odds) !== null && Number.isInteger(row.odds) && Math.abs(num(row.odds)!) >= 100 && Math.abs(num(row.odds)!) <= 100000
         );
         // Choose the best actual quoted price across supported books.
         const price = prices.sort((a, b) => (num(b.odds) ?? -Infinity) - (num(a.odds) ?? -Infinity))[0];
         const odds = num(price?.odds);
         if (odds === null || odds === 0 || Math.abs(odds) < 100) continue;
-        results.push({ id: String(game.game_id) + ":" + String(player.player_id), game: matchupName, date: gameDate(game),
+        results.push({ id: String(game.game_id) + ":" + normalizeName(player.player_name), game: matchupName, date: gameDate(game),
           pick: String(player.player_name) + " · First Basket", odds, probability,
           source: String(price.sportsbook) + " first-basket odds + Alpha Wagerz model", marketType: "player_prop" });
       }
@@ -597,10 +598,11 @@ export function makeBasketLegs(basketGames:any[],basketPrices:any[]):Leg[]{
 }
 
 export function selectTickets(sport:Sport,legs:Leg[],basketLegs:Leg[],slateGameCount:number,mainTab:MainTab,categoryTab:PickTab):Ticket[]{
-  if(categoryTab==="first_basket")return mainTab==="straight"?basketLegs.filter(leg=>leg.odds>=-150).slice(0,6).map(leg=>ticket([leg])):makeParlays(basketLegs,mainTab==="lotto"?10000:500,false,2,4);
+  if(categoryTab==="first_basket")return mainTab==="straight"?basketLegs.filter(leg=>leg.odds>=-150).slice(0,6).map(leg=>ticket([leg])):makeParlays(basketLegs,mainTab==="lotto"?10000:500,false,2,4,false,true,6,true);
   const eligibleLegs=categoryTab==="combos"?legs.filter(leg=>leg.marketType!=="anytime_td"):legs.filter(leg=>leg.marketType===categoryTab);
   if(mainTab==="straight")return makeStraights(eligibleLegs,categoryTab,sport);
   const expanded=categoryTab==="player_prop"||categoryTab==="combos";
+  if(sport==="nfl"&&categoryTab==="anytime_td")return makeParlays(eligibleLegs,mainTab==="lotto"?10000:500,false,3,20,false,true,6,true);
   const small=!isCollege(sport)&&sport!=="ufc"&&mainTab==="parlay"&&slateGameCount>0&&slateGameCount<=4&&["moneyline","spread","total"].includes(categoryTab);
   const nbaLotto=isBasketball(sport)&&mainTab==="lotto"&&["spread","total"].includes(categoryTab);
   return makeParlays(eligibleLegs,mainTab==="lotto"?10000:small?-100000:500,categoryTab==="combos",small?Math.min(3,slateGameCount):3,20,sport==="ufc"||(!small&&!expanded&&!nbaLotto&&sport!=="nhl"),small||expanded||nbaLotto,sport==="ufc"?6:expanded?9:6,sport==="ufc"||categoryTab==="anytime_td");
