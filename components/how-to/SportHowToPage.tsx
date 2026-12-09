@@ -16,7 +16,10 @@ import {
   Trophy,
 } from "lucide-react";
 
-type Sport = "MLB" | "NFL" | "NCAA Baseball" | "NCAA Football" | "NCAA Basketball" | "MLS";
+import { internationalSports } from "@/lib/internationalSports";
+
+type InternationalSport = (typeof internationalSports)[number]["label"];
+type Sport = InternationalSport | "MLB" | "NFL" | "NCAA Baseball" | "NCAA Football" | "NCAA Basketball" | "MLS";
 
 type SportHowToPageProps = {
   sport: Sport;
@@ -818,15 +821,61 @@ function ExampleMLS() {
   );
 }
 
+function internationalGuide(sport: InternationalSport) {
+  const baseball = sport === "International Baseball";
+  const boxing = sport === "International Boxing";
+  const soccer = sport === "International Soccer";
+  const unit = baseball ? "runs" : soccer || sport === "International Hockey" ? "goals" : "points";
+  const competition = internationalSports.find(item => item.label === sport);
+  const markets: GuideItem[] = boxing ? [
+    {title:"Moneyline",text:"The selected fighter must win under the sportsbook's settlement rules. Draws and no contests may be voided."},
+    {title:"Method of Victory",text:"A fighter may win by knockout, technical knockout or decision. Only compare a model estimate with the matching quoted outcome when available."},
+    {title:"Round Totals",text:"Compare the round threshold with the expected fight duration, where supported. Check the book's exact settlement rules."},
+  ] : [
+    {title:soccer?"Three-Way Moneyline":"Moneyline",text:soccer?"Regulation soccer markets include home win, draw and away win. Advancement and extra time are separate markets.":"A team-win market. Check whether ties, overtime or extra innings are included under the market rules."},
+    {title:baseball?"Run Lines":soccer?"Goal Handicaps":sport==="International Hockey"?"Puck Lines":"Spreads",text:"A handicap adjusts the final score for settlement. The selected team must cover the quoted line."},
+    {title:"Over / Under",text:"Compare the combined projected "+unit+" with the quoted game total. An exact match on a whole-number line may result in a push."},
+    {title:"Projected Score",text:"Expected "+unit+" for each team, rather than a guaranteed final score. Decimal estimates are normal."},
+  ];
+  return {
+    intro: baseball?"International Baseball focuses on team-level historical scoring, game projections and available sportsbook markets for NPB, KBO and the World Baseball Classic. Individual hitter and pitcher statistics are not part of this section.": "International "+sport.replace("International ","")+" covers "+(competition?.leagues.join(", ")??"international competition")+". Use published matchup information, historical performance and verified market comparisons when available. Unpublished sections do not imply confirmed data.",
+    slate:"Choose a competition and slate, then select a matchup. All displayed start times use Central Time. Previous Slate refers to archived results, Next Slate to the current slate, and Future Slate to upcoming games.",
+    stats:boxing?"Review verified fighter records, opponent quality and fight conditions when published.":"Compare teams within the same competition using recorded scoring and defensive performance. Do not assume statistics transfer between leagues.",
+    example:"Compare the model estimate with the matching market and verify the settlement conditions. Never treat an unavailable projection or price as a zero.",
+    data:[...markets,{title:"Model Probability",text:"Estimated likelihood of the specific outcome. It is not a guarantee or a sportsbook price."},{title:"Margin Edge",text:"The difference between a projected margin or total and its corresponding market line. It is not itself a probability."},{title:"Previous Slate",text:"When archived pregame selections and verified results are available, wins, losses and pushes are displayed separately."}],
+    pages:[
+      {name:"Slate Summary",text:"Choose a league and matchup, then review the available schedule and matchup information."},
+      {name:"Previous / Next / Future Slate",text:"Switch between archived, current and upcoming slate dates."},
+      ...(boxing?[{name:"Fighters",text:"Review verified fighter information when available."},{name:"Rankings",text:"Compare published rankings and records when available."}]:[{name:"Teams",text:"Compare team results and scoring trends within the same competition."},...(!baseball?[{name:"Players",text:"Review recorded player statistics when available."},{name:"Injury Report",text:"Check published availability reports and independently confirm participation."}]:[])]),
+      {name:"Projections",text:"Review model estimates alongside matching sportsbook markets when both are available."},
+      {name:"Alpha Picks",text:"Browse available Straight Bets, Parlays and Lottos. Empty categories mean no qualifying selections have been published."},
+      {name:"How To",text:"Use this guide to interpret the available statistics, projections and markets."},
+    ],
+    tips:["Confirm the league, matchup and Central Time start.","Compare the same market and settlement period.","Check current availability and conditions independently.","Treat missing data as unavailable, not zero.","Combined parlay odds and probabilities are indicative.","Review archived results without assuming past performance guarantees future results."],
+  };
+}
+
+function InternationalExample({sport}:{sport:InternationalSport}) {
+  const boxing=sport==="International Boxing";
+  const values=boxing?[["Example outcome","Fighter win"],["Example model probability","60%"],["Example quoted odds","+100"]]:sport==="International Baseball"?[["Example market total","8.5 runs"],["Example projected total","9.2 runs"],["Difference","+0.7 runs"]]:sport==="International Basketball"?[["Example market total","155.5 points"],["Example projected total","159 points"],["Difference","+3.5 points"]]:sport==="International Hockey"?[["Example market total","5.5 goals"],["Example projected total","5.9 goals"],["Difference","+0.4 goals"]]:[["Example market total","2.5 goals"],["Example projected total","2.8 goals"],["Difference","+0.3 goals"]];
+  return <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/70">
+    <div className="border-b border-white/10 px-5 py-4 text-xs font-black uppercase tracking-[0.2em] text-cyan-200/70">Illustrative Example — Not A Live Market</div>
+    <div className="grid gap-3 p-5 sm:grid-cols-3">{values.map(([label,value])=><div key={label} className="rounded-xl border border-white/10 bg-white/[0.035] p-4 text-center"><div className="text-xs font-black uppercase text-slate-500">{label}</div><div className="mt-2 text-xl font-black text-white">{value}</div></div>)}</div>
+    <p className="border-t border-white/10 px-5 py-4 text-sm leading-6 text-slate-400">{boxing?"The illustrative probability and quoted price describe the same outcome. Neither is a live selection.":"The difference is expressed in scoring units, not win probability. A real probability requires a scoring distribution and a verified market."}</p>
+  </div>;
+}
+
 export default function SportHowToPage({ sport }: SportHowToPageProps) {
   const isNFL = sport === "NFL";
   const isCollegeBaseball = sport === "NCAA Baseball";
   const collegeGuide = sport === "NCAA Football" || sport === "NCAA Basketball" ? collegeGuides[sport] : null;
-  const guide = sport === "MLS" ? mlsGuide : collegeGuide;
+  const international = internationalSports.find(item=>item.label===sport);
+  const internationalData = international ? internationalGuide(international.label) : null;
+  const guide = internationalData ?? (sport === "MLS" ? mlsGuide : collegeGuide);
   const dataItems = guide?.data ?? (isNFL ? nflData : isCollegeBaseball ? ncaaBaseballData : mlbData);
   const pageGuides = guide?.pages ?? (isNFL ? nflPages : isCollegeBaseball ? ncaaBaseballPages : mlbPages);
   const tips = guide?.tips ?? (isNFL ? quickTipsNFL : isCollegeBaseball ? quickTipsNCAABaseball : quickTipsMLB);
-  const steps = guide ? workflow.map((step,index)=>index===3 ? (sport==="NCAA Football" ? "Review injury reports and independently confirm weather and roster availability." : "Review injury reports and independently confirm starting lineups.") : step) : workflow;
+  const steps = international ? ["Choose the league and slate.","Select a matchup.","Review available historical results and conditions.","Open Projections and compare the matching market.","Review Alpha Picks when qualifying selections are available.","Check Previous Slate for archived results."] : guide ? workflow.map((step,index)=>index===3 ? (sport==="NCAA Football" ? "Review injury reports and independently confirm weather and roster availability." : "Review injury reports and independently confirm starting lineups.") : step) : workflow;
 
   return (
     <div className="space-y-5 pt-4">
@@ -1008,7 +1057,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
       <section className="glass rounded-3xl p-5 sm:p-6">
         <SectionHeading
           eyebrow="How To Build A Bet"
-          title={sport === "MLS" ? "Building An MLS Matchup Read" : collegeGuide ? `Building An ${sport} Matchup Read` : isNFL ? "Reading A Player Prop" : isCollegeBaseball ? "Building An NCAA Baseball Matchup Read" : "Building An MLB Matchup Read"}
+          title={international ? `Building An ${sport} Matchup Read` : sport === "MLS" ? "Building An MLS Matchup Read" : collegeGuide ? `Building An ${sport} Matchup Read` : isNFL ? "Reading A Player Prop" : isCollegeBaseball ? "Building An NCAA Baseball Matchup Read" : "Building An MLB Matchup Read"}
           text={
             guide ? guide.example : isNFL
               ? "When a player has sportsbook markets available, click the player's name. Alpha can show the sportsbook line beside the model projection so the market disagreement is easy to understand."
@@ -1016,7 +1065,7 @@ export default function SportHowToPage({ sport }: SportHowToPageProps) {
           }
         />
 
-        {sport === "MLS" ? <ExampleMLS /> : collegeGuide ? <ExampleCollege basketball={sport==="NCAA Basketball"} /> : isNFL ? <ExampleNFL /> : <ExampleMLB college={isCollegeBaseball} />}
+        {international ? <InternationalExample sport={international.label}/> : sport === "MLS" ? <ExampleMLS /> : collegeGuide ? <ExampleCollege basketball={sport==="NCAA Basketball"} /> : isNFL ? <ExampleNFL /> : <ExampleMLB college={isCollegeBaseball} />}
       </section>
 
       <section className="glass rounded-3xl p-5 sm:p-6">
