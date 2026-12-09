@@ -13,7 +13,7 @@ export default function InternationalSection(){
   const parts=pathname.slice(sport.path.length).split("/").filter(Boolean);
   const slate=parts[0]==="previous"?"Previous Slate":parts[0]==="next"?"Future Slate":"Next Slate";
   const section=parts.filter(p=>p!=="previous"&&p!=="next")[0]??"slate";
-  const labels:Record<string,string>={"slate":"Slate Summary","alpha-picks":"Alpha Picks","projections":"Projections","players":sport.label==="Formula 1"?"Drivers":"Players","teams":"Teams","injuries":"Injury Report","fighters":"Fighters","rankings":"Rankings","how-to":"How To"};
+  const labels:Record<string,string>={"slate":"Slate Summary","alpha-picks":"Alpha Picks","projections":"Projections","players":"Players","teams":"Teams","injuries":"Injury Report","fighters":"Fighters","rankings":"Rankings","how-to":"How To"};
   return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{slate}</div></div>
   <header className="py-5 text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{sport.label} {labels[section]??"Slate Summary"}</h1></header>
   <div className="flex flex-wrap justify-center gap-2 py-4">{["All",...sport.leagues].map(l=><button type="button" key={l} onClick={()=>setLeague(l)} aria-pressed={league===l} className={"rounded-xl border px-4 py-2 text-xs font-black uppercase "+(league===l?"border-cyan-300/50 bg-cyan-300/15 text-cyan-100":"border-white/10 text-slate-400")}>{l}</button>)}</div>
