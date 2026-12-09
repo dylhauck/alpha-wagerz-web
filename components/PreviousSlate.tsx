@@ -2,6 +2,10 @@
 import {Fragment as ReactFragment,useEffect,useState} from "react";
 import {AppShell} from "@/components/AppShell";
 import Image from "next/image";
+import {usePathname} from "next/navigation";
+import Link from "next/link";
+import {HitterTable} from "@/components/HitterTable";
+import {PitcherTable} from "@/components/pitchers/PitcherTable";
 import PreviousEmptySlate from "@/components/PreviousEmptySlate";
 import {PickCard} from "@/components/AlphaPicks";
 import type {Sport,Ticket,MainTab} from "@/lib/alphaPickEngine";
@@ -15,10 +19,14 @@ const names:Record<string,string>={nba:"NBA",nfl:"NFL",nhl:"NHL",mlb:"MLB",wnba:
 const tone=(s?:string)=>s==="win"?"border-emerald-400/40 bg-emerald-950/60 text-emerald-100":s==="loss"?"border-red-500/40 bg-red-950/70 text-red-100":"border-white/10 bg-slate-900/60 text-slate-300";
 const status=(s?:string)=>s==="win"?"✓ Correct":s==="loss"?"✕ Incorrect":s==="push"?"– Push":s==="void"?"– Void":"Ungraded";
 export default function PreviousSlate({sport}:{sport:string}){
-  const [data,setData]=useState<Archive|null>(null),[loading,setLoading]=useState(true),[failed,setFailed]=useState(false),[filter,setFilter]=useState("All"),[view,setView]=useState("Projections"),[mode,setMode]=useState<MainTab>("parlay"),[market,setMarket]=useState(""),[slot,setSlot]=useState("current");
+  const pathname=usePathname();
+  const section=pathname.split("/previous")[1]?.split("/").filter(Boolean)[0]??"";
+  const sectionTitles:Record<string,string>={"hitters":"Hitters","pitchers":"Pitchers","players":"Players","teams":"Teams","weather":"Weather Report","injuries":"Injury Report","injury-report":"Injury Report","fighters":"Fighters","rankings":"Rankings","how-to":"How To"};
+  const [data,setData]=useState<Archive|null>(null),[loading,setLoading]=useState(true),[failed,setFailed]=useState(false),[filter,setFilter]=useState("All"),[view,setView]=useState(section==="alpha-picks"?"Alpha Picks":"Projections"),[mode,setMode]=useState<MainTab>("parlay"),[market,setMarket]=useState(""),[slot,setSlot]=useState("current");
   useEffect(()=>{let active=true;setLoading(true);setData(null);setFailed(false);setFilter("All");
     fetch("/data/previous/"+sport+"/archive.json",{cache:"no-store"}).then(r=>{if(r.status===404)return null;if(!r.ok)throw Error("Archive unavailable");return r.json()}).then(d=>{if(d!==null&&(!d||typeof d.days!=="object"||d.days===null))throw Error("Invalid archive");if(active)setData(d)}).catch(()=>{if(active)setFailed(true)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false};
   },[sport]);
+  useEffect(()=>{setView(section==="alpha-picks"?"Alpha Picks":"Projections");setFilter("All");},[section]);
   const games=Object.values(data?.previous_date?data.days[data.previous_date]??{}:{});
   const slots=data?.previous_date?data.tickets?.[data.previous_date]??{}:{};
   const activeSlot=slots[slot]??slots.current??slots.next;
@@ -41,6 +49,26 @@ export default function PreviousSlate({sport}:{sport:string}){
     </div>}
     <PreviousEmptySlate sport={names[sport]} home={home} unavailable={failed}/>
   </Shell>;
+  if(!loading&&games.length&&sectionTitles[section]){
+    const archivedRows=(name:string,field:string)=>games.flatMap(g=>{
+      const feed=g.feeds[name] as {games?:Record<string,any>[]} | undefined;
+      return (feed?.games??[]).flatMap(row=>{
+        if(field==="hitters"){
+          return ["away","home"].flatMap(side=>{
+            const nested=row.hitters?.[side]??row[side+"_hitters"];
+            return Array.isArray(nested)?nested.map((p:Record<string,any>)=>({...p,Player:p.Player??p.name??p.player_name,Team:p.Team??p.team??row[side+"_team"],Opponent:p.Opponent??row[side==="away"?"home_team":"away_team"],Game:p.Game??row.game??g.away+" @ "+g.home,"Game ID":p["Game ID"]??g.id})):[];});
+        }
+        return Array.isArray(row[field])?row[field].map((p:Record<string,any>)=>({...p,Pitcher:p.Pitcher??p.name??p.player_name,Game:p.Game??row.game??g.away+" @ "+g.home,"Game ID":p["Game ID"]??g.id})): [];
+      });
+    });
+    const hitters=section==="hitters"&&sport==="mlb"?archivedRows("all_games.json","hitters").filter(p=>p.Player):[];
+    const pitchers=section==="pitchers"&&sport==="mlb"?archivedRows("all_games.json","pitchers").filter(p=>p.Pitcher):[];
+    return <Shell><div className="mx-auto w-full max-w-[1500px] space-y-5 py-8">
+      <header className="text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{names[sport]} {sectionTitles[section]}</h1><p className="mt-3 text-sm font-bold text-slate-400">{dateText} · Previous Slate</p></header>
+      {hitters.length?<HitterTable hitters={hitters}/>:pitchers.length?<PitcherTable pitchers={pitchers}/>:<section className="glass rounded-3xl p-8 text-center text-slate-400">No archived {sectionTitles[section].toLowerCase()} data is available for this slate.</section>}
+      <Link href={(sport==="mlb"?"":"/"+sport.replace("ncaa-","ncaa/"))+"/previous"} className="block text-center text-sm font-bold text-cyan-200">Back to Previous Slate</Link>
+    </div></Shell>;
+  }
   return <Shell><div className="mx-auto max-w-7xl space-y-5 py-8">
     <header className="text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{names[sport]} Previous Slate</h1><p className="mt-3 text-sm font-bold text-slate-400">{data?.previous_date??"Archived results"}</p></header>
     {loading?<p className="glass rounded-3xl p-8 text-center">Loading previous slate…</p>:<>
