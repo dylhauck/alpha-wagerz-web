@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {Fragment as ReactFragment,useEffect,useState} from "react";
 import {AppShell} from "@/components/AppShell";
 import Image from "next/image";
 import PreviousEmptySlate from "@/components/PreviousEmptySlate";
@@ -31,14 +31,17 @@ export default function PreviousSlate({sport}:{sport:string}){
   const wins=all.filter(p=>p.status==="win").length,losses=all.filter(p=>p.status==="loss").length;
   const home=sport==="mlb"?"/":"/"+sport.replace("ncaa-","ncaa/");
   const dateText=new Date(data?.previous_date?data.previous_date+"T12:00:00Z":Date.now()).toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
-  if(!loading&&!games.length)return <AppShell>
-    <div className="mb-3 flex flex-col items-center pt-8">
+  // These sports already receive AppShell and the branded header from their route layout.
+  const inheritedLayout=["nba","nfl","nhl","wnba","ufc"].includes(sport);
+  const Shell=inheritedLayout?ReactFragment:AppShell;
+  if(!loading&&!games.length)return <Shell>
+    {!inheritedLayout&&<div className="mb-3 flex flex-col items-center pt-8">
       <div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div>
       <div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{dateText}</div>
-    </div>
+    </div>}
     <PreviousEmptySlate sport={names[sport]} home={home} unavailable={failed}/>
-  </AppShell>;
-  return <AppShell><div className="mx-auto max-w-7xl space-y-5 py-8">
+  </Shell>;
+  return <Shell><div className="mx-auto max-w-7xl space-y-5 py-8">
     <header className="text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{names[sport]} Previous Slate</h1><p className="mt-3 text-sm font-bold text-slate-400">{data?.previous_date??"Archived results"}</p></header>
     {loading?<p className="glass rounded-3xl p-8 text-center">Loading previous slate…</p>:<>
     <div className="flex flex-wrap justify-center gap-2">{["Projections","Alpha Picks","First Basket"].filter(v=>v!=="First Basket"||["nba","wnba","ncaa-basketball"].includes(sport)).map(v=><button key={v} className={tab(view===v)} onClick={()=>{setView(v);setFilter(v==="First Basket"?"First Basket":"All")}}>{v}</button>)}</div>
@@ -59,5 +62,5 @@ export default function PreviousSlate({sport}:{sport:string}){
     <p className="text-center text-xs text-slate-500">Archived pregame model selections only. Unsupported settlement markets remain ungraded; hit rate excludes ungraded selections and pushes.</p>
     </>}
     </>}
-  </div></AppShell>;
+  </div></Shell>;
 }
