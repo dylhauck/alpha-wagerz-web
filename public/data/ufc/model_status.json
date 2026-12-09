@@ -617,8 +617,8 @@
     "matched_fights": 40,
     "explicit_market_retry_count": 0,
     "partial_market_recovery": {
-      "requested": 10,
-      "batches": 1,
+      "requested": 11,
+      "batches": 2,
       "improved": 0,
       "errors": {},
       "events": {
@@ -750,6 +750,23 @@
             "distance",
             "method",
             "moneyline",
+            "total"
+          ],
+          "accepted": false
+        },
+        "77618586": {
+          "before": [
+            "distance",
+            "method",
+            "moneyline",
+            "spread",
+            "total"
+          ],
+          "returned": [
+            "distance",
+            "method",
+            "moneyline",
+            "spread",
             "total"
           ],
           "accepted": false
@@ -1137,10 +1154,8 @@
           },
           "bet365 NJ": {
             "market_labels": [
-              "Fight to Go the Distance",
               "ML",
               "Method of Victory",
-              "Round Betting",
               "Spread",
               "Totals"
             ],
@@ -1151,9 +1166,9 @@
               "total": 2,
               "ko": 2,
               "submission": 2,
-              "decision": 4,
-              "distance": 2,
-              "round": 9
+              "decision": 2,
+              "distance": 0,
+              "round": 0
             }
           }
         }
@@ -1367,7 +1382,7 @@
       }
     },
     "quoted_fights": 16,
-    "quotes": 355,
+    "quotes": 342,
     "observed_markets": [
       "Fight to Go the Distance",
       "ML",
@@ -1654,18 +1669,18 @@
       "total": 74,
       "ko": 22,
       "submission": 22,
-      "decision": 40,
-      "distance": 44,
-      "round": 87
+      "decision": 38,
+      "distance": 42,
+      "round": 78
     },
     "espn_fallback": {
-      "requested": 23,
-      "explicitly_oriented": 23,
+      "requested": 24,
+      "explicitly_oriented": 24,
       "quoted_fights": 1,
       "market_counts": {
         "total": 2
       },
-      "prop_collections_requested": 10,
+      "prop_collections_requested": 11,
       "prop_types": [
         "Fight To Go The Distance"
       ],
@@ -1683,7 +1698,7 @@
       }
     },
     "combined_quoted_fights": 17,
-    "combined_quotes": 357,
+    "combined_quotes": 344,
     "combined_status": "ok"
   },
   "slates": [
