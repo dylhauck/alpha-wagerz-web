@@ -295,7 +295,7 @@ export function AppShell({
     ) ?? sports[0];
 
   const navItems =
-    activeInternationalSport ? (activeInternationalSport.label === "International Boxing" ? ufcNavItems : activeInternationalSport.label === "Formula 1" ? ncaaNavItems.map(item=>({...item,label:item.path==="/players"?"Drivers":item.label})) : ncaaNavItems) :
+    activeInternationalSport ? (activeInternationalSport.label === "International Boxing" ? ufcNavItems : ncaaNavItems) :
     activeNcaaSport ? (activeNcaaSport.label === "NCAA Baseball" ? mlbNavItems.map(item=>({...item,label:item.path==="/teams"?"Teams":item.label})) : ncaaNavItems.flatMap(item => activeNcaaSport.label === "NCAA Football" && item.path === "/projections" ? [{label:"Weather Report",path:"/weather",icon:CloudSun},item] : [item])) :
     activeSport === "MLB"
       ? mlbNavItems
