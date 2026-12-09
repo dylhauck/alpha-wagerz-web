@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AppShell } from "@/components/AppShell";
 import { internationalSports } from "@/lib/internationalSports";
 import { useState } from "react";
+import InternationalBaseball from "@/components/InternationalBaseball";
 
 export default function InternationalSection(){
   const pathname=usePathname();
@@ -13,6 +14,7 @@ export default function InternationalSection(){
   const parts=pathname.slice(sport.path.length).split("/").filter(Boolean);
   const slate=parts[0]==="previous"?"Previous Slate":parts[0]==="next"?"Future Slate":"Next Slate";
   const section=parts.filter(p=>p!=="previous"&&p!=="next")[0]??"slate";
+  if(sport.path==="/international/baseball")return <InternationalBaseball section={section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
   const labels:Record<string,string>={"slate":"Slate Summary","alpha-picks":"Alpha Picks","projections":"Projections","players":"Players","teams":"Teams","injuries":"Injury Report","fighters":"Fighters","rankings":"Rankings","how-to":"How To"};
   return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400">{slate}</div></div>
   <header className="py-5 text-center"><h1 className="neon-text text-3xl font-black sm:text-5xl">{sport.label} {labels[section]??"Slate Summary"}</h1></header>
