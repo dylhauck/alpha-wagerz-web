@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import GamblyButton from "@/components/GamblyButton";
 
-import { type Sport,type MarketType,type PickTab,type MainTab,type Leg,type Ticket,type InjuryRow,isCollege,displaySport,isFootball,isBasketball,num,normalizeProbability,fmtOdds,percent,probabilityFromOdds,list,key,gameDate,ticket,injuryKey,injuryStatus,isUnavailable,isUncertain,touchdownLegs,buildCandidates,makeParlays,makeStraights,makeBasketLegs } from "@/lib/alphaPickEngine";
+import { type Sport,type MarketType,type PickTab,type MainTab,type Leg,type Ticket,type InjuryRow,isCollege,displaySport,isFootball,isBasketball,num,normalizeProbability,fmtOdds,percent,probabilityFromOdds,list,key,gameDate,ticket,injuryKey,injuryStatus,isUnavailable,isUncertain,touchdownLegs,buildCandidates,makeParlays,makeStraights,makeBasketLegs,selectTickets } from "@/lib/alphaPickEngine";
 
 export function PickCard({ ticket: t, index, category, sport, showGambly = true, graded = false }: { ticket: Ticket & {status?:string;legs:(Leg & {status?:string})[]}; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport; showGambly?: boolean; graded?: boolean }) {
   // Multiplying leg probabilities and decimal odds is not a valid joint
@@ -45,7 +45,7 @@ export function PickCard({ ticket: t, index, category, sport, showGambly = true,
       </div>
       <span className={"rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider " + accent}>{graded?mark(t.status):category === "lotto" ? "High Risk" : category === "straight" ? "Straight" : "Parlay"}</span>
     </div>
-    {!graded&&showGambly&&!isCollege(sport)&&!tdTicket&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
+    {!graded&&showGambly&&!isCollege(sport)&&!tdTicket&&!t.legs.some(l=>l.pick.endsWith(" · First Basket"))&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
   </article>;
 }
 
@@ -141,7 +141,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     setComputedTickets({ signature: "", tickets: [] });
     if (mainTab === "straight" || categoryTab === "first_basket") return;
     const handle = window.setTimeout(() => {
-      const tickets = makeParlays(
+      const tickets = sport==="nfl"&&categoryTab==="anytime_td" ? selectTickets(sport,legs,[],slateGameCount,mainTab,categoryTab) : makeParlays(
         eligibleLegs, mainTab === "lotto" ? 10000 : smallSlateTeamParlay ? -100000 : 500,
         categoryTab === "combos", smallSlateTeamParlay ? Math.min(3, slateGameCount) : 3, 20,
         sport === "ufc" || (!smallSlateTeamParlay && !expandedParlayCategory && !nbaTeamLotto && sport !== "nhl"),
@@ -152,7 +152,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       setComputedTickets({ signature: searchSignature, tickets });
     }, 0);
     return () => window.clearTimeout(handle);
-  }, [eligibleLegs, mainTab, categoryTab, sport, searchSignature, smallSlateTeamParlay, slateGameCount, expandedParlayCategory, nbaTeamLotto]);
+  }, [legs, eligibleLegs, mainTab, categoryTab, sport, searchSignature, smallSlateTeamParlay, slateGameCount, expandedParlayCategory, nbaTeamLotto]);
   const parlays = mainTab === "parlay" && computedTickets.signature === searchSignature
     ? computedTickets.tickets : [];
   const lottos = mainTab === "lotto" && computedTickets.signature === searchSignature
@@ -161,10 +161,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
   // modeled probabilities but NO sportsbook first-basket odds.
   // Show projections only, never invent parlay prices or claim eligibility.
   const basketLegs = useMemo(() => makeBasketLegs(basketGames,basketPrices),[basketGames,basketPrices]);
-  const basketTickets = useMemo(() => categoryTab !== "first_basket" ? [] : mainTab === "straight"
-    ? basketLegs.filter(leg => leg.odds >= -150).slice(0, 6).map(leg => ticket([leg]))
-    : makeParlays(basketLegs, mainTab === "lotto" ? 10000 : 500, false, 2, 4),
-    [basketLegs, mainTab, categoryTab]);
+  const basketTickets = useMemo(() => categoryTab !== "first_basket" ? [] : selectTickets(sport,[],basketLegs,slateGameCount,mainTab,categoryTab),[sport,basketLegs,mainTab,categoryTab,slateGameCount]);
   const section = mainTab === "parlay"
     ? { title: "Most Confident Parlays", subtitle: (expandedParlayCategory && sport !== "ufc" ? "Nine" : "Six") + " highest-confidence qualifying tickets per market", tickets: parlays, category: "parlay" as const, threshold: smallSlateTeamParlay ? "No minimum odds · " + Math.min(3, slateGameCount) + "–20 legs" : "+500 minimum · 3–20 legs" }
     : mainTab === "straight"
@@ -176,7 +173,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     { id: "total", label: sport === "ufc" ? "Total Rounds" : "Over / Unders" },
     ...(sport === "ufc" ? ([{id:"ko",label:"KO/TKO"},{id:"submission",label:"Submission"},{id:"decision",label:"Decision"},{id:"distance",label:"Fight Distance"},{id:"round",label:"Round Betting"}] as {id:PickTab;label:string}[]) : [{id:"player_prop" as const,label:"Player Props"}]),
     { id: "combos", label: "Combos" },
-    ...(sport === "wnba" ? [{id:"first_basket" as const,label:"First Basket"}] : []),
+    ...(isBasketball(sport) ? [{id:"first_basket" as const,label:"First Basket"}] : []),
 
     ...(sport === "mlb" || sport === "ncaa/baseball" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
     ...(sport === "nfl" || sport === "ncaa/football" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }] : []),
@@ -211,7 +208,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
         </div>
         {categoryTab === "first_basket" && isBasketball(sport) ? (basketTickets.length
           ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{basketTickets.map((t, i) => <PickCard key={"basket" + mainTab + i} ticket={t} index={i} category={section.category} sport={sport} />)}</div>
-          : <p className="rounded-2xl border border-white/10 p-6 text-center text-sm text-slate-400">No first-basket selections meet this category’s price and model criteria on the current slate.</p>) : ["anytime_goal", "first_goal", "home_run"].includes(categoryTab) ? <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center text-sm text-slate-400">This scorer market requires matching player-level model probabilities and verified sportsbook odds. No eligible priced selections are currently available. The category will remain empty rather than display invented odds.</p> : section.tickets.length ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{section.tickets.map((t, i) => <PickCard key={mainTab + categoryTab + i} ticket={t} index={i} category={section.category} sport={sport} />)}</div> :
+          : <p className="rounded-2xl border border-white/10 p-6 text-center text-sm text-slate-400">No first-basket selections meet the verified odds and ticket requirements for this slate.</p>) : ["anytime_goal", "first_goal", "home_run"].includes(categoryTab) ? <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center text-sm text-slate-400">This scorer market requires matching player-level model probabilities and verified sportsbook odds. No eligible priced selections are currently available. The category will remain empty rather than display invented odds.</p> : section.tickets.length ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">{section.tickets.map((t, i) => <PickCard key={mainTab + categoryTab + i} ticket={t} index={i} category={section.category} sport={sport} />)}</div> :
           <p className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-sm text-slate-400">{categoryTab==="anytime_td"&&mainTab!=="straight"?"Anytime TD tickets require at least three distinct games with qualifying priced scorers. ":""}No qualifying {pickTabs.find(tab => tab.id === categoryTab)?.label.toLowerCase()} {mainTab === "parlay" ? "parlay" : mainTab === "straight" ? "straight" : "lotto"} picks are available from verified sportsbook prices and model probabilities for this slate. No picks were fabricated.</p>}
       </section>
     </>}
