@@ -20,7 +20,8 @@ export function buildTickets(picks:Pick[],category:string,mode:string):Ticket[]{
   for(const p of picks){
     if(!cats.includes(p.category)||p.category==="Combos"||(category!=="Combos"&&p.category!==category)||
        !Number.isFinite(p.probability)||p.probability<=0||p.probability>1||!Number.isFinite(p.odds)||
-       Math.abs(p.odds)<100||p.probability<=moneyProb(p.odds))continue;
+       Math.abs(p.odds)<100||!Number.isInteger(p.odds)||Math.abs(p.odds)>100000||
+       (p.category!=="Anytime Goal Scorer"&&p.probability<=moneyProb(p.odds)))continue;
     const key=JSON.stringify([p.game_id,p.category,p.label]);
     const prior=unique.get(key);
     if(!prior||p.odds>prior.odds)unique.set(key,p);
