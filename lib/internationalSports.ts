@@ -4,5 +4,4 @@ export const internationalSports = [
   { label: "International Hockey", emoji: "🏒", path: "/international/hockey", leagues: ["KHL","SHL","Liiga","Czech Extraliga","IIHF"] },
   { label: "International Baseball", emoji: "⚾", path: "/international/baseball", leagues: ["NPB","KBO","World Baseball Classic"] },
   { label: "International Boxing", emoji: "🥊", path: "/international/boxing", leagues: ["Professional Boxing"] },
-  { label: "Formula 1", emoji: "🏎️", path: "/international/formula-1", leagues: ["Formula 1"] },
 ] as const;
