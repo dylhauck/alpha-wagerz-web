@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:52:58.529253+00:00",
+  "generated_at": "2026-12-09T18:05:22.402893+00:00",
   "model": "nfl_rankings",
   "model_version": "1.0",
   "philosophy": {
@@ -26,13 +26,13 @@
     }
   },
   "counts": {
-    "game_bets": 15,
+    "game_bets": 16,
     "player_props": 0,
-    "all_candidates": 15,
+    "all_candidates": 16,
     "best_bets": 3,
     "strong_plays": 2,
     "leans": 5,
-    "passes": 5
+    "passes": 6
   },
   "best_bets": [
     {
@@ -486,6 +486,38 @@
         "selection": "OVER 40.5",
         "edge": 2.6,
         "confidence_score": 39.5,
+        "confidence_label": "PASS"
+      }
+    },
+    {
+      "ranking_type": "game_bet",
+      "tier": "PASS",
+      "ranking_score": 34.72,
+      "confidence": 33.6,
+      "upstream_label": "PASS",
+      "edge_strength": 1.12,
+      "edge": 0.028,
+      "market_type": "moneyline",
+      "game_id": "2026_14_IND_PHI",
+      "matchup": "IND @ PHI",
+      "away_team": "IND",
+      "home_team": "PHI",
+      "team": "",
+      "pick": "PHI",
+      "line": "",
+      "odds": "",
+      "sportsbook": "",
+      "projection": "",
+      "projection_confidence": "",
+      "source": "nfl_game_edges",
+      "raw": {
+        "game_id": "2026_14_IND_PHI",
+        "away_team": "IND",
+        "home_team": "PHI",
+        "market": "moneyline",
+        "selection": "PHI",
+        "edge": 0.028,
+        "confidence_score": 33.6,
         "confidence_label": "PASS"
       }
     },
@@ -1290,6 +1322,38 @@
         "selection": "OVER 40.5",
         "edge": 2.6,
         "confidence_score": 39.5,
+        "confidence_label": "PASS"
+      }
+    },
+    {
+      "ranking_type": "game_bet",
+      "tier": "PASS",
+      "ranking_score": 34.72,
+      "confidence": 33.6,
+      "upstream_label": "PASS",
+      "edge_strength": 1.12,
+      "edge": 0.028,
+      "market_type": "moneyline",
+      "game_id": "2026_14_IND_PHI",
+      "matchup": "IND @ PHI",
+      "away_team": "IND",
+      "home_team": "PHI",
+      "team": "",
+      "pick": "PHI",
+      "line": "",
+      "odds": "",
+      "sportsbook": "",
+      "projection": "",
+      "projection_confidence": "",
+      "source": "nfl_game_edges",
+      "raw": {
+        "game_id": "2026_14_IND_PHI",
+        "away_team": "IND",
+        "home_team": "PHI",
+        "market": "moneyline",
+        "selection": "PHI",
+        "edge": 0.028,
+        "confidence_score": 33.6,
         "confidence_label": "PASS"
       }
     },
