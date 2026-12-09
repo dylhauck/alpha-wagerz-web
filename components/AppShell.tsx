@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { internationalSports } from "@/lib/internationalSports";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
@@ -32,7 +33,8 @@ type Sport =
   | "UFC"
   | "NCAA Basketball"
   | "NCAA Baseball"
-  | "NCAA Football";
+  | "NCAA Football"
+  | (typeof internationalSports)[number]["label"];
 
 type NavItem = {
   label: string;
@@ -258,6 +260,7 @@ export function AppShell({
   const [sportsOpen, setSportsOpen] =
     useState(false);
   const [ncaaOpen, setNcaaOpen] = useState(false);
+  const [internationalOpen, setInternationalOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] =
     useState(false);
 
@@ -265,10 +268,12 @@ export function AppShell({
     setMobileNavOpen(false);
     setSportsOpen(false);
     setNcaaOpen(false);
+    setInternationalOpen(false);
   }, [pathname]);
 
   const activeNcaaSport = ncaaSports.find(sport => pathname === sport.path || pathname.startsWith(`${sport.path}/`));
-  const activeSport: Sport = activeNcaaSport ? activeNcaaSport.label :
+  const activeInternationalSport = internationalSports.find(sport => pathname === sport.path || pathname.startsWith(`${sport.path}/`));
+  const activeSport: Sport = activeInternationalSport ? activeInternationalSport.label : activeNcaaSport ? activeNcaaSport.label :
     pathname.startsWith("/nfl")
       ? "NFL"
       : pathname.startsWith("/nba")
@@ -284,12 +289,13 @@ export function AppShell({
           : "MLB";
 
   const selectedSport =
-    [...sports, ...ncaaSports].find(
+    [...sports, ...ncaaSports, ...internationalSports].find(
       (sport) =>
         sport.label === activeSport,
     ) ?? sports[0];
 
   const navItems =
+    activeInternationalSport ? (activeInternationalSport.label === "International Boxing" ? ufcNavItems : activeInternationalSport.label === "Formula 1" ? ncaaNavItems.map(item=>({...item,label:item.path==="/players"?"Drivers":item.label})) : ncaaNavItems) :
     activeNcaaSport ? (activeNcaaSport.label === "NCAA Baseball" ? mlbNavItems.map(item=>({...item,label:item.path==="/teams"?"Teams":item.label})) : ncaaNavItems.flatMap(item => activeNcaaSport.label === "NCAA Football" && item.path === "/projections" ? [{label:"Weather Report",path:"/weather",icon:CloudSun},item] : [item])) :
     activeSport === "MLB"
       ? mlbNavItems
@@ -310,6 +316,7 @@ export function AppShell({
   ) {
     setSportsOpen(false);
     setNcaaOpen(false);
+    setInternationalOpen(false);
     setMobileNavOpen(false);
     router.push(sportSlatePath(sport.path));
   }
@@ -352,7 +359,9 @@ export function AppShell({
 
   const isCollegeActive=Boolean(activeNcaaSport);
   const isCollegeNext=isCollegeActive && pathname.startsWith(selectedSport.path+"/next");
+  const isInternationalNext=Boolean(activeInternationalSport && (pathname===selectedSport.path+"/next" || pathname.startsWith(selectedSport.path+"/next/")));
   const isNextSection =
+    isInternationalNext ||
     (activeSport === "MLS" && (pathname === "/mls/next" || pathname.startsWith("/mls/next/"))) ||
     isCollegeNext ||
     isMLBTomorrowSection ||
@@ -367,6 +376,7 @@ export function AppShell({
    * we're currently viewing.
    */
   const slateBasePath =
+    activeInternationalSport ? selectedSport.path+(isInternationalNext?"/next":"") :
     activeSport === "MLS" ? (isNextSection ? "/mls/next" : "/mls") :
     isCollegeActive ? selectedSport.path+(isCollegeNext?"/next":"") :
     activeSport === "MLB"
@@ -405,6 +415,7 @@ export function AppShell({
         : selectedSport.path;
 
   const nextSlateBase =
+    activeInternationalSport ? selectedSport.path+"/next" :
     activeSport === "MLS" ? "/mls/next" :
     isCollegeActive ? selectedSport.path+"/next" :
     activeSport === "MLB"
@@ -473,6 +484,7 @@ export function AppShell({
             type="button"
             onClick={() => {
               setNcaaOpen(false);
+              setInternationalOpen(false);
               setSportsOpen(open => !open);
             }}
             className="relative flex w-full items-center justify-between overflow-hidden rounded-xl border border-cyan-300/35 bg-cyan-300/10 px-3 py-3 text-sm font-bold text-white shadow-[0_0_18px_rgba(35,216,255,0.12)] transition hover:bg-cyan-300/15"
@@ -545,7 +557,7 @@ export function AppShell({
               })}
               <div
                 className="relative"
-                onMouseEnter={() => { if (!mobile) setNcaaOpen(true); }}
+                onMouseEnter={() => { if (!mobile) {setInternationalOpen(false);setNcaaOpen(true);} }}
                 onMouseLeave={() => { if (!mobile) setNcaaOpen(false); }}
                 onBlur={event => {
                   if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setNcaaOpen(false);
@@ -562,8 +574,8 @@ export function AppShell({
                   type="button"
                   aria-expanded={ncaaOpen}
                   aria-controls={mobile ? "alpha-mobile-ncaa" : "alpha-desktop-ncaa"}
-                  onClick={() => setNcaaOpen(open => mobile ? !open : true)}
-                  className={`flex w-full items-center gap-3 rounded-b-2xl px-3 py-3 text-left text-sm font-bold transition ${activeNcaaSport || ncaaOpen ? "bg-cyan-300/15 text-white" : "bg-[#08101f] text-slate-400 hover:bg-[#111c31] hover:text-white"}`}
+                  onClick={() => {setInternationalOpen(false);setNcaaOpen(open => mobile ? !open : true);}}
+                  className={`flex w-full items-center gap-3 px-3 py-3 text-left text-sm font-bold transition ${activeNcaaSport || ncaaOpen ? "bg-cyan-300/15 text-white" : "bg-[#08101f] text-slate-400 hover:bg-[#111c31] hover:text-white"}`}
                 >
                   <span className="text-base" aria-hidden="true">🎓</span>
                   <span>NCAA</span>
@@ -586,6 +598,58 @@ export function AppShell({
                             setMobileNavOpen(false);
                           }}
                           className={`flex items-center gap-3 px-3 py-3 text-sm font-bold transition ${activeNcaaSport?.path === sport.path ? "bg-cyan-300/15 text-white" : "text-slate-400 hover:bg-[#111c31] hover:text-white"}`}
+                        >
+                          <span aria-hidden="true">{sport.emoji}</span>
+                          {sport.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div
+                className="relative"
+                onMouseEnter={() => { if (!mobile) {setNcaaOpen(false);setInternationalOpen(true);} }}
+                onMouseLeave={() => { if (!mobile) setInternationalOpen(false); }}
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setInternationalOpen(false);
+                }}
+                onKeyDown={event => {
+                  if (event.key === "Escape" && internationalOpen) {
+                    event.stopPropagation();
+                    setInternationalOpen(false);
+                    event.currentTarget.querySelector("button")?.focus();
+                  }
+                }}
+              >
+                <button
+                  type="button"
+                  aria-expanded={internationalOpen}
+                  aria-controls={mobile ? "alpha-mobile-international" : "alpha-desktop-international"}
+                  onClick={() => {setNcaaOpen(false);setInternationalOpen(open => mobile ? !open : true);}}
+                  className={`flex w-full items-center gap-3 rounded-b-2xl px-3 py-3 text-left text-sm font-bold transition ${activeInternationalSport || internationalOpen ? "bg-cyan-300/15 text-white" : "bg-[#08101f] text-slate-400 hover:bg-[#111c31] hover:text-white"}`}
+                >
+                  <span className="text-base" aria-hidden="true">🌐</span>
+                  <span>International</span>
+                  {mobile ? <ChevronDown size={17} className={`ml-auto transition-transform ${internationalOpen ? "rotate-180" : ""}`}/> : <ChevronRight size={17} className="ml-auto"/>}
+                </button>
+                {internationalOpen && (
+                  <div
+                    id={mobile ? "alpha-mobile-international" : "alpha-desktop-international"}
+                    className={mobile ? "mx-2 mb-2 border-l border-cyan-300/25 pl-2" : "absolute bottom-0 left-full z-[60] w-64 pl-1"}
+                  >
+                    <div className="overflow-hidden rounded-xl border border-cyan-300/20 bg-[#08101f] shadow-2xl">
+                      {internationalSports.map(sport => (
+                        <Link
+                          key={sport.path}
+                          href={sportSlatePath(sport.path)}
+                          aria-current={activeInternationalSport?.path === sport.path ? "page" : undefined}
+                          onClick={() => {
+                            setInternationalOpen(false);
+                            setSportsOpen(false);
+                            setMobileNavOpen(false);
+                          }}
+                          className={`flex items-center gap-3 px-3 py-3 text-sm font-bold transition ${activeInternationalSport?.path === sport.path ? "bg-cyan-300/15 text-white" : "text-slate-400 hover:bg-[#111c31] hover:text-white"}`}
                         >
                           <span aria-hidden="true">{sport.emoji}</span>
                           {sport.label}
@@ -687,7 +751,7 @@ export function AppShell({
             {currentSlateLabel}
           </Link>
 
-          {(isCollegeActive || activeSport === "MLB" ||
+          {(activeInternationalSport || isCollegeActive || activeSport === "MLB" ||
             activeSport === "NBA" ||
             activeSport === "WNBA" ||
             activeSport === "NFL" ||
