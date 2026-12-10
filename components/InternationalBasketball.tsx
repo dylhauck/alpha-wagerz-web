@@ -3,6 +3,7 @@ import {useEffect,useMemo,useState} from "react";
 import Image from "next/image";
 import {AppShell} from "@/components/AppShell";
 import SportHowToPage from "@/components/how-to/SportHowToPage";
+import {excludedCompetition,competitionName,basketballGender} from "@/lib/internationalCompetitions";
 type Row=Record<string,any>;
 const labels:Record<string,string>={slate:"Slate Summary",teams:"Teams",projections:"Projections","alpha-picks":"Alpha Picks","how-to":"How To"};
 const periods=["Full Game","Q1","Q2","Q3","Q4","1H","2H"];
@@ -49,9 +50,36 @@ function Games({games,view,teams,year}:{games:Row[];view:string;teams:Row[];year
 export default function InternationalBasketball({section,slate}:{section:string;slate:"current"|"next"|"previous"}){
  const [data,setData]=useState<Row|null>(null),[failed,setFailed]=useState(false),[league,setLeague]=useState("All"),[gender,setGender]=useState("All");
  useEffect(()=>{let active=true;fetch("/data/international/basketball/feed.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()}).then(v=>{if(active)setData(v)}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[]);
- const options=Object.entries(data?.leagues??{}).filter(([,v])=>gender==="All"||(v as Row).gender===gender);
- const games:Row[]=(data?.[slate]??[]).filter((g:Row)=>(gender==="All"||g.gender===gender)&&(league==="All"||g.league_slug===league)).sort((a:Row,b:Row)=>a.game_datetime_utc.localeCompare(b.game_datetime_utc));
- const filteredData=data?{...data,teams:(data.teams??[]).filter((t:Row)=>(gender==="All"||t.gender===gender)&&(league==="All"||t.league_slug===league))}:null;
+ const registry=new Map<string,{name:string;gender:string}>();
+ const bySlug=new Map<string,string>();
+ for(const [slug,raw] of Object.entries(data?.leagues??{})){
+  const v=raw as Row;if(!v?.name||excludedCompetition(slug)||excludedCompetition(v.name))continue;
+  const name=competitionName(v.name),sex=basketballGender(v.name,slug,v.gender),key=sex+":"+name;
+  registry.set(key,{name,gender:sex});bySlug.set(slug,key);
+ }
+ const options=Array.from(registry.entries()).filter(([,v])=>gender==="All"||v.gender===gender).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+ const keyFor=(g:Row)=>bySlug.get(g.league_slug)??basketballGender(g.league,g.league_slug,g.gender)+":"+competitionName(g.league);
+ const valid=(g:Row)=>!excludedCompetition(g.league)&&(!g.league_slug||!excludedCompetition(g.league_slug))&&registry.has(keyFor(g));
+ const match=(g:Row)=>valid(g)&&(gender==="All"||registry.get(keyFor(g))?.gender===gender)&&(league==="All"||keyFor(g)===league);
+ const clean=(g:Row)=>({...g,league:registry.get(keyFor(g))?.name??competitionName(g.league),gender:registry.get(keyFor(g))?.gender??basketballGender(g.league,g.league_slug,g.gender)});
+ const games:Row[]=(data?.[slate]??[]).filter(match).map(clean).sort((a:Row,b:Row)=>a.game_datetime_utc.localeCompare(b.game_datetime_utc));
+ const filteredData=data?{...data,teams:(data.teams??[]).filter(match).map(clean)}:null;
+ const sourceGroups=data?.picks?.[slate]??{};
+ const pickKey=league==="All"?gender:league;
+ const allowedIds=new Set(games.map(g=>String(g.game_id)));
+ // Use the canonical archive, or existing phase archives until the next update.
+ // Never reconstruct, combine legs, or change archived odds in the browser.
+ const fallbackKeys=league==="All"?(gender==="All"?[]:Object.keys(sourceGroups).filter(k=>bySlug.has(k)&&registry.get(bySlug.get(k)!)?.gender===gender)):Array.from(bySlug.entries()).filter(([,k])=>k===league).map(([slug])=>slug);
+ const groups:Record<string,Row[]>={};
+ const keys=Object.hasOwn(sourceGroups,pickKey)?[pickKey]:fallbackKeys;
+ for(const k of keys)for(const [category,tickets] of Object.entries(sourceGroups[k]??{})){
+  const bucket=groups[category]??(groups[category]=[]);
+  for(const ticket of tickets as Row[]){
+   if(!Array.isArray(ticket.legs)||!ticket.legs.every((l:Row)=>allowedIds.has(String(l.game_id))))continue;
+   const signature=(t:Row)=>JSON.stringify(t.legs.map((l:Row)=>l.id).sort());
+   if(bucket.length<6&&!bucket.some(t=>signature(t)===signature(ticket)))bucket.push(ticket);
+  }
+ }
  const currentDate=new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
- return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400" suppressHydrationWarning>{currentDate}</div></div>{section==="how-to"?<SportHowToPage sport="International Basketball"/>:<section className="glass rounded-3xl p-5"><div className="flex w-full justify-center text-center"><h1 className="mx-auto max-w-full text-center text-3xl font-black neon-text sm:text-5xl">International Basketball {labels[section]??"Slate Summary"}</h1></div><div className="my-5 flex flex-wrap justify-center gap-2">{["All","Men","Women","Unknown"].map(l=><button key={l} className={button(l===gender)} onClick={()=>{setGender(l);setLeague("All")}}>{l==="All"?"All Genders":l}</button>)}</div><div className="my-5 flex flex-wrap justify-center gap-2"><button className={button(league==="All")} onClick={()=>setLeague("All")}>All</button>{options.map(([slug,v])=><button key={slug} className={button(slug===league)} onClick={()=>setLeague(slug)}>{(v as Row).name}</button>)}</div>{failed?<Empty title="Data Unavailable" message="The international basketball feed has not been published."/>:!data?<p className="p-8 text-center text-slate-400">Loading verified data…</p>:section==="teams"?<Teams data={filteredData??data} league="All"/>:section==="alpha-picks"?<Picks groups={data.picks?.[slate]?.[league==="All"?gender:league]??{}}/>:<Games games={games} view={section} teams={data.teams??[]} year={data.current_season}/>}</section>}</AppShell>
+ return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400" suppressHydrationWarning>{currentDate}</div></div>{section==="how-to"?<SportHowToPage sport="International Basketball"/>:<section className="glass rounded-3xl p-5"><div className="flex w-full justify-center text-center"><h1 className="mx-auto max-w-full text-center text-3xl font-black neon-text sm:text-5xl">International Basketball {labels[section]??"Slate Summary"}</h1></div><div className="my-5 flex flex-wrap justify-center gap-2">{["All","Men","Women"].map(l=><button key={l} className={button(l===gender)} onClick={()=>{setGender(l);setLeague("All")}}>{l==="All"?"All Genders":l}</button>)}</div><div className="my-5 flex flex-wrap justify-center gap-2"><button className={button(league==="All")} onClick={()=>setLeague("All")}>All</button>{options.map(([key,v])=><button key={key} className={button(key===league)} onClick={()=>setLeague(key)}>{v.name}{gender==="All"&&options.some(([other,m])=>other!==key&&m.name===v.name)?" · "+v.gender:""}</button>)}</div>{failed?<Empty title="Data Unavailable" message="The international basketball feed has not been published."/>:!data?<p className="p-8 text-center text-slate-400">Loading verified data…</p>:section==="teams"?<Teams data={filteredData??data} league="All"/>:section==="alpha-picks"?<Picks groups={groups}/>:<Games games={games} view={section} teams={data.teams??[]} year={data.current_season}/>}</section>}</AppShell>
 }
