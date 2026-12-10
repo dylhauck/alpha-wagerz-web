@@ -7,6 +7,9 @@ on:
       - 'app/api/sports-data/**'
       - 'tests/r2Transport.test.ts'
       - 'cloudflare-data/**'
+      - 'public/sports-data-client.js'
+      - 'tests/sportsDataClient.test.mjs'
+      - 'app/layout.tsx'
       - '.github/workflows/r2-transport-validation.yml'
   workflow_dispatch:
 permissions:
@@ -21,4 +24,4 @@ jobs:
         with:
           node-version: '22'
       - run: npm run test:r2
-      - run: node --test cloudflare-data/worker.test.mjs
+      - run: node --test cloudflare-data/worker.test.mjs tests/sportsDataClient.test.mjs

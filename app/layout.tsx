@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}<Analytics /></body>
+      <body><Script src="/sports-data-client.js" strategy="beforeInteractive" />{children}<Analytics /></body>
     </html>
   );
 }

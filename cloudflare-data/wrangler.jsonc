@@ -1,9 +1,9 @@
 {
-  // Deploy only the data Worker; production routes are configured separately.
+  // Public Worker URL; the R2 bucket remains private.
   "name": "alpha-wagerz-api",
   "main": "worker.mjs",
   "compatibility_date": "2026-12-09",
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "r2_buckets": [{"binding":"SPORT_DATA","bucket_name":"alpha-wagerz-data"}]
 }

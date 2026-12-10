@@ -1,4 +1,4 @@
-// Opt-in Cloudflare route: serve public, verified live JSON directly from private R2.
+// Public sports JSON endpoint; private R2 credentials never leave the Worker.
 // The existing Vercel origin remains the fallback. No public bucket or credentials.
 const SPORTS=new Set(["nba","nfl","nhl","mlb","ufc","wnba","mls","ncaa-basketball","ncaa-football","ncaa-baseball","international-baseball","international-soccer"]);
 const MLB=new Set(["all_games.json","weather.json","rankings.json","game_projections.json","market_lines.json"]);
@@ -17,12 +17,16 @@ export function sportForKey(key){
 const sha256=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
 export async function serve(request,env,ctx,cache,origin=fetch){
   const url=new URL(request.url);
+  const standalone=url.hostname==="alpha-wagerz-api.dylhauck2022.workers.dev";
+  const cors={"Access-Control-Allow-Origin":"*","Access-Control-Expose-Headers":"X-Alpha-Data-Source","Cache-Control":"no-store"};
+  const fallback=()=>standalone?new Response("Data unavailable",{status:503,headers:cors}):origin(request);
+  if(standalone&&request.method==="OPTIONS")return new Response(null,{status:204,headers:{...cors,"Access-Control-Allow-Methods":"GET, OPTIONS"}});
   // Don't intercept authenticated/conditional/range requests, fallback URLs, or non-JSON paths.
-  if(request.method!=="GET"||request.headers.has("authorization")||request.headers.has("range")||request.headers.has("if-none-match")||request.headers.has("if-modified-since")||!url.pathname.startsWith("/data/"))return origin(request);
-  if(url.search&&!(url.searchParams.size===1&&url.searchParams.has("verify")))return origin(request);
+  if(request.method!=="GET"||request.headers.has("authorization")||request.headers.has("range")||request.headers.has("if-none-match")||request.headers.has("if-modified-since")||!url.pathname.startsWith("/data/"))return fallback();
+  if(url.search&&!(url.searchParams.size===1&&url.searchParams.has("verify")))return fallback();
   const key=url.pathname.slice(6);
   const sport=sportForKey(key);
-  if(!sport||!env.SPORT_DATA)return origin(request);
+  if(!sport||!env.SPORT_DATA)return fallback();
   const bypass=url.searchParams.has("verify")||/no-cache|no-store/i.test(request.headers.get("cache-control")??"");
   const cacheKey=new Request(url.origin+url.pathname);
   try{
@@ -44,13 +48,15 @@ export async function serve(request,env,ctx,cache,origin=fetch){
     const response=new Response(bytes,{headers:{
       "Content-Type":"application/json; charset=utf-8",
       "Cache-Control":"public, max-age=0, s-maxage=60",
-      "X-Alpha-Data-Source":"r2-edge"
+      "X-Alpha-Data-Source":"r2-edge",
+      "Access-Control-Allow-Origin":"*",
+      "Access-Control-Expose-Headers":"X-Alpha-Data-Source"
     }});
     if(!bypass&&cache)ctx.waitUntil(cache.put(cacheKey,response.clone()).catch(()=>{}));
     return response;
   }catch{
     // Do not cache an error or replace live data. A route's fetch goes to its origin.
-    return origin(request);
+    return fallback();
   }
 }
 export default {fetch(request,env,ctx){return serve(request,env,ctx,caches.default);}};
