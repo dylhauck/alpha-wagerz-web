@@ -1,6 +1,6 @@
 // Public sports JSON endpoint; private R2 credentials never leave the Worker.
 // The existing Vercel origin remains the fallback. No public bucket or credentials.
-const SPORTS=new Set(["nba","nfl","nhl","mlb","ufc","wnba","mls","ncaa-basketball","ncaa-football","ncaa-baseball","international-baseball","international-soccer"]);
+const SPORTS=new Set(["nba","nfl","nhl","mlb","ufc","wnba","mls","ncaa-basketball","ncaa-football","ncaa-baseball","international-baseball","international-soccer","international-basketball"]);
 const MLB=new Set(["all_games.json","weather.json","rankings.json","game_projections.json","market_lines.json"]);
 const MAX_BYTES=12*1024*1024;
 export function sportForKey(key){
