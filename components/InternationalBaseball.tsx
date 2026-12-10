@@ -11,6 +11,17 @@ function isInternationalLeague(value:unknown):boolean {
  return !excludedCompetition(value)&&Boolean(n)&&!n.startsWith("usa")&&!n.startsWith("unitedstates")&&!["virtual","esports","simulated","ebaseball","mlb","milb","minorleague","ncaa","college","university","majorleaguebaseball","triplea","doublea","higha","singlea","complexleague","appalachianleague","northwoodsleague","arizonafallleague"].some(x=>n.includes(x));
 }
 const defaultLeagues=["NPB","KBO","World Baseball Classic"];
+function baseballCountry(value:unknown):string {
+ const name=competitionName(value);
+ const normalized=name.toLowerCase().replace(/[^a-z0-9]/g,"");
+ const known:Record<string,string>={npb:"Japan",kbo:"South Korea",worldbaseballclassic:"International",cpbl:"Taiwan",lmb:"Mexico",lmp:"Mexico",lvbp:"Venezuela",lmbp:"Venezuela",lidom:"Dominican Republic",abl:"Australia"};
+ if(known[normalized])return known[normalized];
+ const prefix=name.split(/\s+-\s+/)[0].trim();
+ const aliases:Record<string,string>={"republic of korea":"South Korea","korea republic":"South Korea","korea, republic of":"South Korea","korea":"South Korea","chinese taipei":"Taiwan","taiwan, china":"Taiwan","dominican rep.":"Dominican Republic","czech republic":"Czechia","turkey":"Türkiye","turkiye":"Türkiye","world":"International"};
+ if(name.includes(" - "))return aliases[prefix.toLowerCase()]??prefix;
+ if(/^(international|world)\b/i.test(name))return "International";
+ return name;
+}
 const button=(on:boolean)=>"rounded-xl border px-4 py-2 text-xs font-black uppercase tracking-wide transition "+(on?"border-cyan-300/60 bg-cyan-300/15 text-cyan-100":"border-white/10 bg-slate-950/60 text-slate-400 hover:border-white/30");
 const fmt=(v:any,d=1)=>typeof v==="number"&&Number.isFinite(v)?v.toFixed(d):"Unavailable";
 const odds=(v:any)=>typeof v==="number"?v>0?"+"+v.toLocaleString("en-US"):String(v):"Unavailable";
@@ -22,7 +33,7 @@ function Teams({data,league}:{data:Row;league:string}){
  const [last,setLast]=useState(false),[totals,setTotals]=useState(false),[search,setSearch]=useState(""),[page,setPage]=useState(0),[sort,setSort]=useState({key:"win_pct",desc:true});
  const year=last?data.last_season:data.current_season;
  const columns=[["team_name","Team"],["league","League"],["games","GP"],["wins","W"],["losses","L"],["ties","T"],["win_pct","Win %"],[totals?"runs":"rs_g",totals?"RS":"RS/G"],[totals?"allowed":"ra_g",totals?"RA":"RA/G"],["diff_g","Run Diff/G"]];
- const rows=useMemo(()=>((data.teams??[]) as Row[]).filter(t=>(league==="All"||competitionName(t.league)===league)&&t.seasons?.[year]?.games>0&&t.team_name.toLowerCase().includes(search.toLowerCase())).map(t=>({...t,...t.seasons[year]})).sort((a,b)=>{const x=a[sort.key],y=b[sort.key];const n=typeof x==="number"&&typeof y==="number"?x-y:String(x??"").localeCompare(String(y??""));return sort.desc?-n:n}),[data,league,year,search,sort]);
+ const rows=useMemo(()=>((data.teams??[]) as Row[]).filter(t=>(league==="All"||baseballCountry(t.league)===league)&&t.seasons?.[year]?.games>0&&t.team_name.toLowerCase().includes(search.toLowerCase())).map(t=>({...t,...t.seasons[year]})).sort((a,b)=>{const x=a[sort.key],y=b[sort.key];const n=typeof x==="number"&&typeof y==="number"?x-y:String(x??"").localeCompare(String(y??""));return sort.desc?-n:n}),[data,league,year,search,sort]);
  const pages=Math.max(1,Math.ceil(rows.length/25)),p=Math.min(page,pages-1);
  return <><p className="mt-3 text-center text-sm font-bold text-slate-400">{year} · Recorded team results</p><div className="my-4 flex flex-wrap justify-center gap-2"><button className={button(!last)} onClick={()=>{setLast(false);setPage(0)}}>Current Season</button><button className={button(last)} onClick={()=>{setLast(true);setPage(0)}}>Last Season</button></div><div className="flex justify-center gap-2"><button className={button(!totals)} onClick={()=>setTotals(false)}>Per Game</button><button className={button(totals)} onClick={()=>setTotals(true)}>Totals</button></div><div className="mx-auto my-5 flex max-w-sm flex-col items-center gap-3"><input aria-label="Search teams" placeholder="Search…" value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm font-bold text-white"/><span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-black uppercase text-cyan-200">{rows.length} Teams Loaded</span></div><div className="table-scroll overflow-x-auto"><table className="w-full text-sm"><thead><tr>{columns.map(([k,l])=><th key={k} className="whitespace-nowrap p-3"><button className="text-xs font-black uppercase text-cyan-200" onClick={()=>{setSort(s=>({key:k,desc:s.key===k?!s.desc:true}));setPage(0)}}>{l}{sort.key===k?(sort.desc?" ▼":" ▲"):""}</button></th>)}</tr></thead><tbody>{rows.slice(p*25,p*25+25).map(t=><tr key={t.team_id} className="border-b border-white/5">{columns.map(([k])=><td key={k} className="whitespace-nowrap p-3 text-center font-bold text-slate-200">{k==="win_pct"?fmt(t[k]*100,1)+"%":typeof t[k]==="number"?fmt(t[k],k.endsWith("_g")?2:0):t[k]??"—"}</td>)}</tr>)}</tbody></table></div><nav className="mt-4 flex flex-wrap items-center justify-center gap-3 border-t border-white/10 pt-4"><button className={button(false)} disabled={p===0} onClick={()=>setPage(p-1)}>Previous</button><span className="text-xs font-black uppercase text-slate-300">Page {p+1} of {pages}</span><button className={button(false)} disabled={p===pages-1} onClick={()=>setPage(p+1)}>Next</button></nav></>
 }
@@ -43,12 +54,13 @@ function Games({games,view}:{games:Row[];view:string}){
 export default function InternationalBaseball({section,slate}:{section:string;slate:"current"|"next"|"previous"}){
  const [data,setData]=useState<Row|null>(null),[failed,setFailed]=useState(false),[league,setLeague]=useState("All");
  useEffect(()=>{let active=true;fetch("/data/international/baseball/feed.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()}).then(v=>{if(active){const valid=(g:Row)=>isInternationalLeague(g.league)&&(!g.league_slug||isInternationalLeague(g.league_slug));const cleaned={...v,leagues:Object.fromEntries(Object.entries(v.leagues??{}).filter(([slug,label])=>isInternationalLeague(slug)&&isInternationalLeague(label))),teams:(v.teams??[]).filter(valid),current:(v.current??[]).filter(valid),next:(v.next??[]).filter(valid),previous:(v.previous??[]).filter(valid),picks:Object.fromEntries(Object.entries(v.picks??{}).map(([slate,groups])=>[slate,Object.fromEntries(Object.entries(groups as Record<string,Record<string,Row[]>>).filter(([league])=>league==="All"||isInternationalLeague(league)).map(([league,categories])=>[league,Object.fromEntries(Object.entries(categories).map(([category,tickets])=>[category,tickets.filter(ticket=>Array.isArray(ticket.legs)&&ticket.legs.every(valid))]))]))]))};setData(cleaned)}}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[]);
- const leagues=["All",...Array.from(new Set<string>([...defaultLeagues,...Object.values(data?.leagues??{}).filter((v):v is string=>typeof v==="string").map(competitionName)]))];
- const games:Row[]=(data?.[slate]??[]).filter((g:Row)=>league==="All"||competitionName(g.league)===league);
+ const leagues=["All",...Array.from(new Set<string>([...defaultLeagues,...Object.values(data?.leagues??{}).filter((v):v is string=>typeof v==="string")].map(baseballCountry))).sort((a,b)=>a.localeCompare(b))];
+ const games:Row[]=(data?.[slate]??[]).filter((g:Row)=>league==="All"||baseballCountry(g.league)===league);
  const sourceGroups=data?.picks?.[slate]??{};
  const ids=new Set(games.map(g=>String(g.game_id)));
  const groups:Record<string,Row[]>={};
- const keys=Object.hasOwn(sourceGroups,league)?[league]:Object.keys(sourceGroups).filter(k=>competitionName(k)===league);
+ const countryKey="Country:"+league;
+ const keys=league==="All"&&Object.hasOwn(sourceGroups,"All")?["All"]:league!=="All"&&Object.hasOwn(sourceGroups,countryKey)?[countryKey]:Object.keys(sourceGroups).filter(k=>k!=="All"&&baseballCountry(k)===league);
  for(const key of keys)for(const [category,tickets] of Object.entries(sourceGroups[key]??{})){
   const bucket=groups[category]??(groups[category]=[]);
   for(const ticket of tickets as Row[]){
