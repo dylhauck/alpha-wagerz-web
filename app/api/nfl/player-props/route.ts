@@ -57,6 +57,9 @@ const ODDS_BASE_URL =
 const BOOKMAKERS = [
   "FanDuel",
   "DraftKings",
+  "bet365 NJ",
+  "BetRivers",
+  "Fanatics",
 ];
 
 const PROP_MARKET_MAP: Record<string, string> = {
@@ -1006,9 +1009,9 @@ function buildPropResult(
   let pick: "OVER" | "UNDER" | "YES" | "NO" | null = null;
 
   if (projection !== null) {
-    if (projection > line) {
+    if (projection > line && overOdds !== null) {
       pick = "OVER";
-    } else if (projection < line) {
+    } else if (projection < line && underOdds !== null) {
       pick = "UNDER";
     }
   }
@@ -1174,8 +1177,9 @@ export async function POST(request: NextRequest) {
      * blank card or manufacture a projection.
      */
     const usableProps = props.filter((prop) =>
-      prop.prop_type === "anytime_touchdown" ||
-      prop.projection !== null
+      prop.prop_type === "anytime_touchdown"
+        ? prop.yes_odds !== null || prop.no_odds !== null
+        : prop.projection !== null && prop.over_odds !== null && prop.under_odds !== null
     );
 
     usableProps.sort((a, b) => {
@@ -1186,10 +1190,16 @@ export async function POST(request: NextRequest) {
         return typeCompare;
       }
 
-      return (
-        BOOKMAKERS.indexOf(a.sportsbook ?? "") -
-        BOOKMAKERS.indexOf(b.sportsbook ?? "")
-      );
+      // Prefer a balanced, two-sided main line rather than the first alternate.
+      // Compare implied probabilities, not the distance to our model projection.
+      const balance = (p: PropResult) => {
+        const implied = (n: number) => n > 0 ? 100 / (100 + n) : -n / (100 - n);
+        return p.over_odds === null || p.under_odds === null ? 0 : Math.abs(implied(p.over_odds) - implied(p.under_odds));
+      };
+      const delta = balance(a) - balance(b);
+      if (Math.abs(delta) > 0.000001) return delta;
+      const priority = (p: PropResult) => { const i = BOOKMAKERS.findIndex(b => b.toLowerCase() === p.sportsbook?.toLowerCase()); return i < 0 ? BOOKMAKERS.length : i; };
+      return priority(a) - priority(b);
     });
 
     const uniqueProps: PropResult[] = [];
