@@ -5,6 +5,10 @@ import {AppShell} from "@/components/AppShell";
 import SportHowToPage from "@/components/how-to/SportHowToPage";
 type Row=Record<string,any>;
 const labels:Record<string,string>={slate:"Slate Summary",teams:"Teams",projections:"Projections","alpha-picks":"Alpha Picks","how-to":"How To"};
+function isInternationalLeague(value:unknown):boolean {
+ const n=String(value??"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ return Boolean(n)&&!n.startsWith("usa")&&!n.startsWith("unitedstates")&&!["virtual","esports","simulated","ebaseball","mlb","milb","minorleague","ncaa","college","university","majorleaguebaseball","triplea","doublea","higha","singlea","complexleague","appalachianleague","northwoodsleague","arizonafallleague"].some(x=>n.includes(x));
+}
 const defaultLeagues=["NPB","KBO","World Baseball Classic"];
 const button=(on:boolean)=>"rounded-xl border px-4 py-2 text-xs font-black uppercase tracking-wide transition "+(on?"border-cyan-300/60 bg-cyan-300/15 text-cyan-100":"border-white/10 bg-slate-950/60 text-slate-400 hover:border-white/30");
 const fmt=(v:any,d=1)=>typeof v==="number"&&Number.isFinite(v)?v.toFixed(d):"Unavailable";
@@ -37,7 +41,7 @@ function Games({games,view}:{games:Row[];view:string}){
 }
 export default function InternationalBaseball({section,slate}:{section:string;slate:"current"|"next"|"previous"}){
  const [data,setData]=useState<Row|null>(null),[failed,setFailed]=useState(false),[league,setLeague]=useState("All");
- useEffect(()=>{let active=true;fetch("/data/international/baseball/feed.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()}).then(v=>{if(active)setData(v)}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[]);
+ useEffect(()=>{let active=true;fetch("/data/international/baseball/feed.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()}).then(v=>{if(active){const valid=(g:Row)=>isInternationalLeague(g.league)&&(!g.league_slug||isInternationalLeague(g.league_slug));const cleaned={...v,leagues:Object.fromEntries(Object.entries(v.leagues??{}).filter(([slug,label])=>isInternationalLeague(slug)&&isInternationalLeague(label))),teams:(v.teams??[]).filter(valid),current:(v.current??[]).filter(valid),next:(v.next??[]).filter(valid),previous:(v.previous??[]).filter(valid),picks:Object.fromEntries(Object.entries(v.picks??{}).map(([slate,groups])=>[slate,Object.fromEntries(Object.entries(groups as Record<string,Record<string,Row[]>>).filter(([league])=>league==="All"||isInternationalLeague(league)).map(([league,categories])=>[league,Object.fromEntries(Object.entries(categories).map(([category,tickets])=>[category,tickets.filter(ticket=>Array.isArray(ticket.legs)&&ticket.legs.every(valid))]))]))]))};setData(cleaned)}}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[]);
  const leagues=["All",...Array.from(new Set<string>([...defaultLeagues,...Object.values(data?.leagues??{}).filter((v):v is string=>typeof v==="string")]))];
  const games:Row[]=(data?.[slate]??[]).filter((g:Row)=>league==="All"||g.league===league);
  const currentDate=new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
