@@ -6,8 +6,8 @@
   const nativeFetch=window.fetch.bind(window);
   const endpoint="https://alpha-wagerz-api.dylhauck2022.workers.dev";
   const sports=new Set(["nba","nfl","nhl","ufc","wnba","mls"]);
-  const nested=new Set(["ncaa/basketball","ncaa/football","ncaa/baseball","international/baseball","international/soccer","international/basketball"]);
-  const previous=new Set([...sports,"mlb","ncaa-basketball","ncaa-football","ncaa-baseball","international-baseball","international-soccer","international-basketball"]);
+  const nested=new Set(["ncaa/basketball","ncaa/football","ncaa/baseball","international/baseball","international/soccer","international/basketball","international/boxing"]);
+  const previous=new Set([...sports,"mlb","ncaa-basketball","ncaa-football","ncaa-baseball","international-baseball","international-soccer","international-basketball","international-boxing"]);
   const mlb=new Set(["all_games.json","weather.json","rankings.json","game_projections.json","market_lines.json"]);
   function eligible(path){
     if(!path.startsWith("/data/"))return false;

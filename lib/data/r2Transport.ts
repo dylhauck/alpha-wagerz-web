@@ -72,7 +72,7 @@ async function getManifest(c: Credentials) {
   try { return await promise; } catch(error) { if(cached?.promise === promise) cached = undefined; throw error; }
 }
 
-const sports = ["nba","nfl","nhl","mlb","ufc","wnba","mls","ncaa-basketball","ncaa-football","ncaa-baseball","international-baseball","international-soccer","international-basketball"];
+const sports = ["nba","nfl","nhl","mlb","ufc","wnba","mls","ncaa-basketball","ncaa-football","ncaa-baseball","international-baseball","international-soccer","international-basketball","international-boxing"];
 export function sportForKey(key: string): string | undefined {
   if (!validDataKey(key)) return undefined;
   const parts = key.split("/");
