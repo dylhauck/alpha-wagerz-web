@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AppShell } from "@/components/AppShell";
 import { internationalSports } from "@/lib/internationalSports";
 import { useState } from "react";
+import BoxingLayout from "@/components/boxing/BoxingLayout";
 import BoxingOverview from "@/components/boxing/BoxingOverview";
 import BoxingFighters from "@/components/boxing/BoxingFighters";
 import InternationalBasketball from "@/components/InternationalBasketball";
@@ -20,7 +21,7 @@ export default function InternationalSection(){
   const slate=parts[0]==="previous"?"Previous Slate":parts[0]==="next"?"Future Slate":"Next Slate";
   const section=parts.filter(p=>p!=="previous"&&p!=="next")[0]??"slate";
   const currentDate = new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
-  if(sport.path==="/international/boxing")return <AppShell>{section==="fighters"||section==="rankings"?<BoxingFighters rankings={section==="rankings"}/>:section==="how-to"?<SportHowToPage sport="International Boxing"/>:section==="alpha-picks"?<section className="glass rounded-3xl p-6 text-center"><h1 className="neon-text text-4xl font-black">International Boxing Alpha Picks</h1><p className="mt-4 text-slate-400">No validated settlement-compatible boxing selections have been published.</p></section>:<BoxingOverview view={section==="projections"?"projections":"current"} next={parts[0]==="next"} previous={parts[0]==="previous"}/>}</AppShell>;
+  if(sport.path==="/international/boxing")return <BoxingLayout>{section==="fighters"||section==="rankings"?<BoxingFighters rankings={section==="rankings"}/>:section==="how-to"?<SportHowToPage sport="International Boxing"/>:section==="alpha-picks"?<section className="glass rounded-3xl p-6 text-center"><h1 className="neon-text text-4xl font-black">International Boxing Alpha Picks</h1><p className="mt-4 text-slate-400">No validated settlement-compatible boxing selections have been published.</p></section>:<BoxingOverview view={section==="projections"?"projections":"current"} next={parts[0]==="next"} previous={parts[0]==="previous"}/>}</BoxingLayout>;
   if(sport.path==="/international/basketball")return <InternationalBasketball section={section==="players"||section==="projections"?"slate":section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
   if(sport.path==="/international/baseball")return <InternationalBaseball section={section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
   if(sport.path==="/international/soccer"){const view=section==="players"||section==="teams"||section==="projections"||section==="alpha-picks"||section==="injuries"||section==="how-to"?section:"slate";return <InternationalSoccer view={view} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;}
