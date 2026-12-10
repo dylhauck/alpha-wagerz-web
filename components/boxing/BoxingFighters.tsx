@@ -63,10 +63,13 @@ function RankingFilters({gender, division, divisions, onGender, onDivision}: {
     </div>
   </section>
 }
-type Official = {division:string;rank:number;name:string;url:string};
+const rankingBodies = ["WBC","WBA","IBF","WBO"] as const;
+type RankingBody = typeof rankingBodies[number];
+type Official = {body:RankingBody;gender?:RankingGender;division:string;rank:number;name:string;url:string;provider_id?:string|number;month?:string};
 export default function BoxingFighters({ rankings=false }: { rankings?:boolean }) {
   const [official,setOfficial]=useState<Official[]>([]);
   const [officialMode,setOfficialMode]=useState(true);
+  const [body,setBody]=useState<RankingBody>("WBC");
   const [gender,setGender]=useState<RankingGender>("men");
   const [rankingClass,setRankingClass]=useState("");
   const [rows,setRows]=useState<Fighter[]>([]);
@@ -75,7 +78,7 @@ export default function BoxingFighters({ rankings=false }: { rankings?:boolean }
   const [sort,setSort]=useState<SortKey>("rating");
   const [desc,setDesc]=useState(true);
   const [page,setPage]=useState(1);
-  useEffect(()=>setPage(1),[query,sort,desc,officialMode,gender,rankingClass]);
+  useEffect(()=>setPage(1),[query,sort,desc,officialMode,gender,rankingClass,body]);
   useEffect(()=>{
     let active=true;
     fetch("/data/international/boxing/"+(rankings?"rankings":"fighters")+".json",{cache:"no-store"})
@@ -85,15 +88,17 @@ export default function BoxingFighters({ rankings=false }: { rankings?:boolean }
     return ()=>{active=false};
   },[rankings]);
   useEffect(()=>{if(!rankings)return;let active=true;fetch("/data/international/boxing/official_rankings.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("missing");return r.json()}).then(d=>{if(active&&Array.isArray(d.rankings)){setOfficial(d.rankings)}}).catch(()=>{});return()=>{active=false}},[rankings]);
-  const rankingDivisions=useMemo(()=>orderedDivisions(rankings&&officialMode?official.filter(r=>rankingGender(r.division)===gender).map(r=>rankingDivision(r.division)):rows.filter(r=>historicalGender(r)===gender).map(r=>rankingDivision(r.weight_class))),[rankings,officialMode,official,rows,gender]);
-  const visibleOfficial=useMemo(()=>official.filter(r=>rankingGender(r.division)===gender&&(!rankingClass||rankingDivision(r.division)===rankingClass)&&(rankingDivision(r.division)!=="Pound-for-Pound"||r.rank!==0)&&r.name.toLowerCase().includes(query.trim().toLowerCase())),[official,gender,rankingClass,query]);
+  const bodyRows=useMemo(()=>official.filter(r=>r.body===body),[official,body]);
+  const rankingDivisions=useMemo(()=>orderedDivisions(rankings&&officialMode?bodyRows.filter(r=>(r.gender??rankingGender(r.division))===gender).map(r=>rankingDivision(r.division)):rows.filter(r=>historicalGender(r)===gender).map(r=>rankingDivision(r.weight_class))),[rankings,officialMode,bodyRows,rows,gender]);
+  const visibleOfficial=useMemo(()=>bodyRows.filter(r=>(r.gender??rankingGender(r.division))===gender&&(!rankingClass||rankingDivision(r.division)===rankingClass)&&(rankingDivision(r.division)!=="Pound-for-Pound"||r.rank!==0)&&r.name.toLowerCase().includes(query.trim().toLowerCase())),[bodyRows,gender,rankingClass,query]);
   const officialGroups=useMemo(()=>orderedDivisions(visibleOfficial.map(r=>rankingDivision(r.division))),[visibleOfficial]);
-  const officialFighterCount=useMemo(()=>new Set(visibleOfficial.map(r=>r.url?.match(/\/athlete\/([^/?#]+)/i)?.[1]?.toLowerCase()||r.name.trim().toLowerCase())).size,[visibleOfficial]);
+  const officialFighterCount=useMemo(()=>new Set(visibleOfficial.map(r=>r.provider_id!=null?String(r.provider_id):r.name.trim().toLowerCase())).size,[visibleOfficial]);
   const filtered=useMemo(()=>rows.filter(r=>historicalGender(r)===gender&&(!rankingClass||rankingDivision(r.weight_class)===rankingClass)&&r.name.toLowerCase().includes(query.trim().toLowerCase())).sort((a,b)=>{const x=value(a,sort),y=value(b,sort);if(x==null)return y==null?0:1;if(y==null)return -1;const cmp=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y));return desc?-cmp:cmp}),[rows,query,sort,desc,gender,rankingClass]);
   const stat=(v:number|null|undefined)=>typeof v==="number"&&Number.isFinite(v)?v.toFixed(1):"—";
   return <main className="space-y-5 pb-16 text-white">
     <section className="glass rounded-3xl p-6 text-center"><h1 className="text-3xl font-black neon-text sm:text-5xl">Boxing {rankings?"Rankings":"Fighters"}</h1><div className="mt-3 flex items-center justify-center gap-2 text-sm font-bold text-slate-400"><Trophy size={16} className="text-cyan-300"/>{rankings?"Official Boxing rankings and Alpha Ratings":"Verified tracked professional boxing results"}</div></section>
     {rankings&&<div className="flex flex-wrap justify-center gap-2">{[true,false].map(mode=><button key={String(mode)} onClick={()=>{setOfficialMode(mode);setGender("men");setRankingClass("")}} aria-pressed={officialMode===mode} className={filterPill(officialMode===mode,"source")}>{mode?"Official Boxing":"Alpha Ratings"}</button>)}</div>}
+    {rankings&&officialMode&&<div role="group" aria-label="Sanctioning body" className="flex flex-wrap justify-center gap-2">{rankingBodies.map(b=><button key={b} type="button" aria-pressed={body===b} onClick={()=>{setBody(b);setRankingClass("")}} className={filterPill(body===b,"source")}>{b}</button>)}</div>}
     <RankingFilters gender={gender} division={rankingClass} divisions={rankingDivisions} onGender={g=>{setGender(g);setRankingClass("")}} onDivision={setRankingClass}/>
     <section className="glass rounded-3xl p-6">
       <div className="relative mx-auto w-full max-w-md"><Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"/><input aria-label="Search fighters" placeholder="Search fighters" value={query} onChange={e=>setQuery(e.target.value)} className="h-11 w-full rounded-xl border border-white/10 bg-slate-950/60 py-2 pl-11 pr-4 text-sm font-bold text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50"/></div>
@@ -115,7 +120,7 @@ export default function BoxingFighters({ rankings=false }: { rankings?:boolean }
             )}</tbody>
           </table>
         </article>)}
-      </div>:<p className="py-6 text-center text-slate-400">{official.length?"No matching fighters for this selection.":"Official rankings feed unavailable."}</p>}
+      </div>:<p className="py-6 text-center text-slate-400">{bodyRows.length?"No matching fighters for this selection.":body+" rankings feed unavailable."}</p>}
     </section>:<>
     {status?<section className="glass rounded-3xl p-6 text-center text-slate-400">{status}</section>:<section className="glass rounded-3xl p-4"><h2 className="mb-4 text-xl font-black">{rankings?"Alpha Fighter Ratings":"Fighter Statistics"}</h2><div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#0b1325]/70"><table className="w-full min-w-[1100px] whitespace-nowrap text-left text-sm"><thead className="bg-[#091120] text-slate-400"><tr>{columns.map(([k,h])=><th key={k} className="px-4 py-3 text-[10px] font-black uppercase tracking-wider"><button onClick={()=>{if(sort===k)setDesc(!desc);else{setSort(k);setDesc(!["name","weight_class","stance"].includes(k))}}} className={sort===k?"text-cyan-200":"text-slate-500 hover:text-cyan-200"}>{h} {sort===k?(desc?"↓":"↑"):"↕"}</button></th>)}</tr></thead><tbody>{filtered.slice((page-1)*25,page*25).map(f=><tr key={f.id} className="border-t border-white/10 transition hover:bg-cyan-300/[0.035]"><td className="p-3 font-bold">{f.name}</td><td className="p-3">{cleanDivision(f.weight_class)}</td><td className="p-3">{f.career_record?<>{f.career_record.wins}-{f.career_record.losses}-{f.career_record.draws}{f.career_record.no_contests?" ("+f.career_record.no_contests+" NC)":""}</>:<>{f.wins}-{f.losses}-{f.other} <span className="text-xs text-slate-400">tracked</span></>}</td><td className="p-3 text-pink-300">{f.rating!=null?stat(f.rating):f.career_rating!=null?<>{stat(f.career_rating)} <span className="text-xs text-slate-400">est.</span></>:"Not rated"}</td><td className="p-3">{stat(f.physical?.height_in)}</td><td className="p-3">{stat(f.physical?.reach_in)}</td><td className="p-3">{f.physical?.stance??"—"}</td><td className="p-3">{f.career_stats?.last_fight??f.last_fight??"—"}</td></tr>)}</tbody></table>{!filtered.length&&<p className="p-4 text-slate-400">No matching fighters.</p>}</div>{filtered.length>25&&<PlayersPagination sport="UFC" page={page} totalPages={Math.ceil(filtered.length/25)} totalPlayers={filtered.length} onPageChange={setPage}/>}</section>}
     </>}
