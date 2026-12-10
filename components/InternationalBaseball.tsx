@@ -5,7 +5,7 @@ import {AppShell} from "@/components/AppShell";
 import SportHowToPage from "@/components/how-to/SportHowToPage";
 type Row=Record<string,any>;
 const labels:Record<string,string>={slate:"Slate Summary",teams:"Teams",projections:"Projections","alpha-picks":"Alpha Picks","how-to":"How To"};
-const leagues=["All","NPB","KBO","World Baseball Classic"];
+const defaultLeagues=["NPB","KBO","World Baseball Classic"];
 const button=(on:boolean)=>"rounded-xl border px-4 py-2 text-xs font-black uppercase tracking-wide transition "+(on?"border-cyan-300/60 bg-cyan-300/15 text-cyan-100":"border-white/10 bg-slate-950/60 text-slate-400 hover:border-white/30");
 const fmt=(v:any,d=1)=>typeof v==="number"&&Number.isFinite(v)?v.toFixed(d):"Unavailable";
 const odds=(v:any)=>typeof v==="number"?v>0?"+"+v.toLocaleString("en-US"):String(v):"Unavailable";
@@ -38,6 +38,7 @@ function Games({games,view}:{games:Row[];view:string}){
 export default function InternationalBaseball({section,slate}:{section:string;slate:"current"|"next"|"previous"}){
  const [data,setData]=useState<Row|null>(null),[failed,setFailed]=useState(false),[league,setLeague]=useState("All");
  useEffect(()=>{let active=true;fetch("/data/international/baseball/feed.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()}).then(v=>{if(active)setData(v)}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[]);
+ const leagues=["All",...Array.from(new Set<string>([...defaultLeagues,...Object.values(data?.leagues??{}).filter((v):v is string=>typeof v==="string")]))];
  const games:Row[]=(data?.[slate]??[]).filter((g:Row)=>league==="All"||g.league===league);
  const currentDate=new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
  return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400" suppressHydrationWarning>{currentDate}</div></div>{section==="how-to"?<SportHowToPage sport="International Baseball"/>:<section className="glass rounded-3xl p-5"><div className="flex w-full justify-center text-center"><h1 className="mx-auto max-w-full text-center text-3xl font-black neon-text sm:text-5xl">International Baseball {labels[section]??"Slate Summary"}</h1></div><div className="my-5 flex flex-wrap justify-center gap-2">{leagues.map(l=><button key={l} className={button(l===league)} onClick={()=>setLeague(l)}>{l}</button>)}</div>{failed?<Empty title="Data Unavailable" message="The international baseball feed has not been published."/>:!data?<p className="p-8 text-center text-slate-400">Loading verified data…</p>:section==="teams"?<Teams data={data} league={league}/>:section==="alpha-picks"?<Picks groups={data.picks?.[slate]?.[league]??{}}/>:<Games games={games} view={section}/>}</section>}</AppShell>
