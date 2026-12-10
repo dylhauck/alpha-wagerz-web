@@ -18,7 +18,7 @@ export default function InternationalSection(){
   const slate=parts[0]==="previous"?"Previous Slate":parts[0]==="next"?"Future Slate":"Next Slate";
   const section=parts.filter(p=>p!=="previous"&&p!=="next")[0]??"slate";
   const currentDate = new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
-  if(sport.path==="/international/basketball")return <InternationalBasketball section={section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
+  if(sport.path==="/international/basketball")return <InternationalBasketball section={section==="players"||section==="projections"?"slate":section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
   if(sport.path==="/international/baseball")return <InternationalBaseball section={section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
   if(sport.path==="/international/soccer"){const view=section==="players"||section==="teams"||section==="projections"||section==="alpha-picks"||section==="injuries"||section==="how-to"?section:"slate";return <InternationalSoccer view={view} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;}
   const labels:Record<string,string>={"slate":"Slate Summary","alpha-picks":"Alpha Picks","projections":"Projections","players":"Players","teams":"Teams","injuries":"Injury Report","fighters":"Fighters","rankings":"Rankings","how-to":"How To"};
