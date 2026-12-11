@@ -32,7 +32,10 @@ function atPeriod(row:Row,key:string):Row{
 }
 function finalScore(g:ArchivedGame,key:string):[number,number]|null{
  const p=key==="Full Game"?[g.result?.away_score,g.result?.home_score]:Object.entries(g.result?.periods??{}).find(([k])=>periodKey(k)===key)?.[1];
- return Array.isArray(p)&&p.length===2&&p.every(x=>typeof x==="number"&&Number.isFinite(x))?[p[0],p[1]]:null;
+ if(!Array.isArray(p)||p.length!==2)return null;
+ const [away,home]=p;
+ if(typeof away!=="number"||typeof home!=="number"||!Number.isFinite(away)||!Number.isFinite(home))return null;
+ return [away,home];
 }
 const grade=(x:number|null)=>x===null?"pending":Math.abs(x)<1e-8?"push":x>0?"win":"loss";
 function distribution(raw:unknown,condition:(i:number)=>boolean):number|null{
