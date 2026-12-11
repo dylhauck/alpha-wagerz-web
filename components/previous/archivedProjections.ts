@@ -130,11 +130,11 @@ function period(g:ArchivedGame,sport:string,key:string):ArchivedPeriod{
  // No simulated probabilities are manufactured for markets without the archived model inputs.
  const candidates=markets.flatMap(x=>x.rows).filter(x=>x.confidenceProbability!==null&&x.probability!==null&&(!x.label.includes("—")));
  const mostConfident=candidates.sort((a,b)=>(b.confidenceProbability??b.probability??-1)-(a.confidenceProbability??a.probability??-1))[0];
- return {key,label:periodLabel[key]??key,away,home,total,awayWin:aWin,homeWin:hWin,draw,final,markets,available:Object.keys(m).length>0||Object.keys(q).length>0,mostConfident};
+ return {key,label:(sport==="nba"||sport==="nfl")&&/^Q[1-4]$/.test(key)?key:periodLabel[key]??key,away,home,total,awayWin:aWin,homeWin:hWin,draw,final,markets,available:Object.keys(m).length>0||Object.keys(q).length>0,mostConfident};
 }
 export function archivedPeriods(g:ArchivedGame,sport:string):ArchivedPeriod[]{
  if(sport==="ufc"||sport==="boxing")return [];
- const keys=["Full Game",...(["nba","wnba","nfl","ncaa-football"].includes(sport)?["1H","2H","Q1","Q2","Q3","Q4"]:["ncaa-basketball","mls"].includes(sport)?["1H","2H"]:sport==="nhl"?["P1","P2","P3"]:[])];
+ const keys=["Full Game",...(["nba","nfl"].includes(sport)?["Q1","Q2","1H","Q3","Q4","2H"]:["wnba","ncaa-football"].includes(sport)?["1H","2H","Q1","Q2","Q3","Q4"]:["ncaa-basketball","mls"].includes(sport)?["1H","2H"]:sport==="nhl"?["P1","P2","P3"]:[])];
  return keys.map(k=>period(g,sport,k));
 }
 export function archivedGrades(g:ArchivedGame,sport:string){
