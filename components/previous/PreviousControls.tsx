@@ -14,9 +14,9 @@ export function PreviousPerformance({statuses}:{statuses:readonly (string|null|u
 }
 export function PreviousHowTo({sport}:{sport:string}){
  return <section className="glass rounded-3xl p-6 sm:p-8 space-y-5"><h1 className="neon-text text-center text-3xl font-black sm:text-5xl">{sport} Previous Slate · How To</h1><div className="grid gap-4 md:grid-cols-2">{[
- ["Projections","Select a matchup to review its archived pregame model selections and final results. Use the market filters to review individual categories."],
+ ["Projections","Select a matchup to review its archived pregame model selections and final results. Use the game segment buttons, where available, to review all markets for the full game, quarters, halves or periods."],
  ["Alpha Picks","Select Straight Bets, Parlays or Lottos, then the market category. Review the original archived tickets, individual leg results and ticket result."],
- ["Performance summary","Correct and Incorrect count graded selections or tickets in the displayed category. Hit rate is Correct divided by Correct plus Incorrect. Pushes and voids are excluded."],
+ ["Performance summary","Correct and Incorrect count graded projections for the slate or tickets in the selected Alpha Picks category. Hit rate is Correct divided by Correct plus Incorrect. Pushes and voids are excluded."],
  ["Settlement","Ungraded means an outcome has not been verified or the market is not supported by settlement data. Historical selections are not generated again from final scores."]
  ].map(([title,body])=><article key={title} className="rounded-2xl border border-white/10 bg-slate-950/50 p-5"><h2 className="font-black text-cyan-200">{title}</h2><p className="mt-2 text-sm leading-relaxed text-slate-300">{body}</p></article>)}</div></section>;
 }
