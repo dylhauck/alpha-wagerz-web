@@ -90,7 +90,8 @@ export default function PreviousSlate({sport}:{sport:string}){
  const selectedMarket=tabs.some(t=>t.id===market)?market:tabs[0]?.id;
  const tickets=groups.find(g=>g.category===selectedMarket)?.tickets??[];
  const teamMarketCategories=new Set(["Projected winner","Moneylines","Spreads","Over / Unders","Period Moneylines","Period Spreads","Period Totals","Team Totals","Period Team Totals"]);
- const legacy=(g:Game)=>(g.selections??[]).filter(p=>sport==="ufc"||!teamMarketCategories.has(p.category));
+ // First Basket belongs to archived Alpha Picks, not game projections or their hit rate.
+ const legacy=(g:Game)=>(g.selections??[]).filter(p=>p.category!=="First Basket"&&(sport==="ufc"||!teamMarketCategories.has(p.category)));
  const all=games.flatMap(g=>[...legacy(g),...archivedGrades(g,sport)]);
  const marketCategories=games.flatMap(g=>archivedPeriods(g,sport).flatMap(p=>p.markets.map(m=>m.category)));
  const categories=["All",...new Set([...marketCategories,...all.map(p=>p.category)])];
