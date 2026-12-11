@@ -108,11 +108,11 @@ function period(g:ArchivedGame,sport:string,key:string):ArchivedPeriod{
  const totalGrade=(actual:number|null,line:number|null,over:boolean)=>actual===null||line===null||soccer&&Math.abs(line%1)!==.5?"pending":grade((actual-line)*(over?1:-1));
  const totalRows=[row("Over "+fmt(tl),totalP(true),price(tot.over_odds,tot.over_price,tot.over,q.game_total_prices?.over),totalGrade(ft,tl,true),tl!==null&&delta!==null&&(football?delta>0:delta>=0)),row("Under "+fmt(tl),totalP(false),price(tot.under_odds,tot.under_price,tot.under,q.game_total_prices?.under),totalGrade(ft,tl,false),tl!==null&&delta!==null&&delta<0)];
  const make=(key:string,name:string,category:string,rows:Outcome[],metrics:[string,string][]=[]):Market=>({key,name,category,rows,metrics,pick:rows.find(r=>r.selected)?.label});
- const prefix=full?"":"Period ";
+ const prefix=full?"":["nba","nfl","wnba","ncaa-football"].includes(sport)?"Quarter / Half ":["ncaa-basketball","mls"].includes(sport)?"Half ":"Period ";
  const markets:Market[]=[
-  make("moneyline","Moneyline",full?"Moneylines":"Period Moneylines",mlRows),
+  make("moneyline","Moneyline",prefix+"Moneylines",mlRows),
   make("spread",nhl?"Puck Line / Spread":sport.includes("baseball")||sport==="mlb"?"Run Line":"Spread",prefix+"Spreads",spreadRows,[["Alpha Score",g.away+" "+fmt(away)+" · "+g.home+" "+fmt(home)],["Alpha Margin",signed(margin)],["Market Margin",signed(neg(hl))],["Margin Edge",signed(edge)]]),
-  make("total","Over / Under",full?"Over / Unders":"Period Totals",totalRows,[["Sportsbook Line",fmt(tl)],["Alpha Projection",fmt(total)],["Difference",signed(delta)],["Final Total",fmt(ft)]])
+  make("total","Over / Under",full?"Over / Unders":prefix+"Totals",totalRows,[["Sportsbook Line",fmt(tl)],["Alpha Projection",fmt(total)],["Difference",signed(delta)],["Final Total",fmt(ft)]])
  ];
  if(!soccer&&sport!=="ncaa-baseball")for(const side of ["away","home"] as const){
   const line=num(team[side],team[side]?.line,q.posted_team_totals?.[side]?.line),projected=side==="away"?away:home,actual=side==="away"?fa:fh,d=minus(projected,line),dev=num(m[side+"_runs_sd"]);
