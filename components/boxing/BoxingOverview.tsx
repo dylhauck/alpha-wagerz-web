@@ -9,7 +9,7 @@ type Forecast={win_probability_a?:number|null;win_probability_b?:number|null;met
 type Fighter={name:string;rating?:number|null;career_rating?:number|null;career_stats?:Summary;ufc_stats?:Summary;wins?:number|null;losses?:number|null;other?:number|null;career_record?:RecordData;stats?:Record<string,number|null>;history?:HistoricalBout[];last_fight?:string|null;physical?:{height_in?:number|null;reach_in?:number|null;stance?:string|null}};
 type Quote={type:string;pick?:string;odds?:number;probability?:number|null;model_status?:string};
 type Outcome={side:"a"|"b";method:string;round:number;half:number;probability:number};
-type Fight={outcomes?:Outcome[];analysis_scopes?:Partial<Record<Scope,Forecast>>;id:string;fighter_a:string;fighter_b:string;weight_class?:string;status?:string;win_probability_a?:number|null;win_probability_b?:number|null;win_model_status?:string;win_model_cohort?:string;method_probabilities?:Record<string,number>;method_model_status?:string;comparison?:(Fighter|null)[];markets?:Quote[];scheduled_rounds?:number;session_start_time?:string;session_time_source?:string;scheduled_time?:string;card_order?:number;card_order_source?:string};
+type Fight={draw_probability?:number|null;distance_probability?:number|null;round_totals?:Record<string,number>;round_totals_under?:Record<string,number>;round_probabilities?:Record<string,number>;outcomes?:Outcome[];analysis_scopes?:Partial<Record<Scope,Forecast>>;id:string;fighter_a:string;fighter_b:string;weight_class?:string;status?:string;win_probability_a?:number|null;win_probability_b?:number|null;win_model_status?:string;win_model_cohort?:string;method_probabilities?:Record<string,number>;method_model_status?:string;comparison?:(Fighter|null)[];markets?:Quote[];scheduled_rounds?:number;session_start_time?:string;session_time_source?:string;scheduled_time?:string;card_order?:number;card_order_source?:string};
 type Event={id:string;name?:string;date:string;fights?:Fight[]};
 const methodsList=[["KO/TKO","ko_wins"],["Decision","decision_wins"]] as const;
 function scopedRecord(f:Fighter|null|undefined,scope:Scope):RecordData|null{
@@ -129,7 +129,7 @@ const box="rounded-2xl border border-white/10 bg-white/[0.035] p-4";
 const label="text-[10px] font-black uppercase tracking-widest text-slate-500";
 // Use the same paired market rows for every fight length.
 const projectionMarkets=[
-  ["moneyline","Moneyline"],["spread","Spread"],
+  ["moneyline","Moneyline"],["spread","Spread / Handicap"],
   ["ko","KO/TKO"],["decision","Decision"],
   ["distance","Fight Distance"],
   ["total","Total Rounds"],["round","Round Betting"],
@@ -167,35 +167,39 @@ function Table({heads,rows}:{heads:string[];rows:React.ReactNode[][]}){
 function modelSelections(f:Fight|undefined):Quote[]{
  if(!f)return [];
  const out:Quote[]=[];
- const add=(type:string,pick:string,p:number|null|undefined)=>{
-  if(typeof p==="number"&&Number.isFinite(p)&&p>=0&&p<=1.000001)out.push({type,pick,probability:Math.min(1,p)});
+ const add=(type:string,pick:string,p:number|null|undefined,model_status?:string)=>{
+  if(typeof p==="number"&&Number.isFinite(p)&&p>=0&&p<=1)out.push({type,pick,probability:p,model_status});
  };
  for(const side of ["a","b"] as const){
   const name=side==="a"?f.fighter_a:f.fighter_b;
-  add("moneyline",name+" ML",side==="a"?f.win_probability_a:f.win_probability_b);
+  if(f.draw_probability!=null)add("moneyline",name+" ML",side==="a"?f.win_probability_a:f.win_probability_b);
   for(const [method,type] of [["KO/TKO","ko"],["Decision","decision"]] as const){
-   add(type,name+" by "+method,f.method_probabilities?.[name+" by "+method]);
+   if(f.draw_probability!=null)add(type,name+" by "+method,f.method_probabilities?.[name+" by "+method],f.method_model_status);
   }
  }
- const pa=f.method_probabilities?.[f.fighter_a+" by Decision"],pb=f.method_probabilities?.[f.fighter_b+" by Decision"];
- if(typeof pa==="number"&&typeof pb==="number"){add("distance","Goes the distance — Yes",pa+pb);add("distance","Goes the distance — No",1-pa-pb);}
- const rows=f.outcomes??[],n=f.scheduled_rounds;
- if(rows.length&&(n===3||n===5)&&Math.abs(rows.reduce((a,b)=>a+b.probability,0)-1)<.001){
-  // These are model thresholds, not lines advertised by a sportsbook.
-  for(let line=.5;line<n;line++){
-   const over=rows.filter(x=>x.round-1+(x.half?1:0)>line).reduce((a,b)=>a+b.probability,0);
-   add("total","Over "+line+" rounds",over);add("total","Under "+line+" rounds",1-over);
+ add("moneyline","Draw",f.draw_probability);
+ if(typeof f.distance_probability==="number"){
+  add("distance","Goes the distance — Yes",f.distance_probability);
+  add("distance","Goes the distance — No",1-f.distance_probability);
+ }
+ const n=f.scheduled_rounds;
+ if(Number.isInteger(n)&&n!>=1&&n!<=12){
+  for(const [line,p] of Object.entries(f.round_totals??{})){
+   if(Number(line)>0&&Number(line)<n!)add("total","Over "+line+" rounds",p);
   }
-  for(const side of ["a","b"] as const)for(let round=1;round<=n;round++){
-   const name=side==="a"?f.fighter_a:f.fighter_b;
-   add("round",name+" wins in round "+round,rows.filter(x=>x.side===side&&x.round===round&&x.method!=="Decision").reduce((a,b)=>a+b.probability,0));
+  for(const [line,p] of Object.entries(f.round_totals_under??{})){
+   if(Number(line)>0&&Number(line)<n!)add("total","Under "+line+" rounds",p);
+  }
+  for(const [pick,p] of Object.entries(f.round_probabilities??{})){
+   const round=Number(pick.match(/ round (\d+)$/)?.[1]);
+   if(Number.isInteger(round)&&round>=1&&round<=n!)add("round",pick,p);
   }
  }
  return out;
 }
 function MarketCard({name,quotes,models}:{name:string;quotes:Quote[];models:Quote[]}){
   const best=new Map<string,Quote>();for(const q of quotes){if(!q.pick||typeof q.odds!=="number"||Math.abs(q.odds)<100)continue;const old=best.get(q.pick);if(!old||q.odds>(old.odds??-Infinity))best.set(q.pick,q)}
-  for(const q of models){if(!q.pick)continue;const existing=best.get(q.pick);if(!existing)best.set(q.pick,q);else if(existing.probability==null)best.set(q.pick,{...existing,probability:q.probability});}
+  for(const q of models){if(!q.pick)continue;if(!best.has(q.pick))best.set(q.pick,q);}
   const rows=[...best.values()].sort((a,b)=>(b.probability??-1)-(a.probability??-1));
   const pick=rows.filter(q=>(edge(q)??-1)>0).sort((a,b)=>edge(b)!-edge(a)!)[0];
   return <article className={box}><h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-cyan-200">{name}</h3>{rows.length?<div className="grid gap-3 sm:grid-cols-2">{rows.map(q=><div key={q.pick} className="rounded-xl border border-white/10 bg-slate-950/40 p-3"><p className="font-black text-white">{q.pick} <span className="text-pink-200">{q.odds==null?"Odds unavailable":odds(q.odds)}</span></p><div className="mt-3 grid grid-cols-3 gap-2">{[["Market Prob.",pct(implied(q.odds))],["Alpha Prob.",pct(q.probability)],["Margin Edge",edge(q)===null?"—":(edge(q)!*100).toFixed(1)+" pp"]].map(([k,v])=><div key={k} className="rounded-lg border border-white/10 bg-black/20 p-2"><p className={label}>{k}</p><p className="mt-1 text-sm font-black">{v}</p></div>)}</div>{q.model_status&&<p className="mt-2 text-[11px] text-slate-400">{q.model_status}</p>}</div>)}</div>:<p className="py-4 text-center text-sm text-slate-400">Market unavailable</p>}<div className="mt-3 rounded-xl border border-pink-300/25 bg-pink-300/10 px-4 py-3 text-center"><p className={label+" text-pink-200/75"}>Alpha Pick</p><p className="mt-1 font-black text-pink-200">{pick?pick.pick+" "+odds(pick.odds):"No qualifying selection"}</p></div></article>
@@ -230,7 +234,7 @@ export default function BoxingOverview({view="current",next=false,previous=false
   </div></section>
  {projection?<><Panel><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-black">Fight Projections</h2><MostConfidentBet candidates={quotes.map(q=>({label:q.pick!,probability:q.probability}))}/></div><div className="grid gap-3 xl:grid-cols-2">{projectionMarkets.map(renderMarket)}</div></Panel></>:<Panel><div className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-200/70">Fight Analysis</div><h2 className="mt-1 text-lg font-black">{tab==="methods"?"Method of Victory":"Fighter Comparison"}</h2><div className="my-4 flex flex-wrap justify-center gap-2">{([["methods","Method of Victory Graph"],["comparison","Fighter Comparison"]] as const).map(([id,title])=><button key={id} type="button" aria-pressed={tab===id} onClick={()=>setTab(id)} className={button(tab===id)}>{title}</button>)}</div>
  {tab==="methods"?<div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/25">
- {active?<><div className="border-b border-white/10 bg-slate-950/40 px-3 py-3 text-center text-xs font-semibold text-slate-400">{predicted?"Projected victory probabilities":"Tracked boxing"+" wins by method (% of wins)"}</div>
+ {active?<><div className="border-b border-white/10 bg-slate-950/40 px-3 py-3 text-center text-xs font-semibold text-slate-400">{predicted?(forecast?.method_model_status??"Projected victory probabilities"):"Tracked boxing wins by method (% of wins)"}</div>
  <div className="grid grid-cols-[minmax(0,1fr)_minmax(76px,0.65fr)_minmax(0,1fr)] items-center gap-2 border-b border-white/10 px-3 py-4 text-center sm:gap-4 sm:px-5">
   <h3 className="break-words text-sm font-black text-cyan-200 sm:text-base">{active.fighter_a}</h3><span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Method</span><h3 className="break-words text-sm font-black text-pink-200 sm:text-base">{active.fighter_b}</h3>
  </div>
