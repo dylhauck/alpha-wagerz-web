@@ -1,4 +1,5 @@
 "use client";
+import {MatchupTicker} from "@/components/games/MatchupTicker";
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -382,67 +383,7 @@ function GameSelector({
   selectedId: string;
   onSelect: (id: string) => void;
 }) {
-  return (
-    <div className="mb-4">
-      <div className="table-scroll mt-2 pb-2">
-        <div className="flex min-w-max gap-2">
-          {games.map((game) => {
-            const id = String(
-              game.game_id,
-            );
-
-            const selected =
-              id === selectedId;
-
-            const awayCode =
-              game.away_abbr ||
-              game.away_team;
-
-            const homeCode =
-              game.home_abbr ||
-              game.home_team;
-
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() =>
-                  onSelect(id)
-                }
-                className={`min-w-[150px] rounded-xl border bg-slate-950/80 px-3 py-2 transition ${
-                  selected
-                    ? "border-cyan-300/70 bg-cyan-300/15 shadow-[0_0_20px_rgba(35,216,255,0.25)]"
-                    : "border-white/10 bg-white/[0.035] hover:border-pink-300/40"
-                }`}
-              >
-                <div className="flex items-center justify-center gap-2">
-                  <WNBALogoGlow
-                    team={awayCode}
-                    teams={teams}
-                  />
-
-                  <span className="text-xs font-black text-slate-400">
-                    @
-                  </span>
-
-                  <WNBALogoGlow
-                    team={homeCode}
-                    teams={teams}
-                  />
-                </div>
-
-                <div className="mt-2 text-center text-sm font-black tracking-wide text-white">
-                  {formatGameCardTime(
-                    game,
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
+  return <MatchupTicker games={games.map(game=>({id:String(game.game_id),away:String(game.away_abbr||game.away_team),home:String(game.home_abbr||game.home_team),caption:formatGameCardTime(game)}))} selected={selectedId} onSelect={onSelect} renderLogo={(game,side)=><WNBALogoGlow team={game[side]} teams={teams}/>}/>;
 }
 
 function formatPercentage(
