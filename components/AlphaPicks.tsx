@@ -34,7 +34,7 @@ export function PickCard({ ticket: t, index, category, sport, showGambly = true,
             <p className="text-[15px] font-extrabold leading-snug text-white">{leg.pick}</p>
             <span className="text-sm font-black tabular-nums text-cyan-200">{fmtOdds(leg.odds)}</span>
           </div>
-          <p className="mt-1 text-xs text-slate-400">Model estimate <span className="font-bold tabular-nums text-slate-200">{percent(leg.probability)}</span></p>
+          <p className="mt-1 text-xs text-slate-400">Model estimate <span className="font-bold tabular-nums text-slate-200">{percent(leg.probability)}</span></p>{graded&&<p className={"mt-1 text-xs font-black "+((leg as Leg & {status?:string}).status==="win"?"text-emerald-300":(leg as Leg & {status?:string}).status==="loss"?"text-red-300":"text-slate-300")}>{mark((leg as Leg & {status?:string}).status)}</p>}
         </div>
       </div>)}
     </div>
@@ -47,6 +47,21 @@ export function PickCard({ ticket: t, index, category, sport, showGambly = true,
     </div>
     {!graded&&showGambly&&!isCollege(sport)&&!tdTicket&&!t.legs.some(l=>l.pick.endsWith(" · First Basket"))&&<GamblyButton key={JSON.stringify([sport,t.legs.map(l=>[l.id,l.date,l.pick,l.odds])])} sport={sport} legs={t.legs} />}
   </article>;
+}
+
+export function alphaPickTabs(sport:Sport):{id:PickTab;label:string}[]{
+ return [
+    { id: "moneyline", label: "Moneylines" },
+    { id: "spread", label: "Spreads" },
+    { id: "total", label: sport === "ufc" ? "Total Rounds" : "Over / Unders" },
+    ...(sport === "ufc" ? ([{id:"ko",label:"KO/TKO"},{id:"submission",label:"Submission"},{id:"decision",label:"Decision"},{id:"distance",label:"Fight Distance"},{id:"round",label:"Round Betting"}] as {id:PickTab;label:string}[]) : [{id:"player_prop" as const,label:"Player Props"}]),
+    { id: "combos", label: "Combos" },
+    ...(isBasketball(sport) ? [{id:"first_basket" as const,label:"First Basket"}] : []),
+    ...(sport==="nhl" ? [{id:"anytime_goal" as const,label:"Anytime Goal Scorer"}] : []),
+
+    ...(sport === "mlb" || sport === "ncaa/baseball" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
+    ...(sport === "nfl" || sport === "ncaa/football" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }] : []),
+  ];
 }
 
 export default function AlphaPicks({ sport, next = false }: { sport: Sport; next?: boolean }) {
@@ -167,18 +182,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
     : mainTab === "straight"
     ? { title: "Most Confident Straight Bets", subtitle: (expandedParlayCategory && sport !== "ufc" ? "Nine" : "Six") + " highest-confidence qualifying straight bets per market", tickets: straights, category: "straight" as const, threshold: "-150 or better · 1 leg" }
     : { title: "Lotto Parlays", subtitle: (expandedParlayCategory && sport !== "ufc" ? "Nine" : "Six") + " highest-confidence qualifying long shots per market", tickets: lottos, category: "lotto" as const, threshold: "+10,000 minimum · 3–20 legs" };
-  const pickTabs: { id: PickTab; label: string }[] = [
-    { id: "moneyline", label: "Moneylines" },
-    { id: "spread", label: "Spreads" },
-    { id: "total", label: sport === "ufc" ? "Total Rounds" : "Over / Unders" },
-    ...(sport === "ufc" ? ([{id:"ko",label:"KO/TKO"},{id:"submission",label:"Submission"},{id:"decision",label:"Decision"},{id:"distance",label:"Fight Distance"},{id:"round",label:"Round Betting"}] as {id:PickTab;label:string}[]) : [{id:"player_prop" as const,label:"Player Props"}]),
-    { id: "combos", label: "Combos" },
-    ...(isBasketball(sport) ? [{id:"first_basket" as const,label:"First Basket"}] : []),
-    ...(sport==="nhl" ? [{id:"anytime_goal" as const,label:"Anytime Goal Scorer"}] : []),
-
-    ...(sport === "mlb" || sport === "ncaa/baseball" ? [{ id: "home_run" as const, label: "Home Runs" }] : []),
-    ...(sport === "nfl" || sport === "ncaa/football" ? [{ id: "anytime_td" as const, label: "Anytime TD Scorers" }] : []),
-  ];
+  const pickTabs = alphaPickTabs(sport);
   return <main className="mx-auto max-w-7xl space-y-9 px-3 pb-20 sm:px-5">
     <header className="pt-1 text-center">
       <h1 className="text-4xl font-black tracking-tight sm:text-5xl">

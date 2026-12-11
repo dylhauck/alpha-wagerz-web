@@ -664,7 +664,7 @@ export function AppShell({
         </div>
 
         <nav className="min-h-0 space-y-2 overflow-y-auto">
-          {navItems.map((item) => {
+          {(isPreviousSlateSection?navItems.filter(item=>item.path===""||item.path==="/how-to"):navItems).map((item) => {
             const Icon = item.icon;
 
             const href =
@@ -677,7 +677,7 @@ export function AppShell({
 
             const isActive =
               item.path === ""
-                ? pathname === href
+                ? (isPreviousSlateSection?pathname===previousSlateBase||(!pathname.endsWith("/how-to")&&pathname.startsWith(previousSlateBase+"/")):pathname === href)
                 : pathname === href ||
                   pathname.startsWith(
                     `${href}/`,
