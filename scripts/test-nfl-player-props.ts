@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {buildCandidates,selectTickets} from "../lib/alphaPickEngine.ts";
+const game={game_id:"2026_14_A_B",game_date:"2026-12-13",away_team:"A",home_team:"B"};
+const players=Array.from({length:4},(_,i)=>({game_id:game.game_id,player_id:"p"+i,player:"Test Player "+i,team:i%2?"A":"B",projection:{receiving:{yards:55}},distribution:{receiving_yards:{sd:20,games:8}}}));
+const quotes=players.map(p=>({game_id:game.game_id,game_date:game.game_date,player_name:p.player,prop_type:"receiving_yards",line:49.5,over_odds:-110,under_odds:-110,sportsbook:"Test Book"}));
+const build=(q:any[],p=players)=>buildCandidates("nfl",[game],[],q,[],p).filter(l=>l.marketType==="player_prop");
+const legs=build(quotes);
+assert.equal(legs.length,8);
+assert.ok(legs.every(l=>l.probability>0&&l.probability<1));
+assert.equal(build([{...quotes[0],line:50}]).length,0);
+assert.equal(build([{...quotes[0],game_date:"2026-12-20"}]).length,0);
+assert.equal(build([{...quotes[0],under_odds:undefined}]).length,0);
+assert.equal(build([quotes[0]],[{...players[0],distribution:{receiving_yards:{sd:20,games:2}}}]).length,0);
+assert.equal(build([quotes[0]],[players[0],players[0]]).length,0);
+assert.equal(build([quotes[0],{...quotes[0],over_odds:105}]).find(l=>l.pick.includes("Over"))?.odds,105);
+assert.ok(selectTickets("nfl",legs,[],1,"straight","player_prop").length>0);
+console.log("NFL prop feed pairing regression checks passed");

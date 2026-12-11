@@ -319,44 +319,53 @@ export function buildCandidates(sport: Sport, projections: any[], markets: any[]
     }
   }
   if (sport === "nfl") {
-    // NFL player-prop projections live in a separate file, not inside game projections.
-    // Match verified sportsbook prices to independent player means; never infer odds.
+    // Same-game, two-sided sportsbook quotes paired with the independent
+    // projected mean and real historical sample dispersion.
     const statPaths: Record<string, string[]> = {
       passing_yards: ["passing", "yards"], passing_touchdowns: ["passing", "touchdowns"],
       passing_attempts: ["passing", "attempts"], passing_completions: ["passing", "completions"],
       interceptions: ["passing", "interceptions"], rushing_yards: ["rushing", "yards"],
       rushing_attempts: ["rushing", "carries"], receiving_yards: ["receiving", "yards"],
-      receptions: ["receiving", "receptions"], longest_reception: ["receiving", "longest"],
+      receptions: ["receiving", "receptions"], receiving_targets: ["receiving", "targets"],
+      longest_reception: ["receiving", "longest"], longest_rush: ["rushing", "longest"],
     };
-    const projectionRows = nflPlayers;
+    const team=(v:unknown)=>{const k=injuryKey(v);return ({la:"lar",jac:"jax",wsh:"was",oak:"lv",sd:"lac",stl:"lar"} as Record<string,string>)[k]??k;};
+    const validPrice=(v:unknown):v is number=>typeof v==="number"&&Number.isInteger(v)&&Math.abs(v)>=100&&Math.abs(v)<=100000;
+    const best = new Map<string,{game:any;pick:string;odds:number;p:number}>();
     for (const prop of propMarkets) {
-      const metric = String(prop.prop_type ?? "");
-      const path = statPaths[metric];
-      if (!path) continue;
-      const game = projections.find(g => key(g) === String(prop.game_id));
-      if (!game) continue;
-      const player = projectionRows.find((p: any) =>
-        key(p) === key(game) &&
-        injuryKey(p.player_name ?? p.player ?? p.name) === injuryKey(prop.player_name));
-      if (!player) continue;
-      const status = injuries.get(injuryKey(player.team) + ":" + injuryKey(prop.player_name));
-      if (status && (isUnavailable(status) || isUncertain(status))) continue;
-      const mean = num(player.projection?.[path[0]]?.[path[1]]);
-      const line = num(prop.line);
-      if (mean === null || mean <= 0 || line === null) continue;
-      // Approximate dispersion is explicitly labeled, not sportsbook-derived.
-      // Require a genuine model distribution, not guessed dispersion.
-      const sd = num(player.distribution?.[metric]?.sd);
-      if (sd === null || sd <= 0) continue;
-      const over = modeledOver(mean, line, sd);
-      if (over === null || over <= 0.05 || over >= 0.95) continue;
-      if (num(prop.over_odds) !== null && num(prop.under_odds) !== null) {
-        add(game, prop.player_name + " Over " + line + " " + metric.replace(/_/g, " ").toUpperCase(),
-          prop.over_odds, over, "NFL model player distribution + sportsbook", "player_prop");
-        add(game, prop.player_name + " Under " + line + " " + metric.replace(/_/g, " ").toUpperCase(),
-          prop.under_odds, 1 - over, "NFL model player distribution + sportsbook", "player_prop");
+      const metric=String(prop.prop_type??""),path=statPaths[metric];
+      if(!path||!prop.sportsbook||!validPrice(prop.over_odds)||!validPrice(prop.under_odds))continue;
+      const game=projections.find(g=>key(g)&&key(g)===key(prop));
+      if(!game||!gameDate(game)||(gameDate(prop)&&gameDate(prop)!==gameDate(game)))continue;
+      const name=injuryKey(prop.player_name);
+      if(!name)continue;
+      const sides=[team(game.away_team??game.away),team(game.home_team??game.home)];
+      const matches=nflPlayers.filter(p=>key(p)===key(game)&&sides.includes(team(p.team))&&
+        (!prop.team||team(prop.team)===team(p.team))&&
+        (prop.player_id?String(prop.player_id)===String(p.player_id):injuryKey(p.player_name??p.player??p.name)===name));
+      if(matches.length!==1)continue;
+      const player=matches[0],playerName=String(player.player_name??player.player??player.name??"");
+      if(!playerName)continue;
+      const unavailable=(status:string)=>isUnavailable(status)||isUncertain(status);
+      const modeledStatus=injuryStatus({status:player.injury_context?.player_injury?.status});
+      if(unavailable(modeledStatus)||(num(player.injury_context?.availability_factor)??1)<0.9||
+        injuryRows.some(r=>team(r.team)===team(player.team)&&injuryKey(r.player_name??r.player??r.name)===injuryKey(playerName)&&unavailable(injuryStatus(r))))continue;
+      const mean=num(player.projection?.[path[0]]?.[path[1]]),line=num(prop.line);
+      // Half-unit lines have no push mass. Integer and other alternate
+      // settlement rules need a discrete distribution before inclusion.
+      if(mean===null||mean<=0||line===null||line<0||line%1!==0.5)continue;
+      const distribution=player.distribution?.[metric];
+      const sd=num(distribution?.sd);
+      if(sd===null||sd<=0||(num(distribution?.games)??0)<5)continue;
+      const over=modeledOver(mean,line,sd);
+      if(over===null||over<=0.05||over>=0.95)continue;
+      for(const [side,odds,p] of [["Over",prop.over_odds,over],["Under",prop.under_odds,1-over]] as const){
+        const pick=playerName+" "+side+" "+line+" "+metric.replace(/_/g," ").toUpperCase();
+        const id=key(game)+":"+pick;
+        if(!best.has(id)||odds>best.get(id)!.odds)best.set(id,{game,pick,odds,p});
       }
     }
+    for(const {game,pick,odds,p} of best.values())add(game,pick,odds,p,"NFL projected mean + observed weekly SD (uncalibrated normal baseline) + sportsbook","player_prop");
   }
   // A ticket cannot include both opposing outcomes from the same game.
   return out.sort((a, b) => b.probability - a.probability);

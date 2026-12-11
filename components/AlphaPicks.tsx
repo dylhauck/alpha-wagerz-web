@@ -94,7 +94,7 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
       if (sport === "mlb") path = path.replace("/data/mlb/", next ? "/data/tomorrow/" : "/data/");
       else if (next) path = path.replace(`/data/${sport}/`, `/data/${sport}/next/`);
       const res = await fetch(path, { cache: "no-store" });
-      if (!res.ok) { if (path.includes("player_prop") || path.includes("first_basket") || path.includes("injuries") || path.includes("touchdown_projections") || path.includes("anytime_goals")) return {}; throw new Error("Missing " + path); }
+      if (!res.ok) { if (path.includes("player_prop") || path.includes("player_projections") || path.includes("first_basket") || path.includes("injuries") || path.includes("touchdown_projections") || path.includes("anytime_goals")) return {}; throw new Error("Missing " + path); }
       return res.json();
     })).then(async (payloads) => {
       const [p, m] = payloads;
