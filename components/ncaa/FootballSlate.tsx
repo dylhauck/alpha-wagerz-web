@@ -125,7 +125,10 @@ type NFLGame = {
 
 
 
-  week?: number | string;
+  week?: number | string | null;
+  season_type?: number | string;
+  event_name?: string | null;
+  schedule_label?: string | null;
 
   season?: number | string;
 
@@ -789,6 +792,18 @@ function formatNumber(
 }
 
 
+
+function footballScheduleLabel(game: NFLGame): string | null {
+  const label=game.schedule_label?.trim();
+  if(label) return label;
+  const eventName=game.event_name?.trim();
+  if(eventName) return eventName;
+  if(String(game.season_type)==="3") return "Postseason";
+  const week=game.week;
+  if(week==null||String(week).trim()==="") return null;
+  const n=Number(week);
+  return Number.isInteger(n)&&n>=0&&n<=30?"Week "+n:null;
+}
 
 function formatGameTime(game: NFLGame) {
 
@@ -3228,23 +3243,12 @@ export default function CollegeFootballSlate() {
 
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-bold text-slate-400">
 
-              <span className="flex items-center gap-2">
-
-                <CalendarDays
-
-                  size={15}
-
-                />
-
-
-
-                Week{" "}
-
-                {selectedGame.week ||
-
-                  "—"}
-
-              </span>
+              {footballScheduleLabel(selectedGame) && (
+                <span className="flex items-center gap-2">
+                  <CalendarDays size={15} />
+                  {footballScheduleLabel(selectedGame)}
+                </span>
+              )}
 
 
 
