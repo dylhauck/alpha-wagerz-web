@@ -1048,22 +1048,6 @@ export default function WNBAProjectionsPage() {
         </section>
       )}
 
-      {/* MODEL TIMESTAMP */}
-
-      {(period === "Full Game"
-        ? projectionData?.generated_at
-        : periodData?.generated_at) && (
-        <p className="mt-5 text-xs text-slate-500">
-          Model updated:{" "}
-          {new Date(
-            (
-              period === "Full Game"
-                ? projectionData?.generated_at
-                : periodData?.generated_at
-            )!
-          ).toLocaleString("en-US")}
-        </p>
-      )}
     </div>
   );
 }
