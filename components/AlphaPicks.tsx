@@ -6,8 +6,9 @@ import GamblyButton from "@/components/GamblyButton";
 import { type Sport,type MarketType,type PickTab,type MainTab,type Leg,type Ticket,type InjuryRow,isCollege,displaySport,isFootball,isBasketball,num,normalizeProbability,fmtOdds,percent,probabilityFromOdds,list,key,gameDate,ticket,injuryKey,injuryStatus,isUnavailable,isUncertain,touchdownLegs,buildCandidates,makeStraights,makeBasketLegs,selectTickets } from "@/lib/alphaPickEngine";
 
 export function PickCard({ ticket: t, index, category, sport, showGambly = true, graded = false, renderMatchup }: { ticket: Ticket & {status?:string;legs:(Leg & {status?:string})[]}; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport; showGambly?: boolean; graded?: boolean; renderMatchup?: (leg:Leg)=>React.ReactNode }) {
-  // Multiplying leg probabilities and decimal odds is not a valid joint
-  // model or confirmed sportsbook quote for a same-game parlay.
+  // Ticket probability is the product of modeled leg probabilities.
+  // For same-game legs, identify it as an independence estimate rather
+  // than a correlation-adjusted joint probability or sportsbook quote.
   const hasSameGameLegs = new Set(t.legs.map(leg => leg.game)).size < t.legs.length;
   const tdTicket=t.legs.some(l=>l.marketType==="anytime_td"||l.marketType==="anytime_goal");
   const accent = category === "lotto" ? "text-fuchsia-200 border-fuchsia-400/25 bg-fuchsia-400/10" : category === "straight" ? "text-emerald-200 border-emerald-400/25 bg-emerald-400/10" : "text-cyan-200 border-cyan-400/25 bg-cyan-400/10";
@@ -40,8 +41,8 @@ export function PickCard({ ticket: t, index, category, sport, showGambly = true,
     </div>
     <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 bg-white/[0.025] px-5 py-4">
       <div>
-        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{hasSameGameLegs ? "Joint Estimate Unavailable" : t.legs.length === 1 ? "Modeled Probability" : "Combined Model Estimate"}</p>
-        <p className="mt-1 text-xl font-black tabular-nums text-white">{hasSameGameLegs ? "—" : percent(t.probability)}</p>
+        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400" title={hasSameGameLegs ? "Product of leg probabilities assuming independence; same-game correlation is not modeled." : undefined}>{hasSameGameLegs ? "Independence Estimate" : t.legs.length === 1 ? "Modeled Probability" : "Combined Model Estimate"}</p>
+        <p className="mt-1 text-xl font-black tabular-nums text-white">{percent(t.probability)}</p>
       </div>
       <span className={"rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider " + accent}>{graded?mark(t.status):category === "lotto" ? "High Risk" : category === "straight" ? "Straight" : "Parlay"}</span>
     </div>
