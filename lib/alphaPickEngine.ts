@@ -371,7 +371,7 @@ export function buildCandidates(sport: Sport, projections: any[], markets: any[]
   return out.sort((a, b) => b.probability - a.probability);
 }
 
-export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, maxLegs = 20, requirePositiveEdge = true, rankByConfidence = false, ticketLimit = 6, distinctGames = false): Ticket[] {
+export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs = 3, maxLegs = 20, requirePositiveEdge = true, rankByConfidence = false, ticketLimit = 6, distinctGames = false, diversifyPlayers = false): Ticket[] {
   const MIN_LEGS = minLegs;
   const MAX_LEGS = Math.min(maxLegs, 20);
   // Keep one outcome per matchup, and consider as many as 20 distinct games.
@@ -382,14 +382,17 @@ export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs
   // performed by buildCandidates; do not invent legs to meet ticket targets.
   // Build from unique legs rather than requiring three different matchups.
   // A single-game slate can still have multiple distinct player markets.
-  const playerName = (leg: Leg) => leg.marketType === "player_prop"
-    ? leg.pick.split(/\s+(?:Over|Under)\s+/i)[0].trim().toLowerCase() : "";
+  const playerName = (leg: Leg) => {
+    if (leg.marketType !== "player_prop") return "";
+    const name = leg.pick.split(/\s+(?:Over|Under)\s+/i)[0].trim().toLowerCase();
+    return diversifyPlayers ? injuryKey(name) : name;
+  };
   // Keep only the strongest priced line for each player/stat/direction.
   // Alternate lines are distinct sportsbook quotes, not distinct players.
   const bestByProp = new Map<string, Leg>();
   for (const leg of legs) {
     if (leg.marketType !== "player_prop") continue;
-    const match = leg.pick.match(/^(.*?)\\s+(Over|Under)\\s+[-\\d.]+\\s+(.+)$/i);
+    const match = leg.pick.match(/^(.*?)\s+(Over|Under)\s+[-\d.]+\s+(.+)$/i);
     if (!match) continue;
     const identity = [leg.game, match[1].toLowerCase(), match[2].toLowerCase(), match[3].toLowerCase()].join("|");
     const prior = bestByProp.get(identity);
@@ -402,7 +405,7 @@ export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs
   const bestMarket = new Map<string, Leg>();
   for (const leg of legs) {
     if (leg.marketType !== "player_prop") continue;
-    const match = leg.pick.match(/^(.*?)\\s+(Over|Under)\\s+[-\\d.]+\\s+(.+)$/i);
+    const match = leg.pick.match(/^(.*?)\s+(Over|Under)\s+[-\d.]+\s+(.+)$/i);
     if (!match) continue;
     const identity = [leg.game, match[1].toLowerCase(), match[3].toLowerCase()].join("|");
     const previous = bestMarket.get(identity);
@@ -411,7 +414,7 @@ export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs
   }
   const rankedCandidates = legs.filter(leg => {
     if (leg.marketType !== "player_prop") return true;
-    const match = leg.pick.match(/^(.*?)\\s+(Over|Under)\\s+[-\\d.]+\\s+(.+)$/i);
+    const match = leg.pick.match(/^(.*?)\s+(Over|Under)\s+[-\d.]+\s+(.+)$/i);
     if (!match) return true;
     return bestByProp.get([leg.game, match[1].toLowerCase(), match[2].toLowerCase(), match[3].toLowerCase()].join("|")) === leg &&
       bestMarket.get([leg.game, match[1].toLowerCase(), match[3].toLowerCase()].join("|")) === leg;
@@ -419,10 +422,35 @@ export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs
     .sort((a, b) => rankByConfidence ? b.probability - a.probability : (b.probability - probabilityFromOdds(b.odds)) - (a.probability - probabilityFromOdds(a.odds)));
   // Mixed tickets must retain every available market family before beam
   // pruning. Otherwise 36 player props can crowd out all team markets.
+  const limit = minOdds >= 10000 ? 80 : ticketLimit === 9 ? 72 : 36;
+  // For NBA player props, every eligible player gets a chance in the
+  // search before alternate stat markets from the same player fill the pool.
+  const balancedCandidates = () => {
+    const byPlayer = new Map<string, Leg[]>();
+    for (const leg of rankedCandidates) {
+      const id = playerName(leg) || leg.id;
+      const group = byPlayer.get(id) ?? [];
+      group.push(leg);
+      byPlayer.set(id, group);
+    }
+    const out: Leg[] = [];
+    const groups = [...byPlayer.values()];
+    for (let round = 0; out.length < limit; round++) {
+      let added = false;
+      for (const group of groups) {
+        if (!group[round]) continue;
+        out.push(group[round]);
+        added = true;
+        if (out.length === limit) break;
+      }
+      if (!added) break;
+    }
+    return out;
+  };
   const candidates = mixed
     ? ((distinctGames ? ["moneyline","spread","total","ko","submission","decision","distance","round"] : ["moneyline","spread","total","player_prop"]) as MarketType[])
         .flatMap(type => rankedCandidates.filter(leg => leg.marketType === type).slice(0, ticketLimit === 9 ? 24 : 12))
-    : rankedCandidates.slice(0, minOdds >= 10000 ? 80 : ticketLimit === 9 ? 72 : 36);
+    : diversifyPlayers ? balancedCandidates() : rankedCandidates.slice(0, limit);
   if (candidates.length < MIN_LEGS) return [];
   // The model's raw probability is not a calibration guarantee. Prevent
   // a single direction from monopolizing the candidate beam when both
@@ -489,6 +517,17 @@ export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs
         const single = scored.filter(state => new Set(state.legs.map(l => l.marketType)).size < 2);
         beams[count + 1] = [...diverse.slice(0, Math.floor(BEAM_WIDTH * 0.75)),
           ...single.slice(0, Math.ceil(BEAM_WIDTH * 0.25))].slice(0, BEAM_WIDTH);
+      } else if (diversifyPlayers) {
+        // Retain different player combinations instead of letting multiple
+        // stat variations of one lineup consume the entire search beam.
+        const lineupCounts = new Map<string, number>();
+        beams[count + 1] = scored.filter(state => {
+          const signature = state.legs.map(l => playerName(l) || l.id).sort().join("|");
+          const uses = lineupCounts.get(signature) ?? 0;
+          if (uses >= 2) return false;
+          lineupCounts.set(signature, uses + 1);
+          return true;
+        }).slice(0, BEAM_WIDTH);
       } else {
         beams[count + 1] = scored.slice(0, BEAM_WIDTH);
       }
@@ -500,10 +539,10 @@ export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs
   const ranked = results.sort((a, b) => b.probability - a.probability);
   if (!ranked.length) return [];
   const playerKey = (leg: Leg) => {
-    const name = leg.pick.split(/\\s+(?:Over|Under)\\s+/i)[0]
-      .replace(/\\s*·\\s*(?:First Basket|First Goal|Anytime Goal).*$/i, "")
+    const name = leg.pick.split(/\s+(?:Over|Under)\s+/i)[0]
+      .replace(/\s*·\s*(?:First Basket|First Goal|Anytime Goal).*$/i, "")
       .trim().toLowerCase();
-    return leg.marketType === "player_prop" ? name : leg.id.toLowerCase();
+    return leg.marketType === "player_prop" ? (diversifyPlayers ? injuryKey(name) : name) : leg.id.toLowerCase();
   };
   const keys = (t: Ticket) => new Set(t.legs.map(playerKey));
   const people = (t: Ticket) => new Set(t.legs.filter(l => l.marketType === "player_prop").map(playerKey));
@@ -526,7 +565,7 @@ export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs
         // Do not present alternate lines of the same player/stat/direction
         // as different opportunities across the six published tickets.
         const propSignature = (leg: Leg) => {
-          const match = leg.pick.match(/^(.*?)\\s+(Over|Under)\\s+[-\\d.]+\\s+(.+)$/i);
+          const match = leg.pick.match(/^(.*?)\s+(Over|Under)\s+[-\d.]+\s+(.+)$/i);
           return leg.marketType === "player_prop" && match
             ? [leg.game, match[1].toLowerCase(), match[2].toLowerCase(), match[3].toLowerCase()].join("|")
             : leg.id;
@@ -548,10 +587,22 @@ export function makeParlays(legs: Leg[], minOdds: number, mixed = false, minLegs
       for (const name of people(best)) usedPeople.set(name, (usedPeople.get(name) ?? 0) + 1);
     }
   };
-  choose(0.34, 2, 0.65);
-  choose(0.5, 3, 0.55);
-  choose(0.67, 4, 0.4);
-  if (ticketLimit === 9) choose(0.8, 5, 0.25);
+  if (diversifyPlayers) {
+    // Keep exposure to any one player at two tickets on deep slates.
+    // Smaller player pools may use a third appearance, never five or nine.
+    const eligiblePeople = new Set(ranked.flatMap(t => [...people(t)])).size;
+    const shortest = ranked.reduce((n,t)=>Math.min(n,t.legs.length),MAX_LEGS);
+    const cap = eligiblePeople >= Math.ceil(ticketLimit * shortest / 2) ? 2 : 3;
+    choose(0.34, 2, 0.65);
+    choose(0.5, 2, 0.55);
+    choose(0.67, 2, 0.4);
+    choose(0.67, cap, 0.25);
+  } else {
+    choose(0.34, 2, 0.65);
+    choose(0.5, 3, 0.55);
+    choose(0.67, 4, 0.4);
+    if (ticketLimit === 9) choose(0.8, 5, 0.25);
+  }
   // Never fill remaining slots with near-identical tickets merely to reach six.
   return selected.sort((a, b) => b.probability - a.probability);
 }
@@ -636,5 +687,5 @@ export function selectTickets(sport:Sport,legs:Leg[],basketLegs:Leg[],slateGameC
   if((sport==="nfl"&&categoryTab==="anytime_td")||(sport==="nhl"&&categoryTab==="anytime_goal"))return makeParlays(eligibleLegs,mainTab==="lotto"?10000:500,false,3,20,false,true,6,true);
   const small=!isCollege(sport)&&sport!=="ufc"&&mainTab==="parlay"&&slateGameCount>0&&slateGameCount<=4&&["moneyline","spread","total"].includes(categoryTab);
   const nbaLotto=isBasketball(sport)&&mainTab==="lotto"&&["spread","total"].includes(categoryTab);
-  return makeParlays(eligibleLegs,mainTab==="lotto"?10000:small?-100000:500,categoryTab==="combos",small?Math.min(3,slateGameCount):3,20,sport==="ufc"||(!small&&!expanded&&!nbaLotto&&sport!=="nhl"),small||expanded||nbaLotto,sport==="ufc"?6:expanded?9:6,sport==="ufc"||categoryTab==="anytime_td");
+  return makeParlays(eligibleLegs,mainTab==="lotto"?10000:small?-100000:500,categoryTab==="combos",small?Math.min(3,slateGameCount):3,20,sport==="ufc"||(!small&&!expanded&&!nbaLotto&&sport!=="nhl"),small||expanded||nbaLotto,sport==="ufc"?6:expanded?9:6,sport==="ufc"||categoryTab==="anytime_td",sport==="nba"&&categoryTab==="player_prop");
 }

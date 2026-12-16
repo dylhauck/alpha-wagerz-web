@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import GamblyButton from "@/components/GamblyButton";
 
-import { type Sport,type MarketType,type PickTab,type MainTab,type Leg,type Ticket,type InjuryRow,isCollege,displaySport,isFootball,isBasketball,num,normalizeProbability,fmtOdds,percent,probabilityFromOdds,list,key,gameDate,ticket,injuryKey,injuryStatus,isUnavailable,isUncertain,touchdownLegs,buildCandidates,makeParlays,makeStraights,makeBasketLegs,selectTickets } from "@/lib/alphaPickEngine";
+import { type Sport,type MarketType,type PickTab,type MainTab,type Leg,type Ticket,type InjuryRow,isCollege,displaySport,isFootball,isBasketball,num,normalizeProbability,fmtOdds,percent,probabilityFromOdds,list,key,gameDate,ticket,injuryKey,injuryStatus,isUnavailable,isUncertain,touchdownLegs,buildCandidates,makeStraights,makeBasketLegs,selectTickets } from "@/lib/alphaPickEngine";
 
 export function PickCard({ ticket: t, index, category, sport, showGambly = true, graded = false, renderMatchup }: { ticket: Ticket & {status?:string;legs:(Leg & {status?:string})[]}; index: number; category: "parlay" | "straight" | "lotto"; sport: Sport; showGambly?: boolean; graded?: boolean; renderMatchup?: (leg:Leg)=>React.ReactNode }) {
   // Multiplying leg probabilities and decimal odds is not a valid joint
@@ -149,25 +149,16 @@ export default function AlphaPicks({ sport, next = false }: { sport: Sport; next
   const expandedParlayCategory = categoryTab === "player_prop" || categoryTab === "combos";
   const smallSlateTeamParlay = !isCollege(sport) && sport !== "ufc" && mainTab === "parlay" && slateGameCount > 0 && slateGameCount <= 4 &&
     (categoryTab === "moneyline" || categoryTab === "spread" || categoryTab === "total");
-  const nbaTeamLotto = isBasketball(sport) && mainTab === "lotto" &&
-    (categoryTab === "spread" || categoryTab === "total");
   const searchSignature = sport + "|" + mainTab + "|" + categoryTab + "|" + slateGameCount;
   useEffect(() => {
     setComputedTickets({ signature: "", tickets: [] });
     if (mainTab === "straight" || categoryTab === "first_basket") return;
     const handle = window.setTimeout(() => {
-      const tickets = ((sport==="nfl"&&categoryTab==="anytime_td")||(sport==="nhl"&&categoryTab==="anytime_goal")) ? selectTickets(sport,legs,[],slateGameCount,mainTab,categoryTab) : makeParlays(
-        eligibleLegs, mainTab === "lotto" ? 10000 : smallSlateTeamParlay ? -100000 : 500,
-        categoryTab === "combos", smallSlateTeamParlay ? Math.min(3, slateGameCount) : 3, 20,
-        sport === "ufc" || (!smallSlateTeamParlay && !expandedParlayCategory && !nbaTeamLotto && sport !== "nhl"),
-        smallSlateTeamParlay || expandedParlayCategory || nbaTeamLotto,
-        sport === "ufc" ? 6 : expandedParlayCategory ? 9 : 6,
-        sport === "ufc" || categoryTab === "anytime_td"
-      );
+      const tickets = selectTickets(sport,legs,[],slateGameCount,mainTab,categoryTab);
       setComputedTickets({ signature: searchSignature, tickets });
     }, 0);
     return () => window.clearTimeout(handle);
-  }, [legs, eligibleLegs, mainTab, categoryTab, sport, searchSignature, smallSlateTeamParlay, slateGameCount, expandedParlayCategory, nbaTeamLotto]);
+  }, [legs, mainTab, categoryTab, sport, searchSignature, slateGameCount]);
   const parlays = mainTab === "parlay" && computedTickets.signature === searchSignature
     ? computedTickets.tickets : [];
   const lottos = mainTab === "lotto" && computedTickets.signature === searchSignature
