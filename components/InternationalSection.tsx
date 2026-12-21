@@ -8,6 +8,7 @@ import {PreviousHowTo,PreviousTabs} from "@/components/previous/PreviousControls
 import BoxingLayout from "@/components/boxing/BoxingLayout";
 import BoxingOverview from "@/components/boxing/BoxingOverview";
 import BoxingFighters from "@/components/boxing/BoxingFighters";
+import InternationalHockey from "@/components/InternationalHockey";
 import InternationalBasketball from "@/components/InternationalBasketball";
 import InternationalBaseball from "@/components/InternationalBaseball";
 import InternationalSoccer from "@/components/InternationalSoccer";
@@ -25,6 +26,7 @@ export default function InternationalSection(){
   const currentDate = new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"long",month:"long",day:"numeric",year:"numeric"});
   if(parts[0]==="previous"&&sport.path==="/international/boxing")return <BoxingLayout>{section==="how-to"?<PreviousHowTo sport={sport.label}/>:<BoxingOverview previous view={section==="alpha-picks"?"alpha-picks":"projections"}/>}</BoxingLayout>;
   if(sport.path==="/international/boxing")return <BoxingLayout>{section==="fighters"||section==="rankings"?<BoxingFighters rankings={section==="rankings"}/>:section==="how-to"?<SportHowToPage sport="International Boxing"/>:section==="alpha-picks"?<section className="glass rounded-3xl p-6 text-center"><h1 className="neon-text text-4xl font-black">International Boxing Alpha Picks</h1><p className="mt-4 text-slate-400">No validated settlement-compatible boxing selections have been published.</p></section>:<BoxingOverview view={section==="projections"?"projections":"current"} next={parts[0]==="next"} previous={parts[0]==="previous"}/>}</BoxingLayout>;
+  if(sport.path==="/international/hockey")return <InternationalHockey section={section==="players"||section==="injuries"?"slate":section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
   if(sport.path==="/international/basketball")return <InternationalBasketball section={section==="players"||section==="projections"?"slate":section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
   if(sport.path==="/international/baseball")return <InternationalBaseball section={section} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;
   if(sport.path==="/international/soccer"){const view=section==="players"||section==="teams"||section==="projections"||section==="alpha-picks"||section==="injuries"||section==="how-to"?section:"slate";return <InternationalSoccer view={view} slate={parts[0]==="previous"?"previous":parts[0]==="next"?"next":"current"}/>;}
