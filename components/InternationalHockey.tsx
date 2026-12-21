@@ -7,6 +7,13 @@ import SportHowToPage from "@/components/how-to/SportHowToPage";
 import {internationalFilter} from "@/lib/internationalFilters";
 type Row=Record<string,any>;
 const labels:Record<string,string>={slate:"Slate Summary",teams:"Teams",projections:"Projections","alpha-picks":"Alpha Picks","how-to":"How To"};
+function hockeyCountry(name:unknown):string {
+ if(typeof name!=="string"||!name.trim()||/^(null|undefined|unknown)(\s|$)/i.test(name.trim()))return "";
+ const parts=name.trim().split(/\s+-\s+/);
+ const country=parts.length>1?parts[0].trim():"International";
+ const aliases:Record<string,string>={"czech republic":"Czechia","czechia":"Czechia","united states":"USA","united states of america":"USA","usa":"USA","great britain":"United Kingdom","uk":"United Kingdom"};
+ return aliases[country.toLowerCase()]??country;
+}
 const periods=["Full Game","Regulation","P1","P2","P3"];
 const button=(on:boolean)=>"rounded-xl border px-4 py-2 text-xs font-black uppercase tracking-wide transition "+(on?"border-cyan-300/60 bg-cyan-300/15 text-cyan-100":"border-white/10 bg-slate-950/60 text-slate-400 hover:border-white/30");
 const fmt=(v:any,d=1)=>typeof v==="number"&&Number.isFinite(v)?v.toFixed(d):"Unavailable";
@@ -59,14 +66,30 @@ export default function InternationalHockey({section,slate}:{section:string;slat
  useEffect(()=>{let active=true;const load=(name:string)=>fetch("/data/international/hockey/"+name+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(name);return r.json()});Promise.all([load("schedule"),load("teams"),load("coverage"),load("picks"),load("archive"),load("history")]).then(([schedule,teams,coverage,picks,archive,history])=>{if(active)setData({...teams,schedule,leagues:coverage.leagues,picks,archive,history})}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[]);
  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  const schedule=Object.values(data?.schedule??{}) as Row[],archive=Object.values(data?.archive??{}) as Row[],history=Object.values(data?.history??{}) as Row[];
+ const countries=new Map<string,string>();
+ for(const [slug,meta] of Object.entries(data?.leagues??{})){const country=hockeyCountry((meta as Row).name);if(country)countries.set(slug,country);}
+ const options=Array.from(new Set(countries.values())).sort((a,b)=>a.localeCompare(b));
+ const match=(g:Row)=>{const country=countries.get(g.league_slug)??hockeyCountry(g.league);return !!country&&(league==="All"||country===league);};
  const day=slate==="current"?today:slate==="next"?schedule.map(g=>g.game_date).filter(d=>d>today).sort()[0]:archive.filter(g=>g.game_date<today&&g.result).map(g=>g.game_date).sort().pop();
  const orderedHistory=useMemo(()=>history.slice().sort((a,b)=>b.game_datetime_utc.localeCompare(a.game_datetime_utc)),[data]);
- const games=(slate==="previous"?archive:schedule).filter(g=>g.game_date===day&&(league==="All"||g.league_slug===league)).sort((a,b)=>a.game_datetime_utc.localeCompare(b.game_datetime_utc)).map(g=>{
+ const games=(slate==="previous"?archive:schedule).filter(g=>g.game_date===day&&match(g)).sort((a,b)=>a.game_datetime_utc.localeCompare(b.game_datetime_utc)).map(g=>{
  const prior=section==="slate"?orderedHistory.filter(x=>x.game_datetime_utc<g.game_datetime_utc):[];
  const has=(x:Row,id:string)=>x.away_team_id===id||x.home_team_id===id;
  return {...g,result:g.result??data?.history?.[g.game_id]?.scores,history:prior.filter(x=>has(x,g.away_team_id)&&has(x,g.home_team_id)).slice(0,5),recent_form:Object.fromEntries([g.away_team_id,g.home_team_id].map(id=>[id,prior.filter(x=>has(x,id)).slice(0,5)]))};
  });
- const filtered=data?{...data,teams:(data.teams??[]).filter((t:Row)=>league==="All"||t.league_slug===league)}:null;
- const groups=data?.picks?.[slate]?.[league]??{};
- return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400" suppressHydrationWarning>{date(day??today)}</div></div>{section==="how-to"?(slate==="previous"?<PreviousHowTo sport="International Hockey"/>:<SportHowToPage sport="International Hockey"/>):<section className="glass rounded-3xl p-5"><h1 className="text-center text-3xl font-black neon-text sm:text-5xl">International Hockey {labels[section]??"Slate Summary"}</h1><div className="my-5 flex flex-wrap justify-center gap-2"><button className={internationalFilter(league==="All","division")} onClick={()=>setLeague("All")}>All</button>{Object.entries(data?.leagues??{}).sort((a,b)=>String((a[1] as Row).name).localeCompare(String((b[1] as Row).name))).map(([slug,meta])=><button key={slug} className={internationalFilter(league===slug,"division")} onClick={()=>setLeague(slug)}>{(meta as Row).name}</button>)}</div>{slate==="previous"&&<PreviousTabs view={section==="alpha-picks"?"Alpha Picks":"Projections"} base="/international/hockey/previous"/>}{failed?<Empty title="Data Unavailable" message="The international hockey data has not been published."/>:!data?<p className="p-8 text-center text-slate-400">Loading verified data…</p>:section==="teams"?<Teams data={filtered??data} league="All"/>:section==="alpha-picks"?<><InternationalTicker games={games} previous={slate==="previous"} teams={data.teams??[]}/><Picks groups={groups} previous={slate==="previous"}/></>:<Games games={games} view={slate==="previous"?"previous":section} teams={data.teams??[]} year={data.current_season}/>}</section>}</AppShell>
+ const filtered=data?{...data,teams:(data.teams??[]).filter((t:Row)=>match(t))}:null;
+ const sourceGroups=data?.picks?.[slate]??{};
+ const allowedIds=new Set(games.map(g=>String(g.game_id)));
+ const groups:Record<string,Row[]>={};
+ const keys=league==="All"?["All"]:Array.from(countries.entries()).filter(([,country])=>country===league).map(([slug])=>slug);
+ for(const key of keys)for(const [category,tickets] of Object.entries(sourceGroups[key]??{})){
+  const bucket=groups[category]??(groups[category]=[]);
+  for(const ticket of tickets as Row[]){
+   if(!Array.isArray(ticket.legs)||!ticket.legs.length||!ticket.legs.every((leg:Row)=>allowedIds.has(String(leg.game_id))))continue;
+   const signature=(t:Row)=>JSON.stringify(t.legs.map((leg:Row)=>leg.id).sort());
+   if(!bucket.some(t=>signature(t)===signature(ticket)))bucket.push(ticket);
+  }
+ }
+ for(const category of Object.keys(groups))groups[category]=groups[category].sort((a,b)=>(b.probability??0)-(a.probability??0)).slice(0,6);
+ return <AppShell><div className="mb-3 flex flex-col items-center pt-8"><div className="flex h-[92px] w-full items-center justify-center overflow-hidden"><Image src="/follow-alpha.png" alt="Follow The Alpha" width={640} height={180} priority className="h-auto w-[560px] max-w-full object-contain"/></div><div className="-mt-2 text-center text-xs font-bold uppercase tracking-[0.3em] text-slate-400" suppressHydrationWarning>{date(day??today)}</div></div>{section==="how-to"?(slate==="previous"?<PreviousHowTo sport="International Hockey"/>:<SportHowToPage sport="International Hockey"/>):<section className="glass rounded-3xl p-5"><h1 className="text-center text-3xl font-black neon-text sm:text-5xl">International Hockey {labels[section]??"Slate Summary"}</h1><div className="my-5 flex flex-wrap justify-center gap-2"><button className={internationalFilter(league==="All","division")} onClick={()=>setLeague("All")}>All</button>{options.map(country=><button key={country} className={internationalFilter(league===country,"division")} onClick={()=>setLeague(country)}>{country}</button>)}</div>{slate==="previous"&&<PreviousTabs view={section==="alpha-picks"?"Alpha Picks":"Projections"} base="/international/hockey/previous"/>}{failed?<Empty title="Data Unavailable" message="The international hockey data has not been published."/>:!data?<p className="p-8 text-center text-slate-400">Loading verified data…</p>:section==="teams"?<Teams data={filtered??data} league="All"/>:section==="alpha-picks"?<><InternationalTicker games={games} previous={slate==="previous"} teams={data.teams??[]}/><Picks groups={groups} previous={slate==="previous"}/></>:<Games games={games} view={slate==="previous"?"previous":section} teams={data.teams??[]} year={data.current_season}/>}</section>}</AppShell>
 }
