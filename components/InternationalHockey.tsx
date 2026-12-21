@@ -72,7 +72,7 @@ export default function InternationalHockey({section,slate}:{section:string;slat
  const match=(g:Row)=>{const country=countries.get(g.league_slug)??hockeyCountry(g.league);return !!country&&(league==="All"||country===league);};
  const day=slate==="current"?today:slate==="next"?schedule.map(g=>g.game_date).filter(d=>d>today).sort()[0]:archive.filter(g=>g.game_date<today&&g.result).map(g=>g.game_date).sort().pop();
  const orderedHistory=useMemo(()=>history.slice().sort((a,b)=>b.game_datetime_utc.localeCompare(a.game_datetime_utc)),[data]);
- const games=(slate==="previous"?archive:schedule).filter(g=>g.game_date===day&&match(g)).sort((a,b)=>a.game_datetime_utc.localeCompare(b.game_datetime_utc)).map(g=>{
+ const games:Row[]=(slate==="previous"?archive:schedule).filter(g=>g.game_date===day&&match(g)).sort((a,b)=>a.game_datetime_utc.localeCompare(b.game_datetime_utc)).map((g):Row=>{
  const prior=section==="slate"?orderedHistory.filter(x=>x.game_datetime_utc<g.game_datetime_utc):[];
  const has=(x:Row,id:string)=>x.away_team_id===id||x.home_team_id===id;
  return {...g,result:g.result??data?.history?.[g.game_id]?.scores,history:prior.filter(x=>has(x,g.away_team_id)&&has(x,g.home_team_id)).slice(0,5),recent_form:Object.fromEntries([g.away_team_id,g.home_team_id].map(id=>[id,prior.filter(x=>has(x,id)).slice(0,5)]))};
